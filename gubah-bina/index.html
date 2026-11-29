@@ -9,15 +9,20 @@
 html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:#000; }
 #root { width:100%; height:100%; background:#000; font-family:"Montserrat",sans-serif; color:#fff; }
 .v { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.pf { position:absolute; left:0; top:0; width:1920px; height:1440px; }
 .t { position:absolute; left:0; right:0; text-align:center; text-shadow:0 3px 22px rgba(0,0,0,.6), 0 1px 4px rgba(0,0,0,.55); }
 #title .a { font-weight:800; font-size:104px; letter-spacing:.06em; }
 .rule { width:220px; height:3px; margin:24px auto 0; background:linear-gradient(90deg,rgba(242,101,50,0),#f26532,rgba(242,101,50,0)); }
-#identBg { position:absolute; left:0; right:0; bottom:0; height:380px; background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.62)); }
-#ident .l1 { font-weight:700; font-size:64px; letter-spacing:.01em; }
-#ident .l2 { font-weight:600; font-size:46px; letter-spacing:.32em; margin-top:16px; color:#f7b267; }
-#vig { position:absolute; inset:0; background:radial-gradient(ellipse 75% 75% at 50% 50%, rgba(0,0,0,0) 60%, rgba(0,0,0,.38) 100%); }
-#dark { position:absolute; inset:0; background:rgba(8,8,10,.58); }
-#logo { position:absolute; left:50%; top:150px; width:300px; margin-left:-150px; filter:drop-shadow(0 6px 20px rgba(0,0,0,.5)); }
+#sejBg { position:absolute; left:0; top:0; bottom:0; width:900px; background:linear-gradient(90deg,rgba(10,10,12,.88) 0%,rgba(10,10,12,.82) 62%,rgba(10,10,12,0) 100%); }
+#sej .k { font-weight:600; font-size:40px; letter-spacing:.5em; color:#f7b267; }
+#sej .y { font-weight:800; font-size:160px; letter-spacing:.08em; line-height:1; margin-top:8px; }
+#sej .s { font-weight:600; font-size:48px; line-height:1.25; margin-top:22px; }
+#sejLine { width:0; height:3px; margin:18px 0 0; background:#f26532; }
+#pfTag { position:absolute; left:140px; top:110px; padding:14px 28px; background:rgba(0,0,0,.55); border-left:6px solid #f26532; font-weight:700; font-size:38px; letter-spacing:.18em; }
+#vig { position:absolute; inset:0; background:radial-gradient(ellipse 75% 75% at 50% 50%, rgba(0,0,0,0) 60%, rgba(0,0,0,.36) 100%); }
+#obg { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+#dark { position:absolute; inset:0; background:rgba(8,8,10,.6); }
+#logo { position:absolute; left:50%; top:150px; width:300px !important; height:263px !important; margin-left:-150px; object-fit:contain; filter:drop-shadow(0 6px 20px rgba(0,0,0,.5)); }
 #otext { top:500px; }
 #otext .o1 { font-weight:800; font-size:80px; letter-spacing:.05em; }
 #otext .o2 { font-weight:600; font-size:44px; margin-top:18px; color:#f7b267; }
@@ -28,21 +33,24 @@ html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1920" data-height="1080">
   <video id="v1" class="v clip" src="assets/v/s1.mp4" muted playsinline data-start="0" data-duration="5" data-track-index="0"></video>
-  <video id="v2a" class="v clip" src="assets/v/s2a.mp4" muted playsinline data-start="5" data-duration="3.5" data-track-index="0"></video>
-  <video id="v2b" class="v clip" src="assets/v/s2b.mp4" muted playsinline data-start="8.5" data-duration="3.5" data-track-index="0"></video>
-  <video id="v3a" class="v clip" src="assets/v/s3a.mp4" muted playsinline data-start="12" data-duration="3.2" data-track-index="0"></video>
-  <video id="v3b" class="v clip" src="assets/v/s3b.mp4" muted playsinline data-start="15.2" data-duration="2.4" data-track-index="0"></video>
-  <video id="v3c" class="v clip" src="assets/v/s3c.mp4" muted playsinline data-start="17.6" data-duration="2.4" data-track-index="0"></video>
-  <video id="v4a" class="v clip" src="assets/v/s4a.mp4" muted playsinline data-start="20" data-duration="3.5" data-track-index="0"></video>
-  <video id="v4b" class="v clip" src="assets/v/s4b.mp4" muted playsinline data-start="23.5" data-duration="4.5" data-track-index="0"></video>
-  <video id="v4c" class="v clip" src="assets/v/s4c.mp4" muted playsinline data-start="28" data-duration="3.9" data-track-index="0"></video>
-  <video id="v5" class="v clip" src="assets/v/s5.mp4" muted playsinline data-start="31.9" data-duration="16.1" data-track-index="0"></video>
-  <video id="v6" class="v clip" src="assets/v/s6.mp4" muted playsinline data-start="48" data-duration="6.76" data-track-index="1"></video>
-  <video id="v7" class="v clip" src="assets/v/s7.mp4" muted playsinline data-start="54.76" data-duration="5.24" data-track-index="0"></video>
+  <video id="vb2" class="v clip" src="assets/v/b2.mp4" muted playsinline data-start="5" data-duration="8.5" data-track-index="0"></video>
+  <video id="vb3" class="v clip" src="assets/v/b3.mp4" muted playsinline data-start="13.5" data-duration="2.5" data-track-index="0"></video>
+  <video id="vc1" class="v clip" src="assets/v/c1.mp4" muted playsinline data-start="16" data-duration="3.6" data-track-index="0"></video>
+  <video id="vc2" class="v clip" src="assets/v/c2.mp4" muted playsinline data-start="19.6" data-duration="3.0" data-track-index="0"></video>
+  <video id="vc3" class="v clip" src="assets/v/c3.mp4" muted playsinline data-start="22.6" data-duration="3.0" data-track-index="0"></video>
+  <video id="vc4" class="v clip" src="assets/v/c4.mp4" muted playsinline data-start="25.6" data-duration="3.4" data-track-index="0"></video>
+  <img id="p1" class="pf clip" src="assets/img/portfolio/p5036.jpg" data-start="29" data-duration="3" data-track-index="0" alt="" />
+  <img id="p2" class="pf clip" src="assets/img/portfolio/p5032.jpg" data-start="32" data-duration="3" data-track-index="0" alt="" />
+  <img id="p3" class="pf clip" src="assets/img/portfolio/p5033.jpg" data-start="35" data-duration="3" data-track-index="0" alt="" />
+  <img id="p4" class="pf clip" src="assets/img/portfolio/p5034.jpg" data-start="38" data-duration="3" data-track-index="0" alt="" />
+  <img id="p5" class="pf clip" src="assets/img/portfolio/p5037.jpg" data-start="41" data-duration="3" data-track-index="0" alt="" />
+  <video id="vr" class="v clip" src="assets/v/r1.mp4" muted playsinline data-start="44" data-duration="11" data-track-index="0"></video>
+  <img id="obg" class="clip" src="assets/img/outro-bg.png" data-start="55" data-duration="5" data-track-index="0" alt="" />
   <div id="vig" class="clip" data-start="0" data-duration="60" data-track-index="2"></div>
   <div id="title" class="t clip" data-start="0.5" data-duration="4.4" data-track-index="5" style="top:440px"><div class="a">GUBAH BINA SDN. BHD.</div><div id="r1" class="rule"></div></div>
-  <div id="identBg" class="clip" data-start="5.4" data-duration="6.4" data-track-index="4"></div>
-  <div id="ident" class="t clip" data-start="5.4" data-duration="6.4" data-track-index="5" style="top:850px"><div class="l1">Pakar Pemasangan Paving Block</div><div class="l2">SEJAK 1998</div></div>
+  <div id="sejBg" class="clip" data-start="5.3" data-duration="8.1" data-track-index="4"></div>
+  <div id="sej" class="t clip" data-start="5.3" data-duration="8.1" data-track-index="5" style="top:300px;left:120px;right:auto;text-align:left"><div class="k">SEJAK</div><div class="y">1998</div><div id="sejLine"></div><div class="s">Pakar Pemasangan<br>Paving Block</div></div>
+  <div id="pfTag" class="clip" data-start="29.15" data-duration="2.8" data-track-index="5">PORTFOLIO PROJEK</div>
   <div id="dark" class="clip" data-start="55" data-duration="5" data-track-index="4"></div>
   <img id="logo" class="clip" src="assets/img/logo-gb.png" data-start="55" data-duration="5" data-track-index="5" alt="" />
   <div id="otext" class="t clip" data-start="55" data-duration="5" data-track-index="5"><div class="o1">GUBAH BINA SDN. BHD.</div><div class="o2">Pakar Pemasangan Paving Block</div><div class="o3">Hubungi kami · +60 11-5011 5988</div></div>
@@ -52,23 +60,32 @@ html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:
 <script>
 window.__timelines = window.__timelines || {};
 const tl = gsap.timeline({ paused: true });
-// gentle camera drift per shot
-const drift=[["#v1",0,5,1.06,1.0],["#v2a",5,3.5,1.0,1.04],["#v2b",8.5,3.5,1.04,1.0],["#v3a",12,3.2,1.0,1.04],["#v4b",23.5,4.5,1.0,1.06],["#v4c",28,3.9,1.06,1.02],["#v7",54.76,5.24,1.0,1.03]];
+tl.fromTo("#vb2",{x:288},{x:110,duration:8.5,ease:"sine.inOut"},5);
+const drift=[["#v1",0,5,1.06,1.0],["#vb2",5,8.5,1.3,1.3],["#vb3",13.5,2.5,1.0,1.03],["#vc1",16,3.6,1.0,1.04],["#vc4",25.6,3.4,1.0,1.06],["#vr",44,11,1.0,1.03]];
 drift.forEach(([id,s,d,a,b])=>tl.fromTo(id,{scale:a},{scale:b,duration:d,ease:"none"},s));
+// portfolio: 1920x1440 images inside 1080 frame, pan/push
+tl.fromTo("#p1",{y:-300,scale:1.0},{y:-330,scale:1.05,duration:3,ease:"none"},29);
+tl.fromTo("#p2",{y:-210,scale:1.0},{y:-250,scale:1.05,duration:3,ease:"none"},32);
+tl.fromTo("#p3",{y:-330,scale:1.06},{y:-300,scale:1.0,duration:3,ease:"none"},35);
+tl.fromTo("#p4",{y:-300,scale:1.0},{y:-320,scale:1.05,duration:3,ease:"none"},38);
+tl.fromTo("#p5",{y:-200,scale:1.08},{y:-180,scale:1.0,duration:3,ease:"none"},41);
+["#p2","#p3","#p4","#p5"].forEach((id,i)=>tl.fromTo(id,{opacity:0},{opacity:1,duration:0.35,ease:"sine.inOut"},32+i*3));
+tl.fromTo("#vr",{opacity:0},{opacity:1,duration:0.4},44);
+tl.fromTo("#obg",{scale:1.0},{scale:1.04,duration:5,ease:"none"},55);
 tl.set("#blk",{opacity:1},0); tl.to("#blk",{opacity:0,duration:0.8,ease:"power1.out"},0);
 tl.to("#blk",{opacity:1,duration:0.5,ease:"power1.in"},59.5);
-// title
 tl.fromTo("#title .a",{opacity:0,y:14},{opacity:1,y:0,duration:0.9,ease:"power2.out"},0.6);
 tl.fromTo("#r1",{opacity:0,scaleX:0},{opacity:1,scaleX:1,duration:0.8,ease:"power2.out"},1.1);
 tl.to("#title",{opacity:0,duration:0.5},4.4);
-// identity
-tl.fromTo("#ident .l1",{opacity:0,y:24},{opacity:1,y:0,duration:0.6,ease:"power2.out"},5.5);
-tl.fromTo("#ident .l2",{opacity:0,y:18},{opacity:1,y:0,duration:0.6,ease:"power2.out"},6.2);
-tl.fromTo("#identBg",{opacity:0},{opacity:1,duration:0.5},5.4);
-tl.to(["#ident","#identBg"],{opacity:0,duration:0.5},11.3);
-// reveal -> detail crossfade
-tl.fromTo("#v6",{opacity:0},{opacity:1,duration:0.6,ease:"sine.inOut"},48);
-// outro
+// SEJAK 1998 typography
+tl.fromTo("#sejBg",{opacity:0},{opacity:1,duration:0.6},5.3);
+tl.fromTo("#sej .k",{opacity:0,y:-14},{opacity:1,y:0,duration:0.6,ease:"power2.out"},5.6);
+tl.fromTo("#sej .y",{opacity:0,y:40,scale:0.92},{opacity:1,y:0,scale:1,duration:0.8,ease:"power3.out"},5.9);
+tl.fromTo("#sejLine",{width:0},{width:360,duration:0.7,ease:"power2.out"},6.5);
+tl.fromTo("#sej .s",{opacity:0,y:16},{opacity:1,y:0,duration:0.6,ease:"power2.out"},7.0);
+tl.to(["#sej","#sejBg"],{opacity:0,duration:0.5},12.9);
+tl.fromTo("#pfTag",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power2.out"},29.2);
+tl.to("#pfTag",{opacity:0,duration:0.4},31.5);
 tl.fromTo("#dark",{opacity:0},{opacity:1,duration:0.6},55);
 tl.fromTo("#logo",{opacity:0,y:20,scale:0.92},{opacity:1,y:0,scale:1,duration:0.7,ease:"power2.out"},55.2);
 tl.fromTo("#otext .o1",{opacity:0,y:20},{opacity:1,y:0,duration:0.6,ease:"power2.out"},55.5);
