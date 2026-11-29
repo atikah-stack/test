@@ -31,17 +31,19 @@ def T(src):
 
 # overlays: (clip, film start, film end, media start, speed)
 OV = [
-    ("IMG_1937", 6.55, 8.30, 0.0, 0.5),    # "apa kata kita lengkapkan sekali" - paving pallets
+    ("IMG_1937", 6.55, 7.35, 0.0, 0.5),    # "apa kata kita lengkapkan sekali" - paving pallets
+    ("paving-1", 7.35, 8.30, 0.0, 1.0),    # ... the finished result (Gubah Bina photo)
     ("IMG_1884", 14.45, 16.35, 1.0, 1.0),   # "kerjasama dengan Gubah Bina" - Gubah Bina logo wall
     ("IMG_2083", 16.35, 17.40, 0.0, 0.5),  # signboard
     ("IMG_1885", 18.90, 20.40, 0.6, 1.0),   # "pemasangan paving block" - sample
     ("IMG_1886", 20.40, 21.60, 0.8, 1.0),   # sample shelves
     ("IMG_1894", 21.60, 23.00, 0.8, 1.0),   # hexagon sample
     ("IMG_1906", 23.00, 25.10, 0.5, 1.0),   # "melalui kerjasama ni, pelanggan MI" - consultation
-    ("IMG_1902", 28.00, 30.00, 1.0, 1.0),   # "pemasangan paving block" - project photos
-    ("IMG_1936", 30.00, 32.20, 1.0, 1.0),   # "halamannya lebih luas" - stock
-    ("IMG_1898", 32.20, 33.55, 0.0, 1.0),   # display wall
-    ("IMG_1907", 33.55, 34.95, 0.8, 1.0),   # "menarik serta lengkap" - catalogue
+    ("IMG_1902", 28.00, 29.00, 1.0, 1.0),   # "pemasangan paving block" - project photos
+    ("IMG_1936", 29.00, 30.00, 1.0, 1.0),   # stock
+    ("drone-vert", 30.00, 32.20, 1.0, 1.0), # "maka banglo tuan-puan semua" - drone over a finished paved yard
+    ("paving-2", 32.20, 33.55, 0.0, 1.0),   # "halamannya lebih luas" - finished paving photo
+    ("drone-land", 33.55, 34.95, 0.5, 1.0), # "menarik serta lengkap" - aerial of the paved house
     ("IMG_1883", 43.00, 44.50, 0.0, 1.0),   # "MI x Gubah Bina" - logo
     ("IMG_1925", 44.50, 46.00, 0.5, 1.0),   # "jumpa anda dekat sana" - awards
 ]

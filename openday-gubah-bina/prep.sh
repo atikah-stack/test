@@ -10,3 +10,8 @@ for f in assets/src/IMG_*; do
   n=$(basename "${f%.*}")
   ffmpeg -v error -y -i "$f" -map 0:v:0 -an -vf "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,fps=60,eq=contrast=1.04:saturation=1.05,unsharp=5:5:0.3:3:3:0" $V "assets/video/$n.mp4"
 done
+# finished-paving overlays supplied later (2 drone clips, 2 photos): blurred-fill to 9:16 where not vertical
+G="eq=contrast=1.04:saturation=1.05,unsharp=5:5:0.5:3:3:0"; V="-c:v libx264 -preset medium -crf 15 -g 60 -pix_fmt yuv420p -an"
+ffmpeg -v error -y -i assets/src/drone-vert.mov -map 0:v:0 -vf "scale=1080:1920:flags=lanczos,$G,fps=60" $V assets/video/drone-vert.mp4
+ffmpeg -v error -y -i assets/src/drone-land.mov -filter_complex "[0:v:0]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:3,eq=brightness=-0.08[bg];[b]scale=1080:-2:flags=lanczos,$G[fg];[bg][fg]overlay=0:(H-h)/2,fps=60[v]" -map "[v]" $V assets/video/drone-land.mp4
+for k in 1 2; do ffmpeg -v error -y -loop 1 -t 3 -i assets/src/paving-$k.jpg -filter_complex "[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:3,eq=brightness=-0.08[bg];[b]scale=1080:-2:flags=lanczos[fg];[bg][fg]overlay=0:(H-h)/2,fps=60" $V assets/video/paving-$k.mp4; done
