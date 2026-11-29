@@ -85,7 +85,9 @@ index = f'''<!doctype html>
       .bw {{ position: absolute; inset: 0; overflow: hidden; z-index: 2; }}
       #wt {{ position: absolute; inset: 0; overflow: hidden; z-index: 1; }}
       #shade {{ position: absolute; inset: 0; z-index: 3; pointer-events: none;
-        background: linear-gradient(180deg, rgba(12,14,18,.62) 0%, rgba(12,14,18,.5) 22%, rgba(12,14,18,.28) 33%, rgba(12,14,18,0) 44%, rgba(12,14,18,0) 52%, rgba(12,14,18,.38) 60%, rgba(12,14,18,.48) 68%, rgba(12,14,18,.38) 76%, rgba(12,14,18,0) 86%); }}
+        background:
+          linear-gradient(180deg, rgba(0,0,0,0) 58%, rgba(0,0,0,.06) 62%, rgba(0,0,0,.17) 66.5%, rgba(0,0,0,.28) 71%, rgba(0,0,0,.32) 76%, rgba(0,0,0,.38) 82%, rgba(0,0,0,.47) 90%, rgba(0,0,0,.56) 100%),
+          linear-gradient(180deg, rgba(12,14,18,.62) 0%, rgba(12,14,18,.5) 22%, rgba(12,14,18,.28) 33%, rgba(12,14,18,0) 44%); }}
     </style>
   </head>
   <body>
@@ -218,7 +220,7 @@ CSS = f'''
     .pimg {{ position: absolute; left: 202px; top: 275px; width: 675px; height: 1200px; object-fit: contain; border-radius: 10px; box-shadow: 0 16px 50px rgba(0,0,0,.5); }}
     .subs {{ position: absolute; left: {SAFE_L}px; width: {SAFE_R - SAFE_L}px; top: {SUB_TOP}px; height: {SUB_H}px; }}
     .cue {{ position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; }}
-    .cue span {{ display: block; max-width: 720px; font-weight: 500; font-size: 42px; line-height: 1.3; color: {WHT}; text-shadow: 0 1px 3px rgba(0,0,0,.7), 0 3px 14px rgba(0,0,0,.6); }}
+    .cue span {{ display: block; max-width: 720px; font-weight: 500; font-size: 42px; line-height: 1.3; color: #FFFFFF; opacity: 1; text-shadow: 0 2px 3px rgba(0,0,0,.55), 0 2px 10px rgba(0,0,0,.35); -webkit-font-smoothing: antialiased; }}
     .cue b {{ color: {YEL}; font-weight: 600; }}
 '''
 gfx = f'''<template>
