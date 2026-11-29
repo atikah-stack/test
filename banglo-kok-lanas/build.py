@@ -9,7 +9,9 @@ Safe zone: top 15% (Y < 288) and bottom 20% (Y > 1536) carry nothing.
 import json, os, re, subprocess
 
 WHT, YEL, INK = "#FFFFFF", "#FFD54A", "#15171B"
-SAFE_TOP, SAFE_BOT = 288, 1536
+SAFE_TOP, SAFE_BOT = 250, 1520          # social safe zone: top 250, bottom 400
+SAFE_L, SAFE_R = 180, 900               # left >=100, right 180; centred on x=540 -> 720 wide
+W_SZ, Y_SZ, NUM_SZ = 56, 64, 112        # one type scale for the whole film
 B0, BEAT = 0.302, 60 / 129.2
 FILM = 50.0
 
@@ -159,7 +161,7 @@ def out(sel, at):
     J.append(f'tl.to("{sel}", {{ opacity: 0, y: -14, duration: 0.25, ease: "power2.in" }}, {round(at, 3)});')
 
 
-def fit(text, size, k=0.62, maxw=920):
+def fit(text, size, k=0.64, maxw=700):
     lines = re.sub(r"<[^>]+>", "", text.replace("<br/>", "\n")).replace("&amp;", "&").split("\n")
     return int(min(size, maxw / (k * max(len(l) for l in lines))))
 
@@ -176,23 +178,23 @@ def count(sel, to, at, d=0.9, prefix=""):
 
 
 # hook
-grp("g1", 0.2, b(10), f'<div class="hw" id="g1a" style="font-size:{fit("BANGLO 2,928 KPS,", 92)}px">BANGLO 2,928 KPS,</div>'
-    f'<div class="hy" id="g1b" style="font-size:{fit("SIAP ADA MINI OFFICE", 96)}px">SIAP ADA MINI OFFICE</div>'
-    f'<div class="hy" id="g1c" style="font-size:{fit("SIAP ADA MINI OFFICE", 96)}px">&amp; BILIK SOLAT!</div>'
-    f'<div class="loc" id="g1l">{PIN}<span>Kok Lanas, Kelantan</span></div>', 320, 420)
+grp("g1", 0.2, b(10), f'<div class="hw" id="g1a" style="font-size:{fit("BANGLO 2,928 KPS,", W_SZ)}px">BANGLO 2,928 KPS,</div>'
+    f'<div class="hy" id="g1b" style="font-size:{fit("SIAP ADA MINI OFFICE", Y_SZ)}px">SIAP ADA MINI OFFICE</div>'
+    f'<div class="hy" id="g1c" style="font-size:{fit("SIAP ADA MINI OFFICE", Y_SZ)}px">&amp; BILIK SOLAT!</div>'
+    f'<div class="loc" id="g1l">{PIN}<span>Kok Lanas, Kelantan</span></div>', 320, 360)
 tin("#g1a", 0.25, "scale", 0.5)
 for sel, at in [("#g1b", b(2)), ("#g1c", b(3)), ("#g1l", b(4))]:
     hide(sel); tin(sel, at, "up")
 
 # price
-grp("g2", b(13), b(27), '<div class="hw" id="g2a" style="font-size:60px">HARGA ASAS BERMULA</div>'
-    '<div class="hy" id="g2b" style="font-size:150px"><span id="nrm">RM483,120</span></div><div class="rule" id="g2r"></div>')
+grp("g2", b(13), b(27), f'<div class="hw" id="g2a" style="font-size:{W_SZ}px">HARGA ASAS BERMULA</div>'
+    f'<div class="hy" id="g2b" style="font-size:{NUM_SZ}px"><span id="nrm">RM483,120</span></div><div class="rule" id="g2r"></div>')
 tin("#g2a", b(13)); hide("#g2b"); tin("#g2b", b(14), "scale", 0.5); count("#nrm", 483120, b(14), 1.0, "RM")
 J.append(f'tl.fromTo("#g2r", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.45, ease: "power3.out" }}, {b(16)});')
 
 # floor area
-grp("g3", b(30), b(47), '<div class="hw" id="g3a" style="font-size:72px">KELUASAN</div>'
-    '<div class="hy" id="g3b" style="font-size:150px"><span id="nkps">2,928</span> KPS</div>')
+grp("g3", b(30), b(47), f'<div class="hw" id="g3a" style="font-size:{W_SZ}px">KELUASAN</div>'
+    f'<div class="hy" id="g3b" style="font-size:{NUM_SZ}px"><span id="nkps">2,928</span> KPS</div>')
 tin("#g3a", b(30)); hide("#g3b"); tin("#g3b", b(31), "scale", 0.5); count("#nkps", 2928, b(31), 0.9)
 
 
@@ -208,8 +210,8 @@ badges("g4", b(51), b(73), [("bed", "4", "BILIK TIDUR"), ("bath", "4", "BILIK AI
 badges("g5", b(77), b(92), [("office", "1", "MINI OFFICE"), ("solat", "1", "BILIK SOLAT")])
 
 # hero
-grp("g6", b(95), HERO_END - 0.05, '<div class="hw" id="g6a" style="font-size:68px">BINA RUMAH IMPIAN ANDA</div>'
-    f'<div class="hy" id="g6b" style="font-size:{fit("BERSAMA MAHLIGAI IDAMAN", 100)}px">BERSAMA MAHLIGAI IDAMAN</div>')
+grp("g6", b(95), HERO_END - 0.05, f'<div class="hw" id="g6a" style="font-size:{fit("IMPIAN ANDA", W_SZ)}px">BINA RUMAH<br/>IMPIAN ANDA</div>'
+    f'<div class="hy" id="g6b" style="font-size:{fit("MAHLIGAI IDAMAN", Y_SZ)}px">BERSAMA<br/>MAHLIGAI IDAMAN</div>', 330, 300)
 tin("#g6a", b(95)); hide("#g6b"); tin("#g6b", b(97), "scale", 0.5)
 
 # outro: logo reveal on charcoal, on the beat
@@ -226,16 +228,16 @@ for bid, top, h in BOXES:
 SH = "text-shadow: 0 2px 4px rgba(0,0,0,.35), 0 4px 18px rgba(0,0,0,.45);"
 CSS = f'''
     #root {{ position: absolute; inset: 0; overflow: hidden; font-family: Montserrat, sans-serif; color: {WHT}; }}
-    .grp {{ position: absolute; left: 30px; right: 30px; display: flex; flex-direction: column; align-items: center; }}
-    .hw {{ font-weight: 900; line-height: 1.02; letter-spacing: -.01em; text-align: center; white-space: nowrap; color: {WHT}; {SH} }}
-    .hy {{ font-weight: 900; line-height: 1.0; letter-spacing: -.02em; text-align: center; white-space: nowrap; color: {YEL}; {SH} }}
+    .grp {{ position: absolute; left: {SAFE_L}px; width: {SAFE_R - SAFE_L}px; display: flex; flex-direction: column; align-items: center; }}
+    .hw {{ font-weight: 900; line-height: 1.08; letter-spacing: -.01em; text-align: center; white-space: nowrap; color: {WHT}; {SH} }}
+    .hy {{ font-weight: 900; line-height: 1.06; margin-top: 4px; letter-spacing: -.02em; text-align: center; white-space: nowrap; color: {YEL}; {SH} }}
     .loc {{ display: flex; align-items: center; gap: 12px; margin-top: 18px; }}
-    .loc span {{ font-weight: 700; font-size: 42px; color: {WHT}; {SH} }}
+    .loc span {{ font-weight: 700; font-size: 36px; color: {WHT}; {SH} }}
     .rule {{ width: 300px; height: 7px; margin-top: 14px; border-radius: 4px; background: {YEL}; }}
     .bds {{ display: flex; flex-direction: column; gap: 18px; align-items: center; }}
-    .bd {{ display: flex; align-items: center; gap: 24px; width: 820px; padding: 16px 28px 16px 16px; border-radius: 18px; background: rgba(21,23,27,.72); }}
-    .bi {{ width: 110px; height: 110px; border-radius: 14px; background: {YEL}; display: flex; align-items: center; justify-content: center; flex: none; }}
-    .bt {{ font-weight: 900; font-size: 64px; color: {WHT}; white-space: nowrap; }}
+    .bd {{ display: flex; align-items: center; gap: 24px; width: 700px; padding: 14px 24px 14px 14px; border-radius: 18px; background: rgba(21,23,27,.72); }}
+    .bi {{ width: 92px; height: 92px; border-radius: 14px; background: {YEL}; display: flex; align-items: center; justify-content: center; flex: none; }}
+    .bt {{ font-weight: 900; font-size: 54px; color: {WHT}; white-space: nowrap; }}
     .bt b {{ color: {YEL}; font-weight: 900; }}
     .outro {{ position: absolute; inset: 0; background: {INK}; display: flex; align-items: center; justify-content: center; overflow: hidden; }}
     .glow {{ position: absolute; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(255,213,74,.22) 0%, rgba(255,213,74,0) 65%); }}
