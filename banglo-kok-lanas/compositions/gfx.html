@@ -18,7 +18,7 @@
     .shine { position: absolute; width: 220px; height: 1920px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); transform: skewX(-18deg); mix-blend-mode: overlay; }
   </style>
   <div id="root" data-composition-id="gfx" data-width="1080" data-height="1920" data-duration="50.0">
-    <div class="grp clip" id="g1" data-start="0.2" data-duration="4.746" style="top:320px"><div class="hw" id="g1a" style="font-size:56px">BANGLO 2,928 KPS,</div><div class="hy" id="g1b" style="font-size:54px">SIAP ADA MINI OFFICE</div><div class="hy" id="g1c" style="font-size:54px">&amp; BILIK SOLAT!</div><div class="loc" id="g1l"><svg viewBox="0 0 48 64" width="34" height="45"><path d="M24 1C11.3 1 1 11.3 1 24c0 16.5 23 39 23 39s23-22.5 23-39C47 11.3 36.7 1 24 1z" fill="#FFD54A"/><circle cx="24" cy="24" r="8.5" fill="#15171B"/></svg><span>Kok Lanas, Kelantan</span></div></div>
+    <div class="grp clip" id="g1" data-start="0.2" data-duration="4.746" style="top:320px"><div class="hw" id="g1a" style="font-size:60px">BANGLO 2,928 KPS,</div><div class="hy" id="g1b" style="font-size:58px">SIAP ADA MINI OFFICE</div><div class="hy" id="g1c" style="font-size:58px">&amp; BILIK SOLAT!</div><div class="loc" id="g1l"><svg viewBox="0 0 48 64" width="34" height="45"><path d="M24 1C11.3 1 1 11.3 1 24c0 16.5 23 39 23 39s23-22.5 23-39C47 11.3 36.7 1 24 1z" fill="#FFD54A"/><circle cx="24" cy="24" r="8.5" fill="#15171B"/></svg><span>Kok Lanas, Kelantan</span></div></div>
     <div class="grp clip" id="g2" data-start="6.339" data-duration="6.502" style="top:330px"><div class="hw" id="g2a" style="font-size:56px">HARGA ASAS BERMULA</div><div class="hy" id="g2b" style="font-size:112px"><span id="nrm">RM483,120</span></div><div class="rule" id="g2r"></div></div>
     <div class="grp clip" id="g3" data-start="14.234" data-duration="7.895" style="top:330px"><div class="hw" id="g3a" style="font-size:56px">KELUASAN</div><div class="hy" id="g3b" style="font-size:112px"><span id="nkps">2,928</span> KPS</div></div>
     <div class="grp clip" id="g4" data-start="23.986" data-duration="10.217" style="top:340px"><div class="bds"><div class="bd" id="g40"><div class="bi"><svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="#15171B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 38V12M4 30h40v8M44 30v-6c0-3-2-5-5-5H20v11"/><circle cx="12" cy="24" r="4"/></svg></div><div class="bt"><b>4</b> BILIK TIDUR</div></div><div class="bd" id="g41"><div class="bi"><svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="#15171B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24h40v4c0 7-5 12-12 12H16C9 40 4 35 4 28z"/><path d="M10 24V10a4 4 0 0 1 8 0"/><path d="M12 40l-2 4M36 40l2 4"/></svg></div><div class="bt"><b>4</b> BILIK AIR</div></div></div></div>
@@ -30,13 +30,14 @@
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.to("#g1", { opacity: 0, y: -14, duration: 0.25, ease: "power2.in" }, 4.696);
-    tl.fromTo("#g1a", { opacity: 0, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 0.25);
+    tl.set("#g1a", { opacity: 0 }, 0);
+    tl.fromTo("#g1a", { opacity: 0, scale: 0.9, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.4)", immediateRender: false }, 0.2);
     tl.set("#g1b", { opacity: 0 }, 0);
-    tl.fromTo("#g1b", { opacity: 0, y: 26 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 1.231);
+    tl.fromTo("#g1b", { opacity: 0, scale: 0.9, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.4)", immediateRender: false }, 0.55);
     tl.set("#g1c", { opacity: 0 }, 0);
-    tl.fromTo("#g1c", { opacity: 0, y: 26 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 1.695);
+    tl.fromTo("#g1c", { opacity: 0, scale: 0.9, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.4)", immediateRender: false }, 0.9);
     tl.set("#g1l", { opacity: 0 }, 0);
-    tl.fromTo("#g1l", { opacity: 0, y: 26 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 2.16);
+    tl.fromTo("#g1l", { opacity: 0, scale: 0.9, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.4)", immediateRender: false }, 1.25);
     tl.to("#g2", { opacity: 0, y: -14, duration: 0.25, ease: "power2.in" }, 12.591);
     tl.fromTo("#g2a", { opacity: 0, y: 26 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 6.339);
     tl.set("#g2b", { opacity: 0 }, 0);

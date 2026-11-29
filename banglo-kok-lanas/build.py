@@ -178,13 +178,13 @@ def count(sel, to, at, d=0.9, prefix=""):
 
 
 # hook
-grp("g1", 0.2, b(10), f'<div class="hw" id="g1a" style="font-size:{fit("BANGLO 2,928 KPS,", W_SZ)}px">BANGLO 2,928 KPS,</div>'
-    f'<div class="hy" id="g1b" style="font-size:{fit("SIAP ADA MINI OFFICE", Y_SZ)}px">SIAP ADA MINI OFFICE</div>'
-    f'<div class="hy" id="g1c" style="font-size:{fit("SIAP ADA MINI OFFICE", Y_SZ)}px">&amp; BILIK SOLAT!</div>'
-    f'<div class="loc" id="g1l">{PIN}<span>Kok Lanas, Kelantan</span></div>', 320, 360)
-tin("#g1a", 0.25, "scale", 0.5)
-for sel, at in [("#g1b", b(2)), ("#g1c", b(3)), ("#g1l", b(4))]:
-    hide(sel); tin(sel, at, "up")
+grp("g1", 0.2, b(10), '<div class="hw" id="g1a" style="font-size:60px">BANGLO 2,928 KPS,</div>'   # hook: ~8% larger, measured <= 680px wide
+    '<div class="hy" id="g1b" style="font-size:58px">SIAP ADA MINI OFFICE</div>'
+    '<div class="hy" id="g1c" style="font-size:58px">&amp; BILIK SOLAT!</div>'
+    f'<div class="loc" id="g1l">{PIN}<span>Kok Lanas, Kelantan</span></div>', 320, 380)
+for sel, at in [("#g1a", 0.2), ("#g1b", 0.55), ("#g1c", 0.9), ("#g1l", 1.25)]:   # all on screen by ~1.6 s
+    hide(sel)
+    J.append(f'tl.fromTo("{sel}", {{ opacity: 0, scale: 0.9, y: 10 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.4)", immediateRender: false }}, {at});')
 
 # price
 grp("g2", b(13), b(27), f'<div class="hw" id="g2a" style="font-size:{W_SZ}px">HARGA ASAS BERMULA</div>'
