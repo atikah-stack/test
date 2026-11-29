@@ -10,7 +10,7 @@ the outro after "bye". Safe zone: top 15% (Y < 288) and bottom 20% (Y > 1536) ca
 import json, re
 
 WHT, YEL, INK = "#FFFFFF", "#FFD54A", "#15171B"
-SAFE_TOP, SAFE_BOT = 288, 1536
+SAFE_TOP, SAFE_BOT = 288, 1380   # social safe area: x 60-940 (right side keeps clear of the TikTok/Reels buttons), y 288-1380
 SEGS = [(1.52, 5.87), (6.02, 8.30), (8.61, 34.95), (35.17, 42.72), (42.87, 47.95)]
 starts, t = [], 0.0
 for a, b in SEGS:
@@ -133,7 +133,7 @@ def hide(sel):
     J.append(f'tl.set("{sel}", {{ opacity: 0 }}, 0);')
 
 
-def fit(text, size, k=0.62, maxw=920):
+def fit(text, size, k=0.72, maxw=840):
     lines = re.sub(r"<[^>]+>", "", text.replace("<br/>", "\n")).replace("&amp;", "&").split("\n")
     return int(min(size, maxw / (k * max(len(l) for l in lines))))
 
@@ -156,12 +156,12 @@ head("g5", 26.90, 30.00, "HARGA ISTIMEWA", "UNTUK PELANGGAN MI", 80, 92)
 head("g6", 32.60, 35.00, "HALAMAN LEBIH", "LUAS &amp; MENARIK", 80, 108)
 # Open Day info card (facts from the poster) before the poster itself
 PIN = f'<svg viewBox="0 0 48 64" width="34" height="45"><path d="M24 1C11.3 1 1 11.3 1 24c0 16.5 23 39 23 39s23-22.5 23-39C47 11.3 36.7 1 24 1z" fill="{YEL}"/><circle cx="24" cy="24" r="8.5" fill="{INK}"/></svg>'
-BOXES.append(("g7", 320, 1000))
+BOXES.append(("g7", 320, 760))
 H.append(f'''    <div class="grp clip" id="g7" data-start="{T(35.17)}" data-duration="{round(T(38.95) - T(35.17), 3)}" style="top:320px">
-      <div class="hw" id="g7h" style="font-size:66px">JOM HADIR</div><div class="hy" id="g7y" style="font-size:92px">OPEN DAY 2026!</div>
+      <div class="hw" id="g7h" style="font-size:62px">JOM HADIR</div><div class="hy" id="g7y" style="font-size:86px">OPEN DAY 2026!</div>
       <div class="ic" id="g7a">{PIN}<div><div class="ict">GRAND RIVERVIEW HOTEL, KOTA BHARU</div><div class="icd">10 DISEMBER 2026 (KHAMIS)</div></div></div>
       <div class="ic" id="g7b">{PIN}<div><div class="ict">DUYONG MARINA &amp; RESORT, K. TERENGGANU</div><div class="icd">19 DISEMBER 2026 (SABTU)</div></div></div>
-      <div class="ip" id="g7c">YURAN <b>RM49</b> · BOLEH BAWA PASANGAN · <b>100 SLOT</b> SETIAP LOKASI</div>
+      <div class="ip" id="g7c">YURAN <b>RM49</b> · BOLEH BAWA PASANGAN<br/><b>100 SLOT</b> SETIAP LOKASI</div>
     </div>''')
 tin("#g7h", T(35.17)); hide("#g7y"); tin("#g7y", T(35.4), "scale")
 for sel, at in [("#g7a", 35.9), ("#g7b", 36.6), ("#g7c", 37.3)]:
@@ -172,13 +172,13 @@ head("g8", 43.30, 46.00, "MAHLIGAI IDAMAN × GUBAH BINA", "JUMPA ANDA DI SANA!",
 # poster on "rujuk poster ni" and as the outro
 for pid, s, e in [("p1", T(38.95), T(42.95)), ("p2", round(TALK - 0.2, 3), FILM)]:
     H.append(f'    <div class="clip poster" id="{pid}" data-start="{s}" data-duration="{round(e - s, 3)}"><div class="pbg"></div>'
-             f'<img class="pimg" id="{pid}i" src="assets/img/poster.jpg" alt="" /></div>')
+             f'<img class="pblur" src="assets/img/poster.jpg" alt="" /><img class="pimg" id="{pid}i" src="assets/img/poster.jpg" alt="" /></div>')
     J.append(f'tl.fromTo("#{pid}", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.25 }}, {s});')
     J.append(f'tl.fromTo("#{pid}i", {{ scale: 1.12, y: 40 }}, {{ scale: 1.0, y: 0, duration: 0.7, ease: "expo.out" }}, {s});')
     J.append(f'tl.to("#{pid}i", {{ scale: 1.03, duration: {round(e - s - 0.7, 2)}, ease: "none" }}, {s + 0.7});')
 
 # CTA on the outro poster
-BOXES.append(("cta", 1400, 120))
+BOXES.append(("cta", 1230, 120))
 H.append(f'    <div class="clip cta" id="cta" data-start="{TALK + 0.4}" data-duration="{round(FILM - TALK - 0.4, 3)}"><span>DAFTAR SEKARANG, SLOT TERHAD!</span></div>')
 J.append(f'tl.fromTo("#cta", {{ opacity: 0, y: 30, scale: 0.9 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.8)" }}, {TALK + 0.4});')
 J.append(f'tl.fromTo("#cta span", {{ scale: 1 }}, {{ scale: 1.05, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }}, {TALK + 0.9});')
@@ -197,7 +197,7 @@ SUBS = [
     (36.75, "untuk hadir ke Open Day Mahligai Idaman."), (43.00, "Mahligai Idaman x Gubah Bina,"),
     (44.62, "jumpa anda dekat sana."), (46.00, "Bye!"),
 ]
-BOXES.append(("subs", 1340, 180))
+BOXES.append(("subs", 1180, 180))
 cues = []
 for i, (s, t) in enumerate(SUBS):
     e = SUBS[i + 1][0] if i + 1 < len(SUBS) else 47.95
@@ -213,22 +213,23 @@ for bid, top, h in BOXES:
 SH = "text-shadow: 0 2px 4px rgba(0,0,0,.35), 0 4px 18px rgba(0,0,0,.45);"
 CSS = f'''
     #root {{ position: absolute; inset: 0; overflow: hidden; font-family: Montserrat, sans-serif; color: {WHT}; }}
-    .grp {{ position: absolute; left: 30px; right: 30px; display: flex; flex-direction: column; align-items: center; }}
+    .grp {{ position: absolute; left: 60px; right: 140px; display: flex; flex-direction: column; align-items: center; }}
     .hw {{ font-weight: 900; line-height: 1.02; letter-spacing: -.01em; text-align: center; white-space: nowrap; color: {WHT}; {SH} }}
     .hy {{ font-weight: 900; line-height: 1.0; letter-spacing: -.02em; text-align: center; white-space: nowrap; color: {YEL}; {SH} }}
     .poster {{ position: absolute; inset: 0; overflow: hidden; }}
     .pbg {{ position: absolute; inset: 0; background: {INK}; }}
-    .pimg {{ position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: contain; }}
-    .ic {{ display: flex; align-items: center; gap: 16px; width: 960px; margin-top: 18px; padding: 18px 24px; border-radius: 16px; background: rgba(21,23,27,.86); border-left: 8px solid {YEL}; }}
-    .ict {{ font-weight: 800; font-size: 34px; color: {WHT}; white-space: nowrap; }}
-    .icd {{ font-weight: 900; font-size: 40px; color: {YEL}; margin-top: 4px; }}
-    .ip {{ margin-top: 18px; padding: 14px 22px; border-radius: 999px; background: {YEL}; color: {INK}; font-weight: 800; font-size: 26px; white-space: nowrap; }}
+    .pblur {{ position: absolute; inset: -60px; width: 1200px; height: 2040px; object-fit: cover; filter: blur(30px) brightness(.55); }}
+    .pimg {{ position: absolute; left: 190px; top: 288px; width: 619px; height: 1100px; object-fit: contain; border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.55); }}
+    .ic {{ display: flex; align-items: center; gap: 14px; width: 860px; margin-top: 16px; padding: 16px 20px; border-radius: 16px; background: rgba(21,23,27,.86); border-left: 8px solid {YEL}; }}
+    .ict {{ font-weight: 800; font-size: 29px; color: {WHT}; white-space: nowrap; }}
+    .icd {{ font-weight: 900; font-size: 36px; color: {YEL}; margin-top: 4px; }}
+    .ip {{ margin-top: 16px; padding: 12px 22px; border-radius: 18px; background: {YEL}; color: {INK}; font-weight: 800; font-size: 28px; text-align: center; max-width: 860px; }}
     .ip b {{ font-weight: 900; }}
-    .cta {{ position: absolute; left: 0; right: 0; top: 1400px; display: flex; justify-content: center; }}
-    .cta span {{ display: inline-block; padding: 22px 44px; border-radius: 999px; background: {YEL}; color: {INK}; font-weight: 900; font-size: 46px; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,.45); }}
-    .subs {{ position: absolute; left: 70px; right: 70px; top: 1340px; height: 180px; }}
+    .cta {{ position: absolute; left: 60px; right: 140px; top: 1230px; display: flex; justify-content: center; }}
+    .cta span {{ display: inline-block; padding: 22px 44px; border-radius: 999px; background: {YEL}; color: {INK}; font-weight: 900; font-size: 40px; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,.45); }}
+    .subs {{ position: absolute; left: 60px; right: 140px; top: 1180px; height: 180px; }}
     .cue {{ position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; }}
-    .cue span {{ display: inline; font-weight: 700; font-size: 42px; line-height: 1.6; color: {WHT}; background: rgba(22,22,24,.86);
+    .cue span {{ display: inline; font-weight: 700; font-size: 40px; line-height: 1.6; color: {WHT}; background: rgba(22,22,24,.86);
       padding: 8px 20px; border-radius: 12px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }}
 '''
 gfx = f'''<template>

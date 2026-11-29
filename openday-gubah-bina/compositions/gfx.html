@@ -1,40 +1,41 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; font-family: Montserrat, sans-serif; color: #FFFFFF; }
-    .grp { position: absolute; left: 30px; right: 30px; display: flex; flex-direction: column; align-items: center; }
+    .grp { position: absolute; left: 60px; right: 140px; display: flex; flex-direction: column; align-items: center; }
     .hw { font-weight: 900; line-height: 1.02; letter-spacing: -.01em; text-align: center; white-space: nowrap; color: #FFFFFF; text-shadow: 0 2px 4px rgba(0,0,0,.35), 0 4px 18px rgba(0,0,0,.45); }
     .hy { font-weight: 900; line-height: 1.0; letter-spacing: -.02em; text-align: center; white-space: nowrap; color: #FFD54A; text-shadow: 0 2px 4px rgba(0,0,0,.35), 0 4px 18px rgba(0,0,0,.45); }
     .poster { position: absolute; inset: 0; overflow: hidden; }
     .pbg { position: absolute; inset: 0; background: #15171B; }
-    .pimg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: contain; }
-    .ic { display: flex; align-items: center; gap: 16px; width: 960px; margin-top: 18px; padding: 18px 24px; border-radius: 16px; background: rgba(21,23,27,.86); border-left: 8px solid #FFD54A; }
-    .ict { font-weight: 800; font-size: 34px; color: #FFFFFF; white-space: nowrap; }
-    .icd { font-weight: 900; font-size: 40px; color: #FFD54A; margin-top: 4px; }
-    .ip { margin-top: 18px; padding: 14px 22px; border-radius: 999px; background: #FFD54A; color: #15171B; font-weight: 800; font-size: 26px; white-space: nowrap; }
+    .pblur { position: absolute; inset: -60px; width: 1200px; height: 2040px; object-fit: cover; filter: blur(30px) brightness(.55); }
+    .pimg { position: absolute; left: 190px; top: 288px; width: 619px; height: 1100px; object-fit: contain; border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.55); }
+    .ic { display: flex; align-items: center; gap: 14px; width: 860px; margin-top: 16px; padding: 16px 20px; border-radius: 16px; background: rgba(21,23,27,.86); border-left: 8px solid #FFD54A; }
+    .ict { font-weight: 800; font-size: 29px; color: #FFFFFF; white-space: nowrap; }
+    .icd { font-weight: 900; font-size: 36px; color: #FFD54A; margin-top: 4px; }
+    .ip { margin-top: 16px; padding: 12px 22px; border-radius: 18px; background: #FFD54A; color: #15171B; font-weight: 800; font-size: 28px; text-align: center; max-width: 860px; }
     .ip b { font-weight: 900; }
-    .cta { position: absolute; left: 0; right: 0; top: 1400px; display: flex; justify-content: center; }
-    .cta span { display: inline-block; padding: 22px 44px; border-radius: 999px; background: #FFD54A; color: #15171B; font-weight: 900; font-size: 46px; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
-    .subs { position: absolute; left: 70px; right: 70px; top: 1340px; height: 180px; }
+    .cta { position: absolute; left: 60px; right: 140px; top: 1230px; display: flex; justify-content: center; }
+    .cta span { display: inline-block; padding: 22px 44px; border-radius: 999px; background: #FFD54A; color: #15171B; font-weight: 900; font-size: 40px; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+    .subs { position: absolute; left: 60px; right: 140px; top: 1180px; height: 180px; }
     .cue { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; }
-    .cue span { display: inline; font-weight: 700; font-size: 42px; line-height: 1.6; color: #FFFFFF; background: rgba(22,22,24,.86);
+    .cue span { display: inline; font-weight: 700; font-size: 40px; line-height: 1.6; color: #FFFFFF; background: rgba(22,22,24,.86);
       padding: 8px 20px; border-radius: 12px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   </style>
   <div id="root" data-composition-id="gfx" data-width="1080" data-height="1920" data-duration="48.2">
-    <div class="grp clip" id="g1" data-start="0.0" data-duration="4.78" style="top:330px"><div class="hw" id="g1w" style="font-size:80px">RUMAH DAH SIAP,</div><div class="hy" id="g1y" style="font-size:104px">HALAMAN BELUM<br/>LENGKAP?</div></div>
-    <div class="grp clip" id="g2" data-start="7.57" data-duration="4.75" style="top:330px"><div class="hw" id="g2w" style="font-size:80px">OPEN DAY</div><div class="hy" id="g2y" style="font-size:98px">MAHLIGAI IDAMAN</div></div>
-    <div class="grp clip" id="g3" data-start="12.57" data-duration="4.25" style="top:330px"><div class="hw" id="g3w" style="font-size:70px">MAHLIGAI IDAMAN</div><div class="hy" id="g3y" style="font-size:112px">× GUBAH BINA</div></div>
-    <div class="grp clip" id="g4" data-start="17.32" data-duration="3.7" style="top:330px"><div class="hw" id="g4w" style="font-size:70px">PAKAR PEMASANGAN</div><div class="hy" id="g4y" style="font-size:112px">PAVING BLOCK</div></div>
-    <div class="grp clip" id="g5" data-start="24.92" data-duration="3.1" style="top:330px"><div class="hw" id="g5w" style="font-size:80px">HARGA ISTIMEWA</div><div class="hy" id="g5y" style="font-size:82px">UNTUK PELANGGAN MI</div></div>
-    <div class="grp clip" id="g6" data-start="30.62" data-duration="2.35" style="top:330px"><div class="hw" id="g6w" style="font-size:80px">HALAMAN LEBIH</div><div class="hy" id="g6y" style="font-size:105px">LUAS &amp; MENARIK</div></div>
+    <div class="grp clip" id="g1" data-start="0.0" data-duration="4.78" style="top:330px"><div class="hw" id="g1w" style="font-size:77px">RUMAH DAH SIAP,</div><div class="hy" id="g1y" style="font-size:89px">HALAMAN BELUM<br/>LENGKAP?</div></div>
+    <div class="grp clip" id="g2" data-start="7.57" data-duration="4.75" style="top:330px"><div class="hw" id="g2w" style="font-size:80px">OPEN DAY</div><div class="hy" id="g2y" style="font-size:77px">MAHLIGAI IDAMAN</div></div>
+    <div class="grp clip" id="g3" data-start="12.57" data-duration="4.25" style="top:330px"><div class="hw" id="g3w" style="font-size:70px">MAHLIGAI IDAMAN</div><div class="hy" id="g3y" style="font-size:97px">× GUBAH BINA</div></div>
+    <div class="grp clip" id="g4" data-start="17.32" data-duration="3.7" style="top:330px"><div class="hw" id="g4w" style="font-size:70px">PAKAR PEMASANGAN</div><div class="hy" id="g4y" style="font-size:97px">PAVING BLOCK</div></div>
+    <div class="grp clip" id="g5" data-start="24.92" data-duration="3.1" style="top:330px"><div class="hw" id="g5w" style="font-size:80px">HARGA ISTIMEWA</div><div class="hy" id="g5y" style="font-size:64px">UNTUK PELANGGAN MI</div></div>
+    <div class="grp clip" id="g6" data-start="30.62" data-duration="2.35" style="top:330px"><div class="hw" id="g6w" style="font-size:80px">HALAMAN LEBIH</div><div class="hy" id="g6y" style="font-size:83px">LUAS &amp; MENARIK</div></div>
     <div class="grp clip" id="g7" data-start="32.97" data-duration="3.78" style="top:320px">
-      <div class="hw" id="g7h" style="font-size:66px">JOM HADIR</div><div class="hy" id="g7y" style="font-size:92px">OPEN DAY 2026!</div>
+      <div class="hw" id="g7h" style="font-size:62px">JOM HADIR</div><div class="hy" id="g7y" style="font-size:86px">OPEN DAY 2026!</div>
       <div class="ic" id="g7a"><svg viewBox="0 0 48 64" width="34" height="45"><path d="M24 1C11.3 1 1 11.3 1 24c0 16.5 23 39 23 39s23-22.5 23-39C47 11.3 36.7 1 24 1z" fill="#FFD54A"/><circle cx="24" cy="24" r="8.5" fill="#15171B"/></svg><div><div class="ict">GRAND RIVERVIEW HOTEL, KOTA BHARU</div><div class="icd">10 DISEMBER 2026 (KHAMIS)</div></div></div>
       <div class="ic" id="g7b"><svg viewBox="0 0 48 64" width="34" height="45"><path d="M24 1C11.3 1 1 11.3 1 24c0 16.5 23 39 23 39s23-22.5 23-39C47 11.3 36.7 1 24 1z" fill="#FFD54A"/><circle cx="24" cy="24" r="8.5" fill="#15171B"/></svg><div><div class="ict">DUYONG MARINA &amp; RESORT, K. TERENGGANU</div><div class="icd">19 DISEMBER 2026 (SABTU)</div></div></div>
-      <div class="ip" id="g7c">YURAN <b>RM49</b> · BOLEH BAWA PASANGAN · <b>100 SLOT</b> SETIAP LOKASI</div>
+      <div class="ip" id="g7c">YURAN <b>RM49</b> · BOLEH BAWA PASANGAN<br/><b>100 SLOT</b> SETIAP LOKASI</div>
     </div>
-    <div class="grp clip" id="g8" data-start="40.95" data-duration="2.7" style="top:330px"><div class="hw" id="g8w" style="font-size:52px">MAHLIGAI IDAMAN × GUBAH BINA</div><div class="hy" id="g8y" style="font-size:78px">JUMPA ANDA DI SANA!</div></div>
-    <div class="clip poster" id="p1" data-start="36.75" data-duration="3.85"><div class="pbg"></div><img class="pimg" id="p1i" src="assets/img/poster.jpg" alt="" /></div>
-    <div class="clip poster" id="p2" data-start="45.4" data-duration="2.8"><div class="pbg"></div><img class="pimg" id="p2i" src="assets/img/poster.jpg" alt="" /></div>
+    <div class="grp clip" id="g8" data-start="40.95" data-duration="2.7" style="top:330px"><div class="hw" id="g8w" style="font-size:41px">MAHLIGAI IDAMAN × GUBAH BINA</div><div class="hy" id="g8y" style="font-size:61px">JUMPA ANDA DI SANA!</div></div>
+    <div class="clip poster" id="p1" data-start="36.75" data-duration="3.85"><div class="pbg"></div><img class="pblur" src="assets/img/poster.jpg" alt="" /><img class="pimg" id="p1i" src="assets/img/poster.jpg" alt="" /></div>
+    <div class="clip poster" id="p2" data-start="45.4" data-duration="2.8"><div class="pbg"></div><img class="pblur" src="assets/img/poster.jpg" alt="" /><img class="pimg" id="p2i" src="assets/img/poster.jpg" alt="" /></div>
     <div class="clip cta" id="cta" data-start="46.0" data-duration="2.2"><span>DAFTAR SEKARANG, SLOT TERHAD!</span></div>
     <div class="subs">
       <div class="cue clip" id="c0" data-start="0.0" data-duration="1.92"><span>Rumah dah siap cantik dah,</span></div>
