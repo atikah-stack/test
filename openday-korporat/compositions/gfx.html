@@ -1,36 +1,35 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; font-family: Montserrat, sans-serif; color: #FFFFFF; }
-    .grp { position: absolute; left: 100px; width: 800px; display: flex; flex-direction: column; align-items: center; }
+    .grp { position: absolute; left: 180px; width: 720px; display: flex; flex-direction: column; align-items: center; }
     .hw { font-weight: 700; line-height: 1.08; letter-spacing: .005em; text-align: center; white-space: nowrap; color: #FFFFFF; text-shadow: 0 2px 4px rgba(0,0,0,.45), 0 4px 18px rgba(0,0,0,.5); }
     .hy { font-weight: 700; line-height: 1.04; letter-spacing: -.005em; text-align: center; white-space: nowrap; color: #FFD54A; margin-top: 4px; text-shadow: 0 2px 4px rgba(0,0,0,.45), 0 4px 18px rgba(0,0,0,.5); }
-    .loc { display: flex; align-items: center; gap: 14px; width: 800px; margin-top: 26px; }
-    .lt { font-weight: 600; font-size: 30px; color: #FFFFFF; white-space: nowrap; text-shadow: 0 2px 4px rgba(0,0,0,.45), 0 4px 18px rgba(0,0,0,.5); }
-    .ld { font-weight: 700; font-size: 36px; color: #FFD54A; margin-top: 2px; text-shadow: 0 2px 4px rgba(0,0,0,.45), 0 4px 18px rgba(0,0,0,.5); }
-    .note { margin-top: 26px; font-weight: 600; font-size: 28px; color: #FFFFFF; text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,.45), 0 4px 18px rgba(0,0,0,.5); }
+    .loc { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 24px; text-align: left; }
+    .lt { font-weight: 600; font-size: 27px; color: #FFFFFF; white-space: nowrap; text-shadow: 0 2px 4px rgba(0,0,0,.45), 0 4px 18px rgba(0,0,0,.5); }
+    .ld { font-weight: 700; font-size: 33px; color: #FFD54A; margin-top: 2px; text-shadow: 0 2px 4px rgba(0,0,0,.45), 0 4px 18px rgba(0,0,0,.5); }
+    .note { margin-top: 24px; font-weight: 600; font-size: 27px; line-height: 1.35; color: #FFFFFF; text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,.45), 0 4px 18px rgba(0,0,0,.5); }
     .note b { color: #FFD54A; font-weight: 700; }
     .poster { position: absolute; inset: 0; background: #0E1014; }
-    .pimg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: contain; }
-    .subs { position: absolute; left: 100px; width: 800px; top: 1150px; height: 170px; }
+    .pblur { position: absolute; inset: -60px; width: 1200px; height: 2040px; object-fit: cover; filter: blur(34px) brightness(.45); }
+    .pimg { position: absolute; left: 202px; top: 275px; width: 675px; height: 1200px; object-fit: contain; border-radius: 10px; box-shadow: 0 16px 50px rgba(0,0,0,.5); }
+    .subs { position: absolute; left: 180px; width: 720px; top: 1330px; height: 160px; }
     .cue { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; }
-    .cue span { display: block; font-weight: 500; font-size: 48px; line-height: 1.3; color: #FFFFFF; text-shadow: 0 1px 3px rgba(0,0,0,.7), 0 3px 14px rgba(0,0,0,.6); }
+    .cue span { display: block; max-width: 720px; font-weight: 500; font-size: 42px; line-height: 1.3; color: #FFFFFF; text-shadow: 0 1px 3px rgba(0,0,0,.7), 0 3px 14px rgba(0,0,0,.6); }
     .cue b { color: #FFD54A; font-weight: 600; }
   </style>
   <div id="root" data-composition-id="gfx" data-width="1080" data-height="1920" data-duration="49.6">
-    <div class="grp clip" id="g1" data-start="0.08" data-duration="4.7" style="top:360px"><div class="hw" id="g1w" style="font-size:64px">RUMAH DAH SIAP,</div><div class="hy" id="g1y" style="font-size:84px">HALAMAN BELUM<br/>LENGKAP?</div></div>
-    <div class="grp clip" id="g2" data-start="7.57" data-duration="4.75" style="top:360px"><div class="hw" id="g2w" style="font-size:64px">OPEN DAY</div><div class="hy" id="g2y" style="font-size:73px">MAHLIGAI IDAMAN</div></div>
-    <div class="grp clip" id="g3" data-start="12.57" data-duration="4.25" style="top:360px"><div class="hw" id="g3w" style="font-size:64px">MAHLIGAI IDAMAN</div><div class="hy" id="g3y" style="font-size:88px">× GUBAH BINA</div></div>
-    <div class="grp clip" id="g4" data-start="17.32" data-duration="3.7" style="top:360px"><div class="hw" id="g4w" style="font-size:64px">PAKAR PEMASANGAN</div><div class="hy" id="g4y" style="font-size:88px">PAVING BLOCK</div></div>
-    <div class="grp clip" id="g5" data-start="24.92" data-duration="3.1" style="top:360px"><div class="hw" id="g5w" style="font-size:64px">HARGA ISTIMEWA</div><div class="hy" id="g5y" style="font-size:60px">UNTUK PELANGGAN MI</div></div>
-    <div class="grp clip" id="g6" data-start="30.62" data-duration="2.35" style="top:360px"><div class="hw" id="g6w" style="font-size:64px">HALAMAN LEBIH</div><div class="hy" id="g6y" style="font-size:78px">LUAS &amp; MENARIK</div></div>
+    <div class="grp clip" id="g1" data-start="0.08" data-duration="4.7" style="top:360px"><div class="hw" id="g1w" style="font-size:64px">RUMAH DAH SIAP,</div><div class="hy" id="g1y" style="font-size:74px">HALAMAN BELUM<br/>LENGKAP?</div></div>
+    <div class="grp clip" id="g2" data-start="7.57" data-duration="4.75" style="top:360px"><div class="hw" id="g2w" style="font-size:64px">OPEN DAY</div><div class="hy" id="g2y" style="font-size:64px">MAHLIGAI IDAMAN</div></div>
+    <div class="grp clip" id="g4" data-start="17.32" data-duration="3.7" style="top:360px"><div class="hw" id="g4w" style="font-size:60px">PAKAR PEMASANGAN</div><div class="hy" id="g4y" style="font-size:81px">PAVING BLOCK</div></div>
+    <div class="grp clip" id="g5" data-start="24.92" data-duration="3.1" style="top:360px"><div class="hw" id="g5w" style="font-size:64px">HARGA ISTIMEWA</div><div class="hy" id="g5y" style="font-size:54px">UNTUK PELANGGAN MI</div></div>
+    <div class="grp clip" id="g6" data-start="30.62" data-duration="2.35" style="top:360px"><div class="hw" id="g6w" style="font-size:64px">HALAMAN LEBIH</div><div class="hy" id="g6y" style="font-size:69px">LUAS &amp; MENARIK</div></div>
     <div class="grp clip" id="g7" data-start="32.97" data-duration="3.78" style="top:360px">
       <div class="hw" id="g7h" style="font-size:58px">JOM HADIR</div><div class="hy" id="g7y" style="font-size:80px">OPEN DAY 2026</div>
       <div class="loc" id="g7a"><svg viewBox="0 0 48 64" width="30" height="40"><path d="M24 1C11.3 1 1 11.3 1 24c0 16.5 23 39 23 39s23-22.5 23-39C47 11.3 36.7 1 24 1z" fill="#FFD54A"/><circle cx="24" cy="24" r="8.5" fill="#0E1014"/></svg><div><div class="lt">Grand Riverview Hotel, Kota Bharu</div><div class="ld">10 Disember 2026 (Khamis)</div></div></div>
       <div class="loc" id="g7b"><svg viewBox="0 0 48 64" width="30" height="40"><path d="M24 1C11.3 1 1 11.3 1 24c0 16.5 23 39 23 39s23-22.5 23-39C47 11.3 36.7 1 24 1z" fill="#FFD54A"/><circle cx="24" cy="24" r="8.5" fill="#0E1014"/></svg><div><div class="lt">Duyong Marina &amp; Resort, K. Terengganu</div><div class="ld">19 Disember 2026 (Sabtu)</div></div></div>
-      <div class="note" id="g7c">Yuran <b>RM49</b> · Boleh bawa pasangan · <b>100 slot</b> setiap lokasi</div>
+      <div class="note" id="g7c">Yuran <b>RM49</b> · Boleh bawa pasangan<br/><b>100 slot</b> setiap lokasi</div>
     </div>
-    <div class="grp clip" id="g8" data-start="40.95" data-duration="2.7" style="top:360px"><div class="hw" id="g8w" style="font-size:39px">MAHLIGAI IDAMAN × GUBAH BINA</div><div class="hy" id="g8y" style="font-size:57px">JUMPA ANDA DI SANA!</div></div>
-    <div class="clip poster" id="poster" data-start="45.6" data-duration="4.0"><img class="pimg" src="assets/img/poster.jpg" alt="" /></div>
+    <div class="clip poster" id="poster" data-start="45.6" data-duration="4.0"><img class="pblur" src="assets/img/poster.jpg" alt="" /><img class="pimg" src="assets/img/poster.jpg" alt="" /></div>
     <div class="subs">
       <div class="cue clip" id="c0" data-start="0.0" data-duration="1.92"><span>Rumah dah siap cantik dah,</span></div>
       <div class="cue clip" id="c1" data-start="1.92" data-duration="2.63"><span>tapi halaman tu kan macam kurang menyerlah.</span></div>
@@ -66,10 +65,6 @@
     tl.set("#g2y", { opacity: 0 }, 0);
     tl.fromTo("#g2y", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 7.77);
     tl.to("#g2", { opacity: 0, duration: 0.3, ease: "power1.in" }, 12.02);
-    tl.fromTo("#g3w", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 12.57);
-    tl.set("#g3y", { opacity: 0 }, 0);
-    tl.fromTo("#g3y", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 12.77);
-    tl.to("#g3", { opacity: 0, duration: 0.3, ease: "power1.in" }, 16.52);
     tl.fromTo("#g4w", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 17.32);
     tl.set("#g4y", { opacity: 0 }, 0);
     tl.fromTo("#g4y", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 17.52);
@@ -92,10 +87,6 @@
     tl.set("#g7c", { opacity: 0 }, 0);
     tl.fromTo("#g7c", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 35.1);
     tl.to("#g7", { opacity: 0, duration: 0.3 }, 36.45);
-    tl.fromTo("#g8w", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 40.95);
-    tl.set("#g8y", { opacity: 0 }, 0);
-    tl.fromTo("#g8y", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 41.15);
-    tl.to("#g8", { opacity: 0, duration: 0.3, ease: "power1.in" }, 43.35);
     tl.fromTo("#c0 span", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.0);
     tl.fromTo("#c1 span", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 1.92);
     tl.fromTo("#c2 span", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 4.55);

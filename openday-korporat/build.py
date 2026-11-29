@@ -120,7 +120,7 @@ open("index.html", "w").write(index)
 
 H, J, BOXES = [], [], []
 # Corporate social-safe layout: x 100-900 (right 180 px clear for app buttons), y 250-1500.
-SAFE_TOP, SAFE_BOT, SAFE_L, SAFE_R = 250, 1500, 100, 900
+SAFE_TOP, SAFE_BOT, SAFE_L, SAFE_R = 250, 1500, 180, 900   # centred on x=540: 720 wide, right 180 px clear
 
 
 def tin(sel, at, kind="up", d=0.5):
@@ -132,7 +132,7 @@ def hide(sel):
     J.append(f'tl.set("{sel}", {{ opacity: 0 }}, 0);')
 
 
-def fit(text, size, k=0.72, maxw=790):
+def fit(text, size, k=0.72, maxw=700):
     lines = re.sub(r"<[^>]+>", "", text.replace("<br/>", "\n")).replace("&amp;", "&").split("\n")
     return int(min(size, maxw / (k * max(len(l) for l in lines))))
 
@@ -152,28 +152,27 @@ def head(gid, s, e, white, yellow, wsize=64, ysize=88):
 
 head("g1", 1.60, 6.45, "RUMAH DAH SIAP,", "HALAMAN BELUM<br/>LENGKAP?")
 head("g2", 9.55, 14.30, "OPEN DAY", "MAHLIGAI IDAMAN")
-head("g3", 14.55, 18.80, "MAHLIGAI IDAMAN", "× GUBAH BINA")
 head("g4", 19.30, 23.00, "PAKAR PEMASANGAN", "PAVING BLOCK")
 head("g5", 26.90, 30.00, "HARGA ISTIMEWA", "UNTUK PELANGGAN MI")
 head("g6", 32.60, 34.95, "HALAMAN LEBIH", "LUAS &amp; MENARIK")
 
 # Open Day details: flat typography, small pin icons, no boxes
 PIN = f'<svg viewBox="0 0 48 64" width="30" height="40"><path d="M24 1C11.3 1 1 11.3 1 24c0 16.5 23 39 23 39s23-22.5 23-39C47 11.3 36.7 1 24 1z" fill="{YEL}"/><circle cx="24" cy="24" r="8.5" fill="#0E1014"/></svg>'
-BOXES.append(("g7", HEAD_TOP, 620))
+BOXES.append(("g7", HEAD_TOP, 660))
 H.append(f'''    <div class="grp clip" id="g7" data-start="{T(35.17)}" data-duration="{round(T(38.95) - T(35.17), 3)}" style="top:{HEAD_TOP}px">
       <div class="hw" id="g7h" style="font-size:58px">JOM HADIR</div><div class="hy" id="g7y" style="font-size:80px">OPEN DAY 2026</div>
       <div class="loc" id="g7a">{PIN}<div><div class="lt">Grand Riverview Hotel, Kota Bharu</div><div class="ld">10 Disember 2026 (Khamis)</div></div></div>
       <div class="loc" id="g7b">{PIN}<div><div class="lt">Duyong Marina &amp; Resort, K. Terengganu</div><div class="ld">19 Disember 2026 (Sabtu)</div></div></div>
-      <div class="note" id="g7c">Yuran <b>RM49</b> · Boleh bawa pasangan · <b>100 slot</b> setiap lokasi</div>
+      <div class="note" id="g7c">Yuran <b>RM49</b> · Boleh bawa pasangan<br/><b>100 slot</b> setiap lokasi</div>
     </div>''')
 tin("#g7h", T(35.17)); hide("#g7y"); tin("#g7y", T(35.37))
 for sel, at in [("#g7a", 35.9), ("#g7b", 36.6), ("#g7c", 37.3)]:
     hide(sel); tin(sel, T(at))
 J.append(f'tl.to("#g7", {{ opacity: 0, duration: 0.3 }}, {round(T(38.95) - 0.3, 3)});')
-head("g8", 43.30, 46.00, "MAHLIGAI IDAMAN × GUBAH BINA", "JUMPA ANDA DI SANA!", 52, 84)
 
 # final poster: full frame, exactly 4 s, nothing on top
-H.append(f'    <div class="clip poster" id="poster" data-start="{TALK}" data-duration="{OUTRO}"><img class="pimg" src="assets/img/poster.jpg" alt="" /></div>')
+H.append(f'    <div class="clip poster" id="poster" data-start="{TALK}" data-duration="{OUTRO}"><img class="pblur" src="assets/img/poster.jpg" alt="" /><img class="pimg" src="assets/img/poster.jpg" alt="" /></div>')
+BOXES.append(("poster", 275, 1200))
 
 # subtitles: Montserrat Medium, white, selected keywords in yellow, no boxes, slightly below centre
 SUBS = [
@@ -189,7 +188,7 @@ SUBS = [
     (41.66, "boleh rujuk poster ni."), (43.00, "**Mahligai Idaman x Gubah Bina**,"),
     (44.62, "jumpa anda dekat sana."), (46.00, "Bye!"),
 ]
-SUB_TOP, SUB_H = 1150, 170
+SUB_TOP, SUB_H = 1330, 160
 BOXES.append(("subs", SUB_TOP, SUB_H))
 cues = []
 for i, (s, t) in enumerate(SUBS):
@@ -209,16 +208,17 @@ CSS = f'''
     .grp {{ position: absolute; left: {SAFE_L}px; width: {SAFE_R - SAFE_L}px; display: flex; flex-direction: column; align-items: center; }}
     .hw {{ font-weight: 700; line-height: 1.08; letter-spacing: .005em; text-align: center; white-space: nowrap; color: {WHT}; {SH} }}
     .hy {{ font-weight: 700; line-height: 1.04; letter-spacing: -.005em; text-align: center; white-space: nowrap; color: {YEL}; margin-top: 4px; {SH} }}
-    .loc {{ display: flex; align-items: center; gap: 14px; width: 800px; margin-top: 26px; }}
-    .lt {{ font-weight: 600; font-size: 30px; color: {WHT}; white-space: nowrap; {SH} }}
-    .ld {{ font-weight: 700; font-size: 36px; color: {YEL}; margin-top: 2px; {SH} }}
-    .note {{ margin-top: 26px; font-weight: 600; font-size: 28px; color: {WHT}; text-align: center; {SH} }}
+    .loc {{ display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 24px; text-align: left; }}
+    .lt {{ font-weight: 600; font-size: 27px; color: {WHT}; white-space: nowrap; {SH} }}
+    .ld {{ font-weight: 700; font-size: 33px; color: {YEL}; margin-top: 2px; {SH} }}
+    .note {{ margin-top: 24px; font-weight: 600; font-size: 27px; line-height: 1.35; color: {WHT}; text-align: center; {SH} }}
     .note b {{ color: {YEL}; font-weight: 700; }}
     .poster {{ position: absolute; inset: 0; background: #0E1014; }}
-    .pimg {{ position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: contain; }}
+    .pblur {{ position: absolute; inset: -60px; width: 1200px; height: 2040px; object-fit: cover; filter: blur(34px) brightness(.45); }}
+    .pimg {{ position: absolute; left: 202px; top: 275px; width: 675px; height: 1200px; object-fit: contain; border-radius: 10px; box-shadow: 0 16px 50px rgba(0,0,0,.5); }}
     .subs {{ position: absolute; left: {SAFE_L}px; width: {SAFE_R - SAFE_L}px; top: {SUB_TOP}px; height: {SUB_H}px; }}
     .cue {{ position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; }}
-    .cue span {{ display: block; font-weight: 500; font-size: 48px; line-height: 1.3; color: {WHT}; text-shadow: 0 1px 3px rgba(0,0,0,.7), 0 3px 14px rgba(0,0,0,.6); }}
+    .cue span {{ display: block; max-width: 720px; font-weight: 500; font-size: 42px; line-height: 1.3; color: {WHT}; text-shadow: 0 1px 3px rgba(0,0,0,.7), 0 3px 14px rgba(0,0,0,.6); }}
     .cue b {{ color: {YEL}; font-weight: 600; }}
 '''
 gfx = f'''<template>
