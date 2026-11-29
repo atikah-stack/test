@@ -20,7 +20,7 @@
     .cue span { display: inline; font-weight: 700; font-size: 40px; line-height: 1.6; color: #FFFFFF; background: rgba(22,22,24,.86);
       padding: 8px 20px; border-radius: 12px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   </style>
-  <div id="root" data-composition-id="gfx" data-width="1080" data-height="1920" data-duration="48.2">
+  <div id="root" data-composition-id="gfx" data-width="1080" data-height="1920" data-duration="49.6">
     <div class="grp clip" id="g1" data-start="0.0" data-duration="4.78" style="top:330px"><div class="hw" id="g1w" style="font-size:77px">RUMAH DAH SIAP,</div><div class="hy" id="g1y" style="font-size:89px">HALAMAN BELUM<br/>LENGKAP?</div></div>
     <div class="grp clip" id="g2" data-start="7.57" data-duration="4.75" style="top:330px"><div class="hw" id="g2w" style="font-size:80px">OPEN DAY</div><div class="hy" id="g2y" style="font-size:77px">MAHLIGAI IDAMAN</div></div>
     <div class="grp clip" id="g3" data-start="12.57" data-duration="4.25" style="top:330px"><div class="hw" id="g3w" style="font-size:70px">MAHLIGAI IDAMAN</div><div class="hy" id="g3y" style="font-size:97px">× GUBAH BINA</div></div>
@@ -34,9 +34,8 @@
       <div class="ip" id="g7c">YURAN <b>RM49</b> · BOLEH BAWA PASANGAN<br/><b>100 SLOT</b> SETIAP LOKASI</div>
     </div>
     <div class="grp clip" id="g8" data-start="40.95" data-duration="2.7" style="top:330px"><div class="hw" id="g8w" style="font-size:41px">MAHLIGAI IDAMAN × GUBAH BINA</div><div class="hy" id="g8y" style="font-size:61px">JUMPA ANDA DI SANA!</div></div>
-    <div class="clip poster" id="p1" data-start="36.75" data-duration="3.85"><div class="pbg"></div><img class="pblur" src="assets/img/poster.jpg" alt="" /><img class="pimg" id="p1i" src="assets/img/poster.jpg" alt="" /></div>
-    <div class="clip poster" id="p2" data-start="45.4" data-duration="2.8"><div class="pbg"></div><img class="pblur" src="assets/img/poster.jpg" alt="" /><img class="pimg" id="p2i" src="assets/img/poster.jpg" alt="" /></div>
-    <div class="clip cta" id="cta" data-start="46.0" data-duration="2.2"><span>DAFTAR SEKARANG, SLOT TERHAD!</span></div>
+    <div class="clip poster" id="p2" data-start="45.4" data-duration="4.2"><div class="pbg"></div><img class="pblur" src="assets/img/poster.jpg" alt="" /><img class="pimg" id="p2i" src="assets/img/poster.jpg" alt="" /></div>
+    <div class="clip cta" id="cta" data-start="46.0" data-duration="3.6"><span>DAFTAR SEKARANG, SLOT TERHAD!</span></div>
     <div class="subs">
       <div class="cue clip" id="c0" data-start="0.0" data-duration="1.92"><span>Rumah dah siap cantik dah,</span></div>
       <div class="cue clip" id="c1" data-start="1.92" data-duration="2.63"><span>tapi halaman tu kan macam kurang menyerlah.</span></div>
@@ -52,10 +51,11 @@
       <div class="cue clip" id="c11" data-start="28.02" data-duration="1.89"><span>Maka banglo tuan-puan semua,</span></div>
       <div class="cue clip" id="c12" data-start="29.91" data-duration="3.06"><span>halamannya lebih luas, menarik serta lengkap.</span></div>
       <div class="cue clip" id="c13" data-start="32.97" data-duration="1.58"><span>Jadi jangan lepaskan peluang</span></div>
-      <div class="cue clip" id="c14" data-start="34.55" data-duration="2.2"><span>untuk hadir ke Open Day Mahligai Idaman.</span></div>
-      <div class="cue clip" id="c15" data-start="40.65" data-duration="1.62"><span>Mahligai Idaman x Gubah Bina,</span></div>
-      <div class="cue clip" id="c16" data-start="42.27" data-duration="1.38"><span>jumpa anda dekat sana.</span></div>
-      <div class="cue clip" id="c17" data-start="43.65" data-duration="1.95"><span>Bye!</span></div>
+      <div class="cue clip" id="c14" data-start="34.55" data-duration="2.25"><span>untuk hadir ke Open Day Mahligai Idaman.</span></div>
+      <div class="cue clip" id="c15" data-start="36.8" data-duration="3.85"><span>Untuk maklumat lanjut tentang Open Day, boleh rujuk poster ni.</span></div>
+      <div class="cue clip" id="c16" data-start="40.65" data-duration="1.62"><span>Mahligai Idaman x Gubah Bina,</span></div>
+      <div class="cue clip" id="c17" data-start="42.27" data-duration="1.38"><span>jumpa anda dekat sana.</span></div>
+      <div class="cue clip" id="c18" data-start="43.65" data-duration="1.95"><span>Bye!</span></div>
     </div>
   </div>
   <script>
@@ -98,12 +98,9 @@
     tl.set("#g8y", { opacity: 0 }, 0);
     tl.fromTo("#g8y", { opacity: 0, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 41.2);
     tl.to("#g8", { opacity: 0, y: -14, duration: 0.25, ease: "power2.in" }, 43.4);
-    tl.fromTo("#p1", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 36.75);
-    tl.fromTo("#p1i", { scale: 1.12, y: 40 }, { scale: 1.0, y: 0, duration: 0.7, ease: "expo.out" }, 36.75);
-    tl.to("#p1i", { scale: 1.03, duration: 3.15, ease: "none" }, 37.45);
     tl.fromTo("#p2", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 45.4);
     tl.fromTo("#p2i", { scale: 1.12, y: 40 }, { scale: 1.0, y: 0, duration: 0.7, ease: "expo.out" }, 45.4);
-    tl.to("#p2i", { scale: 1.03, duration: 2.1, ease: "none" }, 46.1);
+    tl.to("#p2i", { scale: 1.03, duration: 3.5, ease: "none" }, 46.1);
     tl.fromTo("#cta", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, 46.0);
     tl.fromTo("#cta span", { scale: 1 }, { scale: 1.05, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 46.5);
     tl.fromTo("#c0 span", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.14 }, 0.0);
@@ -121,9 +118,10 @@
     tl.fromTo("#c12 span", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.14 }, 29.91);
     tl.fromTo("#c13 span", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.14 }, 32.97);
     tl.fromTo("#c14 span", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.14 }, 34.55);
-    tl.fromTo("#c15 span", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.14 }, 40.65);
-    tl.fromTo("#c16 span", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.14 }, 42.27);
-    tl.fromTo("#c17 span", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.14 }, 43.65);
+    tl.fromTo("#c15 span", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.14 }, 36.8);
+    tl.fromTo("#c16 span", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.14 }, 40.65);
+    tl.fromTo("#c17 span", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.14 }, 42.27);
+    tl.fromTo("#c18 span", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.14 }, 43.65);
     window.__timelines["gfx"] = tl;
   </script>
 </template>

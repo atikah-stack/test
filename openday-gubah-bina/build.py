@@ -4,8 +4,7 @@ Overlays play at 1x or 0.5x only, so every output frame maps to a whole source f
 
 The presenter take is trimmed of its silent lead-in, four empty pauses and the tail after "bye"
 (SEGS, source seconds); every time below is written in SOURCE seconds and mapped with T(). Overlay footage from the Drive folder covers
-the lines it illustrates (muted). The Open Day poster appears on "rujuk poster ni" and again as
-the outro after "bye". Safe zone: top 15% (Y < 288) and bottom 20% (Y > 1536) carry nothing.
+the lines it illustrates (muted). The Open Day poster appears once, as a 4 s outro after "bye". Safe zone: top 15% (Y < 288) and bottom 20% (Y > 1536) carry nothing.
 """
 import json, re
 
@@ -16,7 +15,7 @@ starts, t = [], 0.0
 for a, b in SEGS:
     starts.append(round(t, 3)); t += b - a
 TALK = round(t, 3)
-OUTRO = 2.6
+OUTRO = 4.0   # poster only after 'bye', 4 s
 FILM = round(TALK + OUTRO, 2)
 
 
@@ -39,7 +38,6 @@ OV = [   # every overlay holds >= ~2 s so it reads, not flickers
     ("paving-2", 28.00, 30.00, 0.0, 1.0),   # "untuk pemasangan paving block" - finished paving photo
     ("drone-vert", 30.00, 31.90, 1.0, 1.0), # "maka banglo tuan-puan semua" - drone over a paved yard
     ("drone-land", 31.90, 34.95, 0.5, 1.0), # "halamannya lebih luas, menarik serta lengkap" - aerial of the paved house
-    ("IMG_1883", 43.00, 46.00, 0.0, 0.5),   # "MI x Gubah Bina, jumpa anda" - logo, half speed
 ]
 vids = [f'      <video id="t{k}" class="clip full tal" src="assets/video/talent.mp4" data-start="{st}" data-duration="{round(b - a, 3)}" '
         f'data-media-start="{a}" data-track-index="1" playsinline data-has-audio="true" data-volume="1" data-fade-in="0.03" data-fade-out="0.03"></video>'
@@ -68,7 +66,6 @@ for a in [("hook", "impact-bass-1", 0.2, 1.6, 0.2), ("hk2", "pop", 1.6, 0.72, 0.
           ("hi", "whoosh", 26.8, 0.57, 0.17), ("hip", "impact-bass-1", 26.97, 1.6, 0.22),
           ("ls", "whoosh-short", 29.95, 0.57, 0.14), ("lsp", "pop", 32.65, 0.72, 0.16),
           ("jg", "whoosh", 35.2, 0.57, 0.16), ("jgp", "pop", 35.7, 0.72, 0.17),
-          ("ps", "whoosh", 38.95, 0.57, 0.2), ("psp", "impact-bass-2", 39.1, 2.0, 0.18),
           ("x", "whoosh-short", 42.95, 0.57, 0.15), ("xp", "pop", 43.3, 0.72, 0.18),
           ]:
     sfx(*a)
@@ -169,8 +166,8 @@ for sel, at in [("#g7a", 35.9), ("#g7b", 36.6), ("#g7c", 37.3)]:
 J.append(f'tl.to("#g7", {{ opacity: 0, duration: 0.2 }}, {T(38.75)});')
 head("g8", 43.30, 46.00, "MAHLIGAI IDAMAN × GUBAH BINA", "JUMPA ANDA DI SANA!", 54, 96)
 
-# poster on "rujuk poster ni" and as the outro
-for pid, s, e in [("p1", T(38.95), T(42.95)), ("p2", round(TALK - 0.2, 3), FILM)]:
+# poster as the 4 s outro
+for pid, s, e in [("p2", round(TALK - 0.2, 3), FILM)]:
     H.append(f'    <div class="clip poster" id="{pid}" data-start="{s}" data-duration="{round(e - s, 3)}"><div class="pbg"></div>'
              f'<img class="pblur" src="assets/img/poster.jpg" alt="" /><img class="pimg" id="{pid}i" src="assets/img/poster.jpg" alt="" /></div>')
     J.append(f'tl.fromTo("#{pid}", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.25 }}, {s});')
@@ -194,14 +191,13 @@ SUBS = [
     (23.00, "Melalui kerjasama ni, pelanggan Mahligai Idaman"), (25.97, "bakal menikmati harga istimewa"),
     (28.01, "untuk pemasangan paving block."), (30.00, "Maka banglo tuan-puan semua,"),
     (31.89, "halamannya lebih luas, menarik serta lengkap."), (35.00, "Jadi jangan lepaskan peluang"),
-    (36.75, "untuk hadir ke Open Day Mahligai Idaman."), (43.00, "Mahligai Idaman x Gubah Bina,"),
+    (36.75, "untuk hadir ke Open Day Mahligai Idaman."), (39.00, "Untuk maklumat lanjut tentang Open Day, boleh rujuk poster ni."), (43.00, "Mahligai Idaman x Gubah Bina,"),
     (44.62, "jumpa anda dekat sana."), (46.00, "Bye!"),
 ]
 BOXES.append(("subs", 1180, 180))
 cues = []
 for i, (s, t) in enumerate(SUBS):
     e = SUBS[i + 1][0] if i + 1 < len(SUBS) else 47.95
-    if s < 39.0 <= e: e = 38.95                         # no subtitle over the poster
     s, e = T(s), T(e)
     cues.append(f'      <div class="cue clip" id="c{i}" data-start="{s}" data-duration="{round(e - s, 3)}"><span>{t}</span></div>')
     J.append(f'tl.fromTo("#c{i} span", {{ opacity: 0, y: 8 }}, {{ opacity: 1, y: 0, duration: 0.14 }}, {s});')
