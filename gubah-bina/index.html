@@ -52,7 +52,8 @@ html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:
   <img id="p2" class="pf clip" src="assets/img/portfolio/p5033.jpg" data-start="37.5" data-duration="3" data-track-index="0" alt="" />
   <img id="p3" class="pf clip" src="assets/img/portfolio/p5034.jpg" data-start="40.5" data-duration="3" data-track-index="0" alt="" />
   <img id="p4" class="pf clip" src="assets/img/portfolio/p5037.jpg" data-start="43.5" data-duration="3" data-track-index="0" alt="" />
-  <video id="vrv" class="v clip" src="assets/v/rv.mp4" muted playsinline data-start="46.5" data-duration="8.5" data-track-index="0"></video>
+  <video id="vrv" class="v clip" src="assets/v/rv.mp4" muted playsinline data-start="46.5" data-duration="5" data-track-index="0"></video>
+  <video id="vdisc" class="v clip" src="assets/v/disc.mp4" muted playsinline data-start="51.5" data-duration="3.5" data-track-index="0"></video>
   <div id="vig" class="clip" data-start="0" data-duration="55" data-track-index="2"></div>
 
   <div id="title" class="t clip" data-start="0.4" data-duration="3.5" data-track-index="5" style="top:440px"><div class="a">GUBAH BINA SDN. BHD.</div><div id="r1" class="rule"></div></div>
@@ -73,7 +74,7 @@ html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:
 <script>
 window.__timelines = window.__timelines || {};
 const tl = gsap.timeline({ paused: true });
-const drift=[["#vo1",0,4,1.04,1.0],["#vh1",4,4,1.0,1.06],["#vh2",8,2.5,1.0,1.04],["#va1",13,3.5,1.0,1.08],["#vt1",16.5,1.5,1.0,1.03],["#vk1",18,3,1.0,1.05],["#vs1",21,2.5,1.0,1.04],["#vdf",25.7,2.4,1.0,1.04],["#vk2",32.1,2.4,1.04,1.0]];
+const drift=[["#vo1",0,4,1.04,1.0],["#vh1",4,4,1.0,1.06],["#vh2",8,2.5,1.0,1.04],["#va1",13,3.5,1.0,1.08],["#vt1",16.5,1.5,1.0,1.03],["#vk1",18,3,1.0,1.05],["#vs1",21,2.5,1.0,1.04],["#vdf",25.7,2.4,1.0,1.04],["#vk2",32.1,2.4,1.04,1.0],["#vdisc",51.5,3.5,1.0,1.05]];
 drift.forEach(([id,s,d,a,b])=>tl.fromTo(id,{scale:a},{scale:b,duration:d,ease:"none"},s));
 tl.fromTo("#p1",{y:-300,scale:1.0},{y:-330,scale:1.05,duration:3,ease:"none"},34.5);
 tl.fromTo("#p2",{y:-330,scale:1.06},{y:-300,scale:1.0,duration:3,ease:"none"},37.5);
@@ -81,6 +82,7 @@ tl.fromTo("#p3",{y:-300,scale:1.0},{y:-320,scale:1.05,duration:3,ease:"none"},40
 tl.fromTo("#p4",{y:-200,scale:1.06},{y:-180,scale:1.0,duration:3,ease:"none"},43.5);
 ["#p2","#p3","#p4"].forEach((id,i)=>tl.fromTo(id,{opacity:0},{opacity:1,duration:0.35,ease:"sine.inOut"},37.5+i*3));
 tl.fromTo("#vrv",{opacity:0},{opacity:1,duration:0.4},46.5);
+tl.fromTo("#vdisc",{opacity:0},{opacity:1,duration:0.4},51.5);
 tl.fromTo("#vh2",{opacity:0},{opacity:1,duration:0.35},8);
 tl.set("#blk",{opacity:1},0); tl.to("#blk",{opacity:0,duration:0.8,ease:"power1.out"},0);
 tl.to("#blk",{opacity:1,duration:0.4,ease:"power1.in"},59.6);
