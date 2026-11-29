@@ -38,13 +38,14 @@ html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:
   <video id="vh2" class="v clip" src="assets/v/h2.mp4" muted playsinline data-start="7" data-duration="2.5" data-track-index="0"></video>
   <video id="vh3" class="v clip" src="assets/v/h3.mp4" muted playsinline data-start="9.5" data-duration="2.5" data-track-index="0"></video>
   <video id="va1" class="v clip" src="assets/v/a1.mp4" muted playsinline data-start="12" data-duration="6" data-track-index="0"></video>
-  <video id="vt1" class="v clip" src="assets/v/t1.mp4" muted playsinline data-start="18" data-duration="3" data-track-index="0"></video>
-  <video id="vt2" class="v clip" src="assets/v/t2.mp4" muted playsinline data-start="21" data-duration="4" data-track-index="0"></video>
-  <video id="vs1" class="v clip" src="assets/v/st1.mp4" muted playsinline data-start="25" data-duration="2.4" data-track-index="0"></video>
-  <video id="vs2" class="v clip" src="assets/v/st2.mp4" muted playsinline data-start="27.4" data-duration="2.2" data-track-index="0"></video>
-  <video id="vs3" class="v clip" src="assets/v/st3.mp4" muted playsinline data-start="29.6" data-duration="2.4" data-track-index="0"></video>
-  <video id="vs4" class="v clip" src="assets/v/st4.mp4" muted playsinline data-start="32" data-duration="2" data-track-index="0"></video>
-  <video id="vs5" class="v clip" src="assets/v/st5.mp4" muted playsinline data-start="34" data-duration="2" data-track-index="0"></video>
+  <video id="vt1" class="v clip" src="assets/v/t1.mp4" muted playsinline data-start="18" data-duration="1.5" data-track-index="0"></video>
+  <video id="vk1" class="v clip" src="assets/v/k1.mp4" muted playsinline data-start="19.5" data-duration="3" data-track-index="0"></video>
+  <video id="vs1" class="v clip" src="assets/v/st1.mp4" muted playsinline data-start="22.5" data-duration="2.5" data-track-index="0"></video>
+  <video id="vs2" class="v clip" src="assets/v/st2.mp4" muted playsinline data-start="25" data-duration="2.2" data-track-index="0"></video>
+  <video id="vdf" class="v clip" src="assets/v/df.mp4" muted playsinline data-start="27.2" data-duration="2.4" data-track-index="0"></video>
+  <video id="vs3" class="v clip" src="assets/v/st3.mp4" muted playsinline data-start="29.6" data-duration="2.2" data-track-index="0"></video>
+  <video id="vs4" class="v clip" src="assets/v/st4.mp4" muted playsinline data-start="31.8" data-duration="1.8" data-track-index="0"></video>
+  <video id="vk2" class="v clip" src="assets/v/k2.mp4" muted playsinline data-start="33.6" data-duration="2.4" data-track-index="0"></video>
   <img id="p1" class="pf clip" src="assets/img/portfolio/p5036.jpg" data-start="36" data-duration="3" data-track-index="0" alt="" />
   <img id="p2" class="pf clip" src="assets/img/portfolio/p5033.jpg" data-start="39" data-duration="3" data-track-index="0" alt="" />
   <img id="p3" class="pf clip" src="assets/img/portfolio/p5034.jpg" data-start="42" data-duration="3" data-track-index="0" alt="" />
@@ -70,7 +71,7 @@ html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:
 <script>
 window.__timelines = window.__timelines || {};
 const tl = gsap.timeline({ paused: true });
-const drift=[["#vo1",0,4,1.04,1.0],["#vh1",4,3,1.0,1.05],["#vh2",7,2.5,1.0,1.04],["#va1",12,6,1.0,1.12],["#vt1",18,3,1.0,1.04],["#vt2",21,4,1.0,1.05],["#vs1",25,2.4,1.0,1.04],["#vs5",34,2,1.0,1.06]];
+const drift=[["#vo1",0,4,1.04,1.0],["#vh1",4,3,1.0,1.05],["#vh2",7,2.5,1.0,1.04],["#va1",12,6,1.0,1.12],["#vt1",18,1.5,1.0,1.03],["#vk1",19.5,3,1.0,1.05],["#vs1",22.5,2.5,1.0,1.04],["#vdf",27.2,2.4,1.0,1.04],["#vk2",33.6,2.4,1.04,1.0]];
 drift.forEach(([id,s,d,a,b])=>tl.fromTo(id,{scale:a},{scale:b,duration:d,ease:"none"},s));
 tl.fromTo("#p1",{y:-300,scale:1.0},{y:-330,scale:1.05,duration:3,ease:"none"},36);
 tl.fromTo("#p2",{y:-330,scale:1.06},{y:-300,scale:1.0,duration:3,ease:"none"},39);
