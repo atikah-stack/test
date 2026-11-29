@@ -154,7 +154,7 @@ for k, (st, f, ms, d, note) in enumerate(BROLL):
 
 scenes = []
 for k, (st, text) in enumerate(LABELS):
-    scenes.append((f"lbl{k}", to_out(st), 2.6, "label", text))
+    scenes.append((f"lbl{k}", to_out(st), 3.0, "label", text))
 for k, (st, d, lines) in enumerate(CARDS):
     scenes.append((f"card{k}", to_out(st), d, "card", lines))
 for n, (cid, s, d, kind, _) in enumerate(scenes):
@@ -213,10 +213,12 @@ def write_scene(cid, d, css, body, js):
 for cid, s, d, kind, payload in scenes:
     if kind == "label":
         write_scene(cid, d, f"""
-    #{cid}-w {{ position:absolute; left:60px; right:162px; top:330px; display:flex; justify-content:center; }}
-    #{cid}-p {{ display:flex; align-items:center; gap:16px; padding:14px 28px 14px 22px; border-radius:40px; background:rgba(12,12,12,.62); }}
-    #{cid}-bar {{ width:8px; height:34px; border-radius:4px; background:{Y}; }}
-    #{cid}-t {{ color:#FFFFFF; font-weight:800; font-size:36px; letter-spacing:0.06em; white-space:nowrap; }}""",
+    /* safe zone for TikTok/Reels: below the top 15% (288 px), clear of the right-hand buttons (x < 918) */
+    #{cid}-w {{ position:absolute; left:60px; right:162px; top:320px; display:flex; justify-content:center; }}
+    #{cid}-p {{ display:flex; align-items:center; gap:22px; padding:20px 40px 20px 30px; border-radius:60px; background:rgba(12,12,12,.66);
+      box-shadow:0 10px 30px rgba(0,0,0,.25); }}
+    #{cid}-bar {{ width:12px; height:56px; border-radius:6px; background:{Y}; }}
+    #{cid}-t {{ color:#FFFFFF; font-weight:800; font-size:{58 if len(payload) <= 15 else 50}px; letter-spacing:0.05em; white-space:nowrap; }}""",
                     f'    <div id="{cid}-w" class="clip" data-start="0" data-duration="{d}" data-track-index="0"><div id="{cid}-p">'
                     f'<div id="{cid}-bar"></div><div id="{cid}-t">{payload}</div></div></div>',
                     f'    tl.fromTo("#{cid}-p", {{ opacity:0, y:-14 }}, {{ opacity:1, y:0, duration:0.45, ease:"power2.out" }}, 0);\n'
