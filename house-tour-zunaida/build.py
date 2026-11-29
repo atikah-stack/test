@@ -41,7 +41,26 @@ BROLL = [
     (82.00, "IMG_3615.MOV", 0.3, 1.8, "ruang tamu"),
     (113.0, "IMG_3534.MOV", 0.6, 1.8, "ruang keluarga"),
     (306.0, "IMG_3623.mov", 0.2, 1.4, "bilik / almari"),
-    (329.6, "copy_F371EC91-96A0-45F7-9EF7-DBEC5C39D4B7.mov", 0.0, 2.6, "banglo dari drone"),
+]
+DRONE_F = "copy_F371EC91-96A0-45F7-9EF7-DBEC5C39D4B7.mov"    # drone, front of the house
+DRONE_A = "copy_94BEB817-F987-4FD8-AC46-D89488E47548.mov"    # drone, 45-degree aerial
+# Extra B-roll placed by EDIT time, matched to what the owner says: (edit start, file, media start, duration, note)
+BROLL_AT = [
+    (3.05, DRONE_F, 0.0, 2.7, "drone depan — 'hari ni nak house tour'"),
+    (5.75, DRONE_A, 0.3, 2.5, "drone aerial — '...dengan anak saya lah'"),
+    (13.20, "IMG_3753.MOV", 0.3, 2.2, "anjung — 'kita akan masuk'"),
+    (260.90, DRONE_A, 0.6, 2.6, "drone aerial — 'rumah ni ada 6 bilik'"),
+    (273.10, "IMG_3827.MOV", 0.0, 2.8, "banglo penuh — 'setakat inilah untuk house tour'"),
+    (278.40, "IMG_7194.MOV", 0.0, 2.6, "salam dengan staf MI — 'hasil kerja Mahligai Idaman'"),
+    (281.00, "IMG_3749.MOV", 0.0, 2.2, "banglo dari depan — 'siapa yang nak buat rumah'"),
+]
+HOOK = [("BANGLO", "w", 74), ("BAK ISTANA!", "y", 112), ("OWNER SENDIRI BAWA TOUR!", "w", 46)]
+SFX = [  # (edit start, file, duration, volume)
+    (0.08, "impact-bass-1.mp3", 2.0, 0.22),
+    (2.95, "whoosh-cinematic.mp3", 1.6, 0.13),
+    (13.15, "whoosh-short.mp3", 0.6, 0.12),
+    (260.85, "whoosh-short.mp3", 0.6, 0.12),
+    (273.05, "whoosh-cinematic.mp3", 1.6, 0.11),
 ]
 
 # Room labels (source time, text) and info cards (source time, duration, lines)
@@ -137,6 +156,28 @@ edit = np.concatenate(parts).clip(-32768, 32767).astype(np.int16)
 with wave.open("assets/audio/edit-voice.wav", "wb") as wo:
     wo.setnchannels(1); wo.setsampwidth(2); wo.setframerate(sr); wo.writeframes(edit.tobytes())
 
+BR = [(max(0.0, round(to_out(st) - d / 2, 2)), f, ms, d, note) for st, f, ms, d, note in BROLL] + list(BROLL_AT)
+BR.sort()
+for (a1, _, _, d1, n1), (a2, _, _, _, n2) in zip(BR, BR[1:]):
+    assert a1 + d1 <= a2 + 0.01, f"B-roll overlap: {n1} / {n2}"
+
+
+def broll_rows(t0, t1):
+    out_, js_ = [], []
+    for k, (o, f, ms, d, note) in enumerate(BR):
+        if t0 <= o < t1:
+            out_.append(f'      <!-- B-roll: {note} -->\n      <video id="b{k:02d}" class="shot clip" src="assets/broll/{f}" muted playsinline '
+                        f'data-start="{round(o - t0, 2)}" data-duration="{d}" data-media-start="{ms}" data-track-index="3" style="z-index:20"></video>')
+            js_.append(f'      tl.fromTo("#b{k:02d}", {{ scale: 1.0 }}, {{ scale: 1.06, duration: {d}, ease: "none" }}, {round(o - t0, 2)});')
+    return out_, js_
+
+
+def sfx_rows(t0, t1):
+    return [f'      <audio id="x{k:02d}" class="clip" src="assets/sfx/{f}" data-start="{round(st - t0, 2)}" data-duration="{d}" '
+            f'data-volume="{v}" data-fade-out="0.2" data-track-index="{13 + k % 2}"></audio>'
+            for k, (st, f, d, v) in enumerate(SFX) if t0 <= st < t1]
+
+
 # ---------------------------------------------------------------- root
 rows = []
 for i, (s, e, o) in enumerate(segs):
@@ -147,16 +188,17 @@ for i, (s, e, o) in enumerate(segs):
                 f'data-media-start="{s}" data-track-index="{i % 2}" style="z-index:{1 + i % 2};transform-origin:50% 40%;transform:scale({z})"></video>')
     rows.append(f'      <audio id="a{i:03d}" class="clip" src="{VOICE}" data-start="{o}" data-duration="{d}" data-media-start="{s}" '
                 f'data-volume="1" data-fade-in="0.03" data-fade-out="0.03" data-track-index="{10 + i % 2}"></audio>')
-for k, (st, f, ms, d, note) in enumerate(BROLL):
-    o = max(0.0, round(to_out(st) - d / 2, 2))
-    rows.append(f'      <!-- B-roll: {note} -->\n      <video id="b{k}" class="shot clip" src="assets/broll/{f}" muted playsinline '
-                f'data-start="{o}" data-duration="{d}" data-media-start="{ms}" data-track-index="3" style="z-index:20"></video>')
+_b, ROOT_BJS = broll_rows(0.0, TOTAL + 1)
+rows += _b + sfx_rows(0.0, TOTAL + 1)
 
-scenes = []
+scenes = [("hook", 0.0, 3.0, "hook", HOOK)]
 for k, (st, text) in enumerate(LABELS):
     scenes.append((f"lbl{k}", to_out(st), 3.0, "label", text))
 for k, (st, d, lines) in enumerate(CARDS):
     scenes.append((f"card{k}", to_out(st), d, "card", lines))
+SFX += [(round(s_ + 0.02, 2), "pop.mp3", 0.6, 0.12) for c_, s_, d_, k_, _ in scenes if k_ in ("label", "card")]
+SFX.sort()
+rows += sfx_rows(0.0, TOTAL + 1)[len([x for x in SFX if x[1] != "pop.mp3"]):]
 for n, (cid, s, d, kind, _) in enumerate(scenes):
     rows.append(f'      <div id="{cid}" data-composition-id="{cid}" data-composition-src="compositions/{cid}.html" data-start="{s}" '
                 f'data-duration="{d}" data-track-index="{5 + n % 2}" data-track-kind="graphics" data-width="1080" data-height="1920" '
@@ -183,6 +225,7 @@ open("index.html", "w").write(f"""<!doctype html>
     </div>
     <script>
       const tl = gsap.timeline({{ paused: true }});
+{chr(10).join(ROOT_BJS)}
       window.__timelines["main"] = tl;
     </script>
   </body>
@@ -211,6 +254,24 @@ def write_scene(cid, d, css, body, js):
 
 
 for cid, s, d, kind, payload in scenes:
+    if kind == "hook":
+        lines = "\n".join(f'      <div id="hook-{k}" class="hl" style="color:{W if c == "w" else Y};font-size:{sz}px">{tx}</div>'
+                          for k, (tx, c, sz) in enumerate(payload))
+        js = "\n".join([
+            '    tl.fromTo("#hook-0", { opacity:0, y:30 }, { opacity:1, y:0, duration:0.45, ease:"power3.out" }, 0.05);',
+            '    tl.fromTo("#hook-1", { opacity:0, scale:1.25 }, { opacity:1, scale:1, duration:0.5, ease:"back.out(1.6)" }, 0.18);',
+            '    tl.fromTo("#hook-2", { opacity:0, y:20 }, { opacity:1, y:0, duration:0.45, ease:"power2.out" }, 0.45);',
+            f'    tl.to("#hook-c", {{ opacity:0, duration:0.25, ease:"sine.in" }}, {d - 0.28});'])
+        write_scene(cid, d, f"""
+    /* inside the social safe zone: below the top 15%, left of the right-hand buttons, above the faces */
+    #hook-c {{ position:absolute; left:0; right:0; top:230px; padding:70px 162px 80px 60px; display:flex; flex-direction:column;
+      align-items:center; gap:2px; text-align:center;
+      background:radial-gradient(ellipse 62% 50% at 46% 50%, rgba(0,0,0,.42) 0%, rgba(0,0,0,.2) 48%, rgba(0,0,0,0) 80%); }}
+    .hl {{ font-weight:900; text-transform:uppercase; white-space:nowrap; line-height:1.02; text-shadow:{SHADOW}; }}
+    #hook-1 {{ letter-spacing:-0.01em; }}
+    #hook-2 {{ font-weight:800; letter-spacing:0.02em; margin-top:10px; }}""",
+                    f'    <div id="hook-c" class="clip" data-start="0" data-duration="{d}" data-track-index="0">\n{lines}\n    </div>', js)
+        continue
     if kind == "label":
         write_scene(cid, d, f"""
     /* safe zone for TikTok/Reels: below the top 15% (288 px), clear of the right-hand buttons (x < 918) */
@@ -327,7 +388,7 @@ with wave.open("assets/audio/edit-voice.wav") as wf:
 lo, hi = int(139.0 * sr), int(139.5 * sr)
 win = ev[lo:hi][: (hi - lo) // (sr // 100) * (sr // 100)].reshape(-1, sr // 100)
 SPLIT = round(139.0 + int(np.argmin((win ** 2).mean(1))) / 100, 2)
-TAIL = 2.2   # Part 1 holds the picture, without speech, under "BERSAMBUNG DI PART 2"
+TAIL = 2.6   # Part 1 holds the picture, without speech, under "BERSAMBUNG DI PART 2"
 
 
 def part(name, t0, t1, tail, title):
@@ -346,11 +407,8 @@ def part(name, t0, t1, tail, title):
             fo = "0.25" if abs(b1 - t1) < 0.01 else "0.03"
             r.append(f'      <audio id="a{i:03d}" class="clip" src="{VOICE}" data-start="{round(a0 - t0, 3)}" data-duration="{round(b1 - a0, 3)}" '
                      f'data-media-start="{round(s + a0 - o, 3)}" data-volume="0.7" data-fade-in="0.03" data-fade-out="{fo}" data-track-index="{10 + i % 2}"></audio>')
-    for k, (st, f, ms, d, note) in enumerate(BROLL):
-        o = max(0.0, round(to_out(st) - d / 2, 2))
-        if t0 <= o < t1:
-            r.append(f'      <video id="b{k}" class="shot clip" src="assets/broll/{f}" muted playsinline data-start="{round(o - t0, 2)}" '
-                     f'data-duration="{d}" data-media-start="{ms}" data-track-index="3" style="z-index:20"></video>')
+    _b, bjs = broll_rows(t0, t1)
+    r += _b + sfx_rows(t0, t1)
     for n, (cid, s, d, kind, _) in enumerate(scenes):
         if t0 <= s < t1:
             r.append(f'      <div id="{cid}" data-composition-id="{cid}" data-composition-src="compositions/{cid}.html" data-start="{round(s - t0, 2)}" '
@@ -404,6 +462,7 @@ def part(name, t0, t1, tail, title):
     <script>
       const tl = gsap.timeline({{ paused: true }});
       tl.fromTo("#fade", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5, ease: "sine.in" }}, {round(pt - 0.5, 2)});
+{chr(10).join(bjs)}
       window.__timelines["main"] = tl;
     </script>
   </body>
