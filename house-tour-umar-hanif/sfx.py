@@ -27,7 +27,6 @@ track=np.zeros(int(DUR*SR)+SR)
 def put(t,x):
     i=int(t*SR); track[i:i+len(x)]+=x
 put(0.03,impact()); put(0.36,pop(500,900,0.30)); put(0.50,pop(600,1000,0.25)); put(2.62,whoosh(0.45,0.18))
-put(4.80,whoosh(0.4,0.16)); put(7.05,whoosh(0.35,0.10))
 put(10.70,whoosh(0.5,0.20)); put(11.78,pop(650,1200,0.30)); put(14.10,whoosh(0.45,0.10))
 put(15.02,pop(800,1300,0.24)); put(16.24,pop(800,1300,0.24)); put(17.40,whoosh(0.45,0.16))
 put(20.83,pop(650,1150,0.26)); put(63.58,pop(650,1150,0.28))

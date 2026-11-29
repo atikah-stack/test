@@ -14,7 +14,7 @@
   #h2{margin-top:22px}
   /* captions */
   #cap{left:0;top:1350px;width:1080px;display:flex;justify-content:center;}
-  #capBox{background:rgba(0,0,0,.58);border-radius:22px;padding:18px 34px 20px;font-weight:900;font-size:62px;color:#fff;letter-spacing:-.5px;line-height:1.1;text-align:center;max-width:960px;transform-origin:50% 50%;}
+  #capBox{background:rgba(0,0,0,.58);border-radius:18px;padding:14px 28px 16px;font-weight:800;font-size:50px;color:#fff;letter-spacing:-.3px;line-height:1.15;text-align:center;white-space:nowrap;transform-origin:50% 50%;}
   #capBox .y{color:var(--gold)}
   /* render scene */
   #rs{left:0;top:0;width:1080px;height:1920px;background:#0d0f12;overflow:hidden;}
@@ -81,23 +81,23 @@
 
 <script>
 const CAPS = [
- [0.00,1.00,'DALAM POKET ADA'],
- [1.00,2.95,'<span class=y>RM280,000</span> SAHAJA'],
- [3.00,4.44,'TAPI NAK <span class=y>RUMAH BESAR</span>'],
- [4.44,4.97,'TAK BOLEH'],
- [4.97,6.04,'TAPI <span class=y>SEDERHANA BESAR</span>'],
- [6.04,7.20,'<span class=y>MESTI BOLEH</span>'],
- [7.24,7.94,'<span class=y>BAJET</span> RUMAH'],
- [7.94,8.98,'DI BELAKANG ABANG NI'],
- [9.04,10.90,'BAWAH <span class=y>RM280,000</span> SAHAJA'],
- [10.90,11.80,'DI MANA KELUASAN DIA'],
- [11.80,14.35,'<span class=y>1,520</span> KAKI PERSEGI'],
- [15.04,16.24,'ADA <span class=y>EMPAT BILIK TIDUR</span>'],
- [16.26,17.70,'<span class=y>TIGA BILIK AIR</span>'],
- [17.76,18.40,'NAK TENGOK APA'],
- [18.40,19.00,'YANG ADA DI DALAM?'],
- [19.02,19.82,'JOM IKUT ABANG'],
- [19.82,20.80,'<span class=y>HOUSE TOUR!</span>'],
+ [0.00,1.00,'Dalam poket ada'],
+ [1.00,2.95,'<span class=y>RM280,000</span> sahaja'],
+ [3.00,4.44,'Tapi nak <span class=y>rumah besar</span>'],
+ [4.44,4.97,'Tak boleh'],
+ [4.97,6.04,'Tapi <span class=y>sederhana besar</span>'],
+ [6.04,7.20,'<span class=y>Mesti boleh</span>'],
+ [7.24,7.94,'<span class=y>Bajet</span> rumah'],
+ [7.94,8.98,'Di belakang abang ni'],
+ [9.04,10.90,'Bawah <span class=y>RM280,000</span> sahaja'],
+ [10.90,11.80,'Di mana keluasan dia'],
+ [11.80,14.35,'<span class=y>1,520</span> kaki persegi'],
+ [15.04,16.24,'Ada <span class=y>empat bilik tidur</span>'],
+ [16.26,17.70,'<span class=y>Tiga bilik air</span>'],
+ [17.76,18.40,'Nak tengok apa'],
+ [18.40,19.00,'Yang ada di dalam?'],
+ [19.02,19.82,'Jom ikut abang'],
+ [19.82,20.80,'<span class=y>House tour!</span>'],
 ];
 const $ = id => document.getElementById(id);
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
@@ -145,8 +145,8 @@ window.render = function(t){
     $('rsBg').style.transform=`scale(${1.05+0.05*pa})`;
     // B: pan U1 14.20-17.70 crossfade
     const bo=clamp((t-14.20)/0.3); $('rsB').style.opacity=bo; $('rsA').style.opacity=1-bo*0.999;
-    const pb=easeInOut(clamp((t-14.20)/3.5));
-    $('rsPan').style.transform=`translateX(${-(650+600*pb)}px) scale(1.02)`;
+    const pb=Math.sin(Math.PI/2*clamp((t-14.20)/3.5));
+    $('rsPan').style.transform=`translateX(${-(700+380*pb)}px) scale(1.02)`;
     $('tag').style.opacity=clamp((t-a-0.2)/0.3);
     setPop($('stat'),t,11.80,b,0.34,0.5);
     setPop($('chip1'),t,15.04,b,0.30,0.5);
@@ -164,7 +164,7 @@ window.render = function(t){
   if(ci<0){box.style.opacity=0;}
   else{
     if(ci!==lastCap){box.innerHTML=CAPS[ci][2]; lastCap=ci;}
-    const p=pop(t,CAPS[ci][0],0.22,0.82);
+    const p=pop(t,CAPS[ci][0],0.20,0.92);
     const end = ci===CAPS.length-1 ? clamp((CAPS[ci][1]-t)/0.2) : 1;
     box.style.opacity=p.o*end; box.style.transform=`scale(${p.s})`; vis=true;
   }

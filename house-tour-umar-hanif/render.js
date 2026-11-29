@@ -12,9 +12,9 @@ const fs = require('fs');
   await p.evaluate(() => window.render(-1));
   await p.screenshot({ path: blank, omitBackground: true });
   const times = only.length ? only.map(Number) : null;
-  const n = times ? times.length : Math.round(Number(dur) * Number(fps));
+  const n = times ? times.length : Math.round(Number(dur) * eval(fps));
   for (let i = 0; i < n; i++) {
-    const t = times ? times[i] : i / Number(fps);
+    const t = times ? times[i] : i / eval(fps);
     const f = `${out}/f_${String(i).padStart(5, '0')}.png`;
     const vis = await p.evaluate(t => window.render(t), t);
     if (vis) await p.screenshot({ path: f, omitBackground: true });
