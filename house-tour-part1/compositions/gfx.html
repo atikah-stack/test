@@ -1,0 +1,387 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Montserrat, sans-serif; color: #FFFFFF; }
+    .grp { position: absolute; left: 180px; width: 720px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .hw { font-weight: 800; line-height: 1.06; letter-spacing: .005em; white-space: nowrap; color: #FFFFFF; text-shadow: 0 2px 4px rgba(0,0,0,.5), 0 6px 20px rgba(0,0,0,.45); }
+    .hy { font-weight: 900; line-height: 1.02; letter-spacing: -.005em; white-space: nowrap; color: #FFD43B; margin-top: 4px; text-shadow: 0 2px 4px rgba(0,0,0,.5), 0 6px 20px rgba(0,0,0,.45); }
+    .paw { font-size: .7em; vertical-align: .1em; }
+    .sub { margin-top: 14px; font-weight: 600; font-size: 32px; color: #FFFFFF; white-space: nowrap; text-shadow: 0 2px 4px rgba(0,0,0,.5), 0 6px 20px rgba(0,0,0,.45); }
+    .sub.sm2 { font-size: 28px; margin-top: 8px; opacity: .95; }
+    .rg { display: grid; grid-template-columns: 330px 330px; gap: 14px; margin-top: 18px; }
+    .rc { display: flex; align-items: center; gap: 14px; padding: 12px 18px; border-radius: 14px; background: rgba(12,14,18,.62); }
+    .rc b { font-weight: 900; font-size: 54px; color: #FFD43B; line-height: 1; }
+    .rc span { font-weight: 700; font-size: 29px; color: #FFFFFF; white-space: nowrap; }
+    .dim { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
+    .dim i { display: block; width: 150px; height: 4px; background: #FFD43B; border-radius: 2px; position: relative; transform-origin: center; }
+    .dim i::before, .dim i::after { content: ""; position: absolute; top: -10px; width: 4px; height: 24px; background: #FFD43B; border-radius: 2px; }
+    .dim i::before { left: 0; } .dim i::after { right: 0; }
+    .dim span { font-weight: 800; font-size: 44px; color: #FFFFFF; text-shadow: 0 2px 4px rgba(0,0,0,.5), 0 6px 20px rgba(0,0,0,.45); }
+    .air { margin-top: 22px; fill: none; stroke: rgba(255,255,255,.75); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 60 40; filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
+    .ck { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 18px; padding: 18px 28px; border-radius: 16px; background: rgba(12,14,18,.62); }
+    .ci { font-weight: 700; font-size: 34px; color: #FFFFFF; white-space: nowrap; display: flex; align-items: center; gap: 14px; }
+    .ci.sm { font-size: 30px; }
+    .ci em { font-style: normal; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: #FFD43B; color: #15171B; font-weight: 900; font-size: 24px; }
+    .tag { position: absolute; left: 180px; width: 720px; top: 1262px; text-align: center; font-weight: 600; font-size: 28px; color: rgba(255,255,255,.92); letter-spacing: .02em; text-shadow: 0 2px 4px rgba(0,0,0,.5), 0 6px 20px rgba(0,0,0,.45); }
+    .subs { position: absolute; left: 180px; width: 720px; top: 1330px; height: 170px; }
+    .cue { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; }
+    .cue span { display: inline-block; box-sizing: border-box; max-width: 720px; padding: 12px 20px; border-radius: 12px; background: rgba(0,0,0,.72); font-weight: 600; font-size: 40px; line-height: 1.3; color: #FFFFFF; -webkit-font-smoothing: antialiased; }
+    .cue b { color: #FFD43B; font-weight: 700; }
+  </style>
+  <div id="root" data-composition-id="gfx" data-width="1080" data-height="1920" data-duration="244.3">
+    <div class="grp clip" id="hook" data-start="0.3" data-duration="9.3" style="top:330px"><div class="hw" id="hk1" style="font-size:62px">BANGLO HAMPIR</div><div class="hw" id="hk2" style="font-size:62px">3,000 KPS,</div><div class="hy" id="hk3" style="font-size:76px;margin-top:10px">SIAP ADA</div><div class="hy" id="hk4" style="font-size:76px">BILIK KHAS</div><div class="hy" id="hk5" style="font-size:76px">UNTUK KUCING!</div></div>
+    <div class="grp clip" id="kps" data-start="9.7" data-duration="3.8" style="top:330px"><div class="hw" id="kpsw" style="font-size:58px">KELUASAN RUMAH</div><div class="hy" id="kpsy" style="font-size:104px"><span id="nkps">2,928</span> KPS</div><div class="sub" id="kpsn">± 3,000 kaki persegi</div></div>
+    <div class="grp clip" id="pagar" data-start="21.58" data-duration="5.8" style="top:330px"><div class="hw" id="pagarw" style="font-size:56px">LENGKAP DENGAN</div><div class="hy" id="pagary" style="font-size:76px">PAGAR KONKRIT</div><div class="sub" id="pagn">Depan · kiri · kanan · belakang</div></div>
+    <div class="grp clip" id="rooms" data-start="31.08" data-duration="5.7" style="top:330px"><div class="hw" id="rmh" style="font-size:52px">RUMAH LENGKAP</div><div class="rg"><div class="rc" id="rm0"><b>4</b><span>BILIK TIDUR</span></div><div class="rc" id="rm1"><b>4</b><span>BILIK AIR</span></div><div class="rc" id="rm2"><b>1</b><span>BILIK SOLAT</span></div><div class="rc" id="rm3"><b>1</b><span>MINI OFFICE</span></div></div></div>
+    <div class="grp clip" id="cat1" data-start="41.18" data-duration="3.15" style="top:330px"><div class="hw" id="cat1w" style="font-size:41px">1 DARIPADA 4 BILIK TIDUR</div><div class="hy" id="cat1y" style="font-size:58px">BILIK KHAS KUCING</div></div>
+    <div class="grp clip" id="door" data-start="47.03" data-duration="3.6" style="top:330px"><div class="hw" id="doorw" style="font-size:56px">PINTU MASUK</div><div class="hy" id="doory" style="font-size:66px">2 DAUN &amp; 1 DAUN</div></div>
+    <div class="grp clip" id="porch" data-start="51.78" data-duration="6.53" style="top:330px"><div class="hw" id="porchw" style="font-size:60px">CAR PORCH</div><div class="hy" id="porchy" style="font-size:52px">20&apos; × 20&apos;</div><div class="dim" id="pdim"><i></i><span>400 KPS</span><i></i></div><div class="sub" id="pn">Muat 2 kenderaan</div></div>
+    <div class="grp clip" id="pebble" data-start="61.96" data-duration="2.7" style="top:330px"><div class="hw" id="pebblew" style="font-size:56px">KEKEMASAN LANTAI</div><div class="hy" id="pebbley" style="font-size:84px">PEBBLE WASH</div></div>
+    <div class="grp clip" id="catrm" data-start="67.21" data-duration="5.4" style="top:330px"><div class="hw" id="catrmw" style="font-size:52px">KONSEP</div><div class="hy" id="catrmy" style="font-size:58px">BILIK KHAS KUCING</div></div>
+    <div class="grp clip" id="stor" data-start="72.71" data-duration="7.6" style="top:330px"><div class="hw" id="storw" style="font-size:60px">STOR</div><div class="hy" id="story" style="font-size:52px">MAKANAN &amp; PERALATAN<br/>KUCING</div></div>
+    <div class="grp clip" id="wash" data-start="82.25" data-duration="7.7" style="top:330px"><div class="hw" id="washw" style="font-size:60px">WASH AREA</div><div class="hy" id="washy" style="font-size:88px">&amp; LAUNDRY</div></div>
+    <div class="grp clip" id="tandas" data-start="90.75" data-duration="5.45" style="top:330px"><div class="hw" id="tandasw" style="font-size:60px">TANDAS</div><div class="hy" id="tandasy" style="font-size:62px">SIAP SHOWER HEAD</div></div>
+    <div class="grp clip" id="vent" data-start="96.2" data-duration="12.01" style="top:330px"><div class="hw" id="ventw" style="font-size:56px">PENGUDARAAN</div><div class="hy" id="venty" style="font-size:62px">JARING VENTILASI</div><svg class="air" id="air" viewBox="0 0 600 220" width="600" height="220"><path d="M10 40 C 160 10, 300 80, 590 40" /><path d="M10 110 C 160 80, 300 150, 590 110" /><path d="M10 180 C 160 150, 300 220, 590 180" /></svg></div>
+    <div class="grp clip" id="court" data-start="108.31" data-duration="5.29" style="top:330px"><div class="hw" id="courtw" style="font-size:56px">BOLEH DIJADIKAN</div><div class="hy" id="courty" style="font-size:92px">COURTYARD</div></div>
+    <div class="grp clip" id="enter" data-start="122.29" data-duration="3.45" style="top:330px"><div class="hw" id="enterw" style="font-size:56px">MASUK RUMAH</div><div class="hy" id="entery" style="font-size:83px">PINTU 1 DAUN</div></div>
+    <div class="grp clip" id="office" data-start="135.79" data-duration="4.32" style="top:330px"><div class="hw" id="officew" style="font-size:76px">MINI OFFICE</div><div class="hy" id="officey" style="font-size:50px">RUANG KERJA PERIBADI</div></div>
+    <div class="grp clip" id="custom" data-start="142.16" data-duration="5.84" style="top:330px"><div class="hw" id="customw" style="font-size:56px">LAYOUT</div><div class="hy" id="customy" style="font-size:90px">DICUSTOMIZE</div><div class="sub" id="cun">Bilik tidur · mini office · ruang solat</div></div>
+    <div class="grp clip" id="dining" data-start="148.19" data-duration="2.55" style="top:330px"><div class="hw" id="diningw" style="font-size:56px">RUANG</div><div class="hy" id="diningy" style="font-size:96px">DINING</div></div>
+    <div class="grp clip" id="family" data-start="150.79" data-duration="4.85" style="top:330px"><div class="hw" id="familyw" style="font-size:56px">RUANG</div><div class="hy" id="familyy" style="font-size:90px">FAMILY AREA</div></div>
+    <div class="grp clip" id="tamu" data-start="158.13" data-duration="9.95" style="top:330px"><div class="hw" id="tamuw" style="font-size:60px">RUANG TAMU</div><div class="hy" id="tamuy" style="font-size:66px">MENERIMA TETAMU</div></div>
+    <div class="grp clip" id="solat1" data-start="171.33" data-duration="6.23" style="top:330px"><div class="hw" id="solat1w" style="font-size:56px">PALING ISTIMEWA</div><div class="hy" id="solat1y" style="font-size:90px">PRAYER ROOM</div></div>
+    <div class="grp clip" id="solat2" data-start="180.47" data-duration="6.15" style="top:330px"><div class="hw" id="solat2w" style="font-size:60px">BILIK SOLAT KHAS</div><div class="hy" id="solat2y" style="font-size:76px">± 10–12 ORANG</div><div class="sub" id="s2n">Kapasiti sekitar 10–12 orang</div></div>
+    <div class="grp clip" id="wuduk" data-start="188.42" data-duration="4.06" style="top:330px"><div class="hw" id="wudukw" style="font-size:56px">TEMPAT WUDUK KHAS</div><div class="hy" id="wuduky" style="font-size:76px">2 KEPALA PAIP</div></div>
+    <div class="grp clip" id="bathg" data-start="194.84" data-duration="4.8" style="top:330px"><div class="hw" id="bathgw" style="font-size:60px">BILIK AIR</div><div class="hy" id="bathgy" style="font-size:96px">TETAMU</div></div>
+    <div class="grp clip" id="finish" data-start="199.69" data-duration="6.35" style="top:330px"><div class="hw" id="fnh" style="font-size:52px">KEMASAN BILIK AIR</div><div class="ck"><div class="ci" id="fn0"><em>✓</em>Shower head</div><div class="ci" id="fn1"><em>✓</em>Full wall tiles</div><div class="ci" id="fn2"><em>✓</em>Shower niche</div></div></div>
+    <div class="grp clip" id="pakej" data-start="206.14" data-duration="19.6" style="top:330px"><div class="hw" id="pkh" style="font-size:44px">KELENGKAPAN PAKEJ</div><div class="hy" id="pky" style="font-size:60px">MAHLIGAI IDAMAN</div><div class="ck"><div class="ci sm" id="pk0"><em>✓</em>Toilet bowl one-piece</div><div class="ci sm" id="pk1"><em>✓</em>Bidet</div><div class="ci sm" id="pk2"><em>✓</em>Sinki</div><div class="ci sm" id="pk3"><em>✓</em>Shower head</div><div class="ci sm" id="pk4"><em>✓</em>Paip sejuk &amp; panas</div><div class="ci sm" id="pk5"><em>✓</em>Pili air</div><div class="ci sm" id="pk6"><em>✓</em>Towel shelf</div></div></div>
+    <div class="grp clip" id="info" data-start="225.89" data-duration="9.65" style="top:330px"><div class="hw" id="infow" style="font-size:56px">BANGLO 2,928 KPS</div><div class="hy" id="infoy" style="font-size:111px">RM483,120</div><div class="sub" id="ifp">Harga asas bermula</div><div class="sub sm2" id="ifr">4 bilik tidur · 4 bilik air · bilik solat · mini office</div></div>
+    <div class="grp clip" id="p2" data-start="235.64" data-duration="8.65" style="top:330px"><div class="hw" id="p2w" style="font-size:58px">BILIK NI KE MANA?</div><div class="hy" id="p2y" style="font-size:50px">PART 2 · AKAN DATANG</div><div class="sub" id="p2n">💬 Komen dulu!</div></div>
+    <div class="tag clip" id="tag-teaser" data-start="2.55" data-duration="0.9">Ilustrasi konsep ruang</div>
+    <div class="tag clip" id="tag-porch" data-start="51.78" data-duration="6.53">Ilustrasi konsep ruang</div>
+    <div class="tag clip" id="tag-kucing" data-start="67.21" data-duration="5.45">Ilustrasi konsep ruang</div>
+    <div class="tag clip" id="tag-office" data-start="135.79" data-duration="4.32">Ilustrasi konsep ruang</div>
+    <div class="subs">
+      <div class="cue clip" id="c0" data-start="0.1" data-duration="1.7"><span>Ha, cepat, cepat, cepat! Nak hujan, nak hujan, nak hujan!</span></div>
+      <div class="cue clip" id="c1" data-start="1.8" data-duration="2.3"><span>Ha, hari ni tuan-puan, saya berada di</span></div>
+      <div class="cue clip" id="c2" data-start="4.1" data-duration="1.4"><span><b>Kok Lanas, Kelantan.</b></span></div>
+      <div class="cue clip" id="c3" data-start="5.5" data-duration="1.75"><span>Kita nak review banglo. Allah!</span></div>
+      <div class="cue clip" id="c4" data-start="7.25" data-duration="2.45"><span>Besarnya, dekat dengan <b>3,000 kaki persegi</b> ni,</span></div>
+      <div class="cue clip" id="c5" data-start="9.7" data-duration="3.85"><span>yang berkeluasan <b>2,928 kps.</b></span></div>
+      <div class="cue clip" id="c6" data-start="13.55" data-duration="1.75"><span>Dari segi dia, kalau kita tengok daripada luar ni,</span></div>
+      <div class="cue clip" id="c7" data-start="15.3" data-duration="1.95"><span>nampak macam biasa je design.</span></div>
+      <div class="cue clip" id="c8" data-start="17.25" data-duration="1.65"><span>Tapi rumah ni memang <b>lengkap</b>, ha,</span></div>
+      <div class="cue clip" id="c9" data-start="18.9" data-duration="2.05"><span>untuk orang bina rumah atas tanah sendiri kan.</span></div>
+      <div class="cue clip" id="c10" data-start="20.95" data-duration="0.55"><span>Lengkap dengan pagar.</span></div>
+      <div class="cue clip" id="c11" data-start="21.53" data-duration="2.15"><span>Lengkap dengan <b>pagar konkrit</b> yang bahagian depan,</span></div>
+      <div class="cue clip" id="c12" data-start="23.68" data-duration="2.15"><span>celeng seluruh keliling alik belakang,</span></div>
+      <div class="cue clip" id="c13" data-start="25.83" data-duration="1.7"><span>tepi kiri kanan depan tu.</span></div>
+      <div class="cue clip" id="c14" data-start="27.53" data-duration="1.95"><span>Okey, kat bahagian rumah ni sendiri,</span></div>
+      <div class="cue clip" id="c15" data-start="29.48" data-duration="1.6"><span>tengoklah design dia tuan-puan,</span></div>
+      <div class="cue clip" id="c16" data-start="31.08" data-duration="2.5"><span>yang mana ada <b>empat bilik tidur</b>,</span></div>
+      <div class="cue clip" id="c17" data-start="33.58" data-duration="3.21"><span>satu <b>bilik solat</b> dan satu lagi <b>mini office</b> dia.</span></div>
+      <div class="cue clip" id="c18" data-start="36.93" data-duration="1.65"><span>Dan saya difahamkan,</span></div>
+      <div class="cue clip" id="c19" data-start="38.58" data-duration="2.6"><span>satu daripada bilik tu dijadikan</span></div>
+      <div class="cue clip" id="c20" data-start="41.18" data-duration="1.2"><span><b>bilik kucing.</b></span></div>
+      <div class="cue clip" id="c21" data-start="42.38" data-duration="2.0"><span>Bilik kucing dia khusus masuk sini.</span></div>
+      <div class="cue clip" id="c22" data-start="44.38" data-duration="1.35"><span>Ni nak masuk ke rumah ni,</span></div>
+      <div class="cue clip" id="c23" data-start="45.73" data-duration="1.35"><span>antara dua pintu ni lah.</span></div>
+      <div class="cue clip" id="c24" data-start="47.08" data-duration="1.33"><span>Pintu depan tu <b>dua daun</b>,</span></div>
+      <div class="cue clip" id="c25" data-start="48.41" data-duration="2.32"><span>dan ada pintu <b>satu daun</b> di bahagian sini lah.</span></div>
+      <div class="cue clip" id="c26" data-start="50.73" data-duration="1.08"><span>Dan di kawasan <b>porch</b> ni,</span></div>
+      <div class="cue clip" id="c27" data-start="51.81" data-duration="2.02"><span>saiznya besar, tuan-puan.</span></div>
+      <div class="cue clip" id="c28" data-start="53.83" data-duration="0.9"><span>Boleh muat <b>dua kenderaan</b> lah,</span></div>
+      <div class="cue clip" id="c29" data-start="54.73" data-duration="3.52"><span>yang mana keluasannya <b>20 kali 20 kaki.</b></span></div>
+      <div class="cue clip" id="c30" data-start="58.38" data-duration="3.43"><span>Kita house tour dulu dekat bahagian bilik kucing ni.</span></div>
+      <div class="cue clip" id="c31" data-start="61.93" data-duration="1.83"><span>Kekemasan lantai dia <b>pebble wash.</b></span></div>
+      <div class="cue clip" id="c32" data-start="63.76" data-duration="0.96"><span>Okey, jom kita masuk.</span></div>
+      <div class="cue clip" id="c33" data-start="64.72" data-duration="2.47"><span>Okey, ni bahagian <b>bilik kucing</b> dia.</span></div>
+      <div class="cue clip" id="c34" data-start="67.19" data-duration="2.72"><span>Besar, besar-besar bilik kucing dia ni.</span></div>
+      <div class="cue clip" id="c35" data-start="69.91" data-duration="2.8"><span>Di sini depan tu, ada satu macam</span></div>
+      <div class="cue clip" id="c36" data-start="72.71" data-duration="1.8"><span><b>stor</b> lah kita kata. Stor.</span></div>
+      <div class="cue clip" id="c37" data-start="74.51" data-duration="2.0"><span>Mungkin nak letak makanan kucing ke,</span></div>
+      <div class="cue clip" id="c38" data-start="76.51" data-duration="2.0"><span>peralatan-peralatan yang berkaitan</span></div>
+      <div class="cue clip" id="c39" data-start="78.51" data-duration="1.93"><span>dengan nak bela kucing kan.</span></div>
+      <div class="cue clip" id="c40" data-start="80.6" data-duration="3.65"><span>Dekat bahagian sini pula ada kawasan <b>wash area.</b></span></div>
+      <div class="cue clip" id="c41" data-start="84.25" data-duration="1.5"><span>Wash area dia ni.</span></div>
+      <div class="cue clip" id="c42" data-start="85.75" data-duration="3.05"><span>Kalau buntu-buntu nak basuh kain pun boleh sini.</span></div>
+      <div class="cue clip" id="c43" data-start="88.8" data-duration="1.25"><span>Macam <b>laundry</b> lah.</span></div>
+      <div class="cue clip" id="c44" data-start="90.05" data-duration="1.15"><span>Lepas tu ada satu <b>tandas</b> lah,</span></div>
+      <div class="cue clip" id="c45" data-start="91.2" data-duration="2.45"><span>ukuran dalam empat, lima kaki gitu lah.</span></div>
+      <div class="cue clip" id="c46" data-start="93.65" data-duration="2.52"><span>Siap dengan <b>shower head</b> juga.</span></div>
+      <div class="cue clip" id="c47" data-start="96.2" data-duration="2.41"><span>Dari segi <b>pengudaraan</b> pun boleh kat sini.</span></div>
+      <div class="cue clip" id="c48" data-start="98.61" data-duration="0.75"><span>Ha, ni tengok ni.</span></div>
+      <div class="cue clip" id="c49" data-start="99.36" data-duration="2.75"><span>Dia pasang macam <b>jaring</b> gini, tuan-puan.</span></div>
+      <div class="cue clip" id="c50" data-start="102.11" data-duration="1.75"><span>Jaring gini selesa lah,</span></div>
+      <div class="cue clip" id="c51" data-start="103.86" data-duration="2.0"><span>kalau untuk dari segi <b>ventilation</b>-nya</span></div>
+      <div class="cue clip" id="c52" data-start="105.86" data-duration="2.45"><span>bila kita bela kucing.</span></div>
+      <div class="cue clip" id="c53" data-start="108.31" data-duration="2.2"><span>Ha, situ tu nak buat <b>courtyard</b> pun boleh tu.</span></div>
+      <div class="cue clip" id="c54" data-start="110.51" data-duration="2.0"><span>Nampak lah, orang kata environment</span></div>
+      <div class="cue clip" id="c55" data-start="112.51" data-duration="1.08"><span>dekat bahagian kucing ni.</span></div>
+      <div class="cue clip" id="c56" data-start="113.77" data-duration="2.57"><span>Okey, jom kita house tour rumah dia pula, lagu mana.</span></div>
+      <div class="cue clip" id="c57" data-start="116.36" data-duration="1.68"><span><b>Pintu utama</b> situ.</span></div>
+      <div class="cue clip" id="c58" data-start="118.04" data-duration="1.6"><span>Kita masuk situ ni,</span></div>
+      <div class="cue clip" id="c59" data-start="119.64" data-duration="1.95"><span>sebab hujan ni, hujan.</span></div>
+      <div class="cue clip" id="c60" data-start="121.59" data-duration="2.25"><span>Kita masuk situ ni, okey. Pintu satu daun.</span></div>
+      <div class="cue clip" id="c61" data-start="123.84" data-duration="2.0"><span>Assalamualaikum. Jom kita masuk.</span></div>
+      <div class="cue clip" id="c62" data-start="125.84" data-duration="3.0"><span>Kalau kita masuk daripada bilik kucing tu tadi,</span></div>
+      <div class="cue clip" id="c63" data-start="128.84" data-duration="1.3"><span>terus masuk kita bertemu dengan</span></div>
+      <div class="cue clip" id="c64" data-start="130.14" data-duration="2.4"><span>bilik yang kecil comel ni.</span></div>
+      <div class="cue clip" id="c65" data-start="132.54" data-duration="3.0"><span>Bilik kecil comel ni, kalau mengikut layout-nya,</span></div>
+      <div class="cue clip" id="c66" data-start="135.54" data-duration="2.38"><span>dia nak jadikan <b>mini office.</b></span></div>
+      <div class="cue clip" id="c67" data-start="137.92" data-duration="2.24"><span>Boleh view ke <b>courtyard</b> tadi saya kata tu,</span></div>
+      <div class="cue clip" id="c68" data-start="140.16" data-duration="1.86"><span>dan juga tempat kucing lah.</span></div>
+      <div class="cue clip" id="c69" data-start="142.16" data-duration="2.95"><span>Sebab dia <b>customize</b>, dia lengkap belaka.</span></div>
+      <div class="cue clip" id="c70" data-start="145.11" data-duration="2.89"><span>Bilik tidurnya, mini office-nya, ruang solatnya.</span></div>
+      <div class="cue clip" id="c71" data-start="148.19" data-duration="1.0"><span>Ni <b>dining</b> lah,</span></div>
+      <div class="cue clip" id="c72" data-start="149.19" data-duration="1.6"><span>sebab kita masuk kat pintu kecil tadi kan.</span></div>
+      <div class="cue clip" id="c73" data-start="150.79" data-duration="2.9"><span>Sini dining, lepas tu sini <b>family area.</b></span></div>
+      <div class="cue clip" id="c74" data-start="153.69" data-duration="1.97"><span>Tengok dengan lampu, kipasnya.</span></div>
+      <div class="cue clip" id="c75" data-start="155.88" data-duration="2.25"><span>Bahagian <b>pintu utama.</b></span></div>
+      <div class="cue clip" id="c76" data-start="158.13" data-duration="2.0"><span>Pintu utama ni, dan ini dah <b>ruang tamu</b> lah.</span></div>
+      <div class="cue clip" id="c77" data-start="160.13" data-duration="1.95"><span>Maksudnya kalau tetamu mari,</span></div>
+      <div class="cue clip" id="c78" data-start="162.08" data-duration="2.0"><span>Hari Raya dan sebagainya,</span></div>
+      <div class="cue clip" id="c79" data-start="164.08" data-duration="2.45"><span>inilah tempat menerima tetamu.</span></div>
+      <div class="cue clip" id="c80" data-start="166.53" data-duration="1.6"><span>Tempat berkumpul lah kita kata.</span></div>
+      <div class="cue clip" id="c81" data-start="168.13" data-duration="3.2"><span>Dan paling istimewa ni, kalau tetamu mari ni,</span></div>
+      <div class="cue clip" id="c82" data-start="171.33" data-duration="2.05"><span>lengkap selalu dah dengan <b>prayer room.</b></span></div>
+      <div class="cue clip" id="c83" data-start="173.38" data-duration="2.35"><span>Bukan ke apa, kalau jauh-jauh mari,</span></div>
+      <div class="cue clip" id="c84" data-start="175.73" data-duration="1.81"><span>nak tumpang sembahyang lah.</span></div>
+      <div class="cue clip" id="c85" data-start="177.67" data-duration="2.85"><span>Boleh lah duduk kumpul sini.</span></div>
+      <div class="cue clip" id="c86" data-start="180.52" data-duration="2.15"><span>Ruang sini tak besar sangat, tak kecil sangat.</span></div>
+      <div class="cue clip" id="c87" data-start="182.67" data-duration="1.95"><span>Tapi selesa dah untuk sembahyang</span></div>
+      <div class="cue clip" id="c88" data-start="184.62" data-duration="2.05"><span>dalam <b>10–12 orang.</b></span></div>
+      <div class="cue clip" id="c89" data-start="186.67" data-duration="1.75"><span>Lepas tu dilengkapi dengan ni,</span></div>
+      <div class="cue clip" id="c90" data-start="188.42" data-duration="2.05"><span><b>tempat ambil air sembahyang</b> sekali.</span></div>
+      <div class="cue clip" id="c91" data-start="190.47" data-duration="1.99"><span>Lengkap, ada <b>dua kepala paip.</b></span></div>
+      <div class="cue clip" id="c92" data-start="192.64" data-duration="1.35"><span>Sekiranya nak tumpang bilik air,</span></div>
+      <div class="cue clip" id="c93" data-start="193.99" data-duration="0.85"><span>masuk rumah.</span></div>
+      <div class="cue clip" id="c94" data-start="194.84" data-duration="1.75"><span>Tengoklah bilik air dia, tuan-puan.</span></div>
+      <div class="cue clip" id="c95" data-start="196.59" data-duration="3.1"><span>Padahal bukan bilik air kat master bedroom pun kan.</span></div>
+      <div class="cue clip" id="c96" data-start="199.69" data-duration="2.3"><span>Tapi tengok <b>shower head</b>-nya,</span></div>
+      <div class="cue clip" id="c97" data-start="201.99" data-duration="2.1"><span>mozek sampai atasnya,</span></div>
+      <div class="cue clip" id="c98" data-start="204.09" data-duration="2.0"><span>dengan <b>shower niche</b>-nya.</span></div>
+      <div class="cue clip" id="c99" data-start="206.09" data-duration="1.0"><span>Kalau untuk pakej bina rumah</span></div>
+      <div class="cue clip" id="c100" data-start="207.09" data-duration="1.85"><span>dengan <b>Mahligai Idaman</b>, tuan-puan,</span></div>
+      <div class="cue clip" id="c101" data-start="208.94" data-duration="2.1"><span>untuk kelengkapan yang kita buat adalah,</span></div>
+      <div class="cue clip" id="c102" data-start="211.04" data-duration="1.75"><span>kita bagi <b>toilet bowl one-piece</b>,</span></div>
+      <div class="cue clip" id="c103" data-start="212.79" data-duration="1.45"><span>kita bagi <b>bidet</b>,</span></div>
+      <div class="cue clip" id="c104" data-start="214.24" data-duration="2.15"><span><b>sinki</b> dan juga <b>shower head</b> ni lah.</span></div>
+      <div class="cue clip" id="c105" data-start="216.39" data-duration="1.65"><span>Ni dia siap request ada</span></div>
+      <div class="cue clip" id="c106" data-start="218.04" data-duration="3.0"><span>paip <b>sejuk</b> dengan <b>panas</b> gini.</span></div>
+      <div class="cue clip" id="c107" data-start="221.04" data-duration="2.75"><span>Lepas tu ada <b>pili</b> juga lah, okey.</span></div>
+      <div class="cue clip" id="c108" data-start="223.79" data-duration="2.05"><span>Dan ada juga <b>towel shelf</b> ni lah.</span></div>
+      <div class="cue clip" id="c109" data-start="225.84" data-duration="1.15"><span>Jadinya,</span></div>
+      <div class="cue clip" id="c110" data-start="226.99" data-duration="3.15"><span>memang sangat-sangat orang kata <b>praktikal</b> lah rumah ni,</span></div>
+      <div class="cue clip" id="c111" data-start="230.14" data-duration="2.0"><span>untuk yang suka menerima tetamu.</span></div>
+      <div class="cue clip" id="c112" data-start="232.14" data-duration="1.5"><span>Ada bilik sembahyang,</span></div>
+      <div class="cue clip" id="c113" data-start="233.64" data-duration="2.0"><span>tandas dia pun dekat.</span></div>
+      <div class="cue clip" id="c114" data-start="235.64" data-duration="2.9"><span>Ha, ni, ni bilik nak ke mana ni, tuan-tuan?</span></div>
+      <div class="cue clip" id="c115" data-start="238.54" data-duration="0.7"><span>Komen dulu.</span></div>
+      <div class="cue clip" id="c116" data-start="239.24" data-duration="3.15"><span>Part two Aisyah sambung tour untuk rumah ni deh.</span></div>
+      <div class="cue clip" id="c117" data-start="242.39" data-duration="1.91"><span>Biar Aisyah tengok dulu. <b>Bye!</b></span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#hook", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 9.3);
+    tl.fromTo("#hk1", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "back.out(1.7)", immediateRender: false }, 0.3);
+    tl.set("#hk1", { opacity: 0 }, 0);
+    tl.fromTo("#hk2", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "back.out(1.7)", immediateRender: false }, 0.62);
+    tl.set("#hk2", { opacity: 0 }, 0);
+    tl.fromTo("#hk3", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "back.out(1.7)", immediateRender: false }, 1.1);
+    tl.set("#hk3", { opacity: 0 }, 0);
+    tl.fromTo("#hk4", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "back.out(1.7)", immediateRender: false }, 1.35);
+    tl.set("#hk4", { opacity: 0 }, 0);
+    tl.fromTo("#hk5", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "back.out(1.7)", immediateRender: false }, 1.6);
+    tl.set("#hk5", { opacity: 0 }, 0);
+    tl.fromTo("#hk5", { scale: 1 }, { scale: 1.05, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 3.6);
+    tl.to("#kps", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 13.2);
+    tl.fromTo("#kpsw", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 9.7);
+    tl.set("#kpsw", { opacity: 0 }, 0);
+    tl.fromTo("#kpsy", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 9.9);
+    tl.set("#kpsy", { opacity: 0 }, 0);
+    (() => { const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: 2928, duration: 1.1, ease: "power3.out", immediateRender: false, onUpdate: () => { document.querySelector("#nkps").textContent = Math.round(o.v).toLocaleString("en-US"); } }, 9.899999999999999); })();
+    tl.fromTo("#kpsn", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 10.5);
+    tl.set("#kpsn", { opacity: 0 }, 0);
+    tl.to("#pagar", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 27.08);
+    tl.fromTo("#pagarw", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 21.58);
+    tl.set("#pagarw", { opacity: 0 }, 0);
+    tl.fromTo("#pagary", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 21.78);
+    tl.set("#pagary", { opacity: 0 }, 0);
+    tl.fromTo("#pagn", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 23.98);
+    tl.set("#pagn", { opacity: 0 }, 0);
+    tl.to("#rooms", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 36.48);
+    tl.fromTo("#rmh", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 31.08);
+    tl.set("#rmh", { opacity: 0 }, 0);
+    tl.fromTo("#rm0", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.7)", immediateRender: false }, 31.13);
+    tl.set("#rm0", { opacity: 0 }, 0);
+    tl.fromTo("#rm1", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.7)", immediateRender: false }, 31.98);
+    tl.set("#rm1", { opacity: 0 }, 0);
+    tl.fromTo("#rm2", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.7)", immediateRender: false }, 33.63);
+    tl.set("#rm2", { opacity: 0 }, 0);
+    tl.fromTo("#rm3", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.7)", immediateRender: false }, 35.93);
+    tl.set("#rm3", { opacity: 0 }, 0);
+    tl.to("#cat1", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 44.03);
+    tl.fromTo("#cat1w", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 41.18);
+    tl.set("#cat1w", { opacity: 0 }, 0);
+    tl.fromTo("#cat1y", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 41.38);
+    tl.set("#cat1y", { opacity: 0 }, 0);
+    tl.to("#door", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 50.33);
+    tl.fromTo("#doorw", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 47.03);
+    tl.set("#doorw", { opacity: 0 }, 0);
+    tl.fromTo("#doory", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 47.23);
+    tl.set("#doory", { opacity: 0 }, 0);
+    tl.to("#porch", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 58.01);
+    tl.fromTo("#porchw", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 51.78);
+    tl.set("#porchw", { opacity: 0 }, 0);
+    tl.fromTo("#porchy", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 51.98);
+    tl.set("#porchy", { opacity: 0 }, 0);
+    tl.fromTo("#pdim i", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out", immediateRender: false }, 52.38);
+    tl.set("#pdim i", { scaleX: 0 }, 0);
+    tl.fromTo("#pdim span", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 52.68);
+    tl.set("#pdim span", { opacity: 0 }, 0);
+    tl.fromTo("#pn", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 53.83);
+    tl.set("#pn", { opacity: 0 }, 0);
+    tl.to("#pebble", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 64.36);
+    tl.fromTo("#pebblew", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 61.96);
+    tl.set("#pebblew", { opacity: 0 }, 0);
+    tl.fromTo("#pebbley", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 62.16);
+    tl.set("#pebbley", { opacity: 0 }, 0);
+    tl.to("#catrm", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 72.31);
+    tl.fromTo("#catrmw", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 67.21);
+    tl.set("#catrmw", { opacity: 0 }, 0);
+    tl.fromTo("#catrmy", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 67.41);
+    tl.set("#catrmy", { opacity: 0 }, 0);
+    tl.to("#stor", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 80.01);
+    tl.fromTo("#storw", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 72.71);
+    tl.set("#storw", { opacity: 0 }, 0);
+    tl.fromTo("#story", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 72.91);
+    tl.set("#story", { opacity: 0 }, 0);
+    tl.to("#wash", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 89.65);
+    tl.fromTo("#washw", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 82.25);
+    tl.set("#washw", { opacity: 0 }, 0);
+    tl.fromTo("#washy", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 82.45);
+    tl.set("#washy", { opacity: 0 }, 0);
+    tl.to("#tandas", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 95.9);
+    tl.fromTo("#tandasw", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 90.75);
+    tl.set("#tandasw", { opacity: 0 }, 0);
+    tl.fromTo("#tandasy", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 90.95);
+    tl.set("#tandasy", { opacity: 0 }, 0);
+    tl.to("#vent", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 107.91);
+    tl.fromTo("#ventw", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 96.2);
+    tl.set("#ventw", { opacity: 0 }, 0);
+    tl.fromTo("#venty", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 96.4);
+    tl.set("#venty", { opacity: 0 }, 0);
+    tl.fromTo("#air path", { strokeDashoffset: 0 }, { strokeDashoffset: -600, duration: 12.01, ease: "none", immediateRender: false }, 96.2);
+    tl.fromTo("#air", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 99.41);
+    tl.set("#air", { opacity: 0 }, 0);
+    tl.to("#court", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 113.3);
+    tl.fromTo("#courtw", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 108.31);
+    tl.set("#courtw", { opacity: 0 }, 0);
+    tl.fromTo("#courty", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 108.51);
+    tl.set("#courty", { opacity: 0 }, 0);
+    tl.to("#enter", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 125.44);
+    tl.fromTo("#enterw", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 122.29);
+    tl.set("#enterw", { opacity: 0 }, 0);
+    tl.fromTo("#entery", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 122.49);
+    tl.set("#entery", { opacity: 0 }, 0);
+    tl.to("#office", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 139.81);
+    tl.fromTo("#officew", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 135.79);
+    tl.set("#officew", { opacity: 0 }, 0);
+    tl.fromTo("#officey", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 135.99);
+    tl.set("#officey", { opacity: 0 }, 0);
+    tl.to("#custom", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 147.7);
+    tl.fromTo("#customw", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 142.16);
+    tl.set("#customw", { opacity: 0 }, 0);
+    tl.fromTo("#customy", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 142.36);
+    tl.set("#customy", { opacity: 0 }, 0);
+    tl.fromTo("#cun", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 145.16);
+    tl.set("#cun", { opacity: 0 }, 0);
+    tl.to("#dining", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 150.44);
+    tl.fromTo("#diningw", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 148.19);
+    tl.set("#diningw", { opacity: 0 }, 0);
+    tl.fromTo("#diningy", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 148.39);
+    tl.set("#diningy", { opacity: 0 }, 0);
+    tl.to("#family", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 155.34);
+    tl.fromTo("#familyw", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 150.79);
+    tl.set("#familyw", { opacity: 0 }, 0);
+    tl.fromTo("#familyy", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 150.99);
+    tl.set("#familyy", { opacity: 0 }, 0);
+    tl.to("#tamu", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 167.78);
+    tl.fromTo("#tamuw", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 158.13);
+    tl.set("#tamuw", { opacity: 0 }, 0);
+    tl.fromTo("#tamuy", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 158.33);
+    tl.set("#tamuy", { opacity: 0 }, 0);
+    tl.to("#solat1", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 177.26);
+    tl.fromTo("#solat1w", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 171.33);
+    tl.set("#solat1w", { opacity: 0 }, 0);
+    tl.fromTo("#solat1y", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 171.53);
+    tl.set("#solat1y", { opacity: 0 }, 0);
+    tl.to("#solat2", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 186.32);
+    tl.fromTo("#solat2w", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 180.47);
+    tl.set("#solat2w", { opacity: 0 }, 0);
+    tl.fromTo("#solat2y", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 180.67);
+    tl.set("#solat2y", { opacity: 0 }, 0);
+    tl.fromTo("#s2n", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 184.67);
+    tl.set("#s2n", { opacity: 0 }, 0);
+    tl.to("#wuduk", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 192.18);
+    tl.fromTo("#wudukw", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 188.42);
+    tl.set("#wudukw", { opacity: 0 }, 0);
+    tl.fromTo("#wuduky", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 188.62);
+    tl.set("#wuduky", { opacity: 0 }, 0);
+    tl.to("#bathg", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 199.34);
+    tl.fromTo("#bathgw", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 194.84);
+    tl.set("#bathgw", { opacity: 0 }, 0);
+    tl.fromTo("#bathgy", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 195.04);
+    tl.set("#bathgy", { opacity: 0 }, 0);
+    tl.to("#finish", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 205.74);
+    tl.fromTo("#fnh", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 199.69);
+    tl.set("#fnh", { opacity: 0 }, 0);
+    tl.fromTo("#fn0", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.7)", immediateRender: false }, 199.74);
+    tl.set("#fn0", { opacity: 0 }, 0);
+    tl.fromTo("#fn1", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.7)", immediateRender: false }, 201.99);
+    tl.set("#fn1", { opacity: 0 }, 0);
+    tl.fromTo("#fn2", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.7)", immediateRender: false }, 204.09);
+    tl.set("#fn2", { opacity: 0 }, 0);
+    tl.to("#pakej", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 225.44);
+    tl.fromTo("#pkh", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 206.14);
+    tl.set("#pkh", { opacity: 0 }, 0);
+    tl.fromTo("#pky", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 206.34);
+    tl.set("#pky", { opacity: 0 }, 0);
+    tl.fromTo("#pk0", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.7)", immediateRender: false }, 211.09);
+    tl.set("#pk0", { opacity: 0 }, 0);
+    tl.fromTo("#pk1", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.7)", immediateRender: false }, 212.84);
+    tl.set("#pk1", { opacity: 0 }, 0);
+    tl.fromTo("#pk2", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.7)", immediateRender: false }, 214.29);
+    tl.set("#pk2", { opacity: 0 }, 0);
+    tl.fromTo("#pk3", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.7)", immediateRender: false }, 215.24);
+    tl.set("#pk3", { opacity: 0 }, 0);
+    tl.fromTo("#pk4", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.7)", immediateRender: false }, 218.09);
+    tl.set("#pk4", { opacity: 0 }, 0);
+    tl.fromTo("#pk5", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.7)", immediateRender: false }, 221.09);
+    tl.set("#pk5", { opacity: 0 }, 0);
+    tl.fromTo("#pk6", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.7)", immediateRender: false }, 223.84);
+    tl.set("#pk6", { opacity: 0 }, 0);
+    tl.to("#info", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 235.24);
+    tl.fromTo("#infow", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 225.89);
+    tl.set("#infow", { opacity: 0 }, 0);
+    tl.fromTo("#infoy", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 226.09);
+    tl.set("#infoy", { opacity: 0 }, 0);
+    tl.fromTo("#ifp", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 226.39);
+    tl.set("#ifp", { opacity: 0 }, 0);
+    tl.fromTo("#ifr", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 226.89);
+    tl.set("#ifr", { opacity: 0 }, 0);
+    tl.to("#p2", { opacity: 0, y: -10, duration: 0.3, ease: "power1.in" }, 243.99);
+    tl.fromTo("#p2w", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 235.64);
+    tl.set("#p2w", { opacity: 0 }, 0);
+    tl.fromTo("#p2y", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 235.84);
+    tl.set("#p2y", { opacity: 0 }, 0);
+    tl.fromTo("#p2n", { opacity: 0, scale: 0.86, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, 238.54);
+    tl.set("#p2n", { opacity: 0 }, 0);
+    tl.fromTo("#tag-teaser", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 2.55);
+    tl.fromTo("#tag-porch", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 51.78);
+    tl.fromTo("#tag-kucing", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 67.21);
+    tl.fromTo("#tag-office", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 135.79);
+    window.__timelines["gfx"] = tl;
+  </script>
+</template>
