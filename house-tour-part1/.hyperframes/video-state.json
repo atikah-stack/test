@@ -205,7 +205,6 @@
         {
           "id": "feb10da1-1c6c-49b8-858b-d0e1d416bef6",
           "scope": "project",
-          "report": "/home/user/test/house-tour-part1/.hyperframes/artifacts/checks/feb10da1-1c6c-49b8-858b-d0e1d416bef6.json",
           "metadata": {
             "ok": true,
             "browserSkipped": false,
@@ -227,7 +226,9 @@
           "revision": "26246a11-f32a-4925-9e43-befc94e97a69",
           "inputFingerprint": "4666602ddaa6d3f7d34dbb065941fed19cc51977610bdc0a9f46c04c996c4862",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         }
       ],
       "acbc2372-dcb7-4082-bc13-6fd97a92f80a": [
@@ -291,16 +292,12 @@
     ]
   },
   "snapshots": {
-    "latest": {
-      "revision": "884b673a-af8c-4b67-92d6-02908b47f533",
-      "id": "7a382749-1070-4d08-9fe0-f97619859163-3"
-    },
+    "latest": null,
     "revisions": {
       "d69089b8-53ff-4147-a083-eaa4d6e7c05d": [
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-0",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-00-at-1.5s.png",
           "time": 1.5,
           "metadata": {
             "width": 1080,
@@ -315,12 +312,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-1",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-01-at-4s.png",
           "time": 4,
           "metadata": {
             "width": 1080,
@@ -335,12 +333,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-2",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-02-at-11.5s.png",
           "time": 11.5,
           "metadata": {
             "width": 1080,
@@ -355,12 +354,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-3",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-03-at-25.98s.png",
           "time": 25.98,
           "metadata": {
             "width": 1080,
@@ -375,12 +375,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-4",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-04-at-34.48s.png",
           "time": 34.48,
           "metadata": {
             "width": 1080,
@@ -395,12 +396,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-5",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-05-at-42.83s.png",
           "time": 42.83,
           "metadata": {
             "width": 1080,
@@ -415,12 +417,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-6",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-06-at-48.33s.png",
           "time": 48.33,
           "metadata": {
             "width": 1080,
@@ -435,12 +438,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-7",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-07-at-55.33s.png",
           "time": 55.33,
           "metadata": {
             "width": 1080,
@@ -455,12 +459,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-8",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-08-at-68.71s.png",
           "time": 68.71,
           "metadata": {
             "width": 1080,
@@ -475,12 +480,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-9",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-09-at-77.21s.png",
           "time": 77.21,
           "metadata": {
             "width": 1080,
@@ -495,12 +501,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-10",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-10-at-85.25s.png",
           "time": 85.25,
           "metadata": {
             "width": 1080,
@@ -515,12 +522,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-11",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-11-at-99.71s.png",
           "time": 99.71,
           "metadata": {
             "width": 1080,
@@ -535,12 +543,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-12",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-12-at-109.71s.png",
           "time": 109.71,
           "metadata": {
             "width": 1080,
@@ -555,12 +564,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-13",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-13-at-124.44s.png",
           "time": 124.44,
           "metadata": {
             "width": 1080,
@@ -575,12 +585,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-14",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-14-at-136.94s.png",
           "time": 136.94,
           "metadata": {
             "width": 1080,
@@ -595,12 +606,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-15",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-15-at-138.71s.png",
           "time": 138.71,
           "metadata": {
             "width": 1080,
@@ -615,12 +627,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-16",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-16-at-143.96s.png",
           "time": 143.96,
           "metadata": {
             "width": 1080,
@@ -635,12 +648,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-17",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-17-at-152.29s.png",
           "time": 152.29,
           "metadata": {
             "width": 1080,
@@ -655,12 +669,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-18",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-18-at-162.48s.png",
           "time": 162.48,
           "metadata": {
             "width": 1080,
@@ -675,12 +690,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-19",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-19-at-183.67s.png",
           "time": 183.67,
           "metadata": {
             "width": 1080,
@@ -695,12 +711,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-20",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-20-at-190.17s.png",
           "time": 190.17,
           "metadata": {
             "width": 1080,
@@ -715,12 +732,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-21",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-21-at-202.29s.png",
           "time": 202.29,
           "metadata": {
             "width": 1080,
@@ -735,12 +753,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-22",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-22-at-219.29s.png",
           "time": 219.29,
           "metadata": {
             "width": 1080,
@@ -755,12 +774,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-23",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-23-at-229.29s.png",
           "time": 229.29,
           "metadata": {
             "width": 1080,
@@ -775,12 +795,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-24",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-24-at-240.29s.png",
           "time": 240.29,
           "metadata": {
             "width": 1080,
@@ -795,12 +816,13 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "c1d69c3f-b6a1-4bfe-86da-128e3b0345ec-25",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/2e26c8ae-c89e-4d81-8d25-d2c534e385b1/frame-25-at-244.05s.png",
           "time": 244.05,
           "metadata": {
             "width": 1080,
@@ -815,14 +837,15 @@
           "revision": "d69089b8-53ff-4147-a083-eaa4d6e7c05d",
           "inputFingerprint": "083d59273c809ca496a2e9883bbf6847fcafff2a7ba2fa527f1ce752380ab5d9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         }
       ],
       "884b673a-af8c-4b67-92d6-02908b47f533": [
         {
           "scope": "full",
           "id": "7a382749-1070-4d08-9fe0-f97619859163-0",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/74c427b4-2bc1-400f-9a6d-7bc0464e9782/frame-00-at-2.2s.png",
           "time": 2.2,
           "metadata": {
             "width": 1080,
@@ -837,12 +860,13 @@
           "revision": "884b673a-af8c-4b67-92d6-02908b47f533",
           "inputFingerprint": "e9f01aceb23588b9010158a3262fc11c64f2fec51e77a4d019a426b49b8b1029",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "7a382749-1070-4d08-9fe0-f97619859163-1",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/74c427b4-2bc1-400f-9a6d-7bc0464e9782/frame-01-at-4s.png",
           "time": 4,
           "metadata": {
             "width": 1080,
@@ -857,12 +881,13 @@
           "revision": "884b673a-af8c-4b67-92d6-02908b47f533",
           "inputFingerprint": "e9f01aceb23588b9010158a3262fc11c64f2fec51e77a4d019a426b49b8b1029",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "7a382749-1070-4d08-9fe0-f97619859163-2",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/74c427b4-2bc1-400f-9a6d-7bc0464e9782/frame-02-at-58.6s.png",
           "time": 58.6,
           "metadata": {
             "width": 1080,
@@ -877,12 +902,13 @@
           "revision": "884b673a-af8c-4b67-92d6-02908b47f533",
           "inputFingerprint": "e9f01aceb23588b9010158a3262fc11c64f2fec51e77a4d019a426b49b8b1029",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         },
         {
           "scope": "full",
           "id": "7a382749-1070-4d08-9fe0-f97619859163-3",
-          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/74c427b4-2bc1-400f-9a6d-7bc0464e9782/frame-03-at-244.05s.png",
           "time": 244.05,
           "metadata": {
             "width": 1080,
@@ -897,10 +923,25 @@
           "revision": "884b673a-af8c-4b67-92d6-02908b47f533",
           "inputFingerprint": "e9f01aceb23588b9010158a3262fc11c64f2fec51e77a4d019a426b49b8b1029",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "ce7fef15-00d3-4138-a643-0c58faa63623"
         }
       ]
     },
     "unversioned": []
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "ce7fef15-00d3-4138-a643-0c58faa63623",
+      "completedAt": 1796053634326,
+      "output": "/home/user/test/house-tour-part1/renders/master.mp4",
+      "status": "completed",
+      "revision": "acbc2372-dcb7-4082-bc13-6fd97a92f80a"
+    },
+    "retainedRevisions": [
+      "acbc2372-dcb7-4082-bc13-6fd97a92f80a"
+    ]
+  },
+  "pendingArtifactCleanup": []
 }
