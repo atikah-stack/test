@@ -18,9 +18,9 @@ html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:
 .lbl { position:absolute; left:110px; bottom:110px; display:flex; align-items:center; gap:16px; font-weight:700; font-size:44px; letter-spacing:.08em; text-transform:uppercase; text-shadow:0 2px 12px rgba(0,0,0,.6); }
 .lbl i { display:block; width:8px; height:46px; background:#FFD64A; }
 .lbl.dark { color:#1b1b1b; text-shadow:none; background:rgba(255,255,255,.9); padding:8px 20px 8px 0; border-radius:6px; }
-#topShade { position:absolute; left:0; right:0; top:0; height:520px; background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0)); }
+#topShade { position:absolute; left:0; right:0; bottom:0; height:480px; background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.5)); }
 #hookLogo { position:absolute; left:110px; top:auto; bottom:100px; width:190px !important; height:128px !important; object-fit:contain; background:rgba(255,255,255,.92); padding:10px 14px; border-radius:12px; }
-#hook { position:absolute; left:0; right:0; top:60px; text-align:center; }
+#hook { position:absolute; left:0; right:0; top:770px; text-align:center; }
 #planBox { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:925px 640px; }
 #planBox img { position:absolute; left:0; top:0; width:1920px !important; height:1080px !important; }
 #planBox svg { position:absolute; left:0; top:0; }
@@ -28,7 +28,7 @@ html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:
 #closeT { position:absolute; left:0; right:0; bottom:150px; text-align:center; }
 #ecGrad { position:absolute; inset:0; background:linear-gradient(90deg,rgba(6,8,12,.86) 0%,rgba(6,8,12,.74) 42%,rgba(6,8,12,.15) 70%,rgba(6,8,12,0) 100%); }
 #ec { position:absolute; left:120px; top:130px; width:900px; }
-#ecLogo { display:block; width:250px !important; height:169px !important; object-fit:contain; background:#fff; padding:14px 18px; border-radius:14px; }
+#ecLogo { display:block; width:270px !important; height:182px !important; object-fit:contain; filter:drop-shadow(0 3px 10px rgba(0,0,0,.45)); }
 #ec .h1 { font-weight:800; font-size:92px; line-height:.98; text-transform:uppercase; margin-top:40px; text-shadow:0 3px 14px rgba(0,0,0,.5); }
 #ec .h2 { font-weight:700; font-size:46px; letter-spacing:.02em; margin-top:16px; }
 #ec .ct { display:grid; grid-template-columns:200px auto; row-gap:14px; margin-top:44px; font-family:"Inter",sans-serif; font-weight:600; font-size:52px; }
@@ -54,10 +54,9 @@ html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:
   <video id="vdin" class="v clip" src="assets/v/din.mp4" muted playsinline data-start="16" data-duration="2" data-track-index="0"></video>
   <video id="vkit" class="v clip" src="assets/v/kit.mp4" muted playsinline data-start="18" data-duration="2" data-track-index="0"></video>
   <video id="vclose" class="v clip" src="assets/v/close.mp4" muted playsinline data-start="20" data-duration="4" data-track-index="0"></video>
-  <img id="ecbg" class="img clip" src="assets/img/endcard.png" data-start="24" data-duration="6" data-track-index="0" alt="" />
+  <video id="ecbg" class="v clip" src="assets/v/ecbg.mp4" muted playsinline data-start="24" data-duration="6" data-track-index="0"></video>
 
   <div id="topShade" class="clip" data-start="0" data-duration="5" data-track-index="2"></div>
-  <img id="hookLogo" class="clip" src="assets/img/logo.png" data-start="0" data-duration="5" data-track-index="5" alt="" />
   <div id="hook" class="clip" data-start="0" data-duration="5" data-track-index="5">
     <div class="hd" style="font-size:96px">PENJAWAT AWAM, DAH ADA TANAH?</div>
     <div class="hd" style="font-size:118px;margin-top:6px">BINA RUMAH GUNA <span class="y">LPPSA</span></div>
@@ -67,7 +66,7 @@ html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:
   <div id="lport" class="lbl clip" data-start="10.1" data-duration="2.8" data-track-index="5"><i></i>PORTFOLIO RUMAH SIAP</div>
   <div id="botShade" class="clip" data-start="20" data-duration="4" data-track-index="2"></div>
   <div id="closeT" class="clip" data-start="20.2" data-duration="3.8" data-track-index="5">
-    <div class="hd" style="font-size:100px">BINA BANGLO ATAS TANAH SENDIRI</div>
+    <div class="hd" style="font-size:100px">BINA RUMAH ATAS TANAH SENDIRI</div>
     <div class="hd y" style="font-size:58px;margin-top:10px;text-transform:none;font-weight:700">Kelantan &amp; Terengganu</div>
   </div>
   <div id="ecGrad" class="clip" data-start="24" data-duration="6" data-track-index="3"></div>
@@ -83,14 +82,13 @@ html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:
 <script>
 window.__timelines = window.__timelines || {};
 const tl = gsap.timeline({ paused: true });
-const drift=[["#vhook",0,5,1.0,1.04],["#r3d",5,2,1.0,1.06],["#vdoor",10,3,1.0,1.03],["#vliv",14.4,1.6,1.0,1.03],["#vdin",16,2,1.0,1.04],["#vkit",18,2,1.0,1.03],["#vclose",20,4,1.0,1.03],["#ecbg",24,6,1.0,1.04]];
+const drift=[["#vhook",0,5,1.0,1.04],["#r3d",5,2,1.0,1.06],["#vdoor",10,3,1.0,1.03],["#vliv",14.4,1.6,1.0,1.03],["#vdin",16,2,1.0,1.04],["#vkit",18,2,1.0,1.03],["#vclose",20,4,1.0,1.03],["#ecbg",24,6,1.0,1.02]];
 drift.forEach(([id,s,d,a,b])=>tl.fromTo(id,{scale:a},{scale:b,duration:d,ease:"none"},s));
 tl.set("#blk",{opacity:1},0); tl.to("#blk",{opacity:0,duration:0.25},0);
 tl.to("#blk",{opacity:1,duration:0.3},29.7);
 // hook: headline from first second
 tl.fromTo("#hook",{opacity:0,y:16},{opacity:1,y:0,duration:0.35,ease:"power2.out"},0.05);
-tl.fromTo("#hookLogo",{opacity:0},{opacity:1,duration:0.35},0.05);
-tl.to(["#hook","#hookLogo","#topShade"],{opacity:0,duration:0.25},4.75);
+tl.to(["#hook","#topShade"],{opacity:0,duration:0.25},4.75);
 // plan: full view, then push-in to entrance/living + route
 tl.fromTo("#planBox",{scale:1.0},{scale:1.0,duration:0.9,ease:"none"},7);
 tl.to("#planBox",{scale:2.6,duration:1.9,ease:"power2.inOut"},7.9);
