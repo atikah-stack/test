@@ -14,7 +14,8 @@ s=importlib.util.spec_from_file_location('c','cuts_plan.py'); c=importlib.util.m
 t=0.0
 for a,b,*_ in sorted(c.REMOVE):
     if a>t: print(round(t,3), round(a-t,3))
-    t=b" | nl -v0 | while read i ss d; do
+    t=b
+if t<c.SRC_DUR: print(round(t,3), round(c.SRC_DUR-t,3))" | nl -v0 | while read i ss d; do
   if (( i % 2 )); then Z="scale=1146:2036:flags=lanczos,crop=1080:1920:33:40"; else Z="null"; fi
   ffmpeg -v error -y -ss $ss -i assets/src/original.mov -t $d -vf "fps=25,$Z,setsar=1,format=yuv420p" \
     -af "aresample=48000,highpass=f=75,afftdn=nr=8:nf=-40,afade=t=in:d=0.012,afade=t=out:st=$(python3 -c "print(round($d-0.012,3))"):d=0.012" \

@@ -20,6 +20,7 @@ KEEP, t = [], 0.0
 for a, b, *_ in sorted(cp.REMOVE):
     if a > t: KEEP.append((t, a))
     t = b
+if t < cp.SRC_DUR: KEEP.append((t, cp.SRC_DUR))
 CUTS, acc = [], HOOK_IN
 for a, b in KEEP:                       # prep.sh encodes each passage to whole frames (rounded up)
     CUTS.append({"src_in": a, "src_out": b, "film_in": round(acc, 3)})
