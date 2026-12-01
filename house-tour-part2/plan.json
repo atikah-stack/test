@@ -1,0 +1,199 @@
+{
+ "film": 374.9,
+ "plan": [
+  [
+   "room",
+   2.95,
+   3.6,
+   "SHARED BATHROOM"
+  ],
+  [
+   "room",
+   13.2,
+   3.6,
+   "BILIK TIDUR 3"
+  ],
+  [
+   "room",
+   32.3,
+   3.6,
+   "RUANG KELUARGA"
+  ],
+  [
+   "room",
+   43.3,
+   3.6,
+   "BILIK TIDUR 4"
+  ],
+  [
+   "room",
+   111.54,
+   3.6,
+   "DAPUR KERING"
+  ],
+  [
+   "room",
+   120.14,
+   3.6,
+   "DAPUR BASAH"
+  ],
+  [
+   "room",
+   131.15,
+   3.6,
+   "RUANG LAUNDRY"
+  ],
+  [
+   "room",
+   159.06,
+   3.6,
+   "STOR"
+  ],
+  [
+   "room",
+   180.15,
+   3.6,
+   "MASTER BEDROOM"
+  ],
+  [
+   "room",
+   226.49,
+   3.6,
+   "WALK-IN CLOSET"
+  ],
+  [
+   "room",
+   257.29,
+   3.6,
+   "MASTER BATHROOM"
+  ],
+  [
+   "room",
+   289.15,
+   3.6,
+   "RUANG MANDI"
+  ],
+  [
+   "info",
+   77.4,
+   5.53,
+   " FLOOR-TO-CEILING  WALL TILES  Semua bilik air \u00b7 full tile "
+  ],
+  [
+   "info",
+   124.34,
+   2.4,
+   " DOUBLE BOWL  KITCHEN SINK "
+  ],
+  [
+   "info",
+   126.79,
+   4.35,
+   " KITCHEN TABLETOP     10 KAKI    "
+  ],
+  [
+   "info",
+   143.86,
+   3.4,
+   " PINTU BELAKANG  SECURITY DOOR "
+  ],
+  [
+   "info",
+   195.99,
+   3.9,
+   " SOKET ELEKTRIK  KIRI &amp; KANAN  Kepala katil \u00b7 lampu tidur "
+  ],
+  [
+   "info",
+   275.11,
+   5.72,
+   "   \u2713 Toilet bowl one-piece   \u2713 Bathtub   \u2713 Floor-to-ceiling wall tiles   \u2713 Sinki satu lubang  "
+  ],
+  [
+   "info",
+   314.15,
+   5.8,
+   "   \u2713 Shower screen   \u2713 Shower head   \u2713 Shower niche   \u2713 Pili air  "
+  ],
+  [
+   "info",
+   341.55,
+   16.9,
+   "  MAHLIGAI IDAMAN   \u2713 Bina rumah atas tanah sendiri   \u2713 Belum ada tanah? Dapatkan konsultasi   \u2713 Pakej bina rumah berserta tanah  "
+  ],
+  [
+   "info",
+   368.55,
+   6.3,
+   " ADA SOALAN?  KOMEN DI BAWAH "
+  ]
+ ],
+ "ov": [
+  [
+   "panning",
+   101.59,
+   5.05,
+   "v"
+  ],
+  [
+   "kering2",
+   114.34,
+   4.48,
+   "v"
+  ],
+  [
+   "basah2",
+   127.74,
+   3.76,
+   "v"
+  ],
+  [
+   "laundry",
+   131.5,
+   2.52,
+   "v"
+  ],
+  [
+   "ilmaster",
+   205.89,
+   6.4,
+   "i"
+  ],
+  [
+   "ilward",
+   247.69,
+   4.9,
+   "i"
+  ],
+  [
+   "master1",
+   262.59,
+   4.1,
+   "v"
+  ],
+  [
+   "master2",
+   311.15,
+   2.5,
+   "v"
+  ],
+  [
+   "kering1",
+   322.35,
+   3.45,
+   "v"
+  ],
+  [
+   "basah1",
+   329.35,
+   3.7,
+   "v"
+  ],
+  [
+   "v3d",
+   358.65,
+   4.6,
+   "3d"
+  ]
+ ]
+}
