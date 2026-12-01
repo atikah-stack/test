@@ -34,6 +34,14 @@ OVL = [
     ("office", "office", 157.35, 163.4), # "dia nak jadikan mini office" (covers the cut after it)
 ]
 ovl_html, ovl_js = [], []
+# master shot (landscape 3D render): full width, whole house visible, over a blurred dark fill of itself
+MS_IN, MS_OUT = T(14.30), T(18.20)   # "kalau kita tengok daripada luar ni, nampak macam biasa je design"
+ovl_html.append(f'      <div id="ov-master" class="clip ovl" data-start="{MS_IN}" data-duration="{round(MS_OUT - MS_IN, 3)}">'
+                f'<img class="full msbg" src="assets/img/master.png" alt="" /><img id="ms-img" class="msimg" src="assets/img/master.png" alt="" />'
+                f'<div class="mstag">Visual 3D rumah</div></div>')
+ovl_js.append(f'tl.fromTo("#ov-master", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.45, ease: "sine.inOut" }}, {MS_IN});')
+ovl_js.append(f'tl.fromTo("#ms-img", {{ scale: 1.0 }}, {{ scale: 1.035, duration: {round(MS_OUT - MS_IN, 3)}, ease: "none" }}, {MS_IN});')
+ovl_js.append(f'tl.to("#ov-master", {{ opacity: 0, duration: 0.45, ease: "sine.inOut" }}, {round(MS_OUT - 0.45, 3)});')
 for oid, img, s, e in OVL:
     s, e = T(s), T(e)
     ovl_html.append(f'      <div id="ov-{oid}" class="clip ovl" data-start="{s}" data-duration="{round(e - s, 3)}">'
@@ -74,6 +82,9 @@ index = f'''<!doctype html>
       #root {{ position: relative; width: 100%; height: 100%; background: {INK}; }}
       .full {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }}
       .ovl {{ position: absolute; inset: 0; overflow: hidden; z-index: 2; }}
+      .msbg {{ filter: blur(40px) brightness(.38); transform: scale(1.15); }}
+      .msimg {{ position: absolute; left: 0; top: 560px; width: 1080px; height: 405px; object-fit: contain; }}
+      .mstag {{ position: absolute; left: 180px; width: 720px; top: 1000px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 600; font-size: 28px; color: rgba(255,255,255,.92); letter-spacing: .02em; text-shadow: 0 2px 6px rgba(0,0,0,.6); }}
       #shade {{ position: absolute; left: 0; right: 0; top: 0; height: 1000px; z-index: 3; pointer-events: none;
         background: linear-gradient(180deg, rgba(12,14,18,.5) 0%, rgba(12,14,18,.36) 30%, rgba(12,14,18,.14) 60%, rgba(12,14,18,0) 100%); }}
     </style>
@@ -129,16 +140,15 @@ def head(gid, s, e, white, yellow, wsize=60, ysize=84, extra="", h=300):
     return s2
 
 
-# hook: the presenter's own cold-open plays underneath
+# hook: three lines, the presenter's own cold-open plays underneath (sizes measured to fit x 180..900)
+HOOK1, HOOK2, HOOK3 = 47, 72, 84
 s = group("hook", 0.30, 9.60,
-          f'<div class="hw" id="hk1" style="font-size:62px">BANGLO HAMPIR</div>'
-          f'<div class="hw" id="hk2" style="font-size:62px">3,000 KPS,</div>'
-          f'<div class="hy" id="hk3" style="font-size:76px;margin-top:10px">SIAP ADA</div>'
-          f'<div class="hy" id="hk4" style="font-size:76px">BILIK KHAS</div>'
-          f'<div class="hy" id="hk5" style="font-size:76px">UNTUK KUCING!</div>', 400)
-for sel, at in [("#hk1", 0.30), ("#hk2", 0.62), ("#hk3", 1.10), ("#hk4", 1.35), ("#hk5", 1.60)]:
+          f'<div class="hw" id="hk1" style="font-size:{HOOK1}px;font-weight:800">BANGLO HAMPIR 3,000 KPS</div>'
+          f'<div class="hy" id="hk2" style="font-size:{HOOK2}px;margin-top:10px">SIAP ADA BILIK</div>'
+          f'<div class="hy" id="hk3" style="font-size:{HOOK3}px">KHAS KUCING!</div>', 300)
+for sel, at in [("#hk1", 0.30), ("#hk2", 0.85), ("#hk3", 1.35)]:
     pop(sel, T(at), 0.42)
-J.append(f'tl.fromTo("#hk5", {{ scale: 1 }}, {{ scale: 1.05, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }}, {T(3.6)});')
+J.append(f'tl.fromTo("#hk3", {{ scale: 1 }}, {{ scale: 1.05, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }}, {T(3.6)});')
 
 # floor area with count-up
 s = head("kps", 9.70, 13.50, "KELUASAN RUMAH", '<span id="nkps">2,928</span> KPS', 58, 104,
@@ -199,21 +209,27 @@ pop("#s2n", T(216.5))
 head("wuduk", 220.25, 224.35, "TEMPAT WUDUK KHAS", "2 KEPALA PAIP", 56, 92)
 head("bathg", 237.55, 242.35, "BILIK AIR", "TETAMU", 60, 96)
 
-FIN = [("Full wall tiles", 244.7), ("Shower head", 242.45), ("Shower niche", 246.8)]
-s = group("finish", 242.40, 248.75, '<div class="hw" id="fnh" style="font-size:52px">KEMASAN BILIK AIR</div><div class="ck">' + "".join(
-    f'<div class="ci" id="fn{i}"><em>✓</em>{t}</div>' for i, (t, _) in enumerate(sorted(FIN, key=lambda x: x[1]))) + '</div>', 330)
-pop("#fnh", s)
-for i, (_, at) in enumerate(sorted(FIN, key=lambda x: x[1])):
+FIN = [("Shower niche", 246.8), ("Floor-to-ceiling wall tiles", 244.7)]   # listed in this order, pop as mentioned
+s = group("finish", 242.40, 248.75, '<div class="hw" id="fnh" style="font-size:52px">KEMASAN BILIK AIR</div><div class="ck" id="fnbox">' + "".join(
+    f'<div class="ci" id="fn{i}"><em>✓</em>{t}</div>' for i, (t, _) in enumerate(FIN)) + '</div>', 230)
+pop("#fnh", s); pop("#fnbox", T(244.6), 0.35)
+for i, (_, at) in enumerate(FIN):
     pop(f"#fn{i}", T(at), 0.4)
 
-PK = [("Toilet bowl one-piece", 253.8), ("Bidet", 255.55), ("Sinki", 257.0), ("Shower head", 257.95),
-      ("Paip sejuk &amp; panas", 260.8), ("Pili air", 263.8), ("Towel shelf", 266.55)]
-s = group("pakej", 248.85, 268.45, '<div class="hw" id="pkh" style="font-size:44px">KELENGKAPAN PAKEJ</div>'
-          '<div class="hy" id="pky" style="font-size:60px">MAHLIGAI IDAMAN</div><div class="ck">' + "".join(
-              f'<div class="ci sm" id="pk{i}"><em>✓</em>{t}</div>' for i, (t, _) in enumerate(PK)) + '</div>', 600)
-pop("#pkh", s); pop("#pky", s + 0.2)
-for i, (_, at) in enumerate(PK):
-    pop(f"#pk{i}", T(at), 0.4)
+# sanitary fittings: STANDARD first, then (BY REQUEST) revealed when she says "siap request"
+STD = [("Toilet bowl one-piece", 253.8), ("Bidet", 255.55), ("Sinki", 257.0), ("Shower head", 257.95), ("Pili air", 258.5)]
+REQ = [("Paip sejuk &amp; panas", 260.8), ("Pili air sejuk &amp; panas", 263.8), ("Towel shelf", 266.55)]
+s = group("pakej", 248.85, 268.45, '<div class="hw" id="pkh" style="font-size:46px">KELENGKAPAN SANITARI</div>'
+          '<div class="hy" id="pky" style="font-size:60px">MAHLIGAI IDAMAN</div><div class="ck san" id="pkbox">'
+          '<div class="cat" id="pkc1">STANDARD</div>' + "".join(f'<div class="ci sm" id="ps{i}"><em>✓</em>{t}</div>' for i, (t, _) in enumerate(STD))
+          + '<div class="div" id="pkd"></div><div class="cat" id="pkc2">(BY REQUEST)</div>'
+          + "".join(f'<div class="ci sm" id="pr{i}"><em>✓</em>{t}</div>' for i, (t, _) in enumerate(REQ)) + '</div>', 600)
+pop("#pkh", s); pop("#pky", s + 0.2); pop("#pkbox", T(253.5), 0.35); pop("#pkc1", T(253.6), 0.35)
+for i, (_, at) in enumerate(STD):
+    pop(f"#ps{i}", T(at), 0.4)
+pop("#pkd", T(259.1), 0.35); pop("#pkc2", T(259.15), 0.4)
+for i, (_, at) in enumerate(REQ):
+    pop(f"#pr{i}", T(at), 0.4)
 
 s = head("info", 268.60, 278.25, "BANGLO 2,928 KPS", "RM483,120", 56, 116,
          '<div class="sub" id="ifp">Harga asas bermula</div><div class="sub sm2" id="ifr">4 bilik tidur · 4 bilik air · bilik solat · mini office</div>', 360)
@@ -238,7 +254,7 @@ SUBS = [
     (9.70, "yang berkeluasan **2,928 kps.**"), (13.55, "Dari segi dia, kalau kita tengok daripada luar ni,"),
     (15.30, "nampak macam biasa je design."), (17.25, "Tapi rumah ni memang **lengkap**, ha,"),
     (18.90, "untuk orang bina rumah atas tanah sendiri kan."), (20.95, "Lengkap dengan pagar."),
-    (22.55, "Lengkap dengan **pagar konkrit** yang bahagian depan,"), (24.70, "celeng seluruh keliling alik belakang,"),
+    (22.55, "Lengkap dengan **pagar konkrit** yang bahagian depan,"), (24.70, "**BRC** seluruh keliling alik belakang,"),
     (26.85, "tepi kiri kanan depan tu."), (28.55, "Okey, kat bahagian rumah ni sendiri,"),
     (30.50, "tengoklah design dia tuan-puan,"), (32.10, "yang mana ada **empat bilik tidur**,"),
     (34.60, "satu **bilik solat** dan satu lagi **mini office** dia."),
@@ -263,7 +279,7 @@ SUBS = [
     (122.15, "kalau untuk dari segi **ventilation**-nya"), (124.15, "bila kita bela kucing."),
     (126.60, "Ha, situ tu nak buat **courtyard** pun boleh tu."), (128.80, "Nampak lah, orang kata environment"),
     (130.80, "dekat bahagian kucing ni."),
-    (132.25, "Okey, jom kita house tour rumah dia pula, lagu mana."),
+    (132.25, "Okey, jom kita house tour rumah dia pula, lagu mana."), (134.72, "Okey, ni kita nak tour rumah ni pula."),
     (137.90, "**Pintu utama** situ."), (139.60, "Kita masuk situ ni,"), (141.20, "sebab hujan ni, hujan."),
     (143.15, "Kita masuk situ ni, okey. Pintu satu daun."), (145.40, "Assalamualaikum. Jom kita masuk."),
     (147.40, "Kalau kita masuk daripada bilik kucing tu tadi,"), (150.40, "terus masuk kita bertemu dengan"),
@@ -277,7 +293,7 @@ SUBS = [
     (190.65, "Maksudnya kalau tetamu mari,"), (192.60, "Hari Raya dan sebagainya,"),
     (194.60, "inilah tempat menerima tetamu."), (197.05, "Tempat berkumpul lah kita kata."),
     (198.65, "Dan paling istimewa ni, kalau tetamu mari ni,"), (201.85, "lengkap selalu dah dengan **prayer room.**"),
-    (203.90, "Bukan ke apa, kalau jauh-jauh mari,"), (206.25, "nak tumpang sembahyang lah."),
+    (203.90, "Bukan ke apa, kalau jauh-jauh mari,"), (206.25, "nak tumpang sembahyang lah."), (208.20, "Nak sembahyang ke apa semua."),
     (209.50, "Boleh lah duduk kumpul sini."), (212.35, "Ruang sini tak besar sangat, tak kecil sangat."),
     (214.50, "Tapi selesa dah untuk sembahyang"), (216.45, "dalam **10–12 orang.**"),
     (218.50, "Lepas tu dilengkapi dengan ni,"), (220.25, "**tempat ambil air sembahyang** sekali."),
@@ -340,7 +356,10 @@ CSS = f'''
     .air {{ margin-top: 22px; fill: none; stroke: rgba(255,255,255,.75); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 60 40; filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); }}
     .ck {{ display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 18px; padding: 18px 28px; border-radius: 16px; background: rgba(12,14,18,.62); }}
     .ci {{ font-weight: 700; font-size: 34px; color: {WHT}; white-space: nowrap; display: flex; align-items: center; gap: 14px; }}
-    .ci.sm {{ font-size: 30px; }}
+    .ci.sm {{ font-size: 28px; }}
+    .ck.san {{ gap: 7px; padding: 16px 26px; }}
+    .cat {{ font-weight: 800; font-size: 28px; letter-spacing: .12em; color: {YEL}; margin-bottom: 2px; }}
+    .div {{ align-self: stretch; height: 2px; margin: 8px 0 4px; background: rgba(255,255,255,.35); }}
     .ci em {{ font-style: normal; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: {YEL}; color: {INK}; font-weight: 900; font-size: 24px; }}
     .tag {{ position: absolute; left: {SAFE_L}px; width: {SAFE_R - SAFE_L}px; top: 1262px; text-align: center; font-weight: 600; font-size: 28px; color: rgba(255,255,255,.92); letter-spacing: .02em; {SH} }}
     .subs {{ position: absolute; left: {SAFE_L}px; width: {SAFE_R - SAFE_L}px; top: {SUB_TOP}px; height: {SUB_H}px; }}

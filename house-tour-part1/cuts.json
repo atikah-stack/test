@@ -31,7 +31,7 @@
  },
  {
   "src_in": 91.19,
-  "src_out": 106.92,
+  "src_out": 106.86,
   "note": "wash area, laundry, tandas, shower head",
   "film_in": 80.44
  },
@@ -39,54 +39,42 @@
   "src_in": 114.49,
   "src_out": 131.88,
   "note": "pengudaraan, jaring, courtyard",
-  "film_in": 96.2
+  "film_in": 96.12
  },
  {
   "src_in": 132.08,
-  "src_out": 134.82,
-  "note": "jom kita house tour rumah dia pula, lagu mana",
-  "film_in": 113.6
- },
- {
-  "src_in": 137.92,
   "src_out": 159.48,
-  "note": "pintu utama, hujan, Assalamualaikum, mini office",
-  "film_in": 116.36
+  "note": "jom kita house tour rumah dia pula, lagu mana; ni kita nak tour rumah ni pula; pintu utama, hujan, Assalamualaikum, mini office",
+  "film_in": 113.52
  },
  {
   "src_in": 161.21,
   "src_out": 165.31,
   "note": "boleh view ke courtyard, tempat kucing",
-  "film_in": 137.92
+  "film_in": 140.92
  },
  {
-  "src_in": 168.08,
+  "src_in": 168.12,
   "src_out": 174.04,
   "note": "customize, lengkap belaka",
-  "film_in": 142.04
+  "film_in": 145.04
  },
  {
   "src_in": 176.71,
   "src_out": 184.37,
   "note": "dining, family area",
-  "film_in": 148.0
+  "film_in": 150.96
  },
  {
   "src_in": 186.2,
-  "src_out": 208.06,
-  "note": "pintu utama, ruang tamu, prayer room, tumpang sembahyang",
-  "film_in": 155.68
- },
- {
-  "src_in": 209.39,
   "src_out": 224.29,
-  "note": "duduk kumpul, 10-12 orang, tempat wuduk 2 kepala paip",
-  "film_in": 177.56
+  "note": "pintu utama, ruang tamu, prayer room, tumpang sembahyang, duduk kumpul, 10-12 orang, tempat wuduk",
+  "film_in": 158.64
  },
  {
   "src_in": 235.19,
   "src_out": 287.01,
   "note": "bilik air tetamu, kelengkapan pakej, rumusan, Part 2, bye",
-  "film_in": 192.48
+  "film_in": 196.76
  }
 ]
