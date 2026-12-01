@@ -296,7 +296,7 @@ def seg_of(src):
 cues = []
 for i, (s, txt) in enumerate(SUBS):
     s, end = seg_of(s)
-    e = min(SUBS[i + 1][0], end) if i + 1 < len(SUBS) else end
+    e = min(SUBS[i + 1][0], end) if i + 1 < len(SUBS) else min(end, 417.95)   # clear before the original outro animation takes over
     fs = max(T(s), 2.85) if i == 0 else T(s)
     fe = T(e)
     html = "".join(f"<b>{x}</b>" if k % 2 else x for k, x in enumerate(txt.split("**")))
