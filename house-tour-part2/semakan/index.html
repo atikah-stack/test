@@ -1,0 +1,260 @@
+<title>Semakan Transkrip Part 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column of numbered review cards, sticky progress bar on top; MI white/yellow on charcoal ink */
+:root {
+  --bg: #F4F5F7; --card: #FFFFFF; --ink: #15171B; --muted: #5B6170; --line: #E1E4EA;
+  --brand: #C99A00; --brand-soft: #FFF4CC; --hi: #FFE58A;
+  --ok: #1E7F4F; --ok-soft: #E3F4EA; --mid: #9A6700; --mid-soft: #FFF1D6; --low: #B3261E; --low-soft: #FDE7E5;
+  --display: "Montserrat", system-ui, sans-serif; --body: "Inter", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F1114; --card: #181B20; --ink: #EDEFF3; --muted: #9AA1AE; --line: #2A2F37;
+  --brand: #FFD43B; --brand-soft: #3A3215; --hi: #6B5A12;
+  --ok: #5CC48B; --ok-soft: #173326; --mid: #F2B84B; --mid-soft: #3A2D12; --low: #F28B82; --low-soft: #3D1C1A; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0F1114; --card: #181B20; --ink: #EDEFF3; --muted: #9AA1AE; --line: #2A2F37;
+  --brand: #FFD43B; --brand-soft: #3A3215; --hi: #6B5A12;
+  --ok: #5CC48B; --ok-soft: #173326; --mid: #F2B84B; --mid-soft: #3A2D12; --low: #F28B82; --low-soft: #3D1C1A; color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+header.top { padding-block: 28px 4px; display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-family: var(--display); font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 6vw, 36px); line-height: 1.1; margin: 0; text-wrap: balance; }
+.lede { color: var(--muted); margin: 0; max-width: 62ch; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; border-bottom: 1px solid var(--line); }
+.prog { flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.prog small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.track { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.fill { height: 100%; width: 0; background: var(--brand); transition: width .2s; }
+button { font: 600 14px var(--body); border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 9px 14px; cursor: pointer; }
+button.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+button:focus-visible, input:focus-visible, textarea:focus-visible, label:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--muted); }
+.pill { display: inline-flex; align-items: center; gap: 6px; font: 600 12px var(--body); padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.pill.t { background: var(--ok-soft); color: var(--ok); } .pill.s { background: var(--mid-soft); color: var(--mid); } .pill.r { background: var(--low-soft); color: var(--low); }
+article { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+article.done { border-color: var(--ok); }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px; }
+.num { font-family: var(--display); font-weight: 800; font-size: 18px; }
+.num span { color: var(--muted); font-weight: 600; }
+.ts { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.clips { display: flex; flex-direction: column; gap: 6px; }
+.clip { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.clip span { font-size: 12px; color: var(--muted); }
+audio { width: 100%; max-width: 100%; height: 36px; }
+.k { font: 700 11px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 2px; }
+blockquote { margin: 0; padding: 10px 14px; border-left: 3px solid var(--brand); background: var(--bg); border-radius: 0 10px 10px 0; }
+blockquote b, .doubt b { background: var(--hi); color: var(--ink); padding: 0 3px; border-radius: 3px; font-weight: 700; }
+.opts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.opts li { display: flex; gap: 10px; align-items: flex-start; }
+.opts .l { flex: none; width: 24px; height: 24px; border-radius: 6px; background: var(--brand-soft); color: var(--ink); font: 800 13px var(--display); display: grid; place-items: center; }
+.opts li.best .l { background: var(--brand); color: #15171B; }
+.reason { color: var(--muted); margin: 0; }
+.confirm { display: flex; flex-direction: column; gap: 8px; border-top: 1px dashed var(--line); padding-top: 12px; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; font-size: 14px; }
+.choices input { accent-color: var(--brand); }
+textarea { width: 100%; min-height: 44px; resize: vertical; font: 15px var(--body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.out { display: none; flex-direction: column; gap: 8px; }
+.out.show { display: flex; }
+.out textarea { min-height: 220px; font-family: var(--mono); font-size: 13px; }
+.note { font-size: 13px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Mahligai Idaman · House Tour Kok Lanas · Part 2</div>
+    <h1>Semakan Transkrip Part 2</h1>
+    <p class="lede">27 bahagian yang audionya kurang jelas. Setiap kad ada klip audio pendek dari video asal, dialog penuh, pilihan sebutan dan cadangan saya. Dengar klip, pilih jawapan, kemudian tekan <b>Salin jawapan</b> dan tampal dalam chat.</p>
+    <div class="legend"><span class="pill t">Keyakinan tinggi</span><span class="pill s">Sederhana</span><span class="pill r">Rendah</span><span>Perkataan bertanda kuning ialah yang diragui.</span></div>
+  </header>
+  <div class="bar">
+    <div class="prog"><small id="count">0 / 27 disahkan</small><div class="track"><div class="fill" id="fill"></div></div></div>
+    <button class="primary" id="copy" type="button">Salin jawapan</button>
+  </div>
+  <div class="out" id="out"><p class="note" id="outnote">Teks jawapan di bawah. Salin dan tampal dalam chat.</p><textarea id="outtext" readonly></textarea></div>
+  <main class="wrap" id="list"></main>
+  <p class="note">Jawapan disimpan dalam pelayar ini sahaja sehingga anda salin dan hantar dalam chat. Timestamp merujuk kepada video asal (6:59).</p>
+</div>
+
+<script>
+const C = { t: ["t", "Tinggi"], s: ["s", "Sederhana"], r: ["r", "Rendah"] };
+const ITEMS = [
+ { ts: "00:00–00:07", clips: [["s01", "00:00–00:07"]],
+   d: "“Oh, <b>syarat / sharing</b> bathroom beginilah. Senanglah. Masuk pintu ni, boleh tubik kot ni. Masuk kot ni, boleh tubik kot ni.”",
+   q: "“syarat / sharing”", o: ["Oh, sharing bathroom beginilah.", "Oh, syarat bathroom beginilah."], best: 0,
+   why: "Dalam visual, Aisyah berdiri di pintu bilik air yang mempunyai dua pintu dan menerangkan boleh masuk ikut satu pintu, keluar ikut pintu lain. Bunyi “syarat” paling hampir dengan “sharing”.", c: "s" },
+ { ts: "00:16–00:24", clips: [["s02", "00:16–00:24"]],
+   d: "“Ini adalah bilik tidur yang keberapa? Tengok. Ni ada 4 bilik tidur. Satu dijadikan bilik kucing. <b>Ada 3 lagi dalam bilik.</b> Ni adalah bilik yang ketiga lah.”",
+   q: "“Ada 3 lagi dalam bilik”", o: ["Ada 3 lagi bilik.", "Ada 3 lagi dalam (rumah).", "Ada 3 lagi (dalam bilik) — kekal seperti audio."], best: 0,
+   why: "Aisyah sedang mengira baki bilik tidur selepas satu dijadikan bilik kucing. Perkataan “dalam” kedengaran pendek dan bersambung dengan “bilik”.", c: "s" },
+ { ts: "00:27–00:34", clips: [["s03", "00:26–00:34"]],
+   d: "“Kalau untuk dewasa pun tak ada masalah kan sebabnya. <b>Saya diaw kata stand dewasa kita. 10 sebelah kaki, 2 belah kaki dah.</b> Jom, kita tubik pula.”",
+   q: "Ukuran bilik dan ayat sebelum ukuran", o: ["“Saiz dia, (ikut) standard dewasa kita, 10 sebelas kaki, 12 kaki dah.”", "“…10 kali 11 kaki…”", "“…10, 11, 12 kaki…” (julat, bukan saiz tepat)"], best: 0,
+   why: "Dua transkrip mendengar nombor yang berbeza (“10 sebelah, 2 belah” dan “10, 11, 12”). Nombor 10 jelas, nombor seterusnya tidak. Saya tidak boleh pastikan ukuran sebenar; jika anda ada pelan lantai, ukuran bilik ke-3 boleh disemak di situ.", c: "r" },
+ { ts: "00:35–00:42", clips: [["s04", "00:34–00:42"]],
+   d: "“Bahagian ruang keluarga lah. Siap dengan soket, tuan-puan. Maksudnya, kita <b>tak divisi</b> ni, menghadap gini lah.”",
+   q: "“tak divisi”", o: ["“…kita (letak) TV ni, menghadap gini lah.”", "“…kita tak (dinding) ni, menghadap gini lah.”", "Kekal: “kita tak divisi ni”"], best: 0,
+   why: "Aisyah menunjuk dinding dengan soket di ruang keluarga, kedudukan biasa untuk TV. “divisi” kedengaran seperti “TV ni”.", c: "s" },
+ { ts: "00:42–00:46", clips: [["s05", "00:41–00:47"]],
+   d: "“…menghadap gini lah. <b>Tertangik</b> bilik tadi, bilik ni. Bilik yang seterusnya ni. Istimewanya tuan-puan…”",
+   q: "“Tertangik”", o: ["“Bertentang bilik tadi, bilik ni.”", "“Sebelah bilik tadi, bilik ni.”", "“Tentang bilik tadi, bilik ni.”"], best: 0,
+   why: "Bunyi “tertangik” paling hampir dengan “bertentang”, iaitu bilik ini berhadapan dengan bilik tadi. Transkrip kedua mendengar “terpengaruh”, yang tidak sesuai dengan konteks.", c: "s" },
+ { ts: "01:55 & 02:07", clips: [["s06", "01:55–01:59"], ["s06b", "02:07–02:11"]],
+   d: "“Haa, ni dapur kering. Dan ini adalah bahagian <b>dapur basuh</b>.” … “Bahagian ruang <b>dapur basuh</b>. Untuk pakej Mahligai Idaman…”",
+   q: "“dapur basuh”", o: ["dapur basah", "dapur basuh (tempat membasuh)"], best: 0,
+   why: "Dapur dibahagikan kepada dapur kering dan satu lagi ruang; istilah biasa ialah “dapur basah”. Kedua-dua sebutan berbunyi “basuh”, jadi mungkin itu cara sebutan Aisyah.", c: "s" },
+ { ts: "02:00–02:07", clips: [["s07", "01:59–02:07"]],
+   d: "“Kalau tuan-puan tengok dekat bahagian dapur kering dia ni, <b>saya dah ada kabin ni</b>, ada oven, <b>gambar-gambar ni</b>. Dia sedikit pula, tersusun comel.”",
+   q: "“saya dah ada kabin ni” dan “gambar-gambar ni”", o: ["“…siap dah ada kabinet, ada oven, (gini-gini) ni…”", "“…siap dah ada kabinet, ada oven, (hood?) ni…”", "Kekal seperti audio."], best: 0,
+   why: "Visual menunjukkan kabinet atas dan bawah, oven terbina dalam dan hood. “kabin ni” hampir pasti “kabinet”. “gambar-gambar” tidak jelas; saya tidak dapat pastikan.", c: "r" },
+ { ts: "02:07–02:13", clips: [["s08", "02:07–02:13"]],
+   d: "“Untuk pakej Mahligai Idaman, kita memang bagi <b>sinki dua-dua bagi ni</b> dah. Lepas tu, kitchen tabletop kita bagi sepuluh kaki panjang lah.”",
+   q: "“sinki dua-dua bagi ni”", o: ["“sinki dua lubang gini dah”", "“sinki dua bowl gini dah”", "“sinki dua-dua (belah) gini dah”"], best: 0,
+   why: "Transkrip kedua mendengar dengan jelas “sinki dua lubang gini deh”. Visual menunjukkan sinki dua bekas di dapur basah.", c: "t" },
+ { ts: "02:24–02:30", clips: [["s09", "02:24–02:31"]],
+   d: "“Haa, laundry ni. Kalau tuan-puan tengok, <b>pemilik hotel</b> dia pun comel juguk.”",
+   q: "“pemilik hotel”", o: ["“pemilihan tile dia pun comel juguk”", "“pemilihan tiles dia pun comel juguk”", "Kekal: “pemilik hotel”"], best: 0,
+   why: "Aisyah menunjuk jubin dinding corak herringbone kelabu-biru di laundry. Transkrip kedua mendengar “pemilih hental”, sangat hampir dengan “pemilihan tile”.", c: "s" },
+ { ts: "02:30–02:34", clips: [["s10", "02:30–02:34"]],
+   d: "“…comel juguk. Haa, <b>tajam juguk</b> nak ke-kebiru-biruan gitu. Dan lengkap lah pintu belakang…”",
+   q: "“tajam juguk”", o: ["“Tema dia juguk, nak ke kebiru-biruan gitu.”", "“Warna dia juguk, nak ke kebiru-biruan gitu.”", "Kekal: “tajam juguk”"], best: 1,
+   why: "Jubin laundry memang berwarna kebiru-biruan. Perkataan pertama tidak jelas (transkrip kedua: “Kami juga”). Saya condong ke “warna”, tetapi keyakinan rendah.", c: "r" },
+ { ts: "02:33–02:37", clips: [["s11", "02:33–02:37"]],
+   d: "“Dan lengkap lah pintu belakang pun ada, <b>selagi pintu sekuriti dor</b> eh.”",
+   q: "“selagi pintu sekuriti dor”", o: ["“siap lagi pintu security door eh”", "“siap lagi pintu sekuriti eh”"], best: 0,
+   why: "Visual menunjukkan pintu belakang hitam berkunci digital (security door). “selagi” ialah “siap lagi” yang disebut laju.", c: "t" },
+ { ts: "02:37–02:42", clips: [["s12", "02:37–02:42"]],
+   d: "“Kalau kita buat rumah, <b>tayang kita pembina eh</b>, nanti <b>kita tak alert</b>. <b>Saya sikit lah dah.</b>”",
+   q: "Ayat penuh 02:37–02:42", o: ["“Kalau kita buat rumah, tanya kita pembina eh, nanti kita tak alert (benda) sikit-sikit lah dah.”", "“Kalau kita buat rumah, (dengan) pembina eh, nanti kita tak alert (pun) sikit lah dah.”", "Buang bahagian ini (seperti cadangan cut list)."], best: 0,
+   why: "Maksudnya mungkin: bila bina rumah, tanya pembina, kerana kita sendiri tak perasan perkara kecil. “tayang” kedengaran seperti “tanya”. Audio tidak jelas, jadi saya cadangkan bahagian ini dibuang jika tidak dapat disahkan.", c: "r" },
+ { ts: "02:42–02:48", clips: [["s13", "02:42–02:49"]],
+   d: "“Haa, kita habis <b>banyak respon</b> dah. Tapi, ada benda-benda yang kita nak duduk kat rumah tu nanti tak praktikal. So, tak usah gitu lah.”",
+   q: "“banyak respon”", o: ["“habis banyak duit dah”", "“habis banyak ringgit dah”", "Kekal: “habis banyak respon”"], best: 0,
+   why: "Konteks: berbelanja banyak tetapi ada benda yang tidak praktikal. Perkataan “respon” tidak sesuai, tetapi audio tidak cukup jelas untuk pasti.", c: "r" },
+ { ts: "02:52–02:57", clips: [["s14", "02:52–02:58"]],
+   d: "“Seterusnya adalah bahagian stor. Kalau <b>nak nyipir bareng</b>, kotok-kotok, macam-macam lah.”",
+   q: "“nak nyipir bareng”", o: ["“nak nyimpe barang” (simpan barang)", "“nak simpan barang”"], best: 0,
+   why: "Dalam loghat Kelantan “nyimpe” = menyimpan. Ayat seterusnya menyebut kotak-kotak dan stor, jadi maksudnya jelas walaupun sebutan dipercepatkan.", c: "t" },
+ { ts: "03:00–03:05", clips: [["s15", "03:00–03:06"]],
+   d: "“Jadi bolehlah memuatkan barang-barang kita <b>jaga guna</b> dan sebagainya lah.”",
+   q: "“jaga guna”", o: ["“barang-barang kita jarang guna”", "“barang-barang kita (jarang-jarang) guna”"], best: 0,
+   why: "Konteks stor: menyimpan barang yang jarang digunakan. “jaga” paling hampir dengan “jarang”.", c: "s" },
+ { ts: "03:21–03:28", clips: [["s16", "03:21–03:28"]],
+   d: "“Haa, jom. Kita tengok. <b>Besar, korban</b>, bilik master dia. Besar sangat-sangat dah.”",
+   q: "“korban”", o: ["“Besar, tuan-puan, bilik master dia.”", "“Besar korang, bilik master dia.”", "“Besar (dok?) bilik master dia.”"], best: 0,
+   why: "Aisyah kerap menyebut “tuan-puan” selepas pujian. Transkrip kedua mendengar “Besar tu omen”, hampir dengan “tuan-puan”.", c: "s" },
+ { ts: "03:27–03:32", clips: [["s17", "03:27–03:33"]],
+   d: "“Besar sangat-sangat dah. Ni saiz dia. Haa, nak letak katil king <b>pula</b>.”",
+   q: "“pula”", o: ["“nak letak katil king pun (boleh)”", "“nak letak katil king pula”"], best: 1,
+   why: "Kedua-dua transkrip mendengar “pula”. Maksudnya tetap jelas: bilik muat katil king. Saya cadangkan kekalkan “pula” seperti audio.", c: "s" },
+ { ts: "03:32–03:40", clips: [["s18", "03:32–03:41"]],
+   d: "“Haa, tengok ni. Kita jumpa benda yang paling special. Sini ada <b>soplak</b>. Sini ada <b>soplak</b>.”",
+   q: "“soplak” (istilah teknikal)", o: ["“suis plug” / “suis plag”", "“socket plug”", "“soket plak”"], best: 0,
+   why: "Visual: Aisyah menyentuh dinding di dua sisi tempat kepala katil (kiri dan kanan), kemudian menyebut lampu tidur dan “ada plug lagi sini”. “Soplak” ialah sebutan laju untuk suis/plug. Istilah tepat perlu anda sahkan.", c: "s" },
+ { ts: "03:40–03:51", clips: [["s19", "03:40–03:54"]],
+   d: "“Kalau dia install katil ni nanti, <b>tujuan ni tak lahir dia tidak buka</b>. Nak letak lampu tidur. Haa, <b>ni dah jaga kiri</b> kepala katil. Jadi, itulah yang Aisyah ulang banyak kali.”",
+   q: "“tujuan ni tak lahir dia tidak buka” dan “jaga kiri”", o: ["“Kalau dia install katil ni nanti, tujuan dia (plug ni) nak letak lampu tidur. Ni dah (kanan) kiri kepala katil.”", "“…supaya ni tak (terlindung), dia tak (tutup)…”", "Buang ayat yang tidak jelas; kekalkan “Nak letak lampu tidur … kiri kanan kepala katil.”"], best: 0,
+   why: "Maksud keseluruhan jelas: plug di kiri-kanan kepala katil untuk lampu tidur. Bahagian di tengah ayat tidak dapat didengar dengan pasti.", c: "r" },
+ { ts: "03:57–04:01 · 04:12–04:18 · 04:23–04:27", clips: [["s20", "03:56–04:02 (praktik)"], ["s20b", "04:12–04:18 (memik)"], ["s20c", "04:23–04:28 (koteletan)"]],
+   d: "“Ataupun rumah yang kita buat dengan <b>praktik</b> ikut cita rasa kita.” … “Kita beli rumah siap doktor. Beli rumah orang kata <b>memik</b>. Kita tak boleh request berapa-berapa.” … “Tapi kalau buat rumah dengan <b>koteletan</b> ataupun buat rumah atas tanah sendiri ni, kita boleh customise.”",
+   q: "“praktik”, “memik”, “koteletan”", o: ["praktik / koteletan = “kontraktor”; memik = “pemaju”", "praktik / koteletan = “Mahligai Idaman”; memik = “pemaju”", "Kekal seperti audio."], best: 0,
+   why: "Aisyah membandingkan beli rumah siap (dari pemaju, tak boleh request) dengan bina sendiri bersama kontraktor (boleh customise). “koteletan” dan transkrip kedua “patreter” kedengaran seperti “kontraktor”.", c: "s" },
+ { ts: "04:28–04:38", clips: [["s21", "04:28–04:39"]],
+   d: "“Ini adalah ruang wardrobe. <b>Nanti ke, kita boleh bayar dah.</b> Buat rumah kita install. <b>Wardrobe macam ceiling meh. Mesin-mesin comel tu apa eh.</b> Dan boleh letak banyak bahagian lah dah.”",
+   q: "Ayat 04:30–04:36", o: ["“Nanti (tuan rumah) boleh buat dah. Buat rumah kita install wardrobe (sampai) ceiling. (Memang) comel…”", "“Nanti kita boleh (pasang) dah…”", "Buang ayat yang tidak jelas; kekalkan “Ini adalah ruang wardrobe … boleh letak banyak barang lah.”"], best: 2,
+   why: "Visual menunjukkan ruang kosong untuk wardrobe. Beberapa perkataan tidak dapat dikenal pasti dengan yakin, jadi saya cadangkan hanya ayat yang jelas dikekalkan.", c: "r" },
+ { ts: "04:49–05:00", clips: [["s22", "04:49–05:01"]],
+   d: "“Dekat bahagian sini adalah ada satunya bathtub. Kalau <b>kandang-kandang lain</b> mozek macam <b>cas</b> ceiling, tandas dari bilik master, apatah lagi. Betul tak?”",
+   q: "“kandang-kandang” dan “cas”", o: ["“Kalau tandas-tandas lain mozek macam sampai ceiling, tandas dari bilik master, apatah lagi.”", "“Kalau (tandas lain) mozek (separas) ceiling…”"], best: 0,
+   why: "Ayat dibandingkan dengan tandas lain yang sudah full tile hingga ke siling (disebut di 01:04). “kandang” ialah “tandas”, “cas” ialah “sampai”.", c: "s" },
+ { ts: "05:04–05:10", clips: [["s23", "05:04–05:10"]],
+   d: "“Dia punya mozek macam sampai ceiling. Ada sinki <b>satu lupia</b> dekat bahagian sini lah tuan-tuan.”",
+   q: "“satu lupia”", o: ["“Ada sinki satu (lagi) dekat bahagian sini”", "“Ada sinki satu (kabinet)…”", "“Ada sinki satu dekat bahagian sini” (buang perkataan tidak jelas)"], best: 2,
+   why: "Visual menunjukkan satu sinki berdiri. Perkataan selepas “satu” tidak dapat dipastikan, jadi paling selamat ialah buang perkataan itu.", c: "r" },
+ { ts: "05:12–05:20", clips: [["s24", "05:11–05:21"]],
+   d: "“Tengok ni. Mesti ingat setakat tu je. <b>Okey, tanda dia. Tidur.</b> Haa, kita tutup pintu. Kita tutup pintu.”",
+   q: "“Okey, tanda dia. Tidur.”", o: ["“Mesti ingat setakat tu je tandas dia. Tidok!”", "“…setakat tu je tandas dia. Okey, tidak!”", "Kekal seperti audio."], best: 0,
+   why: "Ini momen reveal: Aisyah mengusik penonton yang menyangka tandas itu setakat itu sahaja, kemudian menutup pintu dan menunjukkan ruang mandi. “Tidur” kedengaran seperti “tidok” (tidak, loghat Kelantan).", c: "s" },
+ { ts: "05:26–05:30", clips: [["s25", "05:20–05:31"]],
+   d: "“Dipisahkan dengan satu shower screen besar. <b>Dabuk boleh</b> tuan-tuan. Ni shower screen dia ni.”",
+   q: "“Dabuk boleh”", o: ["“Tolak boleh, tuan-puan.”", "“Gelongsor boleh, tuan-puan.”", "“Tarik boleh, tuan-puan.”"], best: 0,
+   why: "Visual pada 05:26: Aisyah menolak panel kaca shower screen (jenis gelongsor). Perkataan pertama tidak jelas.", c: "r" },
+ { ts: "05:34–05:41", clips: [["s26", "05:30–05:41"]],
+   d: "“Kita tengok dekat tempat bahagian mandi dia. Haa, ni. <b>Memek.</b> Ada orang kata macam ala-ala hotel kita.”",
+   q: "“Memek”", o: ["“Mewah!”", "“Memang!”", "Buang perkataan ini."], best: 0,
+   why: "Disebut sebagai reaksi sebelum “ala-ala hotel”, dan Aisyah menggunakan “mewah” untuk rumah ini di 05:52. Audio sangat pendek.", c: "r" },
+ { ts: "06:00–06:08", clips: [["s27", "05:57–06:08"]],
+   d: "“Sebabnya, sebelum dia buat tu <b>dia tak huduh</b>. Haa, <b>dia tak huduh</b>. Gapa cita rasa dia. Lagu mana dia nak duduk rumah ni hari-hari.”",
+   q: "“dia tak huduh” (disebut dua kali)", o: ["“dia tanya dulu … dia tanya gapo cita rasa dia”", "“dia fikir dulu…”", "“dia tengok dulu…”"], best: 0,
+   why: "Ayat diteruskan dengan “gapo cita rasa dia, lagu mana dia nak duduk” — sesuai dengan pelanggan ditanya dahulu tentang cita rasa mereka. “tak huduh” kedengaran seperti “tanyo dulu”.", c: "s" },
+];
+
+const KEY = "semakan-p2-v1";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const L = ["A", "B", "C"];
+const list = document.getElementById("list");
+
+ITEMS.forEach((it, i) => {
+  const n = String(i + 1).padStart(2, "0");
+  const a = document.createElement("article");
+  a.id = "s" + n;
+  const opts = it.o.map((t, k) => `<li class="${k === it.best ? "best" : ""}"><span class="l">${L[k]}</span><span>${t}</span></li>`).join("");
+  const choices = it.o.map((_, k) => `<label><input type="radio" name="c${n}" id="c${n}${L[k]}" value="${L[k]}"> ${L[k]}</label>`).join("")
+    + `<label><input type="radio" name="c${n}" id="c${n}X" value="Lain"> Lain</label>`;
+  a.innerHTML = `
+    <div class="head"><div class="num">SEMAKAN ${n}<span>/27</span></div><div class="ts">${it.ts}</div></div>
+    <div class="clips">${it.clips.map(([f, lab]) => `<div class="clip"><span>Klip audio ${lab}</span><audio controls preload="none" src="audio/${f}.mp3"></audio></div>`).join("")}</div>
+    <div><p class="k">Dialog penuh berdasarkan audio</p><blockquote>${it.d}</blockquote></div>
+    <div class="doubt"><p class="k">Yang diragui</p>${it.q}</div>
+    <div><p class="k">Pilihan sebutan · cadangan saya: ${L[it.best]}</p><ul class="opts">${opts}</ul></div>
+    <div><p class="k">Sebab</p><p class="reason">${it.why}</p></div>
+    <div><span class="pill ${C[it.c][0]}">Keyakinan: ${C[it.c][1]}</span></div>
+    <div class="confirm"><p class="k">Pengesahan saya</p><div class="choices">${choices}</div>
+      <textarea id="t${n}" placeholder="Pembetulan anda (jika pilih Lain, atau ada nota)"></textarea></div>`;
+  list.appendChild(a);
+  const s = state[n] || {};
+  if (s.c) { const r = a.querySelector(`input[value="${s.c}"]`); if (r) r.checked = true; }
+  if (s.t) a.querySelector("textarea").value = s.t;
+  a.addEventListener("change", (e) => { if (e.target.type === "radio") { state[n] = { ...(state[n] || {}), c: e.target.value }; save(); refresh(); } });
+  a.querySelector("textarea").addEventListener("input", (e) => { state[n] = { ...(state[n] || {}), t: e.target.value }; save(); refresh(); });
+});
+
+function refresh() {
+  let done = 0;
+  ITEMS.forEach((_, i) => { const n = String(i + 1).padStart(2, "0"); const s = state[n] || {}; const ok = !!(s.c || (s.t && s.t.trim()));
+    document.getElementById("s" + n).classList.toggle("done", ok); if (ok) done++; });
+  document.getElementById("count").textContent = `${done} / 27 disahkan`;
+  document.getElementById("fill").style.width = (done / 27 * 100) + "%";
+}
+refresh();
+
+function answers() {
+  const lines = ["PENGESAHAN TRANSKRIP PART 2"];
+  ITEMS.forEach((it, i) => {
+    const n = String(i + 1).padStart(2, "0"); const s = state[n] || {};
+    let ans = "(belum dijawab)";
+    if (s.c && s.c !== "Lain") ans = `${s.c}: ${it.o[L.indexOf(s.c)].replace(/<[^>]+>/g, "")}`;
+    else if (s.c === "Lain") ans = "Lain";
+    if (s.t && s.t.trim()) ans += ` | Nota: ${s.t.trim()}`;
+    lines.push(`${n} (${it.ts}) ${ans}`);
+  });
+  return lines.join("\n");
+}
+document.getElementById("copy").addEventListener("click", () => {
+  const txt = answers(); const out = document.getElementById("out"); const ta = document.getElementById("outtext");
+  ta.value = txt; out.classList.add("show");
+  const done = () => { document.getElementById("outnote").textContent = "Disalin. Tampal dalam chat."; };
+  const fail = () => { ta.focus(); ta.select(); document.getElementById("outnote").textContent = "Pilih semua teks di bawah dan salin secara manual."; };
+  try { navigator.clipboard.writeText(txt).then(done, fail); } catch (e) { fail(); }
+});
+</script>
