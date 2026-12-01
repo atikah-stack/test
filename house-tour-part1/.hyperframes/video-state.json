@@ -1206,13 +1206,14 @@
   },
   "renders": {
     "latest": {
-      "id": "ce7fef15-00d3-4138-a643-0c58faa63623",
-      "completedAt": 1796053634326,
+      "id": "2e72e753-2c2f-45fc-9da4-e8b224df52af",
+      "completedAt": 1796094081457,
       "output": "/home/user/test/house-tour-part1/renders/master.mp4",
       "status": "completed",
-      "revision": "acbc2372-dcb7-4082-bc13-6fd97a92f80a"
+      "revision": "564c900a-84c9-49c2-85f2-fb5ad88d90a6"
     },
     "retainedRevisions": [
+      "564c900a-84c9-49c2-85f2-fb5ad88d90a6",
       "acbc2372-dcb7-4082-bc13-6fd97a92f80a"
     ]
   },
