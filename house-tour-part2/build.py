@@ -36,6 +36,7 @@ def T(src):
     return FILM
 
 
+END_FADE = round(T(416.52), 3)   # the source take starts to break up at 416.84 (lines, then mesh); fade picture out before it, voice continues
 fmt = lambda x: f"{int(x // 60)}:{x % 60:04.1f}"
 
 # ---------------- B-roll & illustrations (OVERLAY-PLAN.md) ----------------
@@ -73,7 +74,7 @@ ov_js = [j for j in ov_js if not (j.startswith('tl.to("#w-basah2"') or j.startsw
 # ---------------- audio ----------------
 AUD = [
     f'      <audio id="bgm1" class="clip" src="assets/bgm/bed.mp3" data-start="0" data-duration="3.2" data-media-start="0" data-track-index="7" data-volume="0.3" data-fade-out="0.5"></audio>',
-    f'      <audio id="bgm2" class="clip" src="assets/bgm/bed.mp3" data-start="2.7" data-duration="{round(FILM - 2.7, 2)}" data-media-start="2.7" data-track-index="8" data-volume="0.11" data-fade-in="0.5" data-fade-out="2.5"></audio>',
+    f'      <audio id="bgm2" class="clip" src="assets/bgm/bed-long.mp3" data-start="2.7" data-duration="{round(FILM - 2.7, 2)}" data-media-start="2.7" data-track-index="8" data-volume="0.11" data-fade-in="0.5" data-fade-out="2.5"></audio>',
     '      <audio id="sx-pop" class="clip" src="assets/sfx/pop.mp3" data-start="0.25" data-duration="0.7" data-track-index="4" data-volume="0.12"></audio>',
     '      <audio id="sx-wh" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="2.55" data-duration="0.57" data-track-index="5" data-volume="0.14"></audio>',
     f'      <audio id="sx-reveal" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="{round(T(320.35) - 0.25, 3)}" data-duration="0.57" data-track-index="6" data-volume="0.13"></audio>',
@@ -94,6 +95,7 @@ index = f'''<!doctype html>
       .msbg {{ filter: blur(40px) brightness(.38); transform: scale(1.15); }}
       .msimg {{ position: absolute; left: 0; top: 560px; width: 1080px; height: 405px; object-fit: contain; }}
       #hookwrap {{ position: absolute; inset: 0; overflow: hidden; z-index: 3; }}
+      #endfade {{ position: absolute; inset: 0; z-index: 4; background: {INK}; }}
       #shade {{ position: absolute; left: 0; right: 0; top: 0; height: 1000px; z-index: 4;
         background: linear-gradient(180deg, rgba(10,12,16,.55) 0%, rgba(10,12,16,.38) 35%, rgba(10,12,16,0) 100%); }}
       .grp {{ position: absolute; left: 180px; width: 720px; top: 330px; z-index: 5; display: flex; flex-direction: column; align-items: center; text-align: center; }}
@@ -107,6 +109,7 @@ index = f'''<!doctype html>
 {chr(10).join(ov_html)}
       <div id="hookwrap"><video id="hook" class="full" src="assets/video/hook.mp4" data-start="0" data-duration="3.0" data-media-start="0" data-track-index="3" muted playsinline></video></div>
       <div id="shade" class="clip" data-start="0" data-duration="3.0"></div>
+      <div id="endfade" class="clip" data-start="{END_FADE}" data-duration="{round(FILM - END_FADE, 3)}"></div>
       <div id="hk" class="grp clip" data-start="0" data-duration="3.0">
         <div class="hw" id="h1">SIAP ADA BATHTUB</div>
         <div class="hy" id="h2" style="font-size:80px;margin-top:8px">&amp; RUANG MANDI</div>
@@ -127,6 +130,7 @@ index = f'''<!doctype html>
       }});
       tl.fromTo("#h3", {{ scale: 1 }}, {{ scale: 1.04, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }}, 1.9);
       tl.to("#hk", {{ opacity: 0, y: -12, duration: 0.3, ease: "power2.in" }}, 2.7);
+      tl.fromTo("#endfade", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3, ease: "sine.in" }}, {END_FADE});
       // B-roll and illustrations
       {chr(10).join("      " + j for j in ov_js).lstrip()}
       window.__timelines["main"] = tl;
@@ -227,7 +231,7 @@ SUBS = [
     (54.80, "Bilik air dia pun sama. Mari tengok dekat ni."), (58.90, "Memang comel, tuan-puan."),
     (61.00, "Memang orang kata, ada bajet kau-kau ni,"), (64.10, "sebabnya semua tandas dia upgrade, semua **full tile**."),
     (68.30, "Daripada bawah sampai ke atas, tuan-puan."), (71.20, "Jadi, sangat-sangat nampak **premium** lah sikit, orang kata, tuan-puan."),
-    (74.10, "Kalau ada bajet sikit."), (74.90, "Okey, cuba tuan-puan **komen** deh."), (77.00, "Kalau tuan-puan nak bina rumah ke,"),
+    (74.10, "Kalau ada bajet sikit. Okey, cuba tuan-puan **komen** deh."), (77.00, "Kalau tuan-puan nak bina rumah ke,"),
     (78.40, "berbaloi dia upgrade tile ni dekat semua tandas?"),
     (84.60, "Dengan **shower niche** ni, ada toilet bowl."), (88.10, "Ada one-piece, sinki, dan tengok ni, kemas."),
     (91.20, "**Kemas-kemeng** tandas dia tu, tuan-puan."),
@@ -299,6 +303,7 @@ for i, (s, txt) in enumerate(SUBS):
     fs = max(T(s), 2.85) if i == 0 else T(s)
     fe = T(e)
     html = "".join(f"<b>{x}</b>" if k % 2 else x for k, x in enumerate(txt.split("**")))
+    html = re.sub(r"(\w+(?:-\w+)+)", r'<em class="nb">\1</em>', html)   # never break tuan-puan etc.
     cues.append(f'      <div class="cue clip" id="c{i}" data-start="{fs}" data-duration="{round(fe - fs, 3)}"><span>{html}</span></div>')
 H.append('    <div class="subs">\n' + "\n".join(cues) + "\n    </div>")   # last child = top layer
 
@@ -328,6 +333,7 @@ CSS = f'''
     .cue {{ position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; }}
     .cue span {{ display: inline-block; max-width: 720px; padding: 12px 20px; border-radius: 12px; background: rgba(0,0,0,.72); font-weight: 600; font-size: 40px; line-height: 1.3; color: #FFFFFF; }}
     .cue b {{ color: {YEL}; font-weight: 700; }}
+    .cue em {{ font-style: normal; white-space: nowrap; }}
 '''
 gfx = f'''<template>
   <style>{CSS}  </style>

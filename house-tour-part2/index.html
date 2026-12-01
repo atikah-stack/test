@@ -13,6 +13,7 @@
       .msbg { filter: blur(40px) brightness(.38); transform: scale(1.15); }
       .msimg { position: absolute; left: 0; top: 560px; width: 1080px; height: 405px; object-fit: contain; }
       #hookwrap { position: absolute; inset: 0; overflow: hidden; z-index: 3; }
+      #endfade { position: absolute; inset: 0; z-index: 4; background: #15171B; }
       #shade { position: absolute; left: 0; right: 0; top: 0; height: 1000px; z-index: 4;
         background: linear-gradient(180deg, rgba(10,12,16,.55) 0%, rgba(10,12,16,.38) 35%, rgba(10,12,16,0) 100%); }
       .grp { position: absolute; left: 180px; width: 720px; top: 330px; z-index: 5; display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -36,6 +37,7 @@
       <div class="ovl clip" id="w-v3d" data-start="358.65" data-duration="4.6"><img class="full msbg" src="assets/img/visual-3d.png" alt="" /><img id="o-v3d" class="msimg" src="assets/img/visual-3d.png" alt="" /></div>
       <div id="hookwrap"><video id="hook" class="full" src="assets/video/hook.mp4" data-start="0" data-duration="3.0" data-media-start="0" data-track-index="3" muted playsinline></video></div>
       <div id="shade" class="clip" data-start="0" data-duration="3.0"></div>
+      <div id="endfade" class="clip" data-start="373.77" data-duration="1.13"></div>
       <div id="hk" class="grp clip" data-start="0" data-duration="3.0">
         <div class="hw" id="h1">SIAP ADA BATHTUB</div>
         <div class="hy" id="h2" style="font-size:80px;margin-top:8px">&amp; RUANG MANDI</div>
@@ -43,7 +45,7 @@
       </div>
       <div id="gfx" data-composition-id="gfx" data-composition-src="compositions/gfx.html" data-start="0" data-duration="374.9" data-track-index="9" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
       <audio id="bgm1" class="clip" src="assets/bgm/bed.mp3" data-start="0" data-duration="3.2" data-media-start="0" data-track-index="7" data-volume="0.3" data-fade-out="0.5"></audio>
-      <audio id="bgm2" class="clip" src="assets/bgm/bed.mp3" data-start="2.7" data-duration="372.2" data-media-start="2.7" data-track-index="8" data-volume="0.11" data-fade-in="0.5" data-fade-out="2.5"></audio>
+      <audio id="bgm2" class="clip" src="assets/bgm/bed-long.mp3" data-start="2.7" data-duration="372.2" data-media-start="2.7" data-track-index="8" data-volume="0.11" data-fade-in="0.5" data-fade-out="2.5"></audio>
       <audio id="sx-pop" class="clip" src="assets/sfx/pop.mp3" data-start="0.25" data-duration="0.7" data-track-index="4" data-volume="0.12"></audio>
       <audio id="sx-wh" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="2.55" data-duration="0.57" data-track-index="5" data-volume="0.14"></audio>
       <audio id="sx-reveal" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="288.85" data-duration="0.57" data-track-index="6" data-volume="0.13"></audio>
@@ -60,6 +62,7 @@
       });
       tl.fromTo("#h3", { scale: 1 }, { scale: 1.04, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 1.9);
       tl.to("#hk", { opacity: 0, y: -12, duration: 0.3, ease: "power2.in" }, 2.7);
+      tl.fromTo("#endfade", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.in" }, 373.77);
       // B-roll and illustrations
       tl.fromTo("#w-panning", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.inOut" }, 101.59);
       tl.to("#w-panning", { opacity: 0, duration: 0.3, ease: "sine.inOut" }, 106.34);
