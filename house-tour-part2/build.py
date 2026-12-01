@@ -36,7 +36,6 @@ def T(src):
     return FILM
 
 
-END_FADE = round(T(416.52), 3)   # the source take starts to break up at 416.84 (lines, then mesh); fade picture out before it, voice continues
 fmt = lambda x: f"{int(x // 60)}:{x % 60:04.1f}"
 
 # ---------------- B-roll & illustrations (OVERLAY-PLAN.md) ----------------
@@ -95,7 +94,6 @@ index = f'''<!doctype html>
       .msbg {{ filter: blur(40px) brightness(.38); transform: scale(1.15); }}
       .msimg {{ position: absolute; left: 0; top: 560px; width: 1080px; height: 405px; object-fit: contain; }}
       #hookwrap {{ position: absolute; inset: 0; overflow: hidden; z-index: 3; }}
-      #endfade {{ position: absolute; inset: 0; z-index: 4; background: {INK}; }}
       #shade {{ position: absolute; left: 0; right: 0; top: 0; height: 1000px; z-index: 4;
         background: linear-gradient(180deg, rgba(10,12,16,.55) 0%, rgba(10,12,16,.38) 35%, rgba(10,12,16,0) 100%); }}
       .grp {{ position: absolute; left: 180px; width: 720px; top: 330px; z-index: 5; display: flex; flex-direction: column; align-items: center; text-align: center; }}
@@ -109,7 +107,6 @@ index = f'''<!doctype html>
 {chr(10).join(ov_html)}
       <div id="hookwrap"><video id="hook" class="full" src="assets/video/hook.mp4" data-start="0" data-duration="3.0" data-media-start="0" data-track-index="3" muted playsinline></video></div>
       <div id="shade" class="clip" data-start="0" data-duration="3.0"></div>
-      <div id="endfade" class="clip" data-start="{END_FADE}" data-duration="{round(FILM - END_FADE, 3)}"></div>
       <div id="hk" class="grp clip" data-start="0" data-duration="3.0">
         <div class="hw" id="h1">SIAP ADA BATHTUB</div>
         <div class="hy" id="h2" style="font-size:80px;margin-top:8px">&amp; RUANG MANDI</div>
@@ -130,7 +127,6 @@ index = f'''<!doctype html>
       }});
       tl.fromTo("#h3", {{ scale: 1 }}, {{ scale: 1.04, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }}, 1.9);
       tl.to("#hk", {{ opacity: 0, y: -12, duration: 0.3, ease: "power2.in" }}, 2.7);
-      tl.fromTo("#endfade", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3, ease: "sine.in" }}, {END_FADE});
       // B-roll and illustrations
       {chr(10).join("      " + j for j in ov_js).lstrip()}
       window.__timelines["main"] = tl;
@@ -208,7 +204,7 @@ info("i-cta", 380.3, 397.2, f'<div class="cta"><div class="ct">MAHLIGAI IDAMAN</
      f'<div class="ci" id="ct0">{CK}Bina rumah atas tanah sendiri</div><div class="ci" id="ct1">{CK}Belum ada tanah? Dapatkan konsultasi</div>'
      f'<div class="ci" id="ct2">{CK}Pakej bina rumah berserta tanah</div></div>',
      [("#ct1", 385.3), ("#ct2", 394.4)])
-info("i-end", 411.3, 417.6, f'<div class="it">ADA SOALAN?</div><div class="iy">KOMEN DI BAWAH</div>')
+info("i-end", 411.3, 416.75, f'<div class="it">ADA SOALAN?</div><div class="iy">KOMEN DI BAWAH</div>')
 
 # labels on AI / 3D images (above the subtitle band)
 for oid, f, s, d, k in OV:

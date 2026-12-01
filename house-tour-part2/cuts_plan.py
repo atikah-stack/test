@@ -20,7 +20,7 @@ REMOVE = [  # (start, end, what, category)
     (363.35, 364.95, "Haa, dia tahu dah.", "TRIM"),
     (369.35, 373.25, "Memang betul-betul dibina mengikut cita rasa pelanggan, tuan-puan.", "TRIM"),
     (399.25, 403.25, "Saya review semua tu. Haa, daripada part 1 ni video, part 2.", "TRIM"),
-    (417.62, SRC_DUR, "frame hujung rosak", "REMOVE"),
+    # 06:56.8-06:58.9 is the creator's own outro animation (grid lines -> B&W grain grid, Aisyah waves and walks out): kept whole
 ]
 if __name__ == "__main__":
     for s, e, *_ in REMOVE:
