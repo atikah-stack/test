@@ -313,7 +313,6 @@
         {
           "id": "3036eecd-0098-4a75-a2da-0e8dcc76c951",
           "scope": "project",
-          "report": "/home/user/test/house-tour-part1/.hyperframes/artifacts/checks/3036eecd-0098-4a75-a2da-0e8dcc76c951.json",
           "metadata": {
             "ok": true,
             "browserSkipped": false,
@@ -335,7 +334,9 @@
           "revision": "acbc2372-dcb7-4082-bc13-6fd97a92f80a",
           "inputFingerprint": "bd73c63ee2c9b943c9db0faa490efb73508db93f87b780c549c3cc518f086797",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "8e907f79-c77a-456a-9103-97b9a706cbae"
         }
       ],
       "564c900a-84c9-49c2-85f2-fb5ad88d90a6": [
@@ -1296,15 +1297,15 @@
   },
   "renders": {
     "latest": {
-      "id": "2e72e753-2c2f-45fc-9da4-e8b224df52af",
-      "completedAt": 1796094081457,
+      "id": "8e907f79-c77a-456a-9103-97b9a706cbae",
+      "completedAt": 1796098747777,
       "output": "/home/user/test/house-tour-part1/renders/master.mp4",
       "status": "completed",
-      "revision": "564c900a-84c9-49c2-85f2-fb5ad88d90a6"
+      "revision": "79fe5655-50ca-4266-be59-e00d456d80c7"
     },
     "retainedRevisions": [
-      "564c900a-84c9-49c2-85f2-fb5ad88d90a6",
-      "acbc2372-dcb7-4082-bc13-6fd97a92f80a"
+      "79fe5655-50ca-4266-be59-e00d456d80c7",
+      "564c900a-84c9-49c2-85f2-fb5ad88d90a6"
     ]
   },
   "pendingArtifactCleanup": []
