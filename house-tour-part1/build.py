@@ -218,7 +218,7 @@ for i, (_, at) in enumerate(FIN):
 
 # sanitary fittings: STANDARD first, then (BY REQUEST) revealed when she says "siap request"
 STD = [("Toilet bowl one-piece", 253.8), ("Bidet", 255.55), ("Sinki", 257.0), ("Shower head", 257.95), ("Pili air", 258.5)]
-REQ = [("Paip sejuk &amp; panas", 260.8), ("Pili air sejuk &amp; panas", 263.8), ("Towel shelf", 266.55)]
+REQ = [("Paip sejuk &amp; panas", 260.8), ("Towel shelf", 266.55)]
 s = group("pakej", 248.85, 268.45, '<div class="hw" id="pkh" style="font-size:46px">KELENGKAPAN SANITARI</div>'
           '<div class="hy" id="pky" style="font-size:60px">MAHLIGAI IDAMAN</div><div class="ck san" id="pkbox">'
           '<div class="cat" id="pkc1">STANDARD</div>' + "".join(f'<div class="ci sm" id="ps{i}"><em>✓</em>{t}</div>' for i, (t, _) in enumerate(STD))

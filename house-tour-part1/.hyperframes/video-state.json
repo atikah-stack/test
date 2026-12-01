@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "8a6fa7e5-e601-4b9f-aef4-13f27b2a89d9",
-  "currentRevision": "564c900a-84c9-49c2-85f2-fb5ad88d90a6",
+  "currentRevision": "79fe5655-50ca-4266-be59-e00d456d80c7",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -53,12 +53,12 @@
       "content": "/root/.cache/hyperframes/history/8a6fa7e5-e601-4b9f-aef4-13f27b2a89d9/blobs/c2/c2efd9d902a59bf9ec5019035d7deadd17762136896b6e3cb6dd99ea50997a30"
     },
     "build.py": {
-      "hash": "00f7822d1d7b1378f1d97e66d9ed7895b512f75f622f94bf5ac3ea2684a09d74",
-      "content": "/root/.cache/hyperframes/history/8a6fa7e5-e601-4b9f-aef4-13f27b2a89d9/blobs/00/00f7822d1d7b1378f1d97e66d9ed7895b512f75f622f94bf5ac3ea2684a09d74"
+      "hash": "2651cc00ae42004935de4089cf6799473a05c9be34cbc610571e153a8331ae45",
+      "content": "/root/.cache/hyperframes/history/8a6fa7e5-e601-4b9f-aef4-13f27b2a89d9/blobs/26/2651cc00ae42004935de4089cf6799473a05c9be34cbc610571e153a8331ae45"
     },
     "compositions/gfx.html": {
-      "hash": "77e217b1617991676d7145d9acf2ffc0893f688bc5dec9609fcff9e0f2ef1702",
-      "content": "/root/.cache/hyperframes/history/8a6fa7e5-e601-4b9f-aef4-13f27b2a89d9/blobs/77/77e217b1617991676d7145d9acf2ffc0893f688bc5dec9609fcff9e0f2ef1702"
+      "hash": "c93a4e463bd813a7111c72be72ff51531002fb06ab1a010a7b9c33ec132ed6bb",
+      "content": "/root/.cache/hyperframes/history/8a6fa7e5-e601-4b9f-aef4-13f27b2a89d9/blobs/c9/c93a4e463bd813a7111c72be72ff51531002fb06ab1a010a7b9c33ec132ed6bb"
     },
     "cuts.json": {
       "hash": "5564a90501a9744915a1e4784596f3573c17b09bf9afd0e01de6b4b21c022554",
@@ -252,12 +252,31 @@
           "after": "/root/.cache/hyperframes/history/8a6fa7e5-e601-4b9f-aef4-13f27b2a89d9/blobs/b7/b73e8a97c9ea22e77147d98d0ebbd6b28515b26ebd6626afbdb36bfc295c7150"
         }
       }
+    },
+    "79fe5655-50ca-4266-be59-e00d456d80c7": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796097783381,
+      "endedAt": 1796097783390,
+      "files": {
+        "build.py": {
+          "before": "/root/.cache/hyperframes/history/8a6fa7e5-e601-4b9f-aef4-13f27b2a89d9/blobs/00/00f7822d1d7b1378f1d97e66d9ed7895b512f75f622f94bf5ac3ea2684a09d74",
+          "after": "/root/.cache/hyperframes/history/8a6fa7e5-e601-4b9f-aef4-13f27b2a89d9/blobs/26/2651cc00ae42004935de4089cf6799473a05c9be34cbc610571e153a8331ae45"
+        },
+        "compositions/gfx.html": {
+          "before": "/root/.cache/hyperframes/history/8a6fa7e5-e601-4b9f-aef4-13f27b2a89d9/blobs/77/77e217b1617991676d7145d9acf2ffc0893f688bc5dec9609fcff9e0f2ef1702",
+          "after": "/root/.cache/hyperframes/history/8a6fa7e5-e601-4b9f-aef4-13f27b2a89d9/blobs/c9/c93a4e463bd813a7111c72be72ff51531002fb06ab1a010a7b9c33ec132ed6bb"
+        }
+      }
     }
   },
   "checks": {
     "latest": {
-      "revision": "564c900a-84c9-49c2-85f2-fb5ad88d90a6",
-      "id": "923f885b-c868-4ff3-8d6c-0565471ba21e"
+      "revision": "79fe5655-50ca-4266-be59-e00d456d80c7",
+      "id": "983e03bc-43e9-402e-94c2-6de13a236458"
     },
     "revisions": {
       "26246a11-f32a-4925-9e43-befc94e97a69": [
@@ -347,6 +366,35 @@
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
+      ],
+      "79fe5655-50ca-4266-be59-e00d456d80c7": [
+        {
+          "id": "983e03bc-43e9-402e-94c2-6de13a236458",
+          "scope": "project",
+          "report": "/home/user/test/house-tour-part1/.hyperframes/artifacts/checks/983e03bc-43e9-402e-94c2-6de13a236458.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 10000,
+              "contrast": true,
+              "strict": false,
+              "snapshots": false,
+              "browserGpuMode": "auto"
+            }
+          },
+          "createdAt": 1796097822688,
+          "contentHash": "2983418fa5d14cf8ce0c3a7986007b15273ab6de853a6aacad752fb586fb6bb6",
+          "revision": "79fe5655-50ca-4266-be59-e00d456d80c7",
+          "inputFingerprint": "f125974accdc80a2cc3acdad110aeb8e7ff7764f33552398834acfc4e4bbb643",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
       ]
     },
     "unversioned": [
@@ -381,8 +429,8 @@
   },
   "snapshots": {
     "latest": {
-      "revision": "564c900a-84c9-49c2-85f2-fb5ad88d90a6",
-      "id": "1afeb9a6-3696-4826-aee9-6ed0b0af38b2-8"
+      "revision": "79fe5655-50ca-4266-be59-e00d456d80c7",
+      "id": "879db2cb-9246-4c83-830b-fccb0e23408a-1"
     },
     "revisions": {
       "d69089b8-53ff-4147-a083-eaa4d6e7c05d": [
@@ -1197,6 +1245,48 @@
           "contentHash": "f00b7bd1c538404db7176d2ac47c4f77900ecb489a47b56aab262cba671b00b1",
           "revision": "564c900a-84c9-49c2-85f2-fb5ad88d90a6",
           "inputFingerprint": "12fce3eb9fcea6ae6a9dfc53236e30e40a6f04b1a7fbce095c42e320ea89bb68",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "79fe5655-50ca-4266-be59-e00d456d80c7": [
+        {
+          "scope": "full",
+          "id": "879db2cb-9246-4c83-830b-fccb0e23408a-0",
+          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/842f0fbd-ac35-4b09-81d3-01e06cbb190b/frame-00-at-229s.png",
+          "time": 229,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796097833133,
+          "contentHash": "c8b4e04ca1f0b91e8b9ceb0a0359fd519ad3827353e863132abc2fbc5112ecaf",
+          "revision": "79fe5655-50ca-4266-be59-e00d456d80c7",
+          "inputFingerprint": "f125974accdc80a2cc3acdad110aeb8e7ff7764f33552398834acfc4e4bbb643",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "879db2cb-9246-4c83-830b-fccb0e23408a-1",
+          "image": "/home/user/test/house-tour-part1/.hyperframes/artifacts/snapshots/842f0fbd-ac35-4b09-81d3-01e06cbb190b/frame-01-at-248.33s.png",
+          "time": 248.33,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796097833196,
+          "contentHash": "f00b7bd1c538404db7176d2ac47c4f77900ecb489a47b56aab262cba671b00b1",
+          "revision": "79fe5655-50ca-4266-be59-e00d456d80c7",
+          "inputFingerprint": "f125974accdc80a2cc3acdad110aeb8e7ff7764f33552398834acfc4e4bbb643",
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
