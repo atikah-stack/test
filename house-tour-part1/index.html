@@ -10,20 +10,24 @@
       #root { position: relative; width: 100%; height: 100%; background: #15171B; }
       .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
       .ovl { position: absolute; inset: 0; overflow: hidden; z-index: 2; }
+      .msbg { filter: blur(40px) brightness(.38); transform: scale(1.15); }
+      .msimg { position: absolute; left: 0; top: 560px; width: 1080px; height: 405px; object-fit: contain; }
+      .mstag { position: absolute; left: 180px; width: 720px; top: 1000px; text-align: center; font-family: Montserrat, sans-serif; font-weight: 600; font-size: 28px; color: rgba(255,255,255,.92); letter-spacing: .02em; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
       #shade { position: absolute; left: 0; right: 0; top: 0; height: 1000px; z-index: 3; pointer-events: none;
         background: linear-gradient(180deg, rgba(12,14,18,.5) 0%, rgba(12,14,18,.36) 30%, rgba(12,14,18,.14) 60%, rgba(12,14,18,0) 100%); }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="244.3" data-width="1080" data-height="1920">
-      <video id="base" class="clip full" src="assets/video/base.mp4" data-start="0" data-duration="244.3" data-media-start="0" data-track-index="1" playsinline data-has-audio="true" data-volume="1"></video>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="248.58" data-width="1080" data-height="1920">
+      <video id="base" class="clip full" src="assets/video/base.mp4" data-start="0" data-duration="248.58" data-media-start="0" data-track-index="1" playsinline data-has-audio="true" data-volume="1"></video>
+      <div id="ov-master" class="clip ovl" data-start="14.3" data-duration="3.9"><img class="full msbg" src="assets/img/master.png" alt="" /><img id="ms-img" class="msimg" src="assets/img/master.png" alt="" /><div class="mstag">Visual 3D rumah</div></div>
       <div id="ov-teaser" class="clip ovl" data-start="2.55" data-duration="0.9"><img id="oi-teaser" class="full" src="assets/img/kucing.jpg" alt="" /></div>
       <div id="ov-porch" class="clip ovl" data-start="51.78" data-duration="6.53"><img id="oi-porch" class="full" src="assets/img/porch.jpg" alt="" /></div>
       <div id="ov-kucing" class="clip ovl" data-start="67.21" data-duration="5.45"><img id="oi-kucing" class="full" src="assets/img/kucing.jpg" alt="" /></div>
-      <div id="ov-office" class="clip ovl" data-start="135.79" data-duration="4.32"><img id="oi-office" class="full" src="assets/img/office.jpg" alt="" /></div>
-      <div id="shade" class="clip" data-start="0" data-duration="244.3"></div>
-      <div id="gfx" data-composition-id="gfx" data-composition-src="compositions/gfx.html" data-start="0" data-duration="244.3" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
-      <audio id="bgm" class="clip" src="assets/bgm/bed.mp3" data-start="0" data-duration="244.3" data-track-index="7" data-volume="0.12"></audio>
+      <div id="ov-office" class="clip ovl" data-start="138.79" data-duration="4.32"><img id="oi-office" class="full" src="assets/img/office.jpg" alt="" /></div>
+      <div id="shade" class="clip" data-start="0" data-duration="248.58"></div>
+      <div id="gfx" data-composition-id="gfx" data-composition-src="compositions/gfx.html" data-start="0" data-duration="248.58" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
+      <audio id="bgm" class="clip" src="assets/bgm/bed.mp3" data-start="0" data-duration="248.58" data-track-index="7" data-volume="0.12"></audio>
       <audio id="sx-hook" class="clip" src="assets/sfx/pop.mp3" data-start="0.35" data-duration="0.7" data-track-index="5" data-volume="0.16"></audio>
       <audio id="sx-tz" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="2.45" data-duration="0.57" data-track-index="6" data-volume="0.12"></audio>
       <audio id="sx-kps" class="clip" src="assets/sfx/pop.mp3" data-start="9.75" data-duration="0.7" data-track-index="4" data-volume="0.14"></audio>
@@ -31,14 +35,17 @@
       <audio id="sx-cat" class="clip" src="assets/sfx/sparkle.mp3" data-start="41.23" data-duration="1.6" data-track-index="6" data-volume="0.12"></audio>
       <audio id="sx-porch" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="51.68" data-duration="0.57" data-track-index="4" data-volume="0.12"></audio>
       <audio id="sx-kucing" class="clip" src="assets/sfx/whoosh.mp3" data-start="67.11" data-duration="0.57" data-track-index="5" data-volume="0.12"></audio>
-      <audio id="sx-office" class="clip" src="assets/sfx/whoosh.mp3" data-start="135.69" data-duration="0.57" data-track-index="6" data-volume="0.12"></audio>
-      <audio id="sx-solat" class="clip" src="assets/sfx/pop.mp3" data-start="182.67" data-duration="0.7" data-track-index="4" data-volume="0.12"></audio>
-      <audio id="sx-pakej" class="clip" src="assets/sfx/pop.mp3" data-start="206.14" data-duration="0.7" data-track-index="5" data-volume="0.13"></audio>
-      <audio id="sx-harga" class="clip" src="assets/sfx/chime.mp3" data-start="225.89" data-duration="1.5" data-track-index="6" data-volume="0.12"></audio>
-      <audio id="sx-p2" class="clip" src="assets/sfx/pop.mp3" data-start="235.69" data-duration="0.7" data-track-index="4" data-volume="0.14"></audio>
+      <audio id="sx-office" class="clip" src="assets/sfx/whoosh.mp3" data-start="138.69" data-duration="0.57" data-track-index="6" data-volume="0.12"></audio>
+      <audio id="sx-solat" class="clip" src="assets/sfx/pop.mp3" data-start="186.94" data-duration="0.7" data-track-index="4" data-volume="0.12"></audio>
+      <audio id="sx-pakej" class="clip" src="assets/sfx/pop.mp3" data-start="210.42" data-duration="0.7" data-track-index="5" data-volume="0.13"></audio>
+      <audio id="sx-harga" class="clip" src="assets/sfx/chime.mp3" data-start="230.17" data-duration="1.5" data-track-index="6" data-volume="0.12"></audio>
+      <audio id="sx-p2" class="clip" src="assets/sfx/pop.mp3" data-start="239.97" data-duration="0.7" data-track-index="4" data-volume="0.14"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ov-master", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 14.3);
+      tl.fromTo("#ms-img", { scale: 1.0 }, { scale: 1.035, duration: 3.9, ease: "none" }, 14.3);
+      tl.to("#ov-master", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 17.75);
       tl.fromTo("#ov-teaser", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "sine.inOut" }, 2.55);
       tl.fromTo("#oi-teaser", { scale: 1.0 }, { scale: 1.07, duration: 0.9, ease: "none" }, 2.55);
       tl.to("#ov-teaser", { opacity: 0, duration: 0.15, ease: "sine.inOut" }, 3.3);
@@ -48,9 +55,9 @@
       tl.fromTo("#ov-kucing", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 67.21);
       tl.fromTo("#oi-kucing", { scale: 1.0 }, { scale: 1.07, duration: 5.45, ease: "none" }, 67.21);
       tl.to("#ov-kucing", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 72.21);
-      tl.fromTo("#ov-office", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.9, ease: "power2.inOut" }, 135.79);
-      tl.fromTo("#oi-office", { scale: 1.0 }, { scale: 1.07, duration: 4.32, ease: "none" }, 135.79);
-      tl.to("#ov-office", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 139.66);
+      tl.fromTo("#ov-office", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.9, ease: "power2.inOut" }, 138.79);
+      tl.fromTo("#oi-office", { scale: 1.0 }, { scale: 1.07, duration: 4.32, ease: "none" }, 138.79);
+      tl.to("#ov-office", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 142.66);
       window.__timelines["main"] = tl;
     </script>
   </body>
