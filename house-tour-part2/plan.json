@@ -119,7 +119,7 @@
    "info",
    341.55,
    16.9,
-   "  MAHLIGAI IDAMAN   \u2713 Bina rumah atas tanah sendiri   \u2713 Belum ada tanah? Dapatkan konsultasi   \u2713 Pakej bina rumah berserta tanah  "
+   "  MAHLIGAI IDAMAN   \u2713 Bina Rumah Atas Tanah Sendiri   \u2713 Pakej Bina Rumah Beserta Tanah  "
   ],
   [
    "info",
@@ -129,6 +129,18 @@
   ]
  ],
  "ov": [
+  [
+   "bilik3",
+   22.9,
+   3.0,
+   "v"
+  ],
+  [
+   "ilkel",
+   37.5,
+   3.35,
+   "i"
+  ],
   [
    "panning",
    101.59,

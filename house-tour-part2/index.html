@@ -13,6 +13,8 @@
       .msbg { filter: blur(40px) brightness(.38); transform: scale(1.15); }
       .msimg { position: absolute; left: 0; top: 560px; width: 1080px; height: 405px; object-fit: contain; }
       #hookwrap { position: absolute; inset: 0; overflow: hidden; z-index: 3; }
+      .gl { mix-blend-mode: screen; opacity: 0; }
+      #gR { filter: url(#onlyR); } #gC { filter: url(#onlyC); }
       #shade { position: absolute; left: 0; right: 0; top: 0; height: 1000px; z-index: 4;
         background: linear-gradient(180deg, rgba(10,12,16,.55) 0%, rgba(10,12,16,.38) 35%, rgba(10,12,16,0) 100%); }
       .grp { position: absolute; left: 180px; width: 720px; top: 330px; z-index: 5; display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -23,6 +25,8 @@
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="376.14" data-width="1080" data-height="1920">
       <video id="base" class="clip full" src="assets/video/base.mp4" data-start="2.7" data-duration="373.44" data-media-start="0" data-track-index="1" playsinline data-has-audio="true" data-volume="1" data-fade-in="0.3" data-fade-out="0.4"></video>
+      <div class="ovl" id="w-bilik3"><video id="o-bilik3" class="full" src="assets/video/ov-bilik3.mp4" data-start="22.9" data-duration="3.0" data-media-start="0" data-track-index="2" muted playsinline></video></div>
+      <div class="ovl clip" id="w-ilkel" data-start="37.5" data-duration="3.35"><img id="o-ilkel" class="full" src="assets/img/ilustrasi-keluarga.jpg" alt="" /></div>
       <div class="ovl" id="w-panning"><video id="o-panning" class="full" src="assets/video/ov-panning.mp4" data-start="101.59" data-duration="5.05" data-media-start="0" data-track-index="2" muted playsinline></video></div>
       <div class="ovl" id="w-kering2"><video id="o-kering2" class="full" src="assets/video/ov-kering2.mp4" data-start="114.34" data-duration="4.48" data-media-start="0" data-track-index="2" muted playsinline></video></div>
       <div class="ovl" id="w-basah2"><video id="o-basah2" class="full" src="assets/video/ov-basah2.mp4" data-start="127.74" data-duration="3.76" data-media-start="0" data-track-index="2" muted playsinline></video></div>
@@ -34,7 +38,13 @@
       <div class="ovl" id="w-kering1"><video id="o-kering1" class="full" src="assets/video/ov-kering1.mp4" data-start="322.35" data-duration="3.45" data-media-start="0" data-track-index="2" muted playsinline></video></div>
       <div class="ovl" id="w-basah1"><video id="o-basah1" class="full" src="assets/video/ov-basah1.mp4" data-start="329.35" data-duration="3.7" data-media-start="0" data-track-index="2" muted playsinline></video></div>
       <div class="ovl clip" id="w-v3d" data-start="358.65" data-duration="4.6"><img class="full msbg" src="assets/img/visual-3d.png" alt="" /><img id="o-v3d" class="msimg" src="assets/img/visual-3d.png" alt="" /></div>
-      <div id="hookwrap"><video id="hook" class="full" src="assets/video/hook.mp4" data-start="0" data-duration="3.0" data-media-start="0" data-track-index="3" muted playsinline></video></div>
+      <div class="ovl" id="w-dz1"><video id="o-dz1" class="full" src="assets/video/dz1.mp4" data-start="90.34" data-duration="0.36" data-media-start="0" data-track-index="2" muted playsinline></video></div>
+      <div class="ovl" id="w-dz2"><video id="o-dz2" class="full" src="assets/video/dz2.mp4" data-start="91.7" data-duration="0.36" data-media-start="0" data-track-index="2" muted playsinline></video></div>
+      <svg width="0" height="0" style="position:absolute"><filter id="onlyR"><feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+        <filter id="onlyC"><feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter></svg>
+      <div id="hookwrap"><video id="hook" class="full" src="assets/video/hook.mp4" data-start="0" data-duration="3.0" data-media-start="0" data-track-index="3" muted playsinline></video>
+        <video id="gR" class="full gl" src="assets/video/hook.mp4" data-start="0" data-duration="3.0" data-media-start="0" data-track-index="11" muted playsinline></video>
+        <video id="gC" class="full gl" src="assets/video/hook.mp4" data-start="0" data-duration="3.0" data-media-start="0" data-track-index="12" muted playsinline></video></div>
       <div id="shade" class="clip" data-start="0" data-duration="3.0"></div>
       <div id="hk" class="grp clip" data-start="0" data-duration="3.0">
         <div class="hw" id="h1">SIAP ADA BATHTUB</div>
@@ -45,7 +55,8 @@
       <audio id="bgm1" class="clip" src="assets/bgm/bed.mp3" data-start="0" data-duration="3.2" data-media-start="0" data-track-index="7" data-volume="0.3" data-fade-out="0.5"></audio>
       <audio id="bgm2" class="clip" src="assets/bgm/bed-long.mp3" data-start="2.7" data-duration="373.44" data-media-start="2.7" data-track-index="8" data-volume="0.11" data-fade-in="0.5" data-fade-out="2.5"></audio>
       <audio id="sx-pop" class="clip" src="assets/sfx/pop.mp3" data-start="0.25" data-duration="0.7" data-track-index="4" data-volume="0.12"></audio>
-      <audio id="sx-wh" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="2.55" data-duration="0.57" data-track-index="5" data-volume="0.14"></audio>
+      <audio id="sx-glitch" class="clip" src="assets/sfx/glitch.mp3" data-start="2.25" data-duration="0.48" data-track-index="5" data-volume="0.22"></audio>
+      <audio id="sx-wh" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="2.62" data-duration="0.57" data-track-index="10" data-volume="0.1"></audio>
       <audio id="sx-reveal" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="288.85" data-duration="0.57" data-track-index="6" data-volume="0.13"></audio>
     </div>
     <script>
@@ -60,7 +71,22 @@
       });
       tl.fromTo("#h3", { scale: 1 }, { scale: 1.04, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 1.9);
       tl.to("#hk", { opacity: 0, y: -12, duration: 0.3, ease: "power2.in" }, 2.7);
+      // NEW: 0.4 s cinematic glitch (RGB split + stepped jitter) just before the dissolve to Aisyah
+      ["#gR", "#gC"].forEach(s => tl.fromTo(s, { scale: 1.0 }, { scale: 1.06, duration: 3.0, ease: "none" }, 0));
+      [[2.25, 14, -14, 0], [2.31, -10, 12, 8], [2.37, 0, 0, 0], [2.43, 22, -18, -10], [2.51, 8, -6, 4], [2.59, 16, -12, 0], [2.65, 0, 0, 0]].forEach(([t, r, c, hx]) => {
+        const on = r !== 0 || c !== 0;
+        tl.set("#hook", { opacity: on ? 0 : 1 }, t);
+        tl.set(["#gR", "#gC"], { opacity: on ? 1 : 0 }, t);
+        tl.set("#gR", { x: r }, t); tl.set("#gC", { x: c }, t);
+        tl.set("#hk", { x: hx }, t);
+        tl.set("#hk > div", { textShadow: on ? `${-r / 2}px 0 rgba(255,40,80,.75), ${r / 2}px 0 rgba(0,220,255,.75), 0 3px 6px rgba(0,0,0,.5)` : "0 3px 6px rgba(0,0,0,.5), 0 8px 26px rgba(0,0,0,.45)" }, t);
+      });
       // B-roll and illustrations
+      tl.fromTo("#w-bilik3", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.inOut" }, 22.9);
+      tl.to("#w-bilik3", { opacity: 0, duration: 0.3, ease: "sine.inOut" }, 25.6);
+      tl.fromTo("#w-ilkel", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.inOut" }, 37.5);
+      tl.fromTo("#o-ilkel", { scale: 1.0 }, { scale: 1.05, duration: 3.35, ease: "none" }, 37.5);
+      tl.to("#w-ilkel", { opacity: 0, duration: 0.3, ease: "sine.inOut" }, 40.55);
       tl.fromTo("#w-panning", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.inOut" }, 101.59);
       tl.to("#w-panning", { opacity: 0, duration: 0.3, ease: "sine.inOut" }, 106.34);
       tl.fromTo("#w-kering2", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.inOut" }, 114.34);
@@ -84,6 +110,8 @@
       tl.fromTo("#w-v3d", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.inOut" }, 358.65);
       tl.fromTo("#o-v3d", { scale: 1.0 }, { scale: 1.05, duration: 4.6, ease: "none" }, 358.65);
       tl.to("#w-v3d", { opacity: 0, duration: 0.3, ease: "sine.inOut" }, 362.95);
+      tl.fromTo("#w-dz1", { opacity: 1 }, { opacity: 0, duration: 0.36, ease: "sine.inOut" }, 90.34);
+      tl.fromTo("#w-dz2", { opacity: 1 }, { opacity: 0, duration: 0.36, ease: "sine.inOut" }, 91.7);
       window.__timelines["main"] = tl;
     </script>
   </body>

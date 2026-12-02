@@ -42,6 +42,8 @@ fmt = lambda x: f"{int(x // 60)}:{x % 60:04.1f}"
 # ---------------- B-roll & illustrations (OVERLAY-PLAN.md) ----------------
 # (id, file, film start, duration, kind)
 OV = [
+    ("bilik3", "video/ov-bilik3.mp4", T(24.5), 3.0, "v"),             # NEW: "sangat sesuai untuk anak kecil… dewasa pun tak ada masalah"
+    ("ilkel", "img/ilustrasi-keluarga.jpg", T(39.1), round(T(42.45) - T(39.1), 3), "i"),  # NEW: "kita letak TV ni, menghadap gini lah"
     ("panning", "video/ov-panning.mp4", T(108.85), 5.05, "v"),
     ("kering2", "video/ov-kering2.mp4", T(121.6), 4.48, "v"),
     ("basah2", "video/ov-basah2.mp4", T(135.0), 3.76, "v"),          # crosses the 02:18 cut
@@ -71,12 +73,21 @@ for oid, f, s, d, k in OV:
 # laundry follows basah2 directly: no fade between them
 ov_js = [j for j in ov_js if not (j.startswith('tl.to("#w-basah2"') or j.startswith('tl.fromTo("#w-laundry"'))]
 
+# 01:30-01:31 fix: 0.36 s cross-dissolves from the original frames just before each jump
+# (my edit at 93.9 -> 97.6, and the source's own zoom jump at 98.96); audio and subtitles untouched
+DZ = [("dz1", T(97.6)), ("dz2", T(98.96))]
+for did, s in DZ:
+    ov_html.append(f'      <div class="ovl" id="w-{did}"><video id="o-{did}" class="full" src="assets/video/{did}.mp4" data-start="{s}" data-duration="0.36" '
+                   f'data-media-start="0" data-track-index="2" muted playsinline></video></div>')
+    ov_js.append(f'tl.fromTo("#w-{did}", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.36, ease: "sine.inOut" }}, {s});')
+
 # ---------------- audio ----------------
 AUD = [
     f'      <audio id="bgm1" class="clip" src="assets/bgm/bed.mp3" data-start="0" data-duration="3.2" data-media-start="0" data-track-index="7" data-volume="0.3" data-fade-out="0.5"></audio>',
     f'      <audio id="bgm2" class="clip" src="assets/bgm/bed-long.mp3" data-start="2.7" data-duration="{round(FILM - 2.7, 2)}" data-media-start="2.7" data-track-index="8" data-volume="0.11" data-fade-in="0.5" data-fade-out="2.5"></audio>',
     '      <audio id="sx-pop" class="clip" src="assets/sfx/pop.mp3" data-start="0.25" data-duration="0.7" data-track-index="4" data-volume="0.12"></audio>',
-    '      <audio id="sx-wh" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="2.55" data-duration="0.57" data-track-index="5" data-volume="0.14"></audio>',
+    '      <audio id="sx-glitch" class="clip" src="assets/sfx/glitch.mp3" data-start="2.25" data-duration="0.48" data-track-index="5" data-volume="0.22"></audio>',
+    '      <audio id="sx-wh" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="2.62" data-duration="0.57" data-track-index="10" data-volume="0.1"></audio>',
     f'      <audio id="sx-reveal" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="{round(T(320.35) - 0.25, 3)}" data-duration="0.57" data-track-index="6" data-volume="0.13"></audio>',
 ]
 
@@ -95,6 +106,8 @@ index = f'''<!doctype html>
       .msbg {{ filter: blur(40px) brightness(.38); transform: scale(1.15); }}
       .msimg {{ position: absolute; left: 0; top: 560px; width: 1080px; height: 405px; object-fit: contain; }}
       #hookwrap {{ position: absolute; inset: 0; overflow: hidden; z-index: 3; }}
+      .gl {{ mix-blend-mode: screen; opacity: 0; }}
+      #gR {{ filter: url(#onlyR); }} #gC {{ filter: url(#onlyC); }}
       #shade {{ position: absolute; left: 0; right: 0; top: 0; height: 1000px; z-index: 4;
         background: linear-gradient(180deg, rgba(10,12,16,.55) 0%, rgba(10,12,16,.38) 35%, rgba(10,12,16,0) 100%); }}
       .grp {{ position: absolute; left: 180px; width: 720px; top: 330px; z-index: 5; display: flex; flex-direction: column; align-items: center; text-align: center; }}
@@ -106,7 +119,11 @@ index = f'''<!doctype html>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{FILM}" data-width="1080" data-height="1920">
       <video id="base" class="clip full" src="assets/video/base.mp4" data-start="{HOOK_IN}" data-duration="{round(FILM - HOOK_IN, 2)}" data-media-start="0" data-track-index="1" playsinline data-has-audio="true" data-volume="1" data-fade-in="0.3" data-fade-out="0.4"></video>
 {chr(10).join(ov_html)}
-      <div id="hookwrap"><video id="hook" class="full" src="assets/video/hook.mp4" data-start="0" data-duration="3.0" data-media-start="0" data-track-index="3" muted playsinline></video></div>
+      <svg width="0" height="0" style="position:absolute"><filter id="onlyR"><feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+        <filter id="onlyC"><feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter></svg>
+      <div id="hookwrap"><video id="hook" class="full" src="assets/video/hook.mp4" data-start="0" data-duration="3.0" data-media-start="0" data-track-index="3" muted playsinline></video>
+        <video id="gR" class="full gl" src="assets/video/hook.mp4" data-start="0" data-duration="3.0" data-media-start="0" data-track-index="11" muted playsinline></video>
+        <video id="gC" class="full gl" src="assets/video/hook.mp4" data-start="0" data-duration="3.0" data-media-start="0" data-track-index="12" muted playsinline></video></div>
       <div id="shade" class="clip" data-start="0" data-duration="3.0"></div>
       <div id="hk" class="grp clip" data-start="0" data-duration="3.0">
         <div class="hw" id="h1">SIAP ADA BATHTUB</div>
@@ -128,6 +145,16 @@ index = f'''<!doctype html>
       }});
       tl.fromTo("#h3", {{ scale: 1 }}, {{ scale: 1.04, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }}, 1.9);
       tl.to("#hk", {{ opacity: 0, y: -12, duration: 0.3, ease: "power2.in" }}, 2.7);
+      // NEW: 0.4 s cinematic glitch (RGB split + stepped jitter) just before the dissolve to Aisyah
+      ["#gR", "#gC"].forEach(s => tl.fromTo(s, {{ scale: 1.0 }}, {{ scale: 1.06, duration: 3.0, ease: "none" }}, 0));
+      [[2.25, 14, -14, 0], [2.31, -10, 12, 8], [2.37, 0, 0, 0], [2.43, 22, -18, -10], [2.51, 8, -6, 4], [2.59, 16, -12, 0], [2.65, 0, 0, 0]].forEach(([t, r, c, hx]) => {{
+        const on = r !== 0 || c !== 0;
+        tl.set("#hook", {{ opacity: on ? 0 : 1 }}, t);
+        tl.set(["#gR", "#gC"], {{ opacity: on ? 1 : 0 }}, t);
+        tl.set("#gR", {{ x: r }}, t); tl.set("#gC", {{ x: c }}, t);
+        tl.set("#hk", {{ x: hx }}, t);
+        tl.set("#hk > div", {{ textShadow: on ? `${{-r / 2}}px 0 rgba(255,40,80,.75), ${{r / 2}}px 0 rgba(0,220,255,.75), 0 3px 6px rgba(0,0,0,.5)` : "0 3px 6px rgba(0,0,0,.5), 0 8px 26px rgba(0,0,0,.45)" }}, t);
+      }});
       // B-roll and illustrations
       {chr(10).join("      " + j for j in ov_js).lstrip()}
       window.__timelines["main"] = tl;
@@ -202,9 +229,9 @@ info("i-mandi", 345.4, 351.2, f'<div class="ck">'
      f'<div class="ci" id="md2">{CK}Shower niche</div><div class="ci" id="md3">{CK}Pili air</div></div>',
      [("#md1", 346.3), ("#md2", 347.4), ("#md3", 348.9)])
 info("i-cta", 380.3, 397.2, f'<div class="cta"><div class="ct">MAHLIGAI IDAMAN</div>'
-     f'<div class="ci" id="ct0">{CK}Bina rumah atas tanah sendiri</div><div class="ci" id="ct1">{CK}Belum ada tanah? Dapatkan konsultasi</div>'
-     f'<div class="ci" id="ct2">{CK}Pakej bina rumah berserta tanah</div></div>',
-     [("#ct1", 385.3), ("#ct2", 394.4)])
+     f'<div class="ci" id="ct0">{CK}Bina Rumah Atas Tanah Sendiri</div>'
+     f'<div class="ci" id="ct2">{CK}Pakej Bina Rumah Beserta Tanah</div></div>',
+     [("#ct2", 394.4)])
 info("i-end", 411.3, 416.75, f'<div class="it">ADA SOALAN?</div><div class="iy">KOMEN DI BAWAH</div>')
 
 # labels on AI / 3D images (above the subtitle band)
@@ -298,7 +325,7 @@ for i, (s, txt) in enumerate(SUBS):
     s, end = seg_of(s)
     e = min(SUBS[i + 1][0], end) if i + 1 < len(SUBS) else min(end, 417.95)   # clear before the original outro animation takes over
     fs = max(T(s), 2.85) if i == 0 else T(s)
-    fe = T(e)
+    fe = T(e) - (0.04 if e == end else 0)
     html = "".join(f"<b>{x}</b>" if k % 2 else x for k, x in enumerate(txt.split("**")))
     html = re.sub(r"(\w+(?:-\w+)+)", r'<em class="nb">\1</em>', html)   # never break tuan-puan etc.
     cues.append(f'      <div class="cue clip" id="c{i}" data-start="{fs}" data-duration="{round(fe - fs, 3)}"><span>{html}</span></div>')

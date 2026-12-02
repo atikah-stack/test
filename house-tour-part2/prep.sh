@@ -28,7 +28,7 @@ rm -rf $T
 [ -f $V/hook.mp4 ] || ffmpeg -v error -y -ss 291.8 -i assets/src/original.mov -t 3.4 -vf "fps=25,setsar=1,format=yuv420p" -an -c:v libx264 -preset slow -crf 14 -g 25 $V/hook.mp4
 O=assets/src/ov
 ov() { # name src start dur speed
-  ffmpeg -v error -y -ss $3 -i $O/$2 -t $4 -vf "setpts=PTS/$5,fps=25,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,format=yuv420p" -an \
+  ffmpeg -v error -y -ss $3 -t $4 -i $O/$2 -vf "setpts=PTS/$5,fps=25,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,format=yuv420p" -an \
     -c:v libx264 -preset slow -crf 15 -g 25 $V/ov-$1.mp4 < /dev/null; }
 ov panning dapur-panning.mov 2.0 5.05 1
 ov kering2 dapur-kering2.mov 0 4.48 1
@@ -38,8 +38,15 @@ ov master1 tandas-master1.mov 0 4.15 1
 ov master2 tandas-master2.mov 0 2.25 0.9
 ov kering1 dapur-kering1.mov 0 3.45 1
 ov basah1 dapur-basah1.mov 0 3.7 1
+ov bilik3 bilik3.mov 0.6 1.79 0.6
+# cross-dissolve covers for the 01:30 edit and the source's own zoom jump at 98.96 (original frames just before each jump)
+ffmpeg -v error -y -ss 93.9 -i assets/src/original.mov -t 0.36 -vf "fps=25,setsar=1,format=yuv420p" -an -c:v libx264 -preset slow -crf 15 $V/dz1.mp4
+ffmpeg -v error -y -ss 98.6 -i assets/src/original.mov -t 0.36 -vf "fps=25,scale=1146:2036:flags=lanczos,crop=1080:1920:33:40,setsar=1,format=yuv420p" -an -c:v libx264 -preset slow -crf 15 $V/dz2.mp4
 mkdir -p assets/img
 ffmpeg -v error -y -i $O/ilustrasi-master.png -vf "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920" -q:v 2 assets/img/ilustrasi-master.jpg
 ffmpeg -v error -y -i $O/ilustrasi-wardrobe.png -vf "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920" -q:v 2 assets/img/ilustrasi-wardrobe.jpg
 cp ../house-tour-part1/assets/img/master.png assets/img/visual-3d.png
+ffmpeg -v error -y -i $O/ilustrasi-keluarga.png -vf "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920" -q:v 2 assets/img/ilustrasi-keluarga.jpg
+# glitch SFX for the hook (synthetic, deterministic): stepped noise bursts + bit-crushed tone, 0.45 s
+ffmpeg -v error -y -f lavfi -i "aevalsrc='0.5*sin(2*PI*(180+900*mod(floor(t*28),5))*t)*(1-eq(mod(floor(t*40),3),1))+0.35*(random(1)-0.5)*(mod(floor(t*33),2))':s=48000:d=0.45" -af "acrusher=bits=6:samples=8,afade=t=out:st=0.33:d=0.12,volume=0.9" -c:a libmp3lame -b:a 192k assets/sfx/glitch.mp3
 for f in $V/*.mp4; do echo "$f $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f)"; done
