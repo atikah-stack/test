@@ -75,11 +75,12 @@ ov_js = [j for j in ov_js if not (j.startswith('tl.to("#w-basah2"') or j.startsw
 
 # 01:30-01:31 fix: 0.36 s cross-dissolves from the original frames just before each jump
 # (my edit at 93.9 -> 97.6, and the source's own zoom jump at 98.96); audio and subtitles untouched
-DZ = [("dz1", T(97.6)), ("dz2", T(98.96))]
-for did, s in DZ:
-    ov_html.append(f'      <div class="ovl" id="w-{did}"><video id="o-{did}" class="full" src="assets/video/{did}.mp4" data-start="{s}" data-duration="0.36" '
+# dz1 starts 0.12 s early (holds the bathroom while base.mp4 switches shots, which it does a frame early)
+DZ = [("dz1", round(T(97.6) - 0.12, 3), 0.48, 0.12), ("dz2", T(98.96), 0.36, 0.0)]
+for did, s, d, hold in DZ:
+    ov_html.append(f'      <div class="ovl" id="w-{did}"><video id="o-{did}" class="full" src="assets/video/{did}.mp4" data-start="{s}" data-duration="{d}" '
                    f'data-media-start="0" data-track-index="2" muted playsinline></video></div>')
-    ov_js.append(f'tl.fromTo("#w-{did}", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.36, ease: "sine.inOut" }}, {s});')
+    ov_js.append(f'tl.fromTo("#w-{did}", {{ opacity: 1 }}, {{ opacity: 0, duration: {round(d - hold, 2)}, ease: "sine.inOut" }}, {round(s + hold, 3)});')
 
 # ---------------- audio ----------------
 AUD = [

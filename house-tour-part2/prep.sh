@@ -40,7 +40,7 @@ ov kering1 dapur-kering1.mov 0 3.45 1
 ov basah1 dapur-basah1.mov 0 3.7 1
 ov bilik3 bilik3.mov 0.6 1.79 0.6
 # cross-dissolve covers for the 01:30 edit and the source's own zoom jump at 98.96 (original frames just before each jump)
-ffmpeg -v error -y -ss 93.9 -i assets/src/original.mov -t 0.36 -vf "fps=25,setsar=1,format=yuv420p" -an -c:v libx264 -preset slow -crf 15 $V/dz1.mp4
+ffmpeg -v error -y -ss 93.78 -i assets/src/original.mov -t 0.48 -vf "fps=25,setsar=1,format=yuv420p" -an -c:v libx264 -preset slow -crf 15 $V/dz1.mp4
 ffmpeg -v error -y -ss 98.6 -i assets/src/original.mov -t 0.36 -vf "fps=25,scale=1146:2036:flags=lanczos,crop=1080:1920:33:40,setsar=1,format=yuv420p" -an -c:v libx264 -preset slow -crf 15 $V/dz2.mp4
 mkdir -p assets/img
 ffmpeg -v error -y -i $O/ilustrasi-master.png -vf "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920" -q:v 2 assets/img/ilustrasi-master.jpg
