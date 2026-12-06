@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; }
+      #root { width: 100%; height: 100%; background: #0b0b0b; font-family: "Montserrat", sans-serif; }
+      .shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #fade { position: absolute; inset: 0; z-index: 95; background: #0b0b0b; opacity: 0; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="107.53" data-fps="30" data-width="1080" data-height="1920">
+      <video id="p000" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="3.0" data-duration="7.17" data-media-start="160.74" data-track-index="0" style="z-index:1;transform-origin:50% 40%;transform:scale(1.0)"></video>
+      <audio id="a000" class="clip" src="assets/audio/voice-clean.wav" data-start="3.0" data-duration="7.17" data-media-start="160.74" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="10"></audio>
+      <video id="p001" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="10.17" data-duration="4.78" data-media-start="168.11" data-track-index="1" style="z-index:2;transform-origin:50% 40%;transform:scale(1.06)"></video>
+      <audio id="a001" class="clip" src="assets/audio/voice-clean.wav" data-start="10.17" data-duration="4.78" data-media-start="168.11" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="11"></audio>
+      <video id="p002" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="14.95" data-duration="4.17" data-media-start="182.86" data-track-index="0" style="z-index:1;transform-origin:50% 40%;transform:scale(1.0)"></video>
+      <audio id="a002" class="clip" src="assets/audio/voice-clean.wav" data-start="14.95" data-duration="4.17" data-media-start="182.86" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="10"></audio>
+      <video id="p003" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="19.12" data-duration="3.97" data-media-start="188.82" data-track-index="1" style="z-index:2;transform-origin:50% 40%;transform:scale(1.06)"></video>
+      <audio id="a003" class="clip" src="assets/audio/voice-clean.wav" data-start="19.12" data-duration="3.97" data-media-start="188.82" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="11"></audio>
+      <video id="p004" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="23.09" data-duration="3.1" data-media-start="193.45" data-track-index="0" style="z-index:1;transform-origin:50% 40%;transform:scale(1.0)"></video>
+      <audio id="a004" class="clip" src="assets/audio/voice-clean.wav" data-start="23.09" data-duration="3.1" data-media-start="193.45" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="10"></audio>
+      <video id="p005" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="26.19" data-duration="3.53" data-media-start="198.34" data-track-index="1" style="z-index:2;transform-origin:50% 40%;transform:scale(1.06)"></video>
+      <audio id="a005" class="clip" src="assets/audio/voice-clean.wav" data-start="26.19" data-duration="3.53" data-media-start="198.34" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="11"></audio>
+      <video id="p006" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="29.72" data-duration="3.88" data-media-start="202.46" data-track-index="0" style="z-index:1;transform-origin:50% 40%;transform:scale(1.0)"></video>
+      <audio id="a006" class="clip" src="assets/audio/voice-clean.wav" data-start="29.72" data-duration="3.88" data-media-start="202.46" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="10"></audio>
+      <video id="p007" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="33.6" data-duration="0.93" data-media-start="206.55" data-track-index="1" style="z-index:2;transform-origin:50% 40%;transform:scale(1.06)"></video>
+      <audio id="a007" class="clip" src="assets/audio/voice-clean.wav" data-start="33.6" data-duration="0.93" data-media-start="206.55" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="11"></audio>
+      <video id="p008" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="34.53" data-duration="0.01" data-media-start="209.04" data-track-index="0" style="z-index:1;transform-origin:50% 40%;transform:scale(1.0)"></video>
+      <audio id="a008" class="clip" src="assets/audio/voice-clean.wav" data-start="34.53" data-duration="0.01" data-media-start="209.04" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="10"></audio>
+      <video id="p009" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="34.54" data-duration="7.0" data-media-start="209.38" data-track-index="1" style="z-index:2;transform-origin:50% 40%;transform:scale(1.06)"></video>
+      <audio id="a009" class="clip" src="assets/audio/voice-clean.wav" data-start="34.54" data-duration="7.0" data-media-start="209.38" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="11"></audio>
+      <video id="p010" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="41.54" data-duration="2.32" data-media-start="216.71" data-track-index="0" style="z-index:1;transform-origin:50% 40%;transform:scale(1.0)"></video>
+      <audio id="a010" class="clip" src="assets/audio/voice-clean.wav" data-start="41.54" data-duration="2.32" data-media-start="216.71" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="10"></audio>
+      <video id="p011" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="43.86" data-duration="4.28" data-media-start="220.49" data-track-index="1" style="z-index:2;transform-origin:50% 40%;transform:scale(1.06)"></video>
+      <audio id="a011" class="clip" src="assets/audio/voice-clean.wav" data-start="43.86" data-duration="4.28" data-media-start="220.49" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="11"></audio>
+      <video id="p012" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="48.14" data-duration="2.15" data-media-start="226.93" data-track-index="0" style="z-index:1;transform-origin:50% 40%;transform:scale(1.0)"></video>
+      <audio id="a012" class="clip" src="assets/audio/voice-clean.wav" data-start="48.14" data-duration="2.15" data-media-start="226.93" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="10"></audio>
+      <video id="p013" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="50.29" data-duration="1.62" data-media-start="230.23" data-track-index="1" style="z-index:2;transform-origin:50% 40%;transform:scale(1.06)"></video>
+      <audio id="a013" class="clip" src="assets/audio/voice-clean.wav" data-start="50.29" data-duration="1.62" data-media-start="230.23" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="11"></audio>
+      <video id="p014" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="51.91" data-duration="4.6" data-media-start="236.29" data-track-index="0" style="z-index:1;transform-origin:50% 40%;transform:scale(1.0)"></video>
+      <audio id="a014" class="clip" src="assets/audio/voice-clean.wav" data-start="51.91" data-duration="4.6" data-media-start="236.29" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="10"></audio>
+      <video id="p015" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="56.51" data-duration="0.41" data-media-start="244.5" data-track-index="1" style="z-index:2;transform-origin:50% 40%;transform:scale(1.06)"></video>
+      <audio id="a015" class="clip" src="assets/audio/voice-clean.wav" data-start="56.51" data-duration="0.41" data-media-start="244.5" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="11"></audio>
+      <video id="p016" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="56.92" data-duration="6.61" data-media-start="249.86" data-track-index="0" style="z-index:1;transform-origin:50% 40%;transform:scale(1.0)"></video>
+      <audio id="a016" class="clip" src="assets/audio/voice-clean.wav" data-start="56.92" data-duration="6.61" data-media-start="249.86" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="10"></audio>
+      <video id="p017" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="63.53" data-duration="3.73" data-media-start="267.45" data-track-index="1" style="z-index:2;transform-origin:50% 40%;transform:scale(1.06)"></video>
+      <audio id="a017" class="clip" src="assets/audio/voice-clean.wav" data-start="63.53" data-duration="3.73" data-media-start="267.45" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="11"></audio>
+      <video id="p018" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="67.26" data-duration="1.52" data-media-start="271.28" data-track-index="0" style="z-index:1;transform-origin:50% 40%;transform:scale(1.0)"></video>
+      <audio id="a018" class="clip" src="assets/audio/voice-clean.wav" data-start="67.26" data-duration="1.52" data-media-start="271.28" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="10"></audio>
+      <video id="p019" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="68.78" data-duration="3.67" data-media-start="279.28" data-track-index="1" style="z-index:2;transform-origin:50% 40%;transform:scale(1.06)"></video>
+      <audio id="a019" class="clip" src="assets/audio/voice-clean.wav" data-start="68.78" data-duration="3.67" data-media-start="279.28" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="11"></audio>
+      <video id="p020" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="72.45" data-duration="6.16" data-media-start="283.19" data-track-index="0" style="z-index:1;transform-origin:50% 40%;transform:scale(1.0)"></video>
+      <audio id="a020" class="clip" src="assets/audio/voice-clean.wav" data-start="72.45" data-duration="6.16" data-media-start="283.19" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="10"></audio>
+      <video id="p021" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="78.61" data-duration="4.2" data-media-start="291.72" data-track-index="1" style="z-index:2;transform-origin:50% 40%;transform:scale(1.06)"></video>
+      <audio id="a021" class="clip" src="assets/audio/voice-clean.wav" data-start="78.61" data-duration="4.2" data-media-start="291.72" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="11"></audio>
+      <video id="p022" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="82.81" data-duration="2.24" data-media-start="306.17" data-track-index="0" style="z-index:1;transform-origin:50% 40%;transform:scale(1.0)"></video>
+      <audio id="a022" class="clip" src="assets/audio/voice-clean.wav" data-start="82.81" data-duration="2.24" data-media-start="306.17" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="10"></audio>
+      <video id="p023" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="85.05" data-duration="2.46" data-media-start="308.59" data-track-index="1" style="z-index:2;transform-origin:50% 40%;transform:scale(1.06)"></video>
+      <audio id="a023" class="clip" src="assets/audio/voice-clean.wav" data-start="85.05" data-duration="2.46" data-media-start="308.59" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="11"></audio>
+      <video id="p024" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="87.51" data-duration="3.25" data-media-start="311.13" data-track-index="0" style="z-index:1;transform-origin:50% 40%;transform:scale(1.0)"></video>
+      <audio id="a024" class="clip" src="assets/audio/voice-clean.wav" data-start="87.51" data-duration="3.25" data-media-start="311.13" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="10"></audio>
+      <video id="p025" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="90.76" data-duration="3.29" data-media-start="315.06" data-track-index="1" style="z-index:2;transform-origin:50% 40%;transform:scale(1.06)"></video>
+      <audio id="a025" class="clip" src="assets/audio/voice-clean.wav" data-start="90.76" data-duration="3.29" data-media-start="315.06" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="11"></audio>
+      <video id="p026" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="94.05" data-duration="0.91" data-media-start="318.57" data-track-index="0" style="z-index:1;transform-origin:50% 40%;transform:scale(1.0)"></video>
+      <audio id="a026" class="clip" src="assets/audio/voice-clean.wav" data-start="94.05" data-duration="0.91" data-media-start="318.57" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="10"></audio>
+      <video id="p027" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="94.96" data-duration="7.33" data-media-start="325.09" data-track-index="1" style="z-index:2;transform-origin:50% 40%;transform:scale(1.06)"></video>
+      <audio id="a027" class="clip" src="assets/audio/voice-clean.wav" data-start="94.96" data-duration="7.33" data-media-start="325.09" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="11"></audio>
+      <video id="p028" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="102.29" data-duration="0.1" data-media-start="332.7" data-track-index="0" style="z-index:1;transform-origin:50% 40%;transform:scale(1.0)"></video>
+      <audio id="a028" class="clip" src="assets/audio/voice-clean.wav" data-start="102.29" data-duration="0.1" data-media-start="332.7" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="10"></audio>
+      <video id="p029" class="shot clip" src="assets/src/house.mov" muted playsinline data-start="102.39" data-duration="4.64" data-media-start="333.17" data-track-index="1" style="z-index:2;transform-origin:50% 40%;transform:scale(1.06)"></video>
+      <audio id="a029" class="clip" src="assets/audio/voice-clean.wav" data-start="102.39" data-duration="4.64" data-media-start="333.17" data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="11"></audio>
+      <!-- hook -->
+      <video id="b00" class="shot clip" src="assets/broll2/IMG_3576.mov" muted playsinline data-start="0.0" data-duration="1.0" data-media-start="1.4" data-track-index="3" data-color-grading='{"preset": "warm-daylight", "intensity": 0.25}' style="z-index:20"></video>
+      <!-- hook -->
+      <video id="b01" class="shot clip" src="assets/broll2/IMG_3793.mov" muted playsinline data-start="1.0" data-duration="1.0" data-media-start="2.0" data-track-index="3" data-color-grading='{"preset": "warm-daylight", "intensity": 0.25}' style="z-index:20"></video>
+      <!-- hook -->
+      <img id="b02" class="shot clip" src="assets/broll2/karaoke-ilustrasi.png" alt="Ilustrasi cadangan bilik karaoke" data-start="2.0" data-duration="1.0" data-track-index="3" style="z-index:20" />
+      <!-- coffee bar — kaunter kopi -->
+      <video id="b03" class="shot clip" src="assets/broll2/IMG_3577.mov" muted playsinline data-start="6.07" data-duration="2.0" data-media-start="0.3" data-track-index="3" data-color-grading='{"preset": "warm-daylight", "intensity": 0.25}' style="z-index:20"></video>
+      <!-- coffee bar — kerusi & kaunter -->
+      <video id="b04" class="shot clip" src="assets/broll2/IMG_3576.mov" muted playsinline data-start="8.11" data-duration="2.3" data-media-start="0.4" data-track-index="3" data-color-grading='{"preset": "warm-daylight", "intensity": 0.25}' style="z-index:20"></video>
+      <!-- coffee bar — 'kami letak kat sini tiga, kat sana tiga' -->
+      <video id="b05" class="shot clip" src="assets/broll2/IMG_3574.mov" muted playsinline data-start="12.41" data-duration="2.4" data-media-start="0.3" data-track-index="3" data-color-grading='{"preset": "warm-daylight", "intensity": 0.25}' style="z-index:20"></video>
+      <!-- island — 'dia suka island… lama dah memang mimpi' -->
+      <video id="b06" class="shot clip" src="assets/broll2/IMG_3790.MOV" muted playsinline data-start="19.12" data-duration="3.2" data-media-start="1.0" data-track-index="3" data-color-grading='{"preset": "warm-daylight", "intensity": 0.25}' style="z-index:20"></video>
+      <!-- dapur — 'minta interior designer untuk buat kabinet' -->
+      <video id="b07" class="shot clip" src="assets/broll2/IMG_3787.MOV" muted playsinline data-start="29.77" data-duration="2.4" data-media-start="0.5" data-track-index="3" data-color-grading='{"preset": "warm-daylight", "intensity": 0.25}' style="z-index:20"></video>
+      <!-- dapur — kabinet kaca berlampu, 'Sri Dekor' -->
+      <video id="b08" class="shot clip" src="assets/broll2/IMG_3848.mov" muted playsinline data-start="34.56" data-duration="2.2" data-media-start="0.6" data-track-index="3" data-color-grading='{"preset": "warm-daylight", "intensity": 0.25}' style="z-index:20"></video>
+      <!-- dapur — 'buat custom made kabinet ni semualah' -->
+      <video id="b09" class="shot clip" src="assets/broll2/IMG_3794.mov" muted playsinline data-start="37.46" data-duration="2.5" data-media-start="0.0" data-track-index="3" data-color-grading='{"preset": "warm-daylight", "intensity": 0.25}' style="z-index:20"></video>
+      <!-- bar & island — 'termasuk bar, island dengan kabinet' -->
+      <video id="b10" class="shot clip" src="assets/broll2/IMG_3571.MOV" muted playsinline data-start="40.11" data-duration="3.2" data-media-start="2.0" data-track-index="3" data-color-grading='{"preset": "warm-daylight", "intensity": 0.25}' style="z-index:20"></video>
+      <!-- laundry — ruang laundry -->
+      <video id="b11" class="shot clip" src="assets/broll2/IMG_3628.mov" muted playsinline data-start="45.27" data-duration="2.6" data-media-start="0.1" data-track-index="3" data-color-grading='{"preset": "warm-daylight", "intensity": 0.25}' style="z-index:20"></video>
+      <!-- laundry — mesin basuh & dryer -->
+      <video id="b12" class="shot clip" src="assets/broll2/IMG_3633.mov" muted playsinline data-start="48.22" data-duration="2.0" data-media-start="1.0" data-track-index="3" data-color-grading='{"preset": "warm-daylight", "intensity": 0.25}' style="z-index:20"></video>
+      <!-- karaoke — ILUSTRASI CADANGAN -->
+      <img id="b13" class="shot clip" src="assets/broll2/karaoke-ilustrasi.png" alt="Ilustrasi cadangan bilik karaoke" data-start="56.64" data-duration="6.9" data-track-index="3" style="z-index:20" />
+      <!-- bilik — 'kenapa saya pilih tema warna coklat' -->
+      <video id="b14" class="shot clip" src="assets/broll2/IMG_3626.mov" muted playsinline data-start="68.84" data-duration="2.6" data-media-start="0.5" data-track-index="3" data-color-grading='{"preset": "warm-daylight", "intensity": 0.25}' style="z-index:20"></video>
+      <!-- bilik — 'style muji sikit' -->
+      <video id="b15" class="shot clip" src="assets/broll2/IMG_3625.mov" muted playsinline data-start="73.19" data-duration="2.4" data-media-start="0.8" data-track-index="3" data-color-grading='{"preset": "warm-daylight", "intensity": 0.25}' style="z-index:20"></video>
+      <!-- bilik — 'saya suka keluasan bilik' -->
+      <video id="b16" class="shot clip" src="assets/broll2/IMG_3621.mov" muted playsinline data-start="78.73" data-duration="2.2" data-media-start="0.3" data-track-index="3" data-color-grading='{"preset": "warm-daylight", "intensity": 0.25}' style="z-index:20"></video>
+      <!-- bilik — almari & meja solek -->
+      <video id="b17" class="shot clip" src="assets/broll2/IMG_3623.mov" muted playsinline data-start="80.98" data-duration="2.0" data-media-start="0.6" data-track-index="3" data-color-grading='{"preset": "warm-daylight", "intensity": 0.25}' style="z-index:20"></video>
+      <!-- bilik tidur lain — '6 bilik tidur' -->
+      <video id="b18" class="shot clip" src="assets/broll2/IMG_3661.MOV" muted playsinline data-start="85.17" data-duration="2.3" data-media-start="1.0" data-track-index="3" data-color-grading='{"preset": "warm-daylight", "intensity": 0.25}' style="z-index:20"></video>
+      <!-- bilik air — 'yang lain tu satu bilik satu bilik air' -->
+      <video id="b19" class="shot clip" src="assets/broll2/IMG_3665.MOV" muted playsinline data-start="91.78" data-duration="2.6" data-media-start="1.0" data-track-index="3" data-color-grading='{"preset": "warm-daylight", "intensity": 0.25}' style="z-index:20"></video>
+      <div id="p2hook" data-composition-id="p2hook" data-composition-src="compositions/p2hook.html" data-start="0.0" data-duration="3.0" data-track-index="5" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:60"></div>
+      <div id="p2lbl0" data-composition-id="p2lbl0" data-composition-src="compositions/p2lbl0.html" data-start="3.15" data-duration="2.8" data-track-index="6" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:62"></div>
+      <div id="p2lbl1" data-composition-id="p2lbl1" data-composition-src="compositions/p2lbl1.html" data-start="15.01" data-duration="2.8" data-track-index="7" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:62"></div>
+      <div id="p2lbl2" data-composition-id="p2lbl2" data-composition-src="compositions/p2lbl2.html" data-start="29.77" data-duration="2.8" data-track-index="5" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:62"></div>
+      <div id="p2lbl3" data-composition-id="p2lbl3" data-composition-src="compositions/p2lbl3.html" data-start="43.98" data-duration="2.8" data-track-index="6" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:62"></div>
+      <div id="p2lbl4" data-composition-id="p2lbl4" data-composition-src="compositions/p2lbl4.html" data-start="51.91" data-duration="2.8" data-track-index="7" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:62"></div>
+      <div id="p2lbl5" data-composition-id="p2lbl5" data-composition-src="compositions/p2lbl5.html" data-start="56.74" data-duration="2.8" data-track-index="5" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:62"></div>
+      <div id="p2lbl6" data-composition-id="p2lbl6" data-composition-src="compositions/p2lbl6.html" data-start="67.35" data-duration="2.8" data-track-index="6" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:62"></div>
+      <div id="p2spec" data-composition-id="p2spec" data-composition-src="compositions/p2spec.html" data-start="83.0" data-duration="4.81" data-track-index="7" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:64"></div>
+      <div id="p2ill0" data-composition-id="p2ill0" data-composition-src="compositions/p2ill0.html" data-start="2.0" data-duration="1.0" data-track-index="5" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:66"></div>
+      <div id="p2ill1" data-composition-id="p2ill1" data-composition-src="compositions/p2ill1.html" data-start="56.64" data-duration="6.9" data-track-index="6" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:66"></div>
+      <div id="p2subs" data-composition-id="p2subs" data-composition-src="compositions/p2subs.html" data-start="0.0" data-duration="107.53" data-track-index="7" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:80"></div>
+      <audio id="x00" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="0.05" data-duration="2.0" data-volume="0.22" data-fade-out="0.2" data-track-index="13"></audio>
+      <audio id="x01" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="2.95" data-duration="0.6" data-volume="0.12" data-fade-out="0.2" data-track-index="14"></audio>
+      <audio id="x02" class="clip" src="assets/sfx/pop.mp3" data-start="3.17" data-duration="0.6" data-volume="0.12" data-fade-out="0.2" data-track-index="13"></audio>
+      <audio id="x03" class="clip" src="assets/sfx/pop.mp3" data-start="15.03" data-duration="0.6" data-volume="0.12" data-fade-out="0.2" data-track-index="14"></audio>
+      <audio id="x04" class="clip" src="assets/sfx/pop.mp3" data-start="29.79" data-duration="0.6" data-volume="0.12" data-fade-out="0.2" data-track-index="13"></audio>
+      <audio id="x05" class="clip" src="assets/sfx/pop.mp3" data-start="44.0" data-duration="0.6" data-volume="0.12" data-fade-out="0.2" data-track-index="14"></audio>
+      <audio id="x06" class="clip" src="assets/sfx/pop.mp3" data-start="51.93" data-duration="0.6" data-volume="0.12" data-fade-out="0.2" data-track-index="13"></audio>
+      <audio id="x07" class="clip" src="assets/sfx/pop.mp3" data-start="56.76" data-duration="0.6" data-volume="0.12" data-fade-out="0.2" data-track-index="14"></audio>
+      <audio id="x08" class="clip" src="assets/sfx/pop.mp3" data-start="67.37" data-duration="0.6" data-volume="0.12" data-fade-out="0.2" data-track-index="13"></audio>
+      <audio id="x09" class="clip" src="assets/sfx/pop.mp3" data-start="83.02" data-duration="0.6" data-volume="0.12" data-fade-out="0.2" data-track-index="14"></audio>
+      <div id="fade" class="clip" data-start="0" data-duration="107.53" data-track-index="9" data-layout-ignore></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#b00", { scale: 1.0 }, { scale: 1.05, duration: 1.0, ease: "none" }, 0.0);
+      tl.fromTo("#b01", { scale: 1.0 }, { scale: 1.05, duration: 1.0, ease: "none" }, 1.0);
+      tl.fromTo("#b02", { scale: 1.0, y: 0 }, { scale: 1.08, y: -20, duration: 1.0, ease: "none" }, 2.0);
+      tl.fromTo("#b03", { scale: 1.0 }, { scale: 1.05, duration: 2.0, ease: "none" }, 6.07);
+      tl.fromTo("#b04", { scale: 1.0 }, { scale: 1.05, duration: 2.3, ease: "none" }, 8.11);
+      tl.fromTo("#b05", { scale: 1.0 }, { scale: 1.05, duration: 2.4, ease: "none" }, 12.41);
+      tl.fromTo("#b06", { scale: 1.0 }, { scale: 1.05, duration: 3.2, ease: "none" }, 19.12);
+      tl.fromTo("#b07", { scale: 1.0 }, { scale: 1.05, duration: 2.4, ease: "none" }, 29.77);
+      tl.fromTo("#b08", { scale: 1.0 }, { scale: 1.05, duration: 2.2, ease: "none" }, 34.56);
+      tl.fromTo("#b09", { scale: 1.0 }, { scale: 1.05, duration: 2.5, ease: "none" }, 37.46);
+      tl.fromTo("#b10", { scale: 1.0 }, { scale: 1.05, duration: 3.2, ease: "none" }, 40.11);
+      tl.fromTo("#b11", { scale: 1.0 }, { scale: 1.05, duration: 2.6, ease: "none" }, 45.27);
+      tl.fromTo("#b12", { scale: 1.0 }, { scale: 1.05, duration: 2.0, ease: "none" }, 48.22);
+      tl.fromTo("#b13", { scale: 1.0, y: 0 }, { scale: 1.08, y: -20, duration: 6.9, ease: "none" }, 56.64);
+      tl.fromTo("#b14", { scale: 1.0 }, { scale: 1.05, duration: 2.6, ease: "none" }, 68.84);
+      tl.fromTo("#b15", { scale: 1.0 }, { scale: 1.05, duration: 2.4, ease: "none" }, 73.19);
+      tl.fromTo("#b16", { scale: 1.0 }, { scale: 1.05, duration: 2.2, ease: "none" }, 78.73);
+      tl.fromTo("#b17", { scale: 1.0 }, { scale: 1.05, duration: 2.0, ease: "none" }, 80.98);
+      tl.fromTo("#b18", { scale: 1.0 }, { scale: 1.05, duration: 2.3, ease: "none" }, 85.17);
+      tl.fromTo("#b19", { scale: 1.0 }, { scale: 1.05, duration: 2.6, ease: "none" }, 91.78);
+      tl.fromTo("#fade", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.in" }, 107.08);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

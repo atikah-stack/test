@@ -1,0 +1,195 @@
+{
+ "PT": 107.53,
+ "label_times": [
+  [
+   "p2hook",
+   0.0
+  ],
+  [
+   "p2lbl0",
+   3.15
+  ],
+  [
+   "p2lbl1",
+   15.01
+  ],
+  [
+   "p2lbl2",
+   29.77
+  ],
+  [
+   "p2lbl3",
+   43.98
+  ],
+  [
+   "p2lbl4",
+   51.91
+  ],
+  [
+   "p2lbl5",
+   56.74
+  ],
+  [
+   "p2lbl6",
+   67.35
+  ],
+  [
+   "p2spec",
+   83.0
+  ],
+  [
+   "p2ill0",
+   2.0
+  ],
+  [
+   "p2ill1",
+   56.64
+  ],
+  [
+   "p2subs",
+   0.0
+  ]
+ ],
+ "shots": [
+  [
+   0.0,
+   1.0,
+   "IMG_3576.mov",
+   1.4,
+   "hook"
+  ],
+  [
+   1.0,
+   1.0,
+   "IMG_3793.mov",
+   2.0,
+   "hook"
+  ],
+  [
+   2.0,
+   1.0,
+   "karaoke-ilustrasi.png",
+   0.0,
+   "hook"
+  ],
+  [
+   6.07,
+   2.0,
+   "IMG_3577.mov",
+   0.3,
+   "coffee bar \u2014 kaunter kopi"
+  ],
+  [
+   8.11,
+   2.3,
+   "IMG_3576.mov",
+   0.4,
+   "coffee bar \u2014 kerusi & kaunter"
+  ],
+  [
+   12.41,
+   2.4,
+   "IMG_3574.mov",
+   0.3,
+   "coffee bar \u2014 'kami letak kat sini tiga, kat sana tiga'"
+  ],
+  [
+   19.12,
+   3.2,
+   "IMG_3790.MOV",
+   1.0,
+   "island \u2014 'dia suka island\u2026 lama dah memang mimpi'"
+  ],
+  [
+   29.77,
+   2.4,
+   "IMG_3787.MOV",
+   0.5,
+   "dapur \u2014 'minta interior designer untuk buat kabinet'"
+  ],
+  [
+   34.56,
+   2.2,
+   "IMG_3848.mov",
+   0.6,
+   "dapur \u2014 kabinet kaca berlampu, 'Sri Dekor'"
+  ],
+  [
+   37.46,
+   2.5,
+   "IMG_3794.mov",
+   0.0,
+   "dapur \u2014 'buat custom made kabinet ni semualah'"
+  ],
+  [
+   40.11,
+   3.2,
+   "IMG_3571.MOV",
+   2.0,
+   "bar & island \u2014 'termasuk bar, island dengan kabinet'"
+  ],
+  [
+   45.27,
+   2.6,
+   "IMG_3628.mov",
+   0.1,
+   "laundry \u2014 ruang laundry"
+  ],
+  [
+   48.22,
+   2.0,
+   "IMG_3633.mov",
+   1.0,
+   "laundry \u2014 mesin basuh & dryer"
+  ],
+  [
+   56.64,
+   6.9,
+   "karaoke-ilustrasi.png",
+   0.0,
+   "karaoke \u2014 ILUSTRASI CADANGAN"
+  ],
+  [
+   68.84,
+   2.6,
+   "IMG_3626.mov",
+   0.5,
+   "bilik \u2014 'kenapa saya pilih tema warna coklat'"
+  ],
+  [
+   73.19,
+   2.4,
+   "IMG_3625.mov",
+   0.8,
+   "bilik \u2014 'style muji sikit'"
+  ],
+  [
+   78.73,
+   2.2,
+   "IMG_3621.mov",
+   0.3,
+   "bilik \u2014 'saya suka keluasan bilik'"
+  ],
+  [
+   80.98,
+   2.0,
+   "IMG_3623.mov",
+   0.6,
+   "bilik \u2014 almari & meja solek"
+  ],
+  [
+   85.17,
+   2.3,
+   "IMG_3661.MOV",
+   1.0,
+   "bilik tidur lain \u2014 '6 bilik tidur'"
+  ],
+  [
+   91.78,
+   2.6,
+   "IMG_3665.MOV",
+   1.0,
+   "bilik air \u2014 'yang lain tu satu bilik satu bilik air'"
+  ]
+ ]
+}
