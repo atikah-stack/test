@@ -1,0 +1,594 @@
+{
+ "PT": 148.35,
+ "scenes": [
+  [
+   "p3hook",
+   0.0,
+   3.0
+  ],
+  [
+   "p3lbl0",
+   3.15,
+   2.8
+  ],
+  [
+   "p3lbl1",
+   22.66,
+   2.8
+  ],
+  [
+   "p3lbl2",
+   41.6,
+   2.8
+  ],
+  [
+   "p3lbl3",
+   59.2,
+   2.8
+  ],
+  [
+   "p3lbl4",
+   72.3,
+   2.8
+  ],
+  [
+   "p3lbl5",
+   80.88,
+   2.8
+  ],
+  [
+   "p3lbl6",
+   101.58,
+   2.8
+  ],
+  [
+   "p3spec",
+   118.12,
+   6.56
+  ],
+  [
+   "p3ill0",
+   2.0,
+   1.0
+  ],
+  [
+   "p3ill1",
+   80.78,
+   6.88
+  ],
+  [
+   "p3subs",
+   0.0,
+   148.35
+  ]
+ ],
+ "shots": [
+  [
+   0.0,
+   1.0,
+   "IMG_3576.mov",
+   1.4,
+   "hook"
+  ],
+  [
+   1.0,
+   1.0,
+   "IMG_3793.mov",
+   2.0,
+   "hook"
+  ],
+  [
+   2.0,
+   1.0,
+   "karaoke-ilustrasi.png",
+   0.0,
+   "hook"
+  ],
+  [
+   5.68,
+   2.0,
+   "IMG_3577.mov",
+   0.3,
+   "coffee bar \u2014 kaunter kopi"
+  ],
+  [
+   8.14,
+   2.3,
+   "IMG_3569.mov",
+   0.2,
+   "coffee bar \u2014 bar dari sisi"
+  ],
+  [
+   12.0,
+   2.4,
+   "IMG_3574.mov",
+   0.3,
+   "coffee bar \u2014 'kami letak kat sini tiga, kat sana tiga'"
+  ],
+  [
+   14.97,
+   2.6,
+   "IMG_3576.mov",
+   1.0,
+   "coffee bar \u2014 kerusi tinggi, 'boleh duduk kat atas'"
+  ],
+  [
+   26.99,
+   3.2,
+   "IMG_3790.MOV",
+   1.0,
+   "island \u2014 'dia suka island\u2026 lama dah memang mimpi'"
+  ],
+  [
+   41.6,
+   2.4,
+   "IMG_3787.MOV",
+   0.5,
+   "dapur \u2014 'minta interior designer untuk buat kabinet'"
+  ],
+  [
+   46.86,
+   1.58,
+   "IMG_3849.mov",
+   0.8,
+   "dapur \u2014 'yang ni custom made'"
+  ],
+  [
+   48.44,
+   2.2,
+   "IMG_3848.mov",
+   0.6,
+   "dapur \u2014 kabinet kaca berlampu, 'Sri Dekor'"
+  ],
+  [
+   51.5,
+   2.4,
+   "IMG_3794.mov",
+   0.0,
+   "dapur \u2014 'buat custom made kabinet ni semualah'"
+  ],
+  [
+   54.18,
+   3.0,
+   "IMG_3571.MOV",
+   2.0,
+   "bar & island \u2014 'termasuk bar, island dengan kabinet'"
+  ],
+  [
+   60.56,
+   2.6,
+   "IMG_3628.mov",
+   0.1,
+   "laundry \u2014 ruang laundry"
+  ],
+  [
+   63.74,
+   2.0,
+   "IMG_3633.mov",
+   1.0,
+   "laundry \u2014 mesin basuh & dryer"
+  ],
+  [
+   80.78,
+   6.88,
+   "karaoke-ilustrasi.png",
+   0.0,
+   "karaoke \u2014 ILUSTRASI CADANGAN"
+  ],
+  [
+   103.7,
+   2.6,
+   "IMG_3626.mov",
+   0.5,
+   "bilik \u2014 'kenapa saya pilih tema warna coklat'"
+  ],
+  [
+   108.92,
+   2.4,
+   "IMG_3625.mov",
+   0.8,
+   "bilik \u2014 'style muji sikit'"
+  ],
+  [
+   113.6,
+   2.2,
+   "IMG_3621.mov",
+   0.3,
+   "bilik \u2014 'saya suka keluasan bilik'"
+  ],
+  [
+   115.8,
+   2.0,
+   "IMG_3623.mov",
+   0.6,
+   "bilik \u2014 almari & meja solek"
+  ],
+  [
+   120.74,
+   2.3,
+   "IMG_3661.MOV",
+   1.0,
+   "bilik tidur lain \u2014 '6 bilik tidur'"
+  ],
+  [
+   128.5,
+   2.6,
+   "IMG_3665.MOV",
+   1.0,
+   "bilik air \u2014 'yang lain tu satu bilik satu bilik air'"
+  ]
+ ],
+ "SEGS": [
+  [
+   160.9,
+   163.65,
+   3.0
+  ],
+  [
+   163.91,
+   178.5,
+   5.75
+  ],
+  [
+   179.2,
+   180.09,
+   20.34
+  ],
+  [
+   180.5,
+   181.75,
+   21.23
+  ],
+  [
+   182.72,
+   202.0,
+   22.48
+  ],
+  [
+   202.31,
+   209.08,
+   41.76
+  ],
+  [
+   209.41,
+   216.41,
+   48.53
+  ],
+  [
+   216.75,
+   225.02,
+   55.53
+  ],
+  [
+   226.8,
+   229.09,
+   63.8
+  ],
+  [
+   229.93,
+   244.98,
+   66.09
+  ],
+  [
+   249.89,
+   266.42,
+   81.14
+  ],
+  [
+   267.4,
+   273.25,
+   97.67
+  ],
+  [
+   279.25,
+   289.75,
+   103.52
+  ],
+  [
+   291.55,
+   295.95,
+   114.02
+  ],
+  [
+   306.1,
+   319.98,
+   118.42
+  ],
+  [
+   321.79,
+   332.4,
+   132.3
+  ],
+  [
+   332.86,
+   337.8,
+   142.91
+  ]
+ ],
+ "captions": [
+  [
+   3.01,
+   "Next kita pergi ke coffee bar lah."
+  ],
+  [
+   5.68,
+   "Coffee bar ni tempat untuk"
+  ],
+  [
+   7.4,
+   "minum kopi sambil berborak juga."
+  ],
+  [
+   9.34,
+   "So, sebab kerusi kat sini tak cukup."
+  ],
+  [
+   12,
+   "Kami letak kat sini tiga"
+  ],
+  [
+   13.68,
+   "kat sana tiga."
+  ],
+  [
+   14.66,
+   "So, mungkin semua boleh"
+  ],
+  [
+   16.66,
+   "duduk kat atas lah."
+  ],
+  [
+   18.16,
+   "Tak perlu duduk kat bawah."
+  ],
+  [
+   19.66,
+   "So, kita konsep memang"
+  ],
+  [
+   24.22,
+   "saya punya nak ada island."
+  ],
+  [
+   26.78,
+   "So, dia suka island."
+  ],
+  [
+   28.42,
+   "So, lama dah memang mimpi nak"
+  ],
+  [
+   30.22,
+   "adakan island dekat dalam rumah."
+  ],
+  [
+   32.48,
+   "So, tercapailah impian nak ada island."
+  ],
+  [
+   35.36,
+   "Alhamdulillah."
+  ],
+  [
+   36.28,
+   "Alhamdulillah."
+  ],
+  [
+   37.4,
+   "So, next kita pergi ke area kitchen."
+  ],
+  [
+   41.26,
+   "So, kita ada minta interior"
+  ],
+  [
+   44.13,
+   "designer untuk buat kabinet lah."
+  ],
+  [
+   46.86,
+   "Yang ni custom made."
+  ],
+  [
+   48.44,
+   "Daripada Sri Dekor yang buat"
+  ],
+  [
+   51.84,
+   "custom made kabinet ni semualah."
+  ],
+  [
+   54.18,
+   "Termasuk bar, island dengan kabinet."
+  ],
+  [
+   57.58,
+   "Sampai kat sini lah."
+  ],
+  [
+   59.2,
+   "Termasuk juga kita ada"
+  ],
+  [
+   60.94,
+   "area laundry kat sini."
+  ],
+  [
+   63.32,
+   "Ada washing machine dengan dryer lah."
+  ],
+  [
+   66,
+   "So, kita complete lah kat sini."
+  ],
+  [
+   67.92,
+   "Tak perlu tambah apa-apa lagi lah."
+  ],
+  [
+   69.96,
+   "Betul."
+  ],
+  [
+   70.46,
+   "Apa-apa simpan boleh"
+  ],
+  [
+   71.33,
+   "simpan dalam store."
+  ],
+  [
+   72.3,
+   "Main nak buat sebagai"
+  ],
+  [
+   73.88,
+   "pantry tapi belum siap lagi."
+  ],
+  [
+   75.52,
+   "Dalaman dia."
+  ],
+  [
+   76.94,
+   "So, nanti akan siapkan pantry."
+  ],
+  [
+   80.78,
+   "Sebelah ruang makan"
+  ],
+  [
+   82.6,
+   "kita ada bilik karaoke."
+  ],
+  [
+   84.66,
+   "Tapi masih dalam proses."
+  ],
+  [
+   86.9,
+   "Belum siap lagi."
+  ],
+  [
+   87.72,
+   "Belum siap lagi."
+  ],
+  [
+   88.84,
+   "Saya pun ada sediakan satu tempat"
+  ],
+  [
+   90.9,
+   "untuk gosok baju lah area sini."
+  ],
+  [
+   93.22,
+   "Tapi ni masih\u2026 semua masih"
+  ],
+  [
+   95.86,
+   "dalam proses lagi lah."
+  ],
+  [
+   96.86,
+   "Masih tak siap lagi."
+  ],
+  [
+   97.68,
+   "So, kita akan tour"
+  ],
+  [
+   100.04,
+   "dekat dalam bilik saya."
+  ],
+  [
+   101.28,
+   "So, this is my room."
+  ],
+  [
+   103.04,
+   "So, kenapa saya pilih tema"
+  ],
+  [
+   106.26,
+   "warna coklat sebab saya nak"
+  ],
+  [
+   108.92,
+   "macam je style muji sikit."
+  ],
+  [
+   110.82,
+   "Sebab saya suka aesthetic punya vibe."
+  ],
+  [
+   113.6,
+   "Saya suka keluasan bilik apa"
+  ],
+  [
+   116.77,
+   "semua okay je dengan saya."
+  ],
+  [
+   118.12,
+   "Rumah ni ada 6 bilik."
+  ],
+  [
+   120.68,
+   "6 bilik tidur dan 6 bilik air."
+  ],
+  [
+   123.24,
+   "So, yang ni yang last bilik air"
+  ],
+  [
+   125.28,
+   "dia berkongsi dengan\u2026 apa, dapur lah."
+  ],
+  [
+   128.5,
+   "Yang lain tu satu bilik"
+  ],
+  [
+   130.04,
+   "satu bilik air lah."
+  ],
+  [
+   131.98,
+   "So, setakat inilah untuk"
+  ],
+  [
+   134.06,
+   "house tour hari ni."
+  ],
+  [
+   135.32,
+   "So, sangat berpuas hati dengan"
+  ],
+  [
+   138.2,
+   "hasil kerja Mahligai Idaman."
+  ],
+  [
+   139.7,
+   "Siapa yang nak buat rumah tu"
+  ],
+  [
+   141.18,
+   "boleh pilih Mahligai Idaman lah."
+  ],
+  [
+   142.82,
+   "Okay, terima kasih hari ni."
+  ],
+  [
+   144.62,
+   "Jangan lupa like, follow and share."
+  ],
+  [
+   146.64,
+   "Bye."
+  ]
+ ]
+}

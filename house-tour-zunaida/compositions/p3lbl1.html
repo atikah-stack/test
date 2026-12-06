@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; font-family:"Montserrat",sans-serif; }
+    #p3lbl1-w { position:absolute; left:60px; right:162px; top:320px; display:flex; justify-content:center; }
+    #p3lbl1-p { display:flex; align-items:center; gap:22px; padding:20px 40px 20px 30px; border-radius:60px; background:rgba(12,12,12,.66);
+      box-shadow:0 10px 30px rgba(0,0,0,.25); }
+    #p3lbl1-bar { width:12px; height:56px; border-radius:6px; background:#FFD43B; }
+    #p3lbl1-t { color:#FFFFFF; font-weight:800; font-size:48px; letter-spacing:0.04em; white-space:nowrap; line-height:1.05; }
+    .ls { color:#FFD43B; font-weight:600; font-size:30px; letter-spacing:0.02em; white-space:nowrap; margin-top:2px; }
+  </style>
+  <div id="root" data-composition-id="p3lbl1" data-width="1080" data-height="1920">
+    <div id="p3lbl1-w" class="clip" data-start="0" data-duration="2.8" data-track-index="0"><div id="p3lbl1-p"><div id="p3lbl1-bar"></div><div><div id="p3lbl1-t">DREAM KITCHEN ISLAND</div></div></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#p3lbl1-p", { opacity:0, x:-40 }, { opacity:1, x:0, duration:0.45, ease:"power3.out" }, 0);
+    tl.to("#p3lbl1-p", { opacity:0, duration:0.3, ease:"sine.in" }, 2.4499999999999997);
+    window.__timelines["p3lbl1"] = tl;
+  </script>
+</template>
