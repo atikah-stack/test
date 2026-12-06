@@ -62,26 +62,25 @@ Overlay **tidak digunakan:** IMG_3783, IMG_3787, IMG_7111a/b, IMG_7115a, IMG_820
 
 ---
 
-## 3. Caption
+## 3. Tema grafik (ikut contoh rujukan "Kenapa bukan 2 tingkat?")
 
-- **Font:** Montserrat SemiBold 58 px, putih, kata kunci **kuning (#FFD600)**, sentence case, maksimum 2 baris.
-- **Animasi:** pop-up gaya sitcom (scale 0.85→1, 120 ms) per frasa.
-- **Latar:** gradient hitam lembut di bawah (bermula y≈1150).
-- **Kedudukan:** baris terakhir pada y≈1500. Zon selamat: atas 250, bawah 400, kiri 100, kanan 180.
-- **Ejaan wajib:** Mahligai Idaman · After-sales service · Defect · Something yang extra. ("Peace of mind" tidak disebut dalam dialog yang dipilih, jadi tidak digunakan.)
-- **Kata kunci kuning:** 10 per 10 · 11 · surprise · After-sales service · expect · serah kunci · cepat · defect · siap · something yang extra · berpuas hati · puas hati.
+- **Tajuk / grafik:** Montserrat **Black (900)**, HURUF BESAR, putih + **emas lembut #EEC55B**, bayang lembut kabur, **tanpa kotak**. Langit/latar atas digelapkan sedikit (scrim) supaya tajuk jelas.
+- **Caption:** **kotak gelap bucu bulat** (#15161B, 85%, radius 16), Montserrat **Bold** 50 px putih, kata kunci **emas**, sentence case, maksimum 2 baris, pop-up gaya sitcom. Tiada gradient hitam di bawah.
+- **Kedudukan caption:** tengah-bawah, y≈1290 (dalam zon selamat: atas 250, bawah 400, kiri 100, kanan 180).
+- **Ejaan wajib:** Mahligai Idaman · After-sales service · Defect · Something yang extra. ("Peace of mind" tidak disebut dalam dialog yang dipilih.)
+- **Kata kunci emas:** 10 per 10 · 11 · surprise · After-sales service · expect · serah kunci · cepat · defect · siap · something yang extra · berpuas hati · puas hati.
 
 ## 4. Motion graphic (minimal)
 
 | Masa | Grafik |
 |---|---|
-| 0:00–0:03.3 | Tajuk hook: **"SERVIS AFTER-SALES MAHLIGAI IDAMAN, KLIEN BAGI 11/10!"** (Montserrat ExtraBold, putih dan kuning, kotak gelap lut sinar). Punch-in perlahan 1.00→1.08. |
-| 0:02.3 | Lencana rating **10/10 → 11/10** (nombor bergolek, kotak kuning) + SFX impak lembut |
-| 0:09.6–0:11.4 | Tipografi besar **"After-sales service"** di atas rumah |
-| 0:20.7–0:22.5 | Teks **"Tindakan pantas"** |
-| 0:23.0–0:29.2 | Jalur langkah **Lapor → Tindakan → Selesai ✓**, menyala mengikut dialog (defect / esok lusa / dah siap) |
-| 0:29.4–0:31.7 | Tag kecil **"Hadiah tilam rumah baharu"** (perlu pengesahan) |
-| 0:38.0–0:41.0 | **"Penyerahan kunci bukan pengakhiran perkhidmatan kami."** + logo Mahligai Idaman |
+| 0:00–0:03.3 | Tajuk hook 4 baris: **SERVIS AFTER-SALES / MAHLIGAI IDAMAN, / KLIEN BAGI / 10/10** (putih), punch-in perlahan 1.00→1.08 |
+| 0:02.3 | Baris rating **10/10 bergolek ke 11/10!** dan bertukar emas + SFX impak lembut |
+| 0:09.6–0:11.4 | **AFTER-SALES** (emas) / **SERVICE** (putih) atas rumah |
+| 0:20.7–0:22.5 | **TINDAKAN** (putih) / **PANTAS** (emas) |
+| 0:23.0–0:29.2 | Jalur kotak gelap **LAPOR → TINDAKAN → SELESAI ✓**, langkah aktif bertukar emas |
+| 0:29.4–0:31.7 | Tag kecil kotak gelap **"Hadiah tilam rumah baharu"** (perlu pengesahan) |
+| 0:38.0–0:41.0 | **PENYERAHAN KUNCI / BUKAN PENGAKHIRAN / PERKHIDMATAN KAMI.** (baris akhir emas) + logo |
 
 ## 5. Muzik dan audio
 
@@ -100,4 +99,4 @@ Natural dan hangat (+4% merah, −5% biru, kontras ringan). Overlay dipadankan d
 - Caption kekal dalam zon selamat dan tidak bertindih dengan grafik.
 - Audio: tiada klik di titik potong; loudness −14 LUFS.
 
-**Storyboard:** `storyboard/storyboard.jpg` (17 bingkai sebenar dengan mockup caption dan grafik).
+**Storyboard:** `storyboard/storyboard.jpg` (v2: 17 bingkai sebenar, tema grafik ikut contoh rujukan).
