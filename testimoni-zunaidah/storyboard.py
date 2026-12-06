@@ -14,8 +14,8 @@ YEL = (255, 214, 0); WHITE = (255, 255, 255)
 WIDE = (60, 440, 800)     # wide shot, subjek kiri-tengah
 WIDE2 = (120, 560, 700)   # punch-in selang (sorok jump-cut)
 CLOSE = (190, 470, 760)
-HOOK1 = (210, 405, 700)
-HOOK2 = (240, 440, 640)   # framing close (165.1-191.3 s)
+HOOK1 = (210, 337, 700)
+HOOK2 = (240, 330, 640)   # framing close (165.1-191.3 s)
 
 def grab(src, t, crop=None, vf_extra=''):
     vf = []
@@ -81,11 +81,14 @@ def pill(im, xy, text, size=40, fg=WHITE, fill=BOX, w=700):
     d.rounded_rectangle((x - tw / 2 - 28, y - 14, x + tw / 2 + 28, y + size + 18), 16, fill=fill)
     rich(d, x, y, text, f); return Image.alpha_composite(im, ov)
 
-def g_hook(im, rating):
-    # SERVIS AFTER-SALES (putih) / KLIEN BAGI 11/10! (emas, lebih besar). Tanpa kotak, bayang lembut.
-    im = topshade(im, 760, 170)
-    im = headline(im, ['SERVIS AFTER-SALES'], 66, 280)
-    im = headline(im, ['*KLIEN BAGI 11/10!*'], 84, 366)
+def g_hook(im, rating, pop=1.0):
+    # 3 baris: SERVIS AFTER-SALES (putih, sederhana) / KLIEN BAGI (emas, lebih besar) / 11/10! (emas, paling besar, focal point)
+    # rating: None = sebelum "saya bagi 11" (11/10 belum masuk); pop = skala animasi pop-up 11/10
+    im = topshade(im, 820, 175)
+    im = headline(im, ['SERVIS AFTER-SALES'], 62, 262)
+    im = headline(im, ['*KLIEN BAGI*'], 94, 330)
+    if rating:
+        sz = round(178 * pop); im = headline(im, ['*11/10!*'], sz, 416 - (sz - 178) * 0.55)
     return im
 
 def scrim(im, y0, y1):

@@ -66,7 +66,7 @@ Overlay **tidak digunakan:** IMG_3783, IMG_3787, IMG_7111a/b, IMG_7115a, IMG_820
 
 Warna grafik utama hanya **putih, golden yellow #FFC83D dan hitam**. Tiada kuning neon, tiada font nipis dan tiada kesan berlebihan.
 
-- **Headline hook:** **SERVIS AFTER-SALES** (putih, 66 px) / **KLIEN BAGI 11/10!** (golden yellow, 84 px, lebih besar). Montserrat Black, huruf besar, **tanpa kotak**, soft black drop shadow, dalam zon selamat atas (y 280–460). Masuk dengan subtle pop-up (scale 0.92→1, 0.35 s).
+- **Headline hook (3 baris, tengah):** **SERVIS AFTER-SALES** (putih, 62 px) / **KLIEN BAGI** (golden yellow, 94 px) / **11/10!** (golden yellow #FFC83D, 178 px, focal point). Montserrat Black, tanpa kotak, soft black drop shadow, jarak baris rapat. Headline berakhir ±130 px di atas kopiah klien.
 - **Caption:** Montserrat Bold 50 px, **putih sahaja** (tiada highlight kuning), sentence case. Latar kotak hitam bucu bulat 83%, lebar mengikut teks, padding 32/14 px. Maksimum 2 baris. Pusat pada y≈1290, tidak terlalu rendah. Animasi sitcom pop-up halus (0.9→1, 120 ms).
 - **Zon selamat:** atas 250, bawah 400, kiri 100, kanan 180. Semua grafik dan caption sudah disemak dalam kotak ini.
 
@@ -74,8 +74,8 @@ Warna grafik utama hanya **putih, golden yellow #FFC83D dan hitam**. Tiada kunin
 
 | Masa | Grafik |
 |---|---|
-| 0:00–0:03.3 | Headline hook (pop-up) + punch-in perlahan 1.00→1.08 |
-| 0:02.4 | **Rating 11/10:** "11/10!" dalam headline berdenyut (pulse 1→1.06→1) + SFX impak lembut, tepat pada "saya bagi 11" |
+| 0:00–0:03.3 | Baris 1–2 pop-up halus (0.92→1, 0.35 s) + punch-in perlahan 1.00→1.08 |
+| 0:02.35 | **11/10!** pop-up (88%→106%→100%, 0.4 s) + SFX impak lembut, serentak dengan "saya bagi 11" |
 | 0:09.6–0:11.4 | **AFTER-SALES** (golden yellow) / **SERVICE** (putih) atas rumah, scrim gelap lembut |
 | 0:20.7–0:22.5 | **TINDAKAN** (putih) / **PANTAS** (golden yellow), di atas kepala |
 | 0:23.0–0:29.2 | Jalur kotak hitam **LAPOR → TINDAKAN → SELESAI ✓**, langkah aktif golden yellow, ikut dialog |
