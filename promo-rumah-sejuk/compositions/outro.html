@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #oimg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 50%; }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1080" data-height="1920">
+    <img id="oimg" src="assets/outro.png" alt="Nak bina banglo idaman? Hubungi kami segera" />
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#oimg", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 0);
+    tl.fromTo("#oimg", { scale: 1.0 }, { scale: 1.04, duration: 2.0, ease: "sine.out" }, 0);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>
