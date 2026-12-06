@@ -17,7 +17,7 @@
 | 5 | **Raw ada 2 animasi zoom** (wide→close 02:44.8–02:45.1, close→wide 03:11.3–03:11.6) | Tiada titik potong jatuh dalam animasi ini (ada semakan automatik dalam `cuts_plan.py`). Zoom pada 03:11 ditutup overlay S4. |
 | 6 | **copy_BE74 (drone) dirakam sisi** | Akan diputar 90° dan di-crop ke 9:16. Ia digunakan untuk kad penutup. |
 | 7 | **Zunaidah_Tumpat_Final_New** | Tidak digunakan kerana resolusi rendah (514×914). |
-| 8 | **IMG_7115b (tilam)** | Saya label **"Hadiah tilam rumah baharu"**, berdasarkan kempen hadiah tilam Mahligai Idaman. **Sila sahkan** tilam ini memang hadiah kepada Pn. Zunaidah. Jika bukan, label dibuang. |
+| 8 | **IMG_7115b (tilam)** | **Disahkan oleh klien:** hadiah daripada Mahligai Idaman kepada Pn. Zunaidah. Tag dikekalkan. |
 
 Semua fail dalam dua folder Drive berjaya diakses. Tiada fail rosak.
 
@@ -62,25 +62,25 @@ Overlay **tidak digunakan:** IMG_3783, IMG_3787, IMG_7111a/b, IMG_7115a, IMG_820
 
 ---
 
-## 3. Tema grafik (ikut contoh rujukan "Kenapa bukan 2 tingkat?")
+## 3. Tema grafik v3 (ikut visual reference + arahan anda)
 
-- **Tajuk / grafik:** Montserrat **Black (900)**, HURUF BESAR, putih + **emas lembut #EEC55B**, bayang lembut kabur, **tanpa kotak**. Langit/latar atas digelapkan sedikit (scrim) supaya tajuk jelas.
-- **Caption:** **kotak gelap bucu bulat** (#15161B, 85%, radius 16), Montserrat **Bold** 50 px putih, kata kunci **emas**, sentence case, maksimum 2 baris, pop-up gaya sitcom. Tiada gradient hitam di bawah.
-- **Kedudukan caption:** tengah-bawah, y≈1290 (dalam zon selamat: atas 250, bawah 400, kiri 100, kanan 180).
-- **Ejaan wajib:** Mahligai Idaman · After-sales service · Defect · Something yang extra. ("Peace of mind" tidak disebut dalam dialog yang dipilih.)
-- **Kata kunci emas:** 10 per 10 · 11 · surprise · After-sales service · expect · serah kunci · cepat · defect · siap · something yang extra · berpuas hati · puas hati.
+Warna grafik utama hanya **putih, golden yellow #FFC83D dan hitam**. Tiada kuning neon, tiada font nipis dan tiada kesan berlebihan.
 
-## 4. Motion graphic (minimal)
+- **Headline hook:** **SERVIS AFTER-SALES** (putih, 66 px) / **KLIEN BAGI 11/10!** (golden yellow, 84 px, lebih besar). Montserrat Black, huruf besar, **tanpa kotak**, soft black drop shadow, dalam zon selamat atas (y 280–460). Masuk dengan subtle pop-up (scale 0.92→1, 0.35 s).
+- **Caption:** Montserrat Bold 50 px, **putih sahaja** (tiada highlight kuning), sentence case. Latar kotak hitam bucu bulat 83%, lebar mengikut teks, padding 32/14 px. Maksimum 2 baris. Pusat pada y≈1290, tidak terlalu rendah. Animasi sitcom pop-up halus (0.9→1, 120 ms).
+- **Zon selamat:** atas 250, bawah 400, kiri 100, kanan 180. Semua grafik dan caption sudah disemak dalam kotak ini.
+
+## 4. Motion graphic (minimal, tema sama)
 
 | Masa | Grafik |
 |---|---|
-| 0:00–0:03.3 | Tajuk hook 4 baris: **SERVIS AFTER-SALES / MAHLIGAI IDAMAN, / KLIEN BAGI / 10/10** (putih), punch-in perlahan 1.00→1.08 |
-| 0:02.3 | Baris rating **10/10 bergolek ke 11/10!** dan bertukar emas + SFX impak lembut |
-| 0:09.6–0:11.4 | **AFTER-SALES** (emas) / **SERVICE** (putih) atas rumah |
-| 0:20.7–0:22.5 | **TINDAKAN** (putih) / **PANTAS** (emas) |
-| 0:23.0–0:29.2 | Jalur kotak gelap **LAPOR → TINDAKAN → SELESAI ✓**, langkah aktif bertukar emas |
-| 0:29.4–0:31.7 | Tag kecil kotak gelap **"Hadiah tilam rumah baharu"** (perlu pengesahan) |
-| 0:38.0–0:41.0 | **PENYERAHAN KUNCI / BUKAN PENGAKHIRAN / PERKHIDMATAN KAMI.** (baris akhir emas) + logo |
+| 0:00–0:03.3 | Headline hook (pop-up) + punch-in perlahan 1.00→1.08 |
+| 0:02.4 | **Rating 11/10:** "11/10!" dalam headline berdenyut (pulse 1→1.06→1) + SFX impak lembut, tepat pada "saya bagi 11" |
+| 0:09.6–0:11.4 | **AFTER-SALES** (golden yellow) / **SERVICE** (putih) atas rumah, scrim gelap lembut |
+| 0:20.7–0:22.5 | **TINDAKAN** (putih) / **PANTAS** (golden yellow), di atas kepala |
+| 0:23.0–0:29.2 | Jalur kotak hitam **LAPOR → TINDAKAN → SELESAI ✓**, langkah aktif golden yellow, ikut dialog |
+| 0:29.9–0:31.7 | Tag kecil premium **"Hadiah tilam rumah baharu"**: kotak hitam, garis emas nipis di kiri, teks putih SemiBold 34 px. Masuk serentak dengan "something yang extra lah". |
+| 0:38.0–0:41.0 | **PENYERAHAN KUNCI / BUKAN PENGAKHIRAN / PERKHIDMATAN KAMI.** (baris akhir golden yellow). **Tanpa logo.** |
 
 ## 5. Muzik dan audio
 
@@ -99,4 +99,4 @@ Natural dan hangat (+4% merah, −5% biru, kontras ringan). Overlay dipadankan d
 - Caption kekal dalam zon selamat dan tidak bertindih dengan grafik.
 - Audio: tiada klik di titik potong; loudness −14 LUFS.
 
-**Storyboard:** `storyboard/storyboard.jpg` (v2: 17 bingkai sebenar, tema grafik ikut contoh rujukan).
+**Storyboard:** `storyboard/storyboard.jpg` (v3: 17 bingkai sebenar, tema putih/golden yellow/hitam).

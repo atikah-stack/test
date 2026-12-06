@@ -14,8 +14,8 @@ YEL = (255, 214, 0); WHITE = (255, 255, 255)
 WIDE = (60, 440, 800)     # wide shot, subjek kiri-tengah
 WIDE2 = (120, 560, 700)   # punch-in selang (sorok jump-cut)
 CLOSE = (190, 470, 760)
-HOOK1 = (210, 337, 700)
-HOOK2 = (240, 290, 640)   # framing close (165.1-191.3 s)
+HOOK1 = (210, 405, 700)
+HOOK2 = (240, 440, 640)   # framing close (165.1-191.3 s)
 
 def grab(src, t, crop=None, vf_extra=''):
     vf = []
@@ -33,8 +33,8 @@ def grade(im):  # warm natural grade (mockup)
     r = r.point(lambda v: min(255, int(v * 1.04 + 3))); b = b.point(lambda v: int(v * 0.95))
     return Image.merge('RGBA', (r, g, b, a))
 
-GOLD = (238, 197, 91)          # emas lembut (#EEC55B) ikut contoh rujukan
-BOX = (21, 22, 27, 215)        # kotak caption gelap (#15161B, 85%)
+GOLD = (255, 200, 61)          # golden yellow #FFC83D (arahan klien)
+BOX = (0, 0, 0, 212)           # kotak hitam 83%
 YEL = GOLD
 
 def topshade(im, h=760, a=150):
@@ -71,8 +71,8 @@ def caption(im, lines, y=1290):
     lh = 66; cx = W / 2 - 40
     tw = max(d.textlength(l.replace('*', ''), font=f) for l in lines)
     top = y - lh * (len(lines) - 1) / 2
-    d.rounded_rectangle((cx - tw / 2 - 30, top - 16, cx + tw / 2 + 30, top + lh * len(lines) + 4), 16, fill=BOX)
-    for i, l in enumerate(lines): rich(d, cx, top + i * lh, l, f)
+    d.rounded_rectangle((cx - tw / 2 - 32, top - 14, cx + tw / 2 + 32, top + lh * len(lines) + 2), 16, fill=BOX)
+    for i, l in enumerate(lines): rich(d, cx, top + i * lh, l.replace('*', ''), f)
     return Image.alpha_composite(im, ov)
 
 def pill(im, xy, text, size=40, fg=WHITE, fill=BOX, w=700):
@@ -82,12 +82,10 @@ def pill(im, xy, text, size=40, fg=WHITE, fill=BOX, w=700):
     rich(d, x, y, text, f); return Image.alpha_composite(im, ov)
 
 def g_hook(im, rating):
-    # Gaya rujukan: tajuk besar, baris punch emas. Rating 10/10 bergolek ke 11/10 dalam tajuk itu sendiri.
-    im = topshade(im, 900, 185)
-    im = headline(im, ['SERVIS AFTER-SALES'], 70, 250)
-    im = headline(im, ['MAHLIGAI IDAMAN,'], 74, 330)
-    im = headline(im, ['*KLIEN BAGI*'], 104, 418)
-    im = headline(im, ['*11/10!*' if rating else '10/10'], 178, 520)
+    # SERVIS AFTER-SALES (putih) / KLIEN BAGI 11/10! (emas, lebih besar). Tanpa kotak, bayang lembut.
+    im = topshade(im, 760, 170)
+    im = headline(im, ['SERVIS AFTER-SALES'], 66, 280)
+    im = headline(im, ['*KLIEN BAGI 11/10!*'], 84, 366)
     return im
 
 def scrim(im, y0, y1):
@@ -116,20 +114,23 @@ def g_flow(im, step):
     return Image.alpha_composite(im, ov)
 
 def g_tag(im, text):
-    return pill(im, (500, 290), text, 40)
+    # tag kecil premium: kotak hitam, garis emas nipis di kiri, teks putih SemiBold
+    ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov); f = font(600, 34)
+    tw = d.textlength(text, font=f); x0 = 500 - (tw + 64) / 2; y0 = 290
+    d.rounded_rectangle((x0, y0, x0 + tw + 64, y0 + 66), 14, fill=BOX)
+    d.rounded_rectangle((x0 + 16, y0 + 16, x0 + 22, y0 + 50), 3, fill=GOLD)
+    d.text((x0 + 38, y0 + 14), text, font=f, fill=WHITE)
+    return Image.alpha_composite(im, ov)
 
 def g_end(im):
-    im = Image.alpha_composite(im, Image.new('RGBA', (W, H), (8, 12, 20, 130)))
-    im = headline(im, ['PENYERAHAN KUNCI', 'BUKAN PENGAKHIRAN', '*PERKHIDMATAN KAMI.*'], 70, 640, gap=1.15)
-    logo = Image.open('assets/logo-mi.png').convert('RGBA'); logo.thumbnail((440, 300))
-    im.alpha_composite(logo, (500 - logo.width // 2, 1020))
-    return im
+    im = Image.alpha_composite(im, Image.new('RGBA', (W, H), (0, 0, 0, 120)))
+    return headline(im, ['PENYERAHAN KUNCI', 'BUKAN PENGAKHIRAN', '*PERKHIDMATAN KAMI.*'], 70, 780, gap=1.18)
 
 BE74 = 'transpose=2'
 # (film_t, src, src_t, crop, vf, captions, graphic, label)
 SHOTS = [
- (0.3, RAW, 179.1, HOOK1, '', ['Kalau *10 per 10*,'], lambda i: g_hook(i, None), 'S1 Hook · raw 02:59.1 · rating mula 10/10 · punch-in 1.00-1.08'),
- (2.6, RAW, 181.4, HOOK2, '', ['saya bagi *11*'], lambda i: g_hook(i, '11/10'), 'S1 Hook · raw 03:01.4 · 10/10 bergolek ke 11/10 + SFX impak'),
+ (0.3, RAW, 179.1, HOOK1, '', ['Kalau *10 per 10*,'], lambda i: g_hook(i, None), 'S1 Hook · raw 02:59.1 · headline pop-up · punch-in 1.00-1.08'),
+ (2.6, RAW, 181.4, HOOK2, '', ['saya bagi *11*'], lambda i: g_hook(i, '11/10'), 'S1 Hook · raw 03:01.4 · "11/10" pulse + SFX impak (saya bagi 11)'),
  (3.5, RAW, 159.8, WIDE, '', ['Tapi yang *surprise* elemen dia'], None, 'S2 · raw 02:39.8 (wide)'),
  (5.0, OV + 'copy_94BE.mov', 1.2, None, '', ['yang kita tak jangkalah'], None, 'S2 · OVERLAY copy_94BE (drone rumah) 3.80–6.60'),
  (8.6, RAW, 166.0, CLOSE, '', ['di luar jangkaan kita,'], None, 'S2 · raw 02:46.0 (close)'),
@@ -141,10 +142,10 @@ SHOTS = [
  (23.8, RAW, 262.8, WIDE, '', ['Hari ni ada *defect*,'], lambda i: g_flow(i, 0), 'S5 · raw 04:22.8 · grafik LAPOR'),
  (27.0, RAW, 267.0, WIDE2, '', ['esok lusa dah sampai dah,'], lambda i: g_flow(i, 1), 'S5 · raw 04:27.0 punch-in · TINDAKAN'),
  (28.8, RAW, 268.3, WIDE2, '', ['dah *siap* dah'], lambda i: g_flow(i, 2), 'S5 · raw 04:28.3 · SELESAI'),
- (30.6, OV + 'IMG_7115b.mov', 3.5, None, '', ['So, *something yang extra* lah'], lambda i: g_tag(i, 'Hadiah tilam rumah baharu'), 'S6 · OVERLAY IMG_7115b (hadiah tilam) 29.22–31.74'),
+ (30.6, OV + 'IMG_7115b.mov', 3.5, None, '', ['So, *something yang extra* lah'], lambda i: g_tag(i, 'Hadiah tilam rumah baharu'), 'S6 · OVERLAY IMG_7115b 29.22–31.74 · tag masuk 29.9 ("something")'),
  (33.0, OV + 'IMG_7124.mov', 4.0, None, '', ['So, sangat-sangat *berpuas hati*'], None, 'S7 · OVERLAY IMG_7124 (foto kumpulan) 31.74–35.40'),
  (37.0, RAW, 205.2, WIDE2, '', ['memang *puas hati* betul'], None, 'S7 · raw 03:25.2 · slow push-in'),
- (39.5, OV + 'copy_BE74.mov', 2.5, None, BE74, [], g_end, 'END · copy_BE74 (drone) + teks penutup + logo'),
+ (39.5, OV + 'copy_BE74.mov', 2.5, None, BE74, [], g_end, 'END · copy_BE74 (drone) + teks penutup (tanpa logo)'),
 ]
 
 def build():
@@ -159,8 +160,8 @@ def build():
     rows = (len(tiles) + cols - 1) // cols
     sheet = Image.new('RGB', (cols * (tw + 16) + 16, 110 + rows * (th + lab + 16)), (24, 24, 24))
     d = ImageDraw.Draw(sheet)
-    d.text((16, 22), 'Testimoni Suami Pn. Zunaidah — Storyboard v2 (cadangan, belum render) · 1080x1920 · 30 fps · ±41 s', font=font(700, 34), fill=WHITE)
-    d.text((16, 66), 'Tema grafik ikut contoh rujukan (Montserrat Black putih/emas, caption kotak gelap). Bingkai sebenar dari raw bersih + overlay.', font=font(600, 24), fill=(190, 190, 190))
+    d.text((16, 22), 'Testimoni Suami Pn. Zunaidah — Storyboard v3 (cadangan, belum render) · 1080x1920 · 30 fps · ±41 s', font=font(700, 34), fill=WHITE)
+    d.text((16, 66), 'Tema v3: putih / golden yellow #FFC83D / hitam · Montserrat Black · caption putih dalam kotak hitam 83%. Bingkai sebenar dari raw bersih + overlay.', font=font(600, 24), fill=(190, 190, 190))
     fl = font(600, 17); fb = font(800, 26)
     for i, (ft, im, label) in enumerate(tiles):
         x = 16 + (i % cols) * (tw + 16); y = 110 + (i // cols) * (th + lab + 16)
