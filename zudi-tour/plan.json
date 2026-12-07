@@ -1,0 +1,737 @@
+{
+ "segments": [
+  {
+   "raw": [
+    0.0,
+    3.0
+   ],
+   "speed": 1.0,
+   "label": "Hook – hadapan rumah",
+   "kind": "hook",
+   "out": [
+    0.0,
+    2.93
+   ]
+  },
+  {
+   "raw": [
+    3.0,
+    9.5
+   ],
+   "speed": 3.0,
+   "label": "Berjalan ke rumah",
+   "kind": "walk",
+   "out": [
+    2.93,
+    5.12
+   ]
+  },
+  {
+   "raw": [
+    9.5,
+    11.0
+   ],
+   "speed": 2.0,
+   "label": "Naik ke veranda",
+   "kind": "walk",
+   "out": [
+    5.12,
+    5.87
+   ]
+  },
+  {
+   "raw": [
+    11.0,
+    14.5
+   ],
+   "speed": 1.0,
+   "label": "Veranda",
+   "kind": "reveal",
+   "out": [
+    5.87,
+    9.3
+   ]
+  },
+  {
+   "raw": [
+    14.5,
+    17.0
+   ],
+   "speed": 1.6,
+   "label": "Buka pintu utama",
+   "kind": "door",
+   "out": [
+    9.3,
+    10.9
+   ]
+  },
+  {
+   "raw": [
+    17.0,
+    22.5
+   ],
+   "speed": 1.0,
+   "label": "Ruang tamu",
+   "kind": "reveal",
+   "out": [
+    10.9,
+    16.33
+   ]
+  },
+  {
+   "raw": [
+    22.5,
+    23.8
+   ],
+   "speed": 2.0,
+   "label": "Pusing ke ruang sebelah",
+   "kind": "walk",
+   "out": [
+    16.33,
+    17.01
+   ]
+  },
+  {
+   "raw": [
+    23.8,
+    26.5
+   ],
+   "speed": 1.0,
+   "label": "Ruang makan (perlu sahkan)",
+   "kind": "reveal",
+   "out": [
+    17.01,
+    19.63
+   ]
+  },
+  {
+   "raw": [
+    26.5,
+    28.8
+   ],
+   "speed": 1.8,
+   "label": "Lalu pintu gelangsar kaca",
+   "kind": "door",
+   "out": [
+    19.63,
+    20.94
+   ]
+  },
+  {
+   "raw": [
+    28.8,
+    31.0
+   ],
+   "speed": 0.85,
+   "label": "Ruang keluarga (perlu sahkan)",
+   "kind": "reveal",
+   "out": [
+    20.94,
+    23.43
+   ]
+  },
+  {
+   "raw": [
+    31.0,
+    32.6
+   ],
+   "speed": 1.6,
+   "label": "Pusing ke dapur",
+   "kind": "walk",
+   "out": [
+    23.43,
+    24.47
+   ]
+  },
+  {
+   "raw": [
+    32.6,
+    35.6
+   ],
+   "speed": 1.0,
+   "label": "Dapur kering",
+   "kind": "reveal",
+   "out": [
+    24.47,
+    27.42
+   ]
+  },
+  {
+   "raw": [
+    35.6,
+    36.4
+   ],
+   "speed": 1.4,
+   "label": "Masuk dapur basah",
+   "kind": "walk",
+   "out": [
+    27.42,
+    28.02
+   ]
+  },
+  {
+   "raw": [
+    36.4,
+    39.8
+   ],
+   "speed": 1.0,
+   "label": "Dapur basah",
+   "kind": "reveal",
+   "out": [
+    28.02,
+    31.38
+   ]
+  },
+  {
+   "raw": [
+    39.8,
+    40.5
+   ],
+   "speed": 1.4,
+   "label": "Masuk ruang dobi",
+   "kind": "walk",
+   "out": [
+    31.38,
+    31.9
+   ]
+  },
+  {
+   "raw": [
+    40.5,
+    43.2
+   ],
+   "speed": 1.0,
+   "label": "Ruang dobi",
+   "kind": "reveal",
+   "out": [
+    31.9,
+    34.51
+   ]
+  },
+  {
+   "raw": [
+    43.2,
+    50.8
+   ],
+   "speed": 3.0,
+   "label": "Patah balik: dapur → ruang tamu → koridor",
+   "kind": "walk",
+   "out": [
+    34.51,
+    37.08
+   ]
+  },
+  {
+   "raw": [
+    50.8,
+    54.6
+   ],
+   "speed": 1.0,
+   "label": "Bilik tidur A (pintu corak daun)",
+   "kind": "reveal",
+   "out": [
+    37.08,
+    40.77
+   ]
+  },
+  {
+   "raw": [
+    54.6,
+    56.4
+   ],
+   "speed": 1.8,
+   "label": "Pintu bilik air",
+   "kind": "door",
+   "out": [
+    40.77,
+    41.81
+   ]
+  },
+  {
+   "raw": [
+    56.4,
+    58.8
+   ],
+   "speed": 1.0,
+   "label": "Bilik air A",
+   "kind": "reveal",
+   "out": [
+    41.81,
+    44.1
+   ]
+  },
+  {
+   "raw": [
+    58.8,
+    63.6
+   ],
+   "speed": 3.0,
+   "label": "Keluar + koridor",
+   "kind": "walk",
+   "out": [
+    44.1,
+    45.73
+   ]
+  },
+  {
+   "raw": [
+    63.6,
+    66.6
+   ],
+   "speed": 1.0,
+   "label": "Bilik tidur B (dinding hijau)",
+   "kind": "reveal",
+   "out": [
+    45.73,
+    48.63
+   ]
+  },
+  {
+   "raw": [
+    66.6,
+    68.4
+   ],
+   "speed": 1.8,
+   "label": "Pintu bilik air",
+   "kind": "door",
+   "out": [
+    48.63,
+    49.66
+   ]
+  },
+  {
+   "raw": [
+    68.4,
+    70.4
+   ],
+   "speed": 0.85,
+   "label": "Bilik air B (jubin hijau)",
+   "kind": "reveal",
+   "out": [
+    49.66,
+    51.89
+   ]
+  },
+  {
+   "raw": [
+    70.4,
+    73.0
+   ],
+   "speed": 2.2,
+   "label": "Keluar + pintu bilik",
+   "kind": "door",
+   "out": [
+    51.89,
+    53.11
+   ]
+  },
+  {
+   "raw": [
+    73.0,
+    76.3
+   ],
+   "speed": 1.0,
+   "label": "Bilik tidur C (dinding biru, tiada aircond)",
+   "kind": "reveal",
+   "out": [
+    53.11,
+    56.33
+   ]
+  },
+  {
+   "raw": [
+    76.3,
+    78.0
+   ],
+   "speed": 1.8,
+   "label": "Lalu pintu",
+   "kind": "door",
+   "out": [
+    56.33,
+    57.3
+   ]
+  },
+  {
+   "raw": [
+    78.0,
+    81.8
+   ],
+   "speed": 1.0,
+   "label": "Bilik tidur D (dinding biru, ada aircond)",
+   "kind": "reveal",
+   "out": [
+    57.3,
+    61.04
+   ]
+  },
+  {
+   "raw": [
+    81.8,
+    82.8
+   ],
+   "speed": 1.6,
+   "label": "Pintu bilik air",
+   "kind": "door",
+   "out": [
+    61.04,
+    61.7
+   ]
+  },
+  {
+   "raw": [
+    82.8,
+    84.8
+   ],
+   "speed": 0.85,
+   "label": "Bilik air C (jubin gelap)",
+   "kind": "reveal",
+   "out": [
+    61.7,
+    63.94
+   ]
+  },
+  {
+   "raw": [
+    84.8,
+    87.0
+   ],
+   "speed": 2.0,
+   "label": "Keluar + pintu bilik",
+   "kind": "door",
+   "out": [
+    63.94,
+    65.08
+   ]
+  },
+  {
+   "raw": [
+    87.0,
+    90.8
+   ],
+   "speed": 1.0,
+   "label": "Bilik tidur E (dinding merah jambu)",
+   "kind": "reveal",
+   "out": [
+    65.08,
+    68.8
+   ]
+  },
+  {
+   "raw": [
+    90.8,
+    92.6
+   ],
+   "speed": 1.8,
+   "label": "Pintu bilik air",
+   "kind": "door",
+   "out": [
+    68.8,
+    69.83
+   ]
+  },
+  {
+   "raw": [
+    92.6,
+    94.9
+   ],
+   "speed": 1.0,
+   "label": "Bilik air D (jubin hijau)",
+   "kind": "reveal",
+   "out": [
+    69.83,
+    72.03
+   ]
+  },
+  {
+   "raw": [
+    94.9,
+    98.0
+   ],
+   "speed": 3.0,
+   "label": "Keluar + koridor",
+   "kind": "walk",
+   "out": [
+    72.03,
+    73.09
+   ]
+  },
+  {
+   "raw": [
+    98.0,
+    100.241
+   ],
+   "speed": 1.0,
+   "label": "Penutup – kembali ke ruang tamu",
+   "kind": "end",
+   "out": [
+    73.09,
+    75.27
+   ]
+  }
+ ],
+ "graphics": [
+  {
+   "raw": [
+    0.05,
+    2.95
+   ],
+   "kind": "hook",
+   "t1": "",
+   "t2": "",
+   "out": [
+    0.05,
+    2.9
+   ]
+  },
+  {
+   "raw": [
+    3.1,
+    10.7
+   ],
+   "kind": "info",
+   "t1": "Kg. Bunut Susu, Pasir Mas",
+   "t2": "2,320 KPS",
+   "out": [
+    2.98,
+    5.71
+   ]
+  },
+  {
+   "raw": [
+    11.5,
+    14.3
+   ],
+   "kind": "room",
+   "t1": "VERANDA",
+   "t2": "17’ × 7’",
+   "out": [
+    6.33,
+    9.13
+   ]
+  },
+  {
+   "raw": [
+    17.6,
+    22.3
+   ],
+   "kind": "room",
+   "t1": "RUANG TAMU",
+   "t2": "22’ × 17’",
+   "out": [
+    11.47,
+    16.17
+   ]
+  },
+  {
+   "raw": [
+    24.0,
+    26.4
+   ],
+   "kind": "room",
+   "t1": "RUANG MAKAN",
+   "t2": "17’ × 12’",
+   "out": [
+    17.17,
+    19.55
+   ]
+  },
+  {
+   "raw": [
+    29.0,
+    30.9
+   ],
+   "kind": "room",
+   "t1": "RUANG KELUARGA",
+   "t2": "15’ × 12’",
+   "out": [
+    21.13,
+    23.35
+   ]
+  },
+  {
+   "raw": [
+    32.8,
+    35.5
+   ],
+   "kind": "room",
+   "t1": "DAPUR KERING",
+   "t2": "12’ × 10’",
+   "out": [
+    24.64,
+    27.33
+   ]
+  },
+  {
+   "raw": [
+    36.6,
+    39.7
+   ],
+   "kind": "room",
+   "t1": "DAPUR BASAH",
+   "t2": "12’ × 12’",
+   "out": [
+    28.2,
+    31.29
+   ]
+  },
+  {
+   "raw": [
+    40.7,
+    43.1
+   ],
+   "kind": "room",
+   "t1": "RUANG DOBI",
+   "t2": "5’ × 12’",
+   "out": [
+    32.08,
+    34.46
+   ]
+  },
+  {
+   "raw": [
+    43.8,
+    50.5
+   ],
+   "kind": "info2",
+   "t1": "5 Bilik Tidur",
+   "t2": "4 Bilik Air",
+   "out": [
+    34.73,
+    36.96
+   ]
+  },
+  {
+   "raw": [
+    51.2,
+    54.5
+   ],
+   "kind": "room",
+   "t1": "BILIK TIDUR UTAMA",
+   "t2": "17’ × 17’",
+   "out": [
+    37.41,
+    40.7
+   ]
+  },
+  {
+   "raw": [
+    56.6,
+    58.7
+   ],
+   "kind": "room",
+   "t1": "BILIK AIR 1",
+   "t2": "7’ × 5’",
+   "out": [
+    41.97,
+    44.04
+   ]
+  },
+  {
+   "raw": [
+    63.8,
+    66.5
+   ],
+   "kind": "room",
+   "t1": "BILIK TIDUR 2",
+   "t2": "12’ × 12’",
+   "out": [
+    45.87,
+    48.55
+   ]
+  },
+  {
+   "raw": [
+    68.6,
+    70.3
+   ],
+   "kind": "room",
+   "t1": "BILIK AIR 2",
+   "t2": "7’ × 5’",
+   "out": [
+    49.85,
+    51.82
+   ]
+  },
+  {
+   "raw": [
+    73.2,
+    76.2
+   ],
+   "kind": "room",
+   "t1": "BILIK TIDUR 3",
+   "t2": "12’ × 12’",
+   "out": [
+    53.26,
+    56.25
+   ]
+  },
+  {
+   "raw": [
+    78.2,
+    81.7
+   ],
+   "kind": "room",
+   "t1": "BILIK TIDUR 4",
+   "t2": "12’ × 12’",
+   "out": [
+    57.47,
+    60.96
+   ]
+  },
+  {
+   "raw": [
+    83.0,
+    84.7
+   ],
+   "kind": "room",
+   "t1": "BILIK AIR 3",
+   "t2": "7’ × 5’",
+   "out": [
+    61.89,
+    63.86
+   ]
+  },
+  {
+   "raw": [
+    87.2,
+    90.7
+   ],
+   "kind": "room",
+   "t1": "BILIK TIDUR 5",
+   "t2": "12’ × 12’",
+   "out": [
+    65.24,
+    68.72
+   ]
+  },
+  {
+   "raw": [
+    92.8,
+    94.8
+   ],
+   "kind": "room",
+   "t1": "BILIK AIR 4",
+   "t2": "7’ × 5’",
+   "out": [
+    70.0,
+    71.97
+   ]
+  },
+  {
+   "raw": [
+    98.2,
+    100.24
+   ],
+   "kind": "price",
+   "t1": "Harga asas bermula",
+   "t2": "RM383,000",
+   "out": [
+    73.23,
+    75.26
+   ]
+  }
+ ],
+ "total_out": 75.27,
+ "min_speed": 0.85,
+ "max_speed": 3.0
+}

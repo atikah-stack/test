@@ -1,0 +1,88 @@
+import json, numpy as np
+RAW_END=100.241
+# (raw_start, raw_end, speed, label, kind)  kind: hook/walk/reveal/door/end
+SEG=[
+(0.0,3.0,1.0,"Hook – hadapan rumah","hook"),
+(3.0,9.5,3.0,"Berjalan ke rumah","walk"),
+(9.5,11.0,2.0,"Naik ke veranda","walk"),
+(11.0,14.5,1.0,"Veranda","reveal"),
+(14.5,17.0,1.6,"Buka pintu utama","door"),
+(17.0,22.5,1.0,"Ruang tamu","reveal"),
+(22.5,23.8,2.0,"Pusing ke ruang sebelah","walk"),
+(23.8,26.5,1.0,"Ruang makan (perlu sahkan)","reveal"),
+(26.5,28.8,1.8,"Lalu pintu gelangsar kaca","door"),
+(28.8,31.0,0.85,"Ruang keluarga (perlu sahkan)","reveal"),
+(31.0,32.6,1.6,"Pusing ke dapur","walk"),
+(32.6,35.6,1.0,"Dapur kering","reveal"),
+(35.6,36.4,1.4,"Masuk dapur basah","walk"),
+(36.4,39.8,1.0,"Dapur basah","reveal"),
+(39.8,40.5,1.4,"Masuk ruang dobi","walk"),
+(40.5,43.2,1.0,"Ruang dobi","reveal"),
+(43.2,50.8,3.0,"Patah balik: dapur → ruang tamu → koridor","walk"),
+(50.8,54.6,1.0,"Bilik tidur A (pintu corak daun)","reveal"),
+(54.6,56.4,1.8,"Pintu bilik air","door"),
+(56.4,58.8,1.0,"Bilik air A","reveal"),
+(58.8,63.6,3.0,"Keluar + koridor","walk"),
+(63.6,66.6,1.0,"Bilik tidur B (dinding hijau)","reveal"),
+(66.6,68.4,1.8,"Pintu bilik air","door"),
+(68.4,70.4,0.85,"Bilik air B (jubin hijau)","reveal"),
+(70.4,73.0,2.2,"Keluar + pintu bilik","door"),
+(73.0,76.3,1.0,"Bilik tidur C (dinding biru, tiada aircond)","reveal"),
+(76.3,78.0,1.8,"Lalu pintu","door"),
+(78.0,81.8,1.0,"Bilik tidur D (dinding biru, ada aircond)","reveal"),
+(81.8,82.8,1.6,"Pintu bilik air","door"),
+(82.8,84.8,0.85,"Bilik air C (jubin gelap)","reveal"),
+(84.8,87.0,2.0,"Keluar + pintu bilik","door"),
+(87.0,90.8,1.0,"Bilik tidur E (dinding merah jambu)","reveal"),
+(90.8,92.6,1.8,"Pintu bilik air","door"),
+(92.6,94.9,1.0,"Bilik air D (jubin hijau)","reveal"),
+(94.9,98.0,3.0,"Keluar + koridor","walk"),
+(98.0,RAW_END,1.0,"Penutup – kembali ke ruang tamu","end"),
+]
+# graphics in RAW time: (raw_in, raw_out, kind, text1, text2)
+GFX=[
+(0.05,2.95,"hook","",""),
+(3.1,10.7,"info","Kg. Bunut Susu, Pasir Mas","2,320 KPS"),
+(11.5,14.3,"room","VERANDA","17’ × 7’"),
+(17.6,22.3,"room","RUANG TAMU","22’ × 17’"),
+(24.0,26.4,"room","RUANG MAKAN","17’ × 12’"),
+(29.0,30.9,"room","RUANG KELUARGA","15’ × 12’"),
+(32.8,35.5,"room","DAPUR KERING","12’ × 10’"),
+(36.6,39.7,"room","DAPUR BASAH","12’ × 12’"),
+(40.7,43.1,"room","RUANG DOBI","5’ × 12’"),
+(43.8,50.5,"info2","5 Bilik Tidur","4 Bilik Air"),
+(51.2,54.5,"room","BILIK TIDUR UTAMA","17’ × 17’"),
+(56.6,58.7,"room","BILIK AIR 1","7’ × 5’"),
+(63.8,66.5,"room","BILIK TIDUR 2","12’ × 12’"),
+(68.6,70.3,"room","BILIK AIR 2","7’ × 5’"),
+(73.2,76.2,"room","BILIK TIDUR 3","12’ × 12’"),
+(78.2,81.7,"room","BILIK TIDUR 4","12’ × 12’"),
+(83.0,84.7,"room","BILIK AIR 3","7’ × 5’"),
+(87.2,90.7,"room","BILIK TIDUR 5","12’ × 12’"),
+(92.8,94.8,"room","BILIK AIR 4","7’ × 5’"),
+(98.2,100.24,"price","Harga asas bermula","RM383,000"),
+]
+RAMP=0.6
+def speed_at(t):
+    # cosine blend between neighbouring segments over RAMP seconds centred on each boundary
+    for i,(a,b,s,_,_) in enumerate(SEG):
+        if a<=t<b or (i==len(SEG)-1 and t>=a):
+            if i>0 and t<a+RAMP/2:
+                p=(t-(a-RAMP/2))/RAMP; s0=SEG[i-1][2]
+                w=0.5-0.5*np.cos(np.pi*p); return s0+(s-s0)*w
+            if i<len(SEG)-1 and t>b-RAMP/2:
+                p=(t-(b-RAMP/2))/RAMP; s1=SEG[i+1][2]
+                w=0.5-0.5*np.cos(np.pi*p); return s+(s1-s)*w
+            return s
+    return SEG[-1][2]
+dt=0.001; ts=np.arange(0,RAW_END+dt,dt)
+sp=np.array([speed_at(t) for t in ts])
+out=np.concatenate([[0],np.cumsum(dt/sp[:-1])])
+def o(t): return float(np.interp(t,ts,out))
+plan={"segments":[dict(raw=[a,b],speed=s,label=l,kind=k,out=[round(o(a),2),round(o(b),2)]) for a,b,s,l,k in SEG],
+      "graphics":[dict(raw=[a,b],kind=k,t1=x,t2=y,out=[round(o(a),2),round(o(b),2)]) for a,b,k,x,y in GFX],
+      "total_out":round(o(RAW_END),2),"min_speed":float(sp.min()),"max_speed":float(sp.max())}
+np.save("curve.npy",np.stack([ts,out]))
+json.dump(plan,open("plan.json","w"),ensure_ascii=False,indent=1)
+print("total",plan["total_out"],"min",plan["min_speed"],"max",plan["max_speed"])
+for s in plan["segments"]: print(s["raw"],s["speed"],s["out"],s["label"])
