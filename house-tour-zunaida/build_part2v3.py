@@ -256,7 +256,7 @@ for k, (st, d, f, ms, note) in enumerate(shots):
     if f.endswith(".png"):
         rows.append(f'      <!-- {note} -->\n      <img id="{sid}" class="shot clip" src="{BR2}{f}" alt="Ilustrasi cadangan bilik karaoke" '
                     f'data-start="{st}" data-duration="{d}" data-track-index="3" style="z-index:20" />')
-        js.append(f'      tl.fromTo("#{sid}", {{ scale: 1.0, y: 0 }}, {{ scale: 1.08, y: -20, duration: {d}, ease: "none" }}, {st});')
+        js.append(f'      tl.fromTo("#{sid}", {{ scale: 1.0, y: 0 }}, {{ scale: 1.12, y: -24, duration: {d}, ease: "sine.inOut" }}, {st});')
     else:
         rows.append(f'      <!-- {note} -->\n      <video id="{sid}" class="shot clip" src="{BR2}{f}" muted playsinline data-start="{st}" '
                     f'data-duration="{d}" data-media-start="{ms}" data-track-index="3" data-color-grading=\'{GR}\' style="z-index:20"></video>')
@@ -270,7 +270,7 @@ def host(cid, s, d, z, kind="graphics"):
     scenes.append((cid, round(s, 2), round(d, 2)))
 
 
-hl = [("SIAP ADA", "w", 66), ("COFFEE BAR &", "y", 84), ("BILIK KARAOKE", "y", 84), ("DALAM RUMAH!", "w", 66)]
+hl = [("BAKAL ADA", "w", 66), ("COFFEE BAR &", "y", 84), ("BILIK KARAOKE", "y", 84), ("DALAM RUMAH!", "w", 66)]
 write_scene("p3hook", HOOK, f"""
     #p3h {{ position:absolute; left:0; right:0; top:250px; padding:70px 162px 80px 60px; display:flex; flex-direction:column; align-items:center;
       text-align:center; background:radial-gradient(ellipse 64% 50% at 46% 50%, rgba(0,0,0,.46) 0%, rgba(0,0,0,.22) 50%, rgba(0,0,0,0) 80%); }}
@@ -317,14 +317,16 @@ write_scene("p3spec", d, f"""
             f'    tl.to("#sp", {{ opacity:0, duration:0.3, ease:"sine.in" }}, {d - 0.35});')
 host("p3spec", SPEC0, d, 64)
 
+PEN = '<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#141414" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>'
 for k, (st, d, f, *_r) in enumerate([x for x in shots if x[2].endswith(".png")]):
     cid = f"p3ill{k}"
     write_scene(cid, d, f"""
-    #{cid}-t {{ position:absolute; left:60px; right:162px; top:1130px; display:flex; justify-content:center; }}
-    #{cid}-tp {{ padding:10px 22px; border-radius:30px; background:rgba(12,12,12,.7); color:#FFFFFF; font-weight:600; font-size:30px;
-      letter-spacing:0.03em; white-space:nowrap; border:1.5px solid rgba(255,212,59,.8); }}""",
-                f'    <div id="{cid}-t" class="clip" data-start="0" data-duration="{d}" data-track-index="0"><div id="{cid}-tp">Ilustrasi Cadangan</div></div>',
-                f'    tl.fromTo("#{cid}-tp", {{ opacity:0 }}, {{ opacity:1, duration:0.25 }}, 0);')
+    #{cid}-t {{ position:absolute; left:60px; right:162px; top:1090px; display:flex; justify-content:center; }}
+    #{cid}-tp {{ display:flex; align-items:center; gap:14px; padding:14px 30px; border-radius:40px; background:{Y}; color:#141414;
+      font-weight:800; font-size:40px; letter-spacing:0.06em; text-transform:uppercase; white-space:nowrap; box-shadow:0 8px 26px rgba(0,0,0,.45); }}
+    #{cid}-tp svg {{ flex:none; }}""",
+                f'    <div id="{cid}-t" class="clip" data-start="0" data-duration="{d}" data-track-index="0"><div id="{cid}-tp">{PEN}Ilustrasi Cadangan</div></div>',
+                f'    tl.fromTo("#{cid}-tp", {{ opacity:0, y:12 }}, {{ opacity:1, y:0, duration:0.3, ease:"power2.out" }}, 0);')
     host(cid, st, d, 66)
 
 # ---------------------------------------------------------------- subtitles (from the raw audio's words)
@@ -354,6 +356,13 @@ for i, w in enumerate([]):
         continue                                   # filler sounds are not written in the subtitles
     t = FIX.get(w["t"].lower(), w["t"])
     kept.append((s2n(w["s"]), s2n(min(w["e"], w["s"] + 1.2)), t))
+WOV = [(72.30, "Main", "Min"), (73.88, "pantry", "pantry,"), (75.22, "lagi.", "lagi"), (75.52, "Dalaman", "dalaman"),
+       (88.84, "Saya", "Kita")]                      # client: owner calls herself "Min"; "Kita pun ada sediakan…"
+for ts_, old, new in WOV:
+    hit = [i for i, w in enumerate(kept) if abs(w[0] - ts_) < 0.15 and _n(w[2]) == _n(old)]
+    assert len(hit) == 1, (ts_, old, hit)
+    kept[hit[0]] = (kept[hit[0]][0], kept[hit[0]][1], new)
+PROPER.add("Min")
 sents, cur = [], []
 for w in kept:
     if cur and w[0] - cur[-1][1] > 0.6 and _n(cur[-1][2]) != "so":
@@ -474,6 +483,13 @@ def reason_for(i):
     return "variasi ejaan transkrip / perkataan bersambung"
 
 
+def corr(t):
+    for a_, b_ in (("Main nak", "Min nak"), ("Dia pun ada sediakan", "Kita pun ada sediakan"), ("you pun ada sediakan", "Kita pun ada sediakan"),
+                   ("Saya pun ada sediakan", "Kita pun ada sediakan")):
+        t = t.replace(a_, b_)
+    return t
+
+
 raw_sents, cur = [], []
 for i, w in enumerate(WORDS):
     cur.append(i)
@@ -497,9 +513,9 @@ with open("PART2-V3.md", "w") as f:
     f.write("## 2. Perbandingan ayat demi ayat (asal → V3)\n\nLajur 'asal' memakai ejaan mentah transkrip mesin "
             "(cth. 'berak-berak', 'Malika Idamal'); ejaan betul ada dalam sari kata (bahagian 8).\n\n| Masa asal | Dialog asal (audio raw) | Dialog V3 (didengar) | Status | Sebab |\n|---|---|---|---|---|\n")
     for sn in raw_sents:
-        orig = " ".join(WORDS[i]["t"] for i in sn)
+        orig = corr(" ".join(WORDS[i]["t"] for i in sn))
         g = [i for i in sn if i in gone]
-        kept_t = " ".join(WORDS[i]["t"] for i in sn if i not in gone)
+        kept_t = corr(" ".join(WORDS[i]["t"] for i in sn if i not in gone))
         st_ = "Dikekalkan" if not g else ("Dibuang" if len(g) == len(sn) else "Dipendekkan")
         why = "; ".join(sorted({reason_for(i) for i in g})) if g else "—"
         fil = [WORDS[i]["t"] for i in sn if i not in gone and _nn(WORDS[i]["t"]) in ("ha", "aa")]
@@ -511,14 +527,14 @@ with open("PART2-V3.md", "w") as f:
                  "“Yang ni custom made.” — ayat custom-made + Sri Dekor penuh", "“Sampai kat sini lah.”",
                  "“Tak perlu tambah apa-apa lagi lah. Betul. Apa-apa simpan boleh simpan dalam store.” (stor)",
                  "“So, nanti akan siapkan pantry.”",
-                 "“Dia pun ada sediakan satu tempat untuk gosok baju lah area sini. So tapi ni masih, semua masih dalam proses lagi lah. Masih tak siap lagi.” (gosok baju)",
+                 "“Kita pun ada sediakan satu tempat untuk gosok baju lah area sini. So tapi ni masih, semua masih dalam proses lagi lah. Masih tak siap lagi.” (gosok baju)",
                  "“Alhamdulillah.” kedua (momen emosi island)", "“So, setakat inilah untuk house tour hari ni.”",
-                 "“Dia pun” dan “lagi” — terpotong dalam suntingan pertama (Part 2 lama), kini dibetulkan"]:
+                 "“Kita pun” dan “lagi” — terpotong dalam suntingan pertama (Part 2 lama), kini dibetulkan"]:
         f.write(f"- {line}\n")
     f.write("\n## 4. Perkataan 'so' / 'okay' yang DIKEKALKAN\n\nKebanyakan 'So' dalam rakaman ini bersambung terus dengan perkataan seterusnya "
             "('So sebab', 'So next', 'So kita'). Ujian membuangnya memotong perkataan seterusnya, jadi ikut arahan "
             "*\"if removing a filler word causes an unnatural audio cut, retain the original word\"*, ia dikekalkan. "
-            "Yang dibuang hanya yang berdiri sendiri dengan jeda: 'So' sebelum 'next kita pergi ke coffee bar' dan 'Okay, so' sebelum 'kita akan tour'.\n\n")
+            "Yang dibuang hanya yang berdiri sendiri dengan jeda: 'So' sebelum 'next kita pergi ke coffee bar' dan 'Okey' sebelum 'so kita akan tour'.\n\n")
     f.write("## 5. EDL — potongan (masa sumber)\n\n")
     for a_, b_, why in merged:
         f.write(f"- {mmss(a_)}–{mmss(b_)} ({b_ - a_:.2f} s) {why}\n")
@@ -526,13 +542,22 @@ with open("PART2-V3.md", "w") as f:
     for st, d_, fl, ms, note in shots:
         f.write(f"- {mmss(st)}–{mmss(st + d_)}  {fl}  ({note})\n")
     f.write("\nTiada overlay untuk stor dan tempat gosok baju — footage asal sahaja.\n\n## 7. Label & kad (masa V3)\n\n")
-    names = {f"p3lbl{k}": t for k, (_, t, _) in enumerate(LABELS)} | {"p3hook": "HOOK", "p3spec": "6 BILIK TIDUR / 6 BILIK AIR", "p3ill0": "Ilustrasi Cadangan (hook)", "p3ill1": "Ilustrasi Cadangan (karaoke)"}
+    names = {f"p3lbl{k}": t for k, (_, t, _) in enumerate(LABELS)} | {"p3hook": "HOOK — BAKAL ADA COFFEE BAR & BILIK KARAOKE DALAM RUMAH! (3 s)", "p3spec": "6 BILIK TIDUR / 6 BILIK AIR", "p3ill0": "Ilustrasi Cadangan (hook)", "p3ill1": "Ilustrasi Cadangan (karaoke)"}
     for cid, s_, d_ in scenes:
         if cid != "p3subs":
             f.write(f"- {mmss(s_)} ({d_:.1f} s)  {names.get(cid, cid)}\n")
     f.write("\n## 8. Transkrip penuh V3 = sari kata (masa V3)\n\n")
     for s_, t_ in captxt:
         f.write(f"- {mmss(s_)}  {t_}\n")
+    f.write("\n## 9. Titik potongan untuk didengar dalam audio preview (masa V3)\n\n"
+            "Fail: export/MI_ZUNAIDA_PART2_V3_AUDIO_PREVIEW.m4a / .mp3 — suara asal owner, tiada muzik, tiada AI voice. "
+            "Hook 0:00–0:03 hanya bunyi impak + whoosh (tiada suara).\n\n| Masa V3 | Apa yang dibuang di sini | Panjang |\n|---|---|---|\n")
+    for (s1, e1, o1), (s2, e2, o2) in zip(SEGS, SEGS[1:]):
+        why = [w for a_, b_, w in merged if a_ < s2 and b_ > e1]
+        f.write(f"| {mmss(o2)} | {'; '.join(why) or 'jeda'} | {s2 - e1:.2f} s |\n")
+    f.write("\nNota semakan: di 1:58.4 (selepas potongan 'dia dah lupa') suara bersambung terus — transkrip semula menunjukkan "
+            "'cakap' tamat 306.02 s dan 'Rumah' mula 306.24 s; potongan di 306.10 s, audio V3 terus ke 'Rumah ni ada 6 bilik'. "
+            "Sila dengar titik ini.\n")
 json.dump({"PT": PT, "scenes": scenes, "shots": shots, "SEGS": SEGS, "captions": captxt}, open("parts/part2v3.json", "w"), indent=1)
 print("V3:", PT, "s;", len(SEGS), "segments;", len(shots), "overlays;", len(groups), "captions;",
       len(merged), "cuts")

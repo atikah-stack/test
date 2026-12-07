@@ -1,16 +1,17 @@
 <template>
   <style>
     #root { position:absolute; inset:0; font-family:"Montserrat",sans-serif; }
-    #p3ill0-t { position:absolute; left:60px; right:162px; top:1130px; display:flex; justify-content:center; }
-    #p3ill0-tp { padding:10px 22px; border-radius:30px; background:rgba(12,12,12,.7); color:#FFFFFF; font-weight:600; font-size:30px;
-      letter-spacing:0.03em; white-space:nowrap; border:1.5px solid rgba(255,212,59,.8); }
+    #p3ill0-t { position:absolute; left:60px; right:162px; top:1090px; display:flex; justify-content:center; }
+    #p3ill0-tp { display:flex; align-items:center; gap:14px; padding:14px 30px; border-radius:40px; background:#FFD43B; color:#141414;
+      font-weight:800; font-size:40px; letter-spacing:0.06em; text-transform:uppercase; white-space:nowrap; box-shadow:0 8px 26px rgba(0,0,0,.45); }
+    #p3ill0-tp svg { flex:none; }
   </style>
   <div id="root" data-composition-id="p3ill0" data-width="1080" data-height="1920">
-    <div id="p3ill0-t" class="clip" data-start="0" data-duration="1.0" data-track-index="0"><div id="p3ill0-tp">Ilustrasi Cadangan</div></div>
+    <div id="p3ill0-t" class="clip" data-start="0" data-duration="1.0" data-track-index="0"><div id="p3ill0-tp"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#141414" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Ilustrasi Cadangan</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#p3ill0-tp", { opacity:0 }, { opacity:1, duration:0.25 }, 0);
+    tl.fromTo("#p3ill0-tp", { opacity:0, y:12 }, { opacity:1, y:0, duration:0.3, ease:"power2.out" }, 0);
     window.__timelines["p3ill0"] = tl;
   </script>
 </template>

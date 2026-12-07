@@ -48,14 +48,14 @@ Lajur 'asal' memakai ejaan mentah transkrip mesin (cth. 'berak-berak', 'Malika I
 | 1:12.1 | Tak perlu tambah apa-apa lagi lah. | Tak perlu tambah apa-apa lagi lah. | Dikekalkan | — |
 | 1:13.8 | Betul. | Betul. | Dikekalkan | — |
 | 1:14.2 | Apa-apa simpan boleh simpan dalam store. | Apa-apa simpan boleh simpan dalam store. | Dikekalkan | — |
-| 1:16.4 | Main nak buat sebagai pantry tapi belum siap lagi. | Main nak buat sebagai pantry tapi belum siap lagi. | Dikekalkan | — |
+| 1:16.4 | Min nak buat sebagai pantry tapi belum siap lagi. | Min nak buat sebagai pantry tapi belum siap lagi. | Dikekalkan | — |
 | 1:20.0 | Dalaman dia. | Dalaman dia. | Dikekalkan | — |
 | 1:21.7 | So nanti akan siapkan pantry. | So nanti akan siapkan pantry. | Dikekalkan | — |
 | 1:27.6 | Sebelah ruang makan, kita ada bilik karaoke. | Sebelah ruang makan, kita ada bilik karaoke. | Dikekalkan | — |
 | 1:33.4 | Tapi masih dalam proses. | Tapi masih dalam proses. | Dikekalkan | — |
 | 1:35.2 | Belum siap lagi. | Belum siap lagi. | Dikekalkan | — |
 | 1:36.2 | Ha belum siap lagi. | Ha belum siap lagi. | Dikekalkan | bunyi filler “Ha” dikekalkan dalam audio, tidak ditulis dalam sari kata |
-| 1:37.4 | Dia pun ada sediakan satu tempat untuk gosok baju lah area sini. | Dia pun ada sediakan satu tempat untuk gosok baju lah area sini. | Dikekalkan | — |
+| 1:37.4 | Kita pun ada sediakan satu tempat untuk gosok baju lah area sini. | Kita pun ada sediakan satu tempat untuk gosok baju lah area sini. | Dikekalkan | — |
 | 1:41.9 | So tapi ni masih semua masih dalam proses lagi lah. | So tapi ni masih semua masih dalam proses lagi lah. | Dikekalkan | — |
 | 1:45.4 | Masih tak siap lagi. | Masih tak siap lagi. | Dikekalkan | — |
 | 1:46.9 | Okey so kita akan tour dekat dalam bilik saya. | so kita akan tour dekat dalam bilik saya. | Dipendekkan | filler: “Okey” sebelum “so kita akan tour” |
@@ -87,14 +87,14 @@ Lajur 'asal' memakai ejaan mentah transkrip mesin (cth. 'berak-berak', 'Malika I
 - “Sampai kat sini lah.”
 - “Tak perlu tambah apa-apa lagi lah. Betul. Apa-apa simpan boleh simpan dalam store.” (stor)
 - “So, nanti akan siapkan pantry.”
-- “Dia pun ada sediakan satu tempat untuk gosok baju lah area sini. So tapi ni masih, semua masih dalam proses lagi lah. Masih tak siap lagi.” (gosok baju)
+- “Kita pun ada sediakan satu tempat untuk gosok baju lah area sini. So tapi ni masih, semua masih dalam proses lagi lah. Masih tak siap lagi.” (gosok baju)
 - “Alhamdulillah.” kedua (momen emosi island)
 - “So, setakat inilah untuk house tour hari ni.”
-- “Dia pun” dan “lagi” — terpotong dalam suntingan pertama (Part 2 lama), kini dibetulkan
+- “Kita pun” dan “lagi” — terpotong dalam suntingan pertama (Part 2 lama), kini dibetulkan
 
 ## 4. Perkataan 'so' / 'okay' yang DIKEKALKAN
 
-Kebanyakan 'So' dalam rakaman ini bersambung terus dengan perkataan seterusnya ('So sebab', 'So next', 'So kita'). Ujian membuangnya memotong perkataan seterusnya, jadi ikut arahan *"if removing a filler word causes an unnatural audio cut, retain the original word"*, ia dikekalkan. Yang dibuang hanya yang berdiri sendiri dengan jeda: 'So' sebelum 'next kita pergi ke coffee bar' dan 'Okay, so' sebelum 'kita akan tour'.
+Kebanyakan 'So' dalam rakaman ini bersambung terus dengan perkataan seterusnya ('So sebab', 'So next', 'So kita'). Ujian membuangnya memotong perkataan seterusnya, jadi ikut arahan *"if removing a filler word causes an unnatural audio cut, retain the original word"*, ia dikekalkan. Yang dibuang hanya yang berdiri sendiri dengan jeda: 'So' sebelum 'next kita pergi ke coffee bar' dan 'Okey' sebelum 'so kita akan tour'.
 
 ## 5. EDL — potongan (masa sumber)
 
@@ -144,7 +144,7 @@ Tiada overlay untuk stor dan tempat gosok baju — footage asal sahaja.
 
 ## 7. Label & kad (masa V3)
 
-- 0:00.0 (3.0 s)  HOOK
+- 0:00.0 (3.0 s)  HOOK — BAKAL ADA COFFEE BAR & BILIK KARAOKE DALAM RUMAH! (3 s)
 - 0:03.1 (2.8 s)  COFFEE BAR
 - 0:22.7 (2.8 s)  DREAM KITCHEN ISLAND
 - 0:41.6 (2.8 s)  CUSTOM-MADE KITCHEN
@@ -191,16 +191,15 @@ Tiada overlay untuk stor dan tempat gosok baju — footage asal sahaja.
 - 1:10.0  Betul.
 - 1:10.5  Apa-apa simpan boleh
 - 1:11.3  simpan dalam store.
-- 1:12.3  Main nak buat sebagai
-- 1:13.9  pantry tapi belum siap lagi.
-- 1:15.5  Dalaman dia.
+- 1:12.3  Min nak buat sebagai pantry
+- 1:14.2  tapi belum siap lagi dalaman dia.
 - 1:16.9  So, nanti akan siapkan pantry.
 - 1:20.8  Sebelah ruang makan
 - 1:22.6  kita ada bilik karaoke.
 - 1:24.7  Tapi masih dalam proses.
 - 1:26.9  Belum siap lagi.
 - 1:27.7  Belum siap lagi.
-- 1:28.8  Saya pun ada sediakan satu tempat
+- 1:28.8  Kita pun ada sediakan satu tempat
 - 1:30.9  untuk gosok baju lah area sini.
 - 1:33.2  Tapi ni masih… semua masih
 - 1:35.9  dalam proses lagi lah.
@@ -229,3 +228,28 @@ Tiada overlay untuk stor dan tempat gosok baju — footage asal sahaja.
 - 2:22.8  Okay, terima kasih hari ni.
 - 2:24.6  Jangan lupa like, follow and share.
 - 2:26.6  Bye.
+
+## 9. Titik potongan untuk didengar dalam audio preview (masa V3)
+
+Fail: export/MI_ZUNAIDA_PART2_V3_AUDIO_PREVIEW.m4a / .mp3 — suara asal owner, tiada muzik, tiada AI voice. Hook 0:00–0:03 hanya bunyi impak + whoosh (tiada suara).
+
+| Masa V3 | Apa yang dibuang di sini | Panjang |
+|---|---|---|
+| 0:05.8 | jeda 0.6 s → 0.35 s | 0.26 s |
+| 0:20.3 | jeda 1.1 s → 0.35 s | 0.70 s |
+| 0:21.2 | jeda 0.8 s → 0.35 s | 0.41 s |
+| 0:22.5 | jeda 1.3 s → 0.35 s | 0.97 s |
+| 0:41.8 | jeda 0.7 s → 0.35 s | 0.31 s |
+| 0:48.5 | jeda 0.7 s → 0.35 s | 0.33 s |
+| 0:55.5 | jeda 0.7 s → 0.35 s | 0.34 s |
+| 1:03.8 | tersasul: “dryer dengan apa” → “Ada washing machine dengan dryer lah.” | 1.78 s |
+| 1:06.1 | jeda 1.2 s → 0.35 s | 0.84 s |
+| 1:21.1 | jeda 5.3 s → 0.35 s | 4.91 s |
+| 1:37.7 | filler: “Okey” sebelum “so kita akan tour” | 0.98 s |
+| 1:43.5 | ulangan: “Okay. So, okay. So ni bilik saya.” (sama dengan “This is my room”) | 6.00 s |
+| 1:54.0 | ayat tergantung: “Okey so ni ruang.” | 1.80 s |
+| 1:58.4 | terlupa: “Ha tengok dia dah lupa. Dia dah lupa dah apa nak cakap.” | 10.15 s |
+| 2:12.3 | jeda 2.2 s → 0.35 s | 1.81 s |
+| 2:22.9 | jeda 0.8 s → 0.35 s | 0.46 s |
+
+Nota semakan: di 1:58.4 (selepas potongan 'dia dah lupa') suara bersambung terus — transkrip semula menunjukkan 'cakap' tamat 306.02 s dan 'Rumah' mula 306.24 s; potongan di 306.10 s, audio V3 terus ke 'Rumah ni ada 6 bilik'. Sila dengar titik ini.
