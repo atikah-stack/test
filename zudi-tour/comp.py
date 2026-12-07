@@ -2,7 +2,7 @@ import json, subprocess, numpy as np, sys
 gr=json.load(open('grade.json')); T=np.array([x['t'] for x in gr])
 def gf(t):
     i=lambda k: float(np.interp(t,T,[x[k] for x in gr]))
-    return f"colorchannelmixer=rr={i('r'):.4f}:gg={i('g'):.4f}:bb={i('b'):.4f},eq=gamma={i('gamma'):.4f}:contrast=1.05:saturation=1.03"
+    return f"colorchannelmixer=rr={i('r'):.4f}:gg={i('g'):.4f}:bb={i('b'):.4f},eq=gamma={i('gamma'):.4f}:contrast=1.05:saturation=1.03,curves=all='0/0 0.5/0.5 0.9/0.89 1/0.975'"
 def frame(t,ov,out,w=432,grade=True):
     f=(gf(t) if grade else "null")
     fc=f"[0:v]{f}[g];[g][1:v]overlay,scale={w}:-1" if ov else f"[0:v]{f},scale={w}:-1"

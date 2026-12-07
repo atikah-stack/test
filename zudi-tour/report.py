@@ -31,15 +31,16 @@ figure img{{width:100%;display:block}} figcaption{{padding:8px 9px;font-size:12.
 .legend span{{display:inline-block;padding:2px 10px;border-radius:6px;margin-right:6px;font-size:12.5px}}
 </style></head><body><main>
 <h1>One-Take House Tour — Encik Zudi</h1>
-<div class="sub">Kg. Bunut Susu, Pasir Mas, Kelantan · Pakej kelulusan v2 (selepas penambahbaikan) · Belum ada video akhir dirender</div>
+<div class="sub">Kg. Bunut Susu, Pasir Mas, Kelantan · Pakej kelulusan v3 (hook baharu) · Belum ada video akhir dirender</div>
 
-<h2>Perubahan dalam versi ini</h2>
+<h2>Perubahan dalam versi 3</h2>
 <div class="box"><ul>
-<li><b>Speed:</b> setiap ruang kini 0.85x (16 ruang + penutup). Perpindahan ruang 2x–3x. Pertukaran kelajuan menggunakan cosine ramp 0.6 s, tanpa lompatan.</li>
-<li><b>Grafik ruang:</b> nama ruang 48 → 56 px (+17%), ukuran 96 → 100 px kuning Bold, shadow dua lapis yang lebih jelas di latar cerah, dan animasi pop-up lebih minimal (skala 0.92 → 1.03 → 1, naik 18 px).</li>
-<li><b>Colour grading:</b> white balance dibetulkan mengikut masa berdasarkan dinding putih sebenar. Green tint dan yellow tint dikurangkan, exposure diseimbangkan antara ruang, dan feature wall serta kabinet kekal.</li>
-<li><b>Hook:</b> konsep sama, dikecilkan ~10% dan dinaikkan ke langit supaya tidak menutup bumbung sepanjang 3 saat.</li>
-<li><b>Penutup:</b> RM383,000 dibesarkan 104 → 124 px dan dipaparkan ±2.6 s dengan pop-up.</li>
+<li><b>Hook baharu:</b> “Harga asas bermula” (label kecil) → BAJET BAWAH <span style="background:#FFD23F;color:#111;padding:0 6px;border-radius:4px;font-weight:800">RM400K</span> → BESAR MANA RUMAH → BOLEH BINA?. Kedudukannya di langit, tidak menutup fasad.</li>
+<li><b>Maklumat rumah:</b> 📍 Kg. Bunut Susu, Pasir Mas + 2,320 KPS kini 3.3 s (sebelum ini 2.7 s). Approach diperlahankan 3.0x → 2.4x. “5 Bilik Tidur / 4 Bilik Air” 2.6 s.</li>
+<li><b>Speed ramping:</b> setiap ruang 0.85x. Ruang pendek (ruang keluarga dan 4 bilik air) 0.75x supaya grafik ≥2 s. Penutup 0.7x. Perpindahan 2.0x–3.0x. Curve kini ease-in/ease-out sebenar (tingkap Hann 0.9 s), dan grafik hanya muncul ≥0.3–0.4 s selepas kelajuan mula perlahan serta hilang sebelum kelajuan naik semula.</li>
+<li><b>Room pop-up:</b> nama ruang 56 → 65 px (+16%), ukuran 100 → 108 px kuning Bold. Tiada kotak background, hanya shadow halus.</li>
+<li><b>Colour grading:</b> white balance setiap ruang (dari v2), ditambah highlight roll-off halus supaya tingkap tidak terlalu terbakar.</li>
+<li><b>Penutup:</b> RM383,000 dibesarkan 124 → 150 px, kuning, Poppins ExtraBold. Dipaparkan 3.1 s.</li>
 </ul></div>
 <h2>A. Analisis video RAW</h2>
 <div class="box"><ul>
@@ -63,9 +64,9 @@ Jumlah: <b>5 bilik tidur dan 4 bilik air</b>, sepadan dengan maklumat rumah.</di
 
 <h2>B. Speed ramping timeline</h2>
 <div class="legend"><span style="background:var(--fast)">Laju (≥1.6x)</span><span style="background:var(--slow)">Perlahan (&lt;1.0x)</span><span style="border:1px solid var(--line)">Normal 1.0–1.5x</span></div>
-<p class="sub">Setiap pertukaran kelajuan menggunakan curve licin (cosine ramp ~0.6 s). Paparan ruang 0.85x; perpindahan 2.0x–3.0x; hook 1.0x. Jadual meliputi 0:00 hingga 1:40.24 tanpa jurang: setiap segmen bermula tepat di mana segmen sebelumnya tamat.</p>
+<p class="sub">Setiap pertukaran kelajuan menggunakan curve licin (cosine ramp ~0.6 s). Paparan ruang 0.85x (ruang pendek 0.75x, penutup 0.7x); perpindahan 2.0x–3.0x; hook 1.0x. Ease-in/out 0.9 s. Laju minimum 0.7x pada sumber 48 fps masih memberi 33.6 frame sumber sesaat untuk output 30 fps, jadi tiada frame berulang dan tiada interpolasi. Jadual meliputi 0:00 hingga 1:40.24 tanpa jurang: setiap segmen bermula tepat di mana segmen sebelumnya tamat.</p>
 <div class="tw"><table><thead><tr><th>Timestamp RAW</th><th>Ruang / aktiviti</th><th>Speed</th><th>Grafik</th><th>Timestamp akhir</th></tr></thead><tbody>{rows}</tbody></table></div>
-<div class="box"><b>Anggaran durasi akhir: {fmt(p['total_out'])} ({p['total_out']} s)</b>, melebihi sasaran 75 s kerana setiap ruang kini diperlahankan ke 0.85x seperti diminta. Semua 16 ruang mendapat ≥2.1 s grafik. Output 30 fps.</div>
+<div class="box"><b>Anggaran durasi akhir: {fmt(p['total_out'])} ({p['total_out']} s)</b>, melebihi sasaran 60–75 s kerana setiap ruang diperlahankan ke 0.85x/0.75x seperti diminta. Semua 16 ruang mendapat ≥2.0 s grafik. Output 30 fps.</div>
 
 <h2>C. Storyboard (screenshot sebenar daripada RAW + grafik cadangan)</h2>
 <p class="sub">Setiap kad ialah satu segmen. Biru = bahagian dipercepat, kuning = bahagian paparan ruang (perlahan/normal). Grade warna baharu (white balance setiap ruang) sudah diaplikasikan.</p>
@@ -73,16 +74,16 @@ Jumlah: <b>5 bilik tidur dan 4 bilik air</b>, sepadan dengan maklumat rumah.</di
 
 <h2>D. Preview grafik</h2>
 <div class="prev">
-<figure><img src="{g(0)}"><figcaption><b>Opening hook (0:00–0:03)</b><span>Harga asas bermula: Poppins SemiBold 34px, putih · BANGLO RM383K: ExtraBold 80px, putih · SIAP ADA: ExtraBold 52px, putih · 5 BILIK TIDUR!: ExtraBold 118px, kuning #FFD23F. Bermula y=200 px, di langit, tidak menutup bumbung. Muncul berperingkat dengan pop-up, center.</span></figcaption></figure>
-<figure><img src="{g(1)}"><figcaption><b>Maklumat rumah 1 (0:03–0:06)</b><span>Ikon lokasi + Kg. Bunut Susu, Pasir Mas: SemiBold 44px, putih · garis kuning · 2,320 KPS: Bold 84px, kuning. Di bahagian atas, tidak bertindih dengan grafik ruang.</span></figcaption></figure>
+<figure><img src="{g(0)}"><figcaption><b>Opening hook baharu (0:00–0:03)</b><span>Harga asas bermula: SemiBold 32px, putih · BAJET BAWAH: Bold 62px, putih · RM400K: ExtraBold 66px, teks gelap atas label kuning (pop-up berasingan) · BESAR MANA RUMAH: ExtraBold 76px, kuning · BOLEH BINA?: ExtraBold 100px, kuning. Bermula y=190 px, di langit, tidak menutup fasad.</span></figcaption></figure>
+<figure><img src="{g(1)}"><figcaption><b>Maklumat rumah 1 (0:03–0:06.3)</b><span>Ikon lokasi + Kg. Bunut Susu, Pasir Mas: SemiBold 44px, putih · garis kuning · 2,320 KPS: Bold 84px, kuning. Di bahagian atas, tidak bertindih dengan grafik ruang.</span></figcaption></figure>
 <figure><img src="{g(16)}"><figcaption><b>Maklumat rumah 2 (patah balik ke koridor)</b><span>5 Bilik Tidur / 4 Bilik Air: Bold 76px, kuning. Dipaparkan sebelum masuk ke bilik-bilik.</span></figcaption></figure>
-<figure><img src="{g(5)}"><figcaption><b>Room pop-up</b><span>Nama: Poppins SemiBold 56px (+17%), putih, letter-spacing 3px · Ukuran: Bold 100px, kuning. Pusat menegak ~y 1150–1330 px (bawah-tengah, di atas zon UI TikTok/Reels). Pop-up minimal 0.42 s, fade-out 0.35 s, bunyi soft pop.</span></figcaption></figure>
-<figure><img src="{g(35)}"><figcaption><b>Penutup (1:12–1:15)</b><span>Harga asas bermula (44 px) / RM383,000 (124 px, kuning), pop-up, kekal ±2.6 s hingga frame terakhir. Tiada CTA atau outro berasingan.</span></figcaption></figure>
+<figure><img src="{g(5)}"><figcaption><b>Room pop-up</b><span>Nama: Poppins SemiBold 65px, putih · Ukuran: Bold 108px, kuning. Tiada kotak background, hanya shadow halus. Pusat menegak ~y 1150–1330 px (bawah-tengah, di atas zon UI TikTok/Reels). Pop-up minimal 0.42 s, fade-out 0.35 s, bunyi soft pop.</span></figcaption></figure>
+<figure><img src="{g(35)}"><figcaption><b>Penutup (1:22.9–1:26)</b><span>Harga asas bermula (44 px, putih) / RM383,000 (150 px, kuning, ExtraBold), pop-up, kekal 3.1 s hingga frame terakhir. Footage diperlahankan ke 0.7x. Tiada CTA atau outro berasingan.</span></figcaption></figure>
 </div>
 <div class="box"><b>Alignment:</b> semua blok grafik selebar 1080 px dengan <code>text-align:center</code>, jadi setiap baris tepat di tengah secara mendatar. Saiz font dan kedudukan room pop-up sama untuk semua 16 ruang. Shadow hitam halus: <code>0 3px 18px rgba(0,0,0,.55)</code>.</div>
 
 <h2>D2. Colour grading: sebelum (kiri) / selepas (kanan)</h2>
-<p class="sub">White balance diukur pada piksel dinding/siling putih setiap 0.25 s dan dilicinkan (~0.75 s) supaya tiada kelipan. Pembetulan dihadkan ±10–14% per saluran. Exposure ditarik perlahan ke tahap seragam (gamma 0.92–1.15). Contrast +5%, saturation +3%. Tiada filter atau sharpening tambahan.</p>
+<p class="sub">White balance diukur pada piksel dinding/siling putih setiap 0.25 s dan dilicinkan (~0.75 s) supaya tiada kelipan. Pembetulan dihadkan ±10–14% per saluran. Exposure ditarik perlahan ke tahap seragam (gamma 0.92–1.15). Contrast +5%, saturation +3%, highlight roll-off halus. Tiada filter atau sharpening tambahan.</p>
 <div class="prev">
 <figure><img src="{img('sb/grade_19.5.jpg')}"><figcaption><b>Ruang tamu</b><span>Kurang kuning pada dinding. Lampu LED cove kekal hangat.</span></figcaption></figure>
 <figure><img src="{img('sb/grade_30.0.jpg')}"><figcaption><b>Ruang C</b><span>Green tint dibuang, dinding putih neutral.</span></figcaption></figure>
@@ -105,7 +106,7 @@ Jumlah: <b>5 bilik tidur dan 4 bilik air</b>, sepadan dengan maklumat rumah.</di
 <div class="grid" style="margin-top:12px">{confc}</div>
 <p>Sila balas dengan susunan yang betul, contohnya: “A = utama, B = 2, C = 3, D = 4, E = 5; air A = 1 …”.</p></div>
 <div class="box warn"><b>2. Ruang tamu / makan / keluarga.</b> Sahkan ruang A, B dan C (tiga gambar pertama di atas). Ruang C dicapai melalui pintu gelangsar kaca dan menghadap jalan. Jika ia sebenarnya ruang tamu, saya tukar labelnya.</div>
-<div class="box warn"><b>3. Muzik.</b> Tiada lagu dalam folder. Pilihan:<br>(a) anda hantar lagu (MP3/WAV) dan saya selaraskan ramp dengan beat; <b>atau</b><br>(b) saya hasilkan muzik instrumental sinematik melalui ElevenLabs yang disambung pada sesi ini (menggunakan kredit akaun ElevenLabs anda).<br>Bunyi whoosh dan soft pop akan saya hasilkan sendiri dan dikekalkan halus.</div>
+<div class="box warn"><b>3. Muzik (masih belum diterima).</b> Tanpa fail lagu, ramp belum boleh diselaraskan dengan beat. Selepas lagu dipilih, saya laraskan titik ramp ±0.2 s ke beat terdekat tanpa mengubah susunan footage. Tiada lagu dalam folder. Pilihan:<br>(a) anda hantar lagu (MP3/WAV) dan saya selaraskan ramp dengan beat; <b>atau</b><br>(b) saya hasilkan muzik instrumental sinematik melalui ElevenLabs yang disambung pada sesi ini (menggunakan kredit akaun ElevenLabs anda).<br>Bunyi whoosh dan soft pop akan saya hasilkan sendiri dan dikekalkan halus.</div>
 <div class="box"><b>4. Lain-lain:</b> output MP4 H.264, 1080×1920, 30 fps, high quality. Tiada intro berasingan: hook terus atas footage hadapan rumah yang bergerak.</div>
 <p class="sub">Video akhir tidak akan dirender sehingga anda memberi kelulusan.</p>
 </main></body></html>"""
