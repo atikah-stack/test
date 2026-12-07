@@ -169,7 +169,7 @@ Tiada orange & teal, tiada oversaturation dan tiada crush shadow. Lihat `grading
 | Muzik direndahkan | — |
 | Ducking lembut | Muzik turun sedikit setiap kali klien bercakap |
 | **Suara lebih kuat daripada muzik** | S1 15.1 · S2 19.2 · S3 14.0 · S4 15.0 · S5 14.7 · S5b 15.3 · S6 14.3 dB |
-| Loudness akhir | −14.6 LUFS, true peak di bawah −1.5 dBTP |
+| Loudness akhir | −14.6 LUFS, true peak −1.5 dBTP |
 
 **HyperFrames check.**
 - 0 ralat.
