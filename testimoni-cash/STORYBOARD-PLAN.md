@@ -1,53 +1,56 @@
-# Angle 03 — "Bina Rumah Bayar Cash": pakej kelulusan pra-render (v2, dengan footage pembinaan baharu)
+# Angle 03 — "Bina Rumah Bayar Cash": pakej kelulusan pra-render v3
 
-**Status:** ini cadangan sahaja. Video akhir **belum dirender**. Saya tunggu kelulusan anda.
+**Status:** cadangan sahaja. Video akhir **belum dirender**. Saya tunggu kelulusan anda.
 
 | Perkara | Nilai |
 |---|---|
 | Format | 9:16 · 1080×1920 · 30 fps · H.264 |
-| Tempoh | **±38.2 s** (dialog 34.2 s + penutup 4.0 s) |
-| Gaya | Premium documentary testimonial |
-| Aliran | Masalah → Risiko → Trust → Puas hati |
+| Tempoh | **38.2 s** (dialog 34.2 s + penutup 4.0 s) |
+| Aliran | Masalah → Risiko → Kepercayaan → Puas hati |
+
+Storyline, potongan dialog, font, caption dan penutup dikekalkan seperti v2. Hanya pembetulan di bawah yang dibuat.
 
 ---
 
-## 0. Perkara dan isu teknikal yang perlu dimaklumkan dahulu
+## 0. Pembetulan v3 (ikut arahan anda)
 
-| # | Isu | Tindakan / cadangan |
+| # | Arahan | Apa yang dibuat |
 |---|---|---|
-| 1 | **Footage overlay tambahan (folder baharu) telah disemak semuanya.** Ada 6 video (4K HEVC, 25 fps, stabil) dan 1 screenshot. Kandungannya kerja tanah dan asas: backhoe, plate compactor dan tuang konkrit footing. | Tiga klip terbaik digunakan dalam **S2–S3**: IMG_3102, IMG_3064 dan IMG_4492. Semua dialog di situ tentang **kurang kepakaran klien sendiri**, jadi konteksnya neutral. |
-| 2 | **Footage projek tidak disalahgambarkan.** | Babak "dah claim tapi sebenarnya tak sampai" (S4) **sengaja kekal pada wajah klien** bersama grafik soalan. Footage tapak Mahligai Idaman tidak dipadankan dengan ayat yang menggambarkan masalah. Footage pembinaan juga **tidak dilabel** sebagai rumah Pn. Zunaidah. **Sila sahkan** sama ada footage ini dari tapak rumah klien atau projek Mahligai lain. Jika projek lain, ia kekal sebagai B-roll umum "proses membina" tanpa label. |
-| 2b | **Pautan folder kedua** (11wR…) sama dengan folder overlay yang sudah digunakan (15 fail). | Tiada perubahan. Raw tetap guna raw full interview original yang sama seperti Angle 01 ("raw full iv", bersih). |
-| 2c | **Nota kecil.** Dalam IMG_4492, seorang pekerja memakai topi jerami, bukan topi keselamatan. Badan backhoe dalam IMG_3064 ada nama "GADING MUDA" (pihak ketiga). | Dimaklumkan sahaja. Jika anda mahu, IMG_4492 boleh diganti dengan IMG_3095 (shot wide tapak), dan IMG_3064 boleh di-crop lebih ketat. |
-| 3 | **Raw hanya satu shot wide.** | Close-up hook dibuat dengan crop dan upscale (crop 700 px → 1080). Gambar lebih lembut sedikit daripada shot wide, tetapi masih jelas. Lihat bingkai 00:00.9. |
-| 4 | **Overlay yang sama dengan Angle 01:** copy_94BE dan copy_BE74 (drone). | Hanya dua fail ini shot drone yang stabil. Saya gunakan untuk reveal "dengan Mahligai" dan penutup. Overlay staf ditukar daripada IMG_7194 (Angle 01) kepada **IMG_7111a** yang belum pernah digunakan. |
-| 5 | **Masa raw berbanding brief.** | S1 diambil dari 08:51.06–08:53.49, iaitu dalam julat 08:47–08:54. Sebahagian S5 bermula pada 08:54.60 kerana perkataan "Jadi," ada di situ. Semua julat lain berada dalam masa yang diberi. |
-| 6 | **"Senang je" vs "Tenang je".** | Whisper sekali mendengar "Senang je", dua kali "Tenang je". Caption guna **"Tenang je"**. Sila sahkan. |
-| 7 | **Transkrip menulis "Mahligan".** | Caption ditulis **"Mahligai"**. |
+| 1 | **Hook: zoom-in sedikit lagi, tepat di tengah** | Crop A-roll dirapatkan daripada 700 px kepada 630 px lebar. Klien kini digerakkan ke tengah: muka pada X≈553 di awal dan X≈567 semasa punch-in, kerana kepala klien bergerak sendiri. Unsharp ringan ditambah supaya ketajaman kekal. Headline 4 baris, font, warna dan hierarki tidak diubah. |
+| 2a | **Crop IMG_3064** | Crop ke aksi tanah dicurah dari baldi backhoe. Nama syarikat pihak ketiga **tidak kelihatan** sepanjang klip (disemak pada 0.4 / 1.0 / 1.8 / 2.7 s). Sumber 4K, jadi crop tidak menjejaskan ketajaman. |
+| 2b | **Ganti IMG_4492** | Diganti dengan **IMG_3089**: plate compactor di atas rasuk asas. Hanya tangan dan but pekerja kelihatan, tiada kepala, jadi isu topi keselamatan tidak timbul. Alternatif simpanan ialah IMG_3095 (shot wide tapak). |
+| 2c | **B-roll umum** | Footage pembinaan tiada label atau teks yang mengatakan ia tapak rumah Pn. Zunaidah. |
+| 3 | **TRUST → KEPERCAYAAN** | Golden Yellow #FFC83D, Montserrat Black, saiz dikecilkan daripada 170 px kepada **98 px**. Lebar kini ±830 px (x 122–952). Kedudukan tengah X=540 kekal. |
+| 4a | **"Tenang je" atau "Senang je"** | Disemak dengan dua kaedah. **Keputusan: "Tenang je".** Lihat butiran di bawah jadual. |
+| 4b | **Caption sepadan audio** | Dialog akhir ditranskrip semula. Dua caption dibetulkan: **"stage ke mana"**, bukan "kat mana" (Whisper mendengar "ke mana" dalam 3 transkripsi), dan **"Haa, banyak jadi macam tu lah."** ("Haa" memang ada dalam audio). Masa mula 3 caption diselaraskan dengan bentuk gelombang audio (±0.1 s). |
+| 5 | **QC penuh** | Lihat bahagian 7. |
+| 6 | **Colour grading** | Lihat bahagian 5 dan fail `grading-before-after.jpg` serta `grading-konsistensi.jpg`. |
+
+**Butiran semakan "Tenang je":**
+- **Akustik:** bunyi awal perkataan itu ialah letusan pendek ±10 ms, ciri huruf /t/. Huruf /s/ dalam "sebab" berbunyi desis ±30 ms.
+- **Whisper large-v3:** tiga daripada empat transkripsi mendengar "tenang". Satu mendengar "kenang", iaitu juga bunyi letusan dan bukan /s/.
 
 ---
 
-## 1. Timeline penuh (masa video)
+## 1. Timeline akhir (masa video)
 
-| Masa video | Babak | Visual | Grafik |
+| Masa | Babak | Visual | Grafik |
 |---|---|---|---|
-| 0:00.0–0:02.4 | **S1 Hook** | A-roll close-up, punch-in 1.00→1.085, SFX impak lembut pada 0:00 | Headline 4 baris, fade-out 2.70–2.95 |
+| 0:00.0–0:02.4 | **S1 Hook** | A-roll close-up (zoom v3), punch-in 1.00→1.085, SFX impak lembut | Headline 4 baris, fade-out 2.70–2.95 |
 | 0:02.4–0:03.3 | S2 | A-roll framing sederhana (tutup potongan dari S1) | — |
-| 0:03.3–0:06.0 | S2 | **Overlay BAHARU IMG_3102** (plate compactor, kerja tanah), push-in perlahan. Masuk selepas 3 s pertama. | **GUNA WANG / SENDIRI** pada 4.27 + whoosh halus |
-| 0:06.0–0:07.5 | S3 | A-roll wide ("tapi bila cash ni") | — |
-| 0:07.5–0:09.8 | S3 | **Overlay BAHARU IMG_3064** (backhoe meratakan tanah). Menutup 2 jump-cut. | — |
-| 0:09.8–0:11.9 | S3 | **Overlay BAHARU IMG_4492** (tuang konkrit ke footing) pada "Kita tak tahu stage kat mana" | — |
-| 0:11.9–0:19.8 | S4 | A-roll: wide → close dengan push-in suspens → punch-in | **BAYARAN DIBUAT, / PROGRESS DAH SAMPAI?** (13.0–17.7), vignette gelap lembut |
-| 0:19.8–0:25.7 | S5 | **Overlay IMG_7111a** (staf berbual mesra dengan Pn. Zunaidah di pintu) | **TRUST** golden yellow (23.2–25.7, serentak "ada trust"). Mood bertukar tenang. |
-| 0:25.7–0:28.0 | S5b | **Overlay IMG_3783** (ruang tamu siap, tenang) | — |
+| 0:03.3–0:06.0 | S2 | **IMG_3102** (compactor), masuk selepas 3 s pertama | **GUNA WANG / SENDIRI** pada 4.27 + whoosh halus |
+| 0:06.0–0:07.5 | S3 | A-roll wide | — |
+| 0:07.5–0:09.8 | S3 | **IMG_3064** (crop: tanah dicurah). Menutup 2 jump-cut. | — |
+| 0:09.8–0:11.9 | S3 | **IMG_3089** (compactor atas rasuk asas) | — |
+| 0:11.9–0:19.8 | S4 | A-roll: wide → close + push-in suspens → punch-in | **BAYARAN DIBUAT, / PROGRESS DAH SAMPAI?** (13.0–17.7) + vignette |
+| 0:19.8–0:25.7 | S5 | **IMG_7111a** (staf dan Pn. Zunaidah berbual) | **KEPERCAYAAN** (23.2–25.7) |
+| 0:25.7–0:28.0 | S5b | **IMG_3783** (ruang tamu siap) | — |
 | 0:28.0–0:30.5 | S5b | A-roll wide → close | — |
-| 0:30.5–0:32.7 | **S6** | **Overlay copy_94BE** (drone rumah): reveal sinematik pada "dengan Mahligai ni tak ada isu tu" | — |
-| 0:32.7–0:34.2 | S6 | **Kembali ke wajah klien** pada "betul-betul puas hati", slow push-in | — |
-| 0:34.2–0:38.2 | **Penutup** | **Overlay copy_BE74** (drone, diputar 90°) | "Bina rumah bukan sekadar / soal bayaran," (putih) / **"tetapi soal kepercayaan."** (gold). Fade-out sinematik ke hitam pada 37.0–38.2. Tanpa logo, tanpa CTA. |
+| 0:30.5–0:32.7 | S6 | **copy_94BE** (drone, reveal rumah) | — |
+| 0:32.7–0:34.2 | S6 | A-roll wajah klien, "betul-betul puas hati" | — |
+| 0:34.2–0:38.2 | Penutup | **copy_BE74** (drone) | "Bina rumah bukan sekadar / soal bayaran," (putih) / **"tetapi soal kepercayaan."** (gold). Fade-out ke hitam. Tanpa logo, tanpa CTA. |
 
-## 2. Potongan raw tepat
-
-Sumber: `rawfull.mov` (raw bersih). Jeda, "haa", "orang kata" yang berulang dan tarikan nafas panjang telah dibuang di antara potongan.
+## 2. Potongan dialog tepat (raw full interview original, sama seperti Angle 01)
 
 | Babak | Masa video | Potongan raw (mm:ss.ss) |
 |---|---|---|
@@ -59,21 +62,11 @@ Sumber: `rawfull.mov` (raw bersih). Jeda, "haa", "orang kata" yang berulang dan 
 | S5b | 25.67–30.50 | 09:04.86–09:06.49 · 09:06.98–09:07.71 · 09:08.32–09:09.35 · 09:09.66–09:11.09 |
 | S6 | 30.50–34.20 | 09:20.08–09:21.21 · 09:22.22–09:22.99 · 09:23.44–09:23.71 · 09:24.24–09:25.77 |
 
-## 3. Dialog akhir yang dibersihkan
+## 3. Transkrip akhir (disahkan dengan transkripsi semula audio yang sudah disunting)
 
-Teks ini ditranskrip semula daripada audio yang sudah disambung. Tiada dialog baharu, tiada suara AI dan makna tidak diubah.
+> Bila cash ni, kena berhati-hatilah. Sebab bila kita dah keluarkan duit kita sendiri, tapi bila cash ni, kita punya expertise tu tak sampai tahap tu. Kita tak tahu stage ke mana, sebab kita dengar. Orang kata dah claim, dah sampai stage ni, dah claim. Tapi sebenarnya tak sampai. Haa, banyak jadi macam tu lah. Jadi, kepercayaan tu bila dah ada, orang kata ada trust, dia tak ada masalah. Tenang je, tak ada fikir. Benda ni tak siap ke, dah claim tak siap ke. So, dengan Mahligai ni tak ada isu tu. Dia memang betul-betul puas hati.
 
-> **S1** Bila cash ni, kena berhati-hatilah.
-> **S2** Sebab bila kita dah keluarkan duit kita sendiri,
-> **S3** tapi bila cash ni, kita punya expertise tu tak sampai tahap tu. Kita tak tahu stage kat mana,
-> **S4** sebab kita dengar. Orang kata dah claim, dah sampai stage ni, dah claim. Tapi sebenarnya tak sampai. Banyak jadi macam tu lah.
-> **S5** Jadi, kepercayaan tu bila dah ada, orang kata ada trust, dia tak ada masalah.
-> **S5b** Tenang je, tak ada fikir. Benda ni tak siap ke, dah claim tak siap ke.
-> **S6** So, dengan Mahligai ni tak ada isu tu. Dia memang betul-betul puas hati.
-
-**Nota tentang S5b.** Baris tambahan "Tenang je, tak ada fikir. Benda ni tak siap ke, dah claim tak siap ke" diambil dari raw 09:04–09:11. Ia menyambung S5 secara semula jadi dan menunjukkan kesan "trust", iaitu klien tidak lagi risau soal claim. Jika anda mahu tepat seperti brief, S5b boleh dibuang dan tempoh video menjadi ±33.4 s, di bawah sasaran 35 s.
-
-## 4. Caption (Montserrat Bold putih, kotak hitam 83%, maks. 2 baris, pop-up sitcom)
+**Caption (Montserrat Bold putih, kotak hitam 83%, maks. 2 baris):**
 
 | Masa | Caption |
 |---|---|
@@ -82,91 +75,115 @@ Teks ini ditranskrip semula daripada audio yang sudah disambung. Tiada dialog ba
 | 4.25–5.58 | duit kita sendiri, |
 | 5.60–7.60 | tapi bila cash ni, |
 | 7.60–10.45 | kita punya expertise tu / tak sampai tahap tu. |
-| 10.45–12.78 | Kita tak tahu stage kat mana, / sebab kita dengar. |
+| 10.45–12.78 | Kita tak tahu stage ke mana, / sebab kita dengar. |
 | 12.80–14.20 | Orang kata dah claim, |
 | 14.20–16.42 | dah sampai stage ni, / dah claim. |
-| 16.42–17.85 | Tapi sebenarnya tak sampai. |
-| 17.85–19.78 | Banyak jadi macam tu lah. |
+| 16.42–17.76 | Tapi sebenarnya tak sampai. |
+| 17.76–19.78 | Haa, banyak jadi macam tu lah. |
 | 19.83–22.58 | Jadi, kepercayaan tu / bila dah ada, |
 | 22.58–25.62 | orang kata ada trust, / dia tak ada masalah. |
-| 25.67–27.20 | Tenang je, tak ada fikir. |
-| 27.20–30.45 | Benda ni tak siap ke, / dah claim tak siap ke. |
+| 25.67–27.28 | Tenang je, tak ada fikir. |
+| 27.28–30.45 | Benda ni tak siap ke, / dah claim tak siap ke. |
 | 30.52–32.24 | So, dengan Mahligai ni / tak ada isu tu. |
 | 32.24–34.15 | Dia memang betul-betul / puas hati. |
 
-## 5. Overlay terpilih
+## 4. Overlay terpilih
 
-| Masa video | Fail | Bahagian klip | Sebab dipilih |
+| Masa video | Fail | Bahagian klip | Pemprosesan |
 |---|---|---|---|
-| 3.30–6.03 | **`IMG_3102.mov`** (baharu: plate compactor, shot depan) | 0.3–3.0 s | "keluarkan duit kita sendiri": duit sendiri sedang membiayai kerja pembinaan |
-| 7.47–9.80 | **`IMG_3064.mov`** (baharu: backhoe meratakan tanah) | 0.4–2.7 s | "expertise tu tak sampai tahap tu": kerja teknikal di luar kepakaran klien. Menutup 2 jump-cut. |
-| 9.80–11.90 | **`IMG_4492.mov`** (baharu: tuang konkrit footing) | 2.0–4.1 s | "Kita tak tahu stage kat mana": tahap pembinaan yang sukar dinilai orang biasa |
-| 19.83–25.67 | `IMG_7111a.mov` (staf dan Pn. Zunaidah berbual di pintu, mesra) | 1.5–7.3 s | Komunikasi staf dan klien untuk babak "kepercayaan / trust" |
-| 25.67–28.03 | `IMG_3783.mov` (ruang tamu siap) | 0.6–3.0 s | Suasana tenang untuk "Tenang je, tak ada fikir" |
-| 30.50–32.67 | `copy_94BE.mov` (drone rumah) | 0.3–2.5 s | Reveal sinematik rumah siap untuk "dengan Mahligai" |
-| 34.20–38.20 | `copy_BE74.mov` (drone, diputar) | 1.0–5.0 s | Latar penutup |
+| 3.30–6.03 | `IMG_3102.mov` (compactor, shot depan) | 0.3–3.6 s | Gred individu, push-in 4%, conform 30 fps |
+| 7.47–9.80 | `IMG_3064.mov` (backhoe, tanah dicurah) | 0.4–3.2 s | **Crop** (sorok nama syarikat), gred individu, conform 30 fps |
+| 9.80–11.90 | `IMG_3089.mov` (compactor atas rasuk asas) | 1.8–4.3 s | Gred individu, conform 30 fps |
+| 19.83–25.67 | `IMG_7111a.mov` (staf dan Pn. Zunaidah berbual) | 1.5–7.3 s | Kawal highlight dinding, laju asal |
+| 25.67–28.03 | `IMG_3783.mov` (ruang tamu) | 0.6–3.4 s | Neutralkan kehangatan, conform 30 fps |
+| 30.50–32.67 | `copy_94BE.mov` (drone) | 0.3–2.9 s | Angkat midtone, hijau dalam, conform 30 fps |
+| 34.20–38.20 | `copy_BE74.mov` (drone, diputar) | 1.0–5.8 s | Panaskan sedikit supaya sepadan, conform 30 fps |
 
-Semua overlay diberi gred yang sama dengan A-roll: natural dan hangat. Push-in perlahan 3–5% diberi supaya overlay tidak statik.
+**Conform 30 fps:** footage asal 25 fps. Sebelum ini ia ditukar ke 30 fps dengan menggandakan satu bingkai setiap 6 bingkai. Pada IMG_3064, kamera bergerak (pan), jadi gandaan ini nampak tersekat-sekat (judder). Kini setiap bingkai sumber dipaparkan sekali sahaja, iaitu laju 1.2×, licin dan tanpa bingkai rekaan. IMG_7111a (orang bercakap) dikekalkan pada laju asal.
 
-## 6. Footage yang tidak digunakan dan sebabnya
+**Tidak digunakan:**
 
 | Fail | Sebab |
 |---|---|
-| IMG_3089 (baharu) | Compactor dari sisi, kamera mengikut pekerja (paling banyak gerakan kamera). Kandungan sama dengan IMG_3102 yang lebih kemas. |
-| IMG_3095 (baharu) | Shot wide tapak, timbunan tanah di depan, pekerja jauh. Kurang subjek. Simpanan alternatif. |
-| IMG_3098 (baharu) | Hampir keseluruhan frame ialah tanah rata, tiada subjek jelas. |
-| IMG_2723.PNG (baharu) | Screenshot gambar pegun. Kualiti lebih rendah daripada video dan tiada gerakan. |
-| IMG_3772 | Depan rumah. Diganti dengan IMG_3102 kerana footage pembinaan lebih tepat dengan "duit kita sendiri". |
-| IMG_7194 | Staf dengan klien, tetapi sudah digunakan dalam Angle 01. IMG_7111a dipilih kerana belum digunakan. Boleh ditukar balik jika anda mahu. |
-| IMG_7098 | Papan tahniah dan hamper. Konteksnya serah rumah, bukan isu bayaran atau trust. |
-| IMG_7111b, IMG_7115a, IMG_7115b | Hadiah tilam. Topiknya tidak berkaitan dengan bayaran cash. |
-| IMG_7124 | Foto kumpulan. Ia pilihan alternatif untuk S6, tetapi reveal drone lebih sinematik. |
-| IMG_3787 | Dapur. Tiada kaitan dengan dialog. |
-| IMG_8202 | BTS tripod. Tidak profesional untuk paparan. |
-| IMG_8207 | Telefon perakam kelihatan dalam frame. Resolusi juga 1080p sahaja. |
-| Zunaidah_Tumpat_Final_New | Resolusi rendah (514×914). Perlu upscale 2.1× dan akan kabur. |
+| IMG_4492 | Pekerja tanpa topi keselamatan (arahan anda) |
+| IMG_3095 | Shot wide dengan pekerja jauh. Simpanan alternatif. |
+| IMG_3098 | Kebanyakan frame tanah rata |
+| IMG_2723.PNG | Screenshot pegun |
+| IMG_3772, IMG_7194, IMG_7098, IMG_7111b, IMG_7115a/b, IMG_7124, IMG_3787, IMG_8202, IMG_8207, Zunaidah_Tumpat_Final_New | Sebab sama seperti v2 |
 
-## 7. Motion graphic (minimal, identiti sama dengan Angle 01 yang telah diperbetulkan)
+## 5. Colour grading: Natural Premium Cinematic (setiap klip digred berasingan, bukan satu LUT)
 
-- **Hook** (0.08 / 0.22 / 0.55 / 0.70 s): empat baris pop-up halus berperingkat (0.9→1, back-out).
-  - **BINA RUMAH**: putih, 64 px
-  - **BAYAR CASH**: #FFC83D, 122 px, paling besar
-  - **MACAM MANA NAK**: putih, 60 px
-  - **PERCAYA KONTRAKTOR?**: #FFC83D, 66 px
-  - Montserrat Black, soft shadow, tanpa kotak, jarak rapat. Headline tamat ±100 px di atas kopiah.
-- **GUNA WANG / SENDIRI** (4.27–6.03): putih/gold 118 px atas footage compactor dengan scrim gelap lembut.
-- **BAYARAN DIBUAT, / PROGRESS DAH SAMPAI?** (13.0–17.7): suspens ringan.
-  - Vignette gelap perlahan.
-  - Baris 2 masuk pada "dah sampai stage ni".
-  - Denyut halus 4% pada "tapi sebenarnya tak sampai".
-- **TRUST** (23.2–25.7): gold 170 px, masuk perlahan (0.88→1, 0.5 s). Ini titik mood bertukar tenang.
-- **Penutup** (34.2–38.2): teks naik berperingkat, kemudian fade-out ke hitam. Tanpa logo dan tanpa CTA.
+Semua nilai ialah ukuran sebenar pada bingkai rujukan, skala 0–255.
 
-**Pusat X=540 telah disemak.**
-- Render QC latar hijau rata, 77 bingkai, setiap 0.5 s, termasuk semasa animasi.
-- Setiap baris teks dan setiap kotak caption diukur dengan bounding box sebenar.
-- **Sisihan maksimum: 2.5 px.** Semua lain di bawah 2 px dan berpunca daripada bentuk glyph.
-- Rujuk `semakan-tengah-540.jpg`. Garis merah ialah guideline QC sahaja dan tidak ada dalam video.
-- Teks paling lebar ialah "PERCAYA KONTRAKTOR?", pada x 97–984.
+| Klip | Isu asal | Pembetulan | Ukuran sebelum → selepas |
+|---|---|---|---|
+| IMG_3102 | Highlight hampir clip, tanah kuning pucat, shadow hitam pekat | Highlight rolloff, kawalan kuning tanah, hijau lebih dalam, clarity + sharpness, angkat shadow sedikit | Highlight p99 244 → 224 · clip 0.8% → 0% · warna tanah 46° → 39° (kurang kuning) · kecerahan tanah 171 → 157 · hijau 80 → 65 (lebih dalam) · shadow 0 → 4 |
+| IMG_3064 | Langit/awan terlalu terang, tanah pucat | Crop, kawalan highlight, tanah lebih kaya, hijau dalam | Highlight 243 → 219 · clip 0.4% → 0% · tanah 45° → 39° · hijau 78 → 59 |
+| IMG_3089 | Sedikit terlalu hangat, tanah kuning | White balance dineutralkan, kawalan tanah dan hijau | Highlight 243 → 222 · clip 0.7% → 0% · tanah 45° → 40° |
+| IMG_7111a | 5% dinding over-exposed | Highlight rolloff | Highlight 245 → 231 · clip 5.1% → 0% |
+| IMG_3783 | Interior agak hangat | Kurangkan merah/tambah biru sedikit, kontras ringan | Kekal natural |
+| copy_94BE | Terlalu gelap berbanding A-roll | Angkat midtone, hijau dalam | Kecerahan purata 85 → 89 |
+| copy_BE74 | Sejuk kebiruan | Panaskan sedikit | Lebih sepadan dengan A-roll |
+| A-roll | — | Gred asal Angle 01 dikekalkan (diluluskan) | — |
 
-## 8. Muzik dan audio
+Tiada orange & teal, tiada oversaturation dan tiada crush shadow. Lihat `grading-before-after.jpg` untuk sebelum/selepas setiap footage pembinaan, dan `grading-konsistensi.jpg` untuk kesinambungan tona dari temu bual ke pembinaan, interior dan drone.
 
-- **Muzik.** Skor asal baharu, dijana untuk projek ini (bebas hak cipta, tiada lagu komersial).
-  - 0–19 s: **suspens/serius**. Drone cello rendah, detik lembut dan piano jarang.
-  - Crossfade 2.5 s pada ±19 s, iaitu pada "Jadi, kepercayaan…".
-  - 19–38 s: **hangat dan menenangkan**. Piano lembut dan string hangat, menuju penutup yang emosional.
-  - Sampel muzik sahaja: `bgm-preview.mp3`.
-- **Mix.** Muzik ±11 dB di bawah dialog dan naik pada penutup, dengan fade-out 1.6 s. Loudness akhir −14 LUFS, true peak −1.5 dB.
-  - Pratonton audio penuh (dialog yang dipotong + muzik + SFX): `audio-preview.mp3`.
-- **Dialog.** High-pass 80 Hz, denoise ringan, fade 12 ms di setiap potongan, tanpa klik.
-- **SFX (minimal).** Satu impak rendah yang lembut pada 0:00 dan satu whoosh halus pada GUNA WANG SENDIRI.
+## 6. Motion graphic (tidak berubah kecuali KEPERCAYAAN)
 
-## 9. Anggaran tempoh dan semakan awal
+| Grafik | Masa | Spesifikasi |
+|---|---|---|
+| Hook | 0.0–2.95 | BINA RUMAH (putih 64) / **BAYAR CASH** (gold 122) / MACAM MANA NAK (putih 60) / **PERCAYA KONTRAKTOR?** (gold 66) |
+| GUNA WANG / SENDIRI | 4.27–6.03 | — |
+| BAYARAN DIBUAT, / PROGRESS DAH SAMPAI? | 13.0–17.7 | — |
+| **KEPERCAYAAN** | 23.2–25.7 | Gold, 98 px |
+| Penutup | 34.2–38.2 | Teks naik berperingkat, fade-out ke hitam. Tanpa logo dan CTA. |
 
-- **38.2 s**, iaitu 1,146 bingkai pada 30 fps.
-- Base video: blackdetect dan freezedetect lulus (tiada bingkai hitam atau beku). Bilangan bingkai tepat.
-- `hyperframes check` lulus dengan 0 ralat. Dua amaran kelajuan bacaan caption kerana caption mengikut rentak percakapan sebenar.
+## 7. Keputusan QC penuh
 
-**Storyboard:** `storyboard/storyboard.jpg` (v2), 23 bingkai **sebenar** dari komposisi (bukan mockup).
-**Preview hook:** `preview-hook.jpg` menunjukkan animasi 0.1 / 0.3 / 0.6 / 0.85 / 1.2 / 2.85 s.
-**Preview grafik:** `preview-grafik.jpg` mengandungi hook, GUNA WANG SENDIRI, soalan progress (2 keadaan), TRUST dan penutup.
+**Pusat X=540.**
+- 208 bingkai diukur:
+  - setiap 0.5 s sepanjang video, dan
+  - setiap 0.05 s dalam setiap tetingkap animasi, iaitu sebelum, semasa dan selepas.
+- Pengukuran guna bounding box sebenar pada render latar hijau rata.
+- Headline, grafik dan kotak caption: sisihan maksimum **1.5 px**. Purata keseluruhan ukuran **0.34 px**.
+- Teks caption ±2.5 px kerana bentuk glyph dalam kotak yang sudah tepat di tengah.
+- Offset optik kecil (1–2 px) diberi pada MACAM MANA NAK, SENDIRI, BAYARAN DIBUAT dan baris penutup.
+- Guideline merah hanya dalam `semakan-tengah-540.jpg`, tidak dalam video.
+
+**Video.**
+- 1,146 bingkai (38.2 s).
+- Decode bersih, tiada frame rosak.
+- Tiada bingkai hitam, tiada flash frame, tiada frame beku.
+- Setiap sempadan shot berbeza framing, jadi tiada jump-cut A-roll ke A-roll yang sama.
+- Judder 25→30 fps pada B-roll telah dibetulkan.
+
+**Dialog.**
+- Tiada klik di 19 titik potong.
+- Transkripsi semula: ayat lengkap, tiada perkataan terputus.
+
+**Muzik vs suara.** Di v2, muzik terlalu kuat dalam S4–S6: hampir sama kuat atau lebih kuat daripada suara. Kini:
+
+| Langkah | Butiran |
+|---|---|
+| Paras suara diratakan setiap babak | S6 +6 dB, S5b +4 dB |
+| Muzik direndahkan | — |
+| Ducking lembut | Muzik turun sedikit setiap kali klien bercakap |
+| **Suara lebih kuat daripada muzik** | S1 15.1 · S2 19.2 · S3 14.0 · S4 15.0 · S5 14.7 · S5b 15.3 · S6 14.3 dB |
+| Loudness akhir | −14.6 LUFS, true peak di bawah −1.5 dBTP |
+
+**HyperFrames check.**
+- 0 ralat.
+- Ada amaran struktur fail, sama seperti Angle 01.
+- Dua amaran tempoh bacaan caption kerana caption mengikut rentak percakapan.
+
+## Fail
+
+| Fail | Kandungan |
+|---|---|
+| `storyboard/storyboard.jpg` | 23 bingkai sebenar (v3) |
+| `preview-hook.jpg` | Animasi hook 0.1 / 0.3 / 0.6 / 0.85 / 1.2 / 2.85 s |
+| `preview-grafik.jpg` | Semua grafik |
+| `grading-before-after.jpg` | Sebelum/selepas IMG_3102, IMG_3064, IMG_4492→IMG_3089 |
+| `grading-konsistensi.jpg` | Tona 8 sumber selepas gred |
+| `semakan-tengah-540.jpg` | QC pusat |
+| `audio-preview.mp3` | Dialog + muzik dengan baki audio baharu |

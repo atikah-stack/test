@@ -10,15 +10,15 @@ CAPS = [  # (mula, tamat, baris...)  masa filem
     (4.25, 5.58, ['duit kita sendiri,']),
     (5.60, 7.60, ['tapi bila cash ni,']),
     (7.60, 10.45, ['kita punya expertise tu', 'tak sampai tahap tu.']),
-    (10.45, 12.78, ['Kita tak tahu stage kat mana,', 'sebab kita dengar.']),
+    (10.45, 12.78, ['Kita tak tahu stage ke mana,', 'sebab kita dengar.']),
     (12.80, 14.20, ['Orang kata dah claim,']),
     (14.20, 16.42, ['dah sampai stage ni,', 'dah claim.']),
-    (16.42, 17.85, ['Tapi sebenarnya tak sampai.']),
-    (17.85, 19.78, ['Banyak jadi macam tu lah.']),
+    (16.42, 17.76, ['Tapi sebenarnya tak sampai.']),
+    (17.76, 19.78, ['Haa, banyak jadi macam tu lah.']),
     (19.83, 22.58, ['Jadi, kepercayaan tu', 'bila dah ada,']),
     (22.58, 25.62, ['orang kata ada trust,', 'dia tak ada masalah.']),
-    (25.67, 27.20, ['Tenang je, tak ada fikir.']),
-    (27.20, 30.45, ['Benda ni tak siap ke,', 'dah claim tak siap ke.']),
+    (25.67, 27.28, ['Tenang je, tak ada fikir.']),
+    (27.28, 30.45, ['Benda ni tak siap ke,', 'dah claim tak siap ke.']),
     (30.52, 32.24, ['So, dengan Mahligai ni', 'tak ada isu tu.']),
     (32.24, 34.15, ['Dia memang betul-betul', 'puas hati.']),
 ]
@@ -28,7 +28,7 @@ assert CAPS[-1][1] <= DIAL_END
 HOOK_OUT = 2.70
 GW0, GW1 = 4.27, 6.03             # GUNA WANG SENDIRI (atas IMG_3772)
 Q0, Q2, Q1 = 13.00, 14.25, 17.70  # BAYARAN DIBUAT, / PROGRESS DAH SAMPAI?
-TR0, TR1 = 23.20, 25.67           # TRUST (atas IMG_7111a)
+TR0, TR1 = 23.20, 25.67           # KEPERCAYAAN (atas IMG_7111a)
 E0 = DIAL_END; FADE = TOTAL - 1.2
 
 def cap_html():
@@ -93,7 +93,7 @@ page = f'''<!doctype html>
         <div id="shade"></div>
         <div id="h1" class="hl" style="top:262px;font-size:64px;line-height:1">BINA RUMAH</div>
         <div id="h2" class="hl gold" style="top:334px;font-size:122px;line-height:1">BAYAR CASH</div>
-        <div id="h3" class="hl" style="top:468px;font-size:60px;line-height:1">MACAM MANA NAK</div>
+        <div id="h3" class="hl" style="translate:-2px 0;top:468px;font-size:60px;line-height:1">MACAM MANA NAK</div>
         <div id="h4" class="hl gold" style="top:538px;font-size:66px;line-height:1">PERCAYA KONTRAKTOR?</div>
       </div>
 
@@ -101,27 +101,27 @@ page = f'''<!doctype html>
       <div id="gw" class="clip" data-start="{GW0}" data-duration="{GW1-GW0:.2f}" data-track-index="11" style="position:absolute;inset:0;z-index:10">
         <div class="scrim" style="top:600px;height:330px"></div>
         <div id="gw1" class="hl" style="top:640px;font-size:118px;line-height:1">GUNA WANG</div>
-        <div id="gw2" class="hl gold" style="top:767px;font-size:118px;line-height:1">SENDIRI</div>
+        <div id="gw2" class="hl gold" style="translate:2px 0;top:767px;font-size:118px;line-height:1">SENDIRI</div>
       </div>
 
       <!-- BAYARAN DIBUAT, PROGRESS DAH SAMPAI? -->
       <div id="q" class="clip" data-start="{Q0}" data-duration="{Q1-Q0:.2f}" data-track-index="12" style="position:absolute;inset:0;z-index:10">
         <div id="vig"></div>
         <div id="qshade"></div>
-        <div id="q1" class="hl" style="top:272px;font-size:58px;line-height:1">BAYARAN DIBUAT,</div>
+        <div id="q1" class="hl" style="translate:-1px 0;top:272px;font-size:58px;line-height:1">BAYARAN DIBUAT,</div>
         <div id="q2" class="hl gold" style="top:344px;font-size:58px;line-height:1">PROGRESS DAH SAMPAI?</div>
       </div>
 
-      <!-- TRUST -->
+      <!-- KEPERCAYAAN -->
       <div id="tr" class="clip" data-start="{TR0}" data-duration="{TR1-TR0:.2f}" data-track-index="13" style="position:absolute;inset:0;z-index:10">
-        <div class="scrim" style="top:270px;height:260px"></div>
-        <div id="tr1" class="hl gold" style="top:310px;font-size:170px;line-height:1;letter-spacing:6px;text-indent:6px">TRUST</div>
+        <div class="scrim" style="top:270px;height:220px"></div>
+        <div id="tr1" class="hl gold" style="top:330px;font-size:98px;line-height:1;letter-spacing:3px;text-indent:3px">KEPERCAYAAN</div>
       </div>
 
       <!-- PENUTUP (tanpa logo, tanpa CTA) -->
       <div id="end" class="clip" data-start="{E0}" data-duration="{TOTAL-E0:.2f}" data-track-index="15" style="position:absolute;inset:0;z-index:10">
         <div id="endshade"></div>
-        <div id="e1" class="hl" style="top:800px;font-size:58px;line-height:1">Bina rumah bukan sekadar</div>
+        <div id="e1" class="hl" style="translate:-1px 0;top:800px;font-size:58px;line-height:1">Bina rumah bukan sekadar</div>
         <div id="e2" class="hl" style="top:872px;font-size:58px;line-height:1">soal bayaran,</div>
         <div id="e3" class="hl gold" style="top:966px;font-size:64px;line-height:1">tetapi soal kepercayaan.</div>
         <div id="black"></div>
@@ -148,7 +148,7 @@ page = f'''<!doctype html>
       tl.fromTo("#q2", {{ opacity: 0, scale: 0.92 }}, {{ opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }}, {Q2});
       tl.to("#q2", {{ scale: 1.04, duration: 0.18, ease: "sine.out", yoyo: true, repeat: 1 }}, 16.45);
       tl.to("#q", {{ opacity: 0, duration: 0.25 }}, {Q1 - 0.25:.2f});
-      // TRUST: suasana tenang
+      // KEPERCAYAAN: suasana tenang
       tl.fromTo("#tr .scrim", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, {TR0});
       tl.fromTo("#tr1", {{ opacity: 0, scale: 0.88 }}, {{ opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }}, {TR0});
       tl.to("#tr", {{ opacity: 0, duration: 0.25 }}, {TR1 - 0.25:.2f});

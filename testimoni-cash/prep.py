@@ -34,15 +34,15 @@ def seg_film(sid, i):  # masa filem mula segmen ke-i babak sid
 
 # Crop (x0,y0,w) pada raw 1080x1920, tinggi = w*16/9 (kopiah klien pada raw y~800, muka x~540)
 WIDE = (60, 440, 800); WIDE2 = (120, 560, 700); CLOSE = (190, 470, 760)
-HOOK = (210, 337, 700); HOOKW = (130, 250, 820)
+HOOK = (254, 385, 630); HOOKW = (130, 250, 820)   # hook v3: zoom lebih rapat, muka di tengah X=540
 S = lambda sid, i=0: seg_film(sid, i)
 SHOTS = [  # (f0, f1, kind, src/file, offset, crop/vf, push)
     (0.0, S('S2'), 'A', RAW, None, HOOK, 0.085),                       # S1 hook close-up + punch-in
     (S('S2'), fr(3.30), 'A', RAW, None, HOOKW, 0),                       # S2 "sebab bila kita dah keluarkan"
     (fr(3.30), S('S3'), 'O', '../ov3/IMG_3102.mov', 0.3, '', 0.04),     # S2 kerja pembinaan (compactor) + GUNA WANG SENDIRI
     (S('S3'), S('S3', 1), 'A', RAW, None, WIDE, 0),                      # S3 "tapi bila cash ni"
-    (S('S3', 1), fr(9.80), 'O', '../ov3/IMG_3064.mov', 0.4, '', 0.03),  # S3 "expertise tak sampai tahap tu" (backhoe)
-    (fr(9.80), S('S4'), 'O', '../ov3/IMG_4492.mov', 2.0, '', 0.03),     # S3 "tak tahu stage kat mana" (tuang konkrit footing)
+    (S('S3', 1), fr(9.80), 'O', '../ov3/IMG_3064.mov', 0.4, 'crop=1210:2151:950:900', 0.03),  # S3 backhoe: crop sorok nama syarikat pihak ketiga
+    (fr(9.80), S('S4'), 'O', '../ov3/IMG_3089.mov', 1.8, '', 0.03),     # S3 "tak tahu stage kat mana" (compactor atas rasuk asas; tiada kepala pekerja)
     (S('S4'), S('S4', 1), 'A', RAW, None, WIDE, 0),                      # S4
     (S('S4', 1), S('S4', 2), 'A', RAW, None, CLOSE, 0.06),               # suspense push-in + grafik soalan
     (S('S4', 2), S('S5'), 'A', RAW, None, WIDE2, 0),
@@ -54,7 +54,9 @@ SHOTS = [  # (f0, f1, kind, src/file, offset, crop/vf, push)
     (S('S6', 3), DIAL_END, 'A', RAW, None, WIDE2, 0.05),                # "betul-betul puas hati" wajah klien
     (DIAL_END, TOTAL, 'O', 'copy_BE74.mov', 1.0, 'transpose=2', 0.04),  # penutup
 ]
-GRADE = 'colorbalance=rs=0.03:gs=0.01:bs=-0.03:rm=0.02:bm=-0.02,eq=contrast=1.03:saturation=1.04'
+from grades import GRADES
+CONFORM = {'IMG_3102.mov', 'IMG_3064.mov', 'IMG_3089.mov', 'IMG_3783.mov', 'copy_94BE.mov', 'copy_BE74.mov'}
+GRADE_OLD = 'colorbalance=rs=0.03:gs=0.01:bs=-0.03:rm=0.02:bm=-0.02,eq=contrast=1.03:saturation=1.04'
 
 def run(cmd):
     r = subprocess.run(cmd, capture_output=True, text=True)
@@ -71,13 +73,16 @@ def shot(i, f0, f1, kind, src, off, crop, push):
     else:
         ss = off; path = OV + src
         if crop: vf.append(crop)
-        vf.append(f'fps={FPS}')
+        # B-roll 25 fps bergerak: conform 1:1 ke 30 fps (laju 1.2x) supaya tiada bingkai berganda/judder
+        vf.append(f'setpts=N/({FPS}*TB)' if os.path.basename(src) in CONFORM else f'fps={FPS}')
     if push:
         z = f'(1+{push}*t/{d})'
         vf.append(f"scale=w='trunc(1080*{z}/2)*2':h='trunc(1920*{z}/2)*2':eval=frame:flags=lanczos,crop=1080:1920:(iw-1080)/2:(ih-1920)*0.35")
     else:
         vf.append('scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920')
-    vf += [GRADE, 'setsar=1', 'format=yuv420p']
+    g = GRADES['A'] if kind == 'A' else GRADES[os.path.basename(src)]
+    if kind == 'A' and crop == HOOK: g += ',unsharp=5:5:0.45:5:5:0'   # pulih ketajaman selepas zoom hook
+    vf += [g, 'setsar=1', 'format=yuv420p']
     out = f'{T}/s{i:02d}.mp4'
     run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{ss:.4f}', '-i', path, '-frames:v', str(n), '-vf', ','.join(vf), '-an',
          '-c:v', 'libx264', '-preset', 'slow', '-crf', '10', '-g', '30', '-r', str(FPS),
@@ -104,9 +109,24 @@ def audio():
         run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a:.4f}', '-t', f'{d:.4f}', '-i', RAW, '-vn', '-ac', '1', '-ar', '48000',
              '-af', f'highpass=f=80,afftdn=nr=10:nf=-40,afade=t=in:d=0.012,afade=t=out:st={d-0.012:.4f}:d=0.012', o])
         parts.append(o)
+    # padankan paras suara setiap babak ke sasaran -25 dB RMS (bahagian bercakap sahaja), had +6 dB
+    import numpy as np
+    def rd(p):
+        b = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-'], capture_output=True).stdout
+        return np.frombuffer(b, np.float32)
+    def db(x): return 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
+    for sid in dict.fromkeys(s[4] for s in SEGS):
+        idx = [i for i, s in enumerate(SEGS) if s[4] == sid]
+        x = np.concatenate([rd(parts[i]) for i in idx]); w = 2400
+        act = [x[k:k + w] for k in range(0, len(x) - w, w) if db(x[k:k + w]) > -42]
+        gain = max(-3.0, min(6.0, -25.0 - db(np.concatenate(act))))
+        for i in idx:
+            g = parts[i].replace('.wav', 'g.wav')
+            run(['ffmpeg', '-v', 'error', '-y', '-i', parts[i], '-af', f'volume={gain:.2f}dB', g]); parts[i] = g
+        print('gain', sid, round(gain, 1))
     with open(f'{T}/alist.txt', 'w') as f:
         for p in parts: f.write(f"file '{os.path.abspath(p)}'\n")
-    run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{T}/alist.txt', '-af', f'apad=whole_dur={TOTAL}', '-ar', '48000', f'{A}/dialog.wav'])
+    run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{T}/alist.txt', '-af', f'dynaudnorm=f=500:g=31:m=4:p=0.7:r=0.5,apad=whole_dur={TOTAL}', '-ar', '48000', f'{A}/dialog.wav'])   # ratakan paras suara antara babak
     # SFX sintetik (deterministik): impak lembut (11/10) dan whoosh halus (After-sales)
     run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i',
          "aevalsrc='0.9*sin(2*PI*(62+90*exp(-t*30))*t)*exp(-t*9)+0.25*(random(0)-0.5)*exp(-t*45)':s=48000:d=0.6",
@@ -116,9 +136,10 @@ def audio():
     hit = 0.0; wh = fr(4.27) - 0.15
     end = DIAL_END
     # muzik: -9 dB di bawah dialog, naik pada kad penutup, fade-out akhir
-    music_vol = f"volume='if(lt(t,{end-0.3}),0.34,0.34+0.4*min(1,(t-{end-0.3})/0.6))':eval=frame"
-    fc = (f"[0]aformat=channel_layouts=stereo[d];"
-          f"[1]atrim=0:{TOTAL},{music_vol},afade=t=out:st={TOTAL-1.6}:d=1.6[m];"
+    music_vol = f"volume='if(lt(t,{seg_film('S6', 0)}),0.13,if(lt(t,{end-0.3}),0.105,0.105+0.445*min(1,(t-{end-0.3})/0.6)))':eval=frame"  # muzik ~14 dB di bawah suara
+    fc = (f"[0]aformat=channel_layouts=stereo,asplit=2[d][dsc];"
+          f"[1]atrim=0:{TOTAL},{music_vol},afade=t=out:st={TOTAL-1.6}:d=1.6[m0];"
+          f"[m0][dsc]sidechaincompress=threshold=0.02:ratio=3:attack=30:release=350:makeup=1[m];"   # ducking lembut semasa klien bercakap
           f"[2]adelay={int(hit*1000)}|{int(hit*1000)},volume=0.32,aformat=channel_layouts=stereo[x];"
           f"[3]adelay={int(wh*1000)}|{int(wh*1000)},volume=0.18,aformat=channel_layouts=stereo[w];"
           f"[d][m][x][w]amix=inputs=4:duration=first:normalize=0,atrim=0:{TOTAL},"
