@@ -63,21 +63,21 @@ page = f'''<!doctype html>
       html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: #000; }}
       #root {{ position: relative; width: 1080px; height: 1920px; background: #000; font-family: "MontserratL", Montserrat, sans-serif; }}
       .full {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }}
-      .hl {{ position: absolute; left: 100px; width: 800px; text-align: center; font-weight: 900; white-space: nowrap; color: #fff;
+      .hl {{ position: absolute; left: 0; width: 1080px; text-align: center; transform-origin: 50% 50%; font-weight: 900; white-space: nowrap; color: #fff;
              text-shadow: 0 4px 8px rgba(0,0,0,.45), 0 8px 24px rgba(0,0,0,.40); }}
       .hl.gold {{ color: #FFC83D; }}
       #shade {{ position: absolute; left: 0; top: 0; width: 1080px; height: 820px;
                background: linear-gradient(180deg, rgba(10,14,22,.66) 0%, rgba(10,14,22,.40) 30%, rgba(10,14,22,.12) 65%, rgba(10,14,22,0) 100%); }}
-      .scrim {{ position: absolute; left: 60px; width: 880px; border-radius: 80px; background: rgba(8,12,20,.55); filter: blur(55px); }}
-      .cap {{ position: absolute; left: 100px; width: 800px; top: 1262px; display: flex; justify-content: center; z-index: 30; }}
-      .cb {{ display: inline-block; background: rgba(0,0,0,.83); color: #fff; font-weight: 700; font-size: 50px; line-height: 66px;
+      .scrim {{ position: absolute; left: 100px; width: 880px; border-radius: 80px; background: rgba(8,12,20,.55); filter: blur(55px); }}
+      .cap {{ position: absolute; left: 0; width: 1080px; top: 1262px; display: flex; justify-content: center; z-index: 30; }}
+      .cb {{ display: inline-block; transform-origin: 50% 50%; background: rgba(0,0,0,.83); color: #fff; font-weight: 700; font-size: 50px; line-height: 66px;
              padding: 12px 32px 14px; border-radius: 16px; text-align: center; white-space: nowrap; }}
-      #flow {{ position: absolute; left: 110px; width: 790px; top: 280px; height: 120px; border-radius: 18px; background: rgba(0,0,0,.83);
-               display: flex; align-items: center; justify-content: center; gap: 16px; white-space: nowrap; font-weight: 800; font-size: 40px; color: rgba(255,255,255,.37); }}
+      #flow {{ position: absolute; left: 145px; width: 790px; transform-origin: 50% 50%; top: 280px; height: 120px; border-radius: 18px; background: rgba(0,0,0,.83);
+               display: flex; align-items: center; justify-content: center; gap: 16px; white-space: nowrap; padding-left: 4px; font-weight: 800; font-size: 40px; color: rgba(255,255,255,.37); }}
       #flow .ar {{ font-family: "DejaVu Sans", sans-serif; font-weight: 700; font-size: 38px; }}
       #flow > span {{ white-space: nowrap; display: inline-block; }}
-      #tag {{ position: absolute; left: 0; width: 1000px; top: 290px; display: flex; justify-content: center; }}
-      #tag .tb {{ display: inline-flex; align-items: center; gap: 16px; background: rgba(0,0,0,.83); border-radius: 14px; padding: 14px 28px 14px 16px;
+      #tag {{ position: absolute; left: 0; width: 1080px; top: 290px; display: flex; justify-content: center; }}
+      #tag .tb {{ transform-origin: 50% 50%; display: inline-flex; align-items: center; gap: 16px; background: rgba(0,0,0,.83); border-radius: 14px; padding: 14px 22px 14px 22px;
                   font-weight: 600; font-size: 34px; color: #fff; }}
       #tag .bar {{ width: 6px; height: 34px; border-radius: 3px; background: #FFC83D; }}
       #endshade {{ position: absolute; inset: 0; background: rgba(0,0,0,.47); }}
@@ -93,21 +93,21 @@ page = f'''<!doctype html>
         <div id="shade"></div>
         <div id="h1" class="hl" style="top:262px;font-size:62px;line-height:1">SERVIS AFTER-SALES</div>
         <div id="h2" class="hl gold" style="top:330px;font-size:94px;line-height:1">KLIEN BAGI</div>
-        <div id="h3" class="hl gold" style="top:416px;font-size:178px;line-height:1">11/10!</div>
+        <div id="h3" class="hl gold" style="translate:2px 0;top:416px;font-size:178px;line-height:1">11/10!</div>
       </div>
 
       <!-- AFTER-SALES SERVICE -->
       <div id="as" class="clip" data-start="{AS0}" data-duration="{AS1-AS0:.2f}" data-track-index="11" style="position:absolute;inset:0;z-index:10">
         <div class="scrim" style="top:600px;height:330px"></div>
-        <div id="as1" class="hl gold" style="top:640px;font-size:118px;line-height:1">AFTER-SALES</div>
+        <div id="as1" class="hl gold" style="translate:2px 0;top:640px;font-size:118px;line-height:1">AFTER-SALES</div>
         <div id="as2" class="hl" style="top:767px;font-size:118px;line-height:1">SERVICE</div>
       </div>
 
       <!-- TINDAKAN PANTAS -->
       <div id="tp" class="clip" data-start="{TP0}" data-duration="{TP1-TP0:.2f}" data-track-index="12" style="position:absolute;inset:0;z-index:10">
         <div class="scrim" style="top:260px;height:360px"></div>
-        <div id="tp1" class="hl" style="top:300px;font-size:130px;line-height:1">TINDAKAN</div>
-        <div id="tp2" class="hl gold" style="top:440px;font-size:130px;line-height:1">PANTAS</div>
+        <div id="tp1" class="hl" style="translate:4px 0;top:300px;font-size:130px;line-height:1">TINDAKAN</div>
+        <div id="tp2" class="hl gold" style="translate:-2px 0;top:440px;font-size:130px;line-height:1">PANTAS</div>
       </div>
 
       <!-- LAPOR -> TINDAKAN -> SELESAI -->
