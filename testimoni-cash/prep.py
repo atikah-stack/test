@@ -38,11 +38,11 @@ HOOK = (210, 337, 700); HOOKW = (130, 250, 820)
 S = lambda sid, i=0: seg_film(sid, i)
 SHOTS = [  # (f0, f1, kind, src/file, offset, crop/vf, push)
     (0.0, S('S2'), 'A', RAW, None, HOOK, 0.085),                       # S1 hook close-up + punch-in
-    (S('S2'), fr(4.25), 'A', RAW, None, HOOKW, 0),                       # S2 "sebab bila kita dah keluarkan"
-    (fr(4.25), S('S3'), 'O', 'IMG_3772.mov', 0.2, '', 0.04),             # S2 "duit kita sendiri" + GUNA WANG SENDIRI
-    (S('S3'), S('S3', 1), 'A', RAW, None, WIDE, 0),                      # S3
-    (S('S3', 1), S('S3', 2), 'A', RAW, None, CLOSE, 0),
-    (S('S3', 2), S('S4'), 'A', RAW, None, WIDE2, 0.04),
+    (S('S2'), fr(3.30), 'A', RAW, None, HOOKW, 0),                       # S2 "sebab bila kita dah keluarkan"
+    (fr(3.30), S('S3'), 'O', '../ov3/IMG_3102.mov', 0.3, '', 0.04),     # S2 kerja pembinaan (compactor) + GUNA WANG SENDIRI
+    (S('S3'), S('S3', 1), 'A', RAW, None, WIDE, 0),                      # S3 "tapi bila cash ni"
+    (S('S3', 1), fr(9.80), 'O', '../ov3/IMG_3064.mov', 0.4, '', 0.03),  # S3 "expertise tak sampai tahap tu" (backhoe)
+    (fr(9.80), S('S4'), 'O', '../ov3/IMG_4492.mov', 2.0, '', 0.03),     # S3 "tak tahu stage kat mana" (tuang konkrit footing)
     (S('S4'), S('S4', 1), 'A', RAW, None, WIDE, 0),                      # S4
     (S('S4', 1), S('S4', 2), 'A', RAW, None, CLOSE, 0.06),               # suspense push-in + grafik soalan
     (S('S4', 2), S('S5'), 'A', RAW, None, WIDE2, 0),
@@ -113,7 +113,7 @@ def audio():
          '-af', 'lowpass=f=2500,afade=t=out:st=0.45:d=0.15', f'{A}/impact.wav'])
     run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', "anoisesrc=d=0.55:c=pink:a=0.5:r=48000",
          '-af', "bandpass=f=1400:w=1800,volume='min(1,t/0.35)*(1-max(0,(t-0.35)/0.2))':eval=frame", f'{A}/whoosh.wav'])
-    hit = 0.0; wh = fr(4.25) - 0.15
+    hit = 0.0; wh = fr(4.27) - 0.15
     end = DIAL_END
     # muzik: -9 dB di bawah dialog, naik pada kad penutup, fade-out akhir
     music_vol = f"volume='if(lt(t,{end-0.3}),0.34,0.34+0.4*min(1,(t-{end-0.3})/0.6))':eval=frame"
