@@ -31,8 +31,16 @@ figure img{{width:100%;display:block}} figcaption{{padding:8px 9px;font-size:12.
 .legend span{{display:inline-block;padding:2px 10px;border-radius:6px;margin-right:6px;font-size:12.5px}}
 </style></head><body><main>
 <h1>One-Take House Tour — Encik Zudi</h1>
-<div class="sub">Kg. Bunut Susu, Pasir Mas, Kelantan · Pakej kelulusan sebelum render · Belum ada video akhir dirender</div>
+<div class="sub">Kg. Bunut Susu, Pasir Mas, Kelantan · Pakej kelulusan v2 (selepas penambahbaikan) · Belum ada video akhir dirender</div>
 
+<h2>Perubahan dalam versi ini</h2>
+<div class="box"><ul>
+<li><b>Speed:</b> setiap ruang kini 0.85x (16 ruang + penutup). Perpindahan ruang 2x–3x. Pertukaran kelajuan menggunakan cosine ramp 0.6 s, tanpa lompatan.</li>
+<li><b>Grafik ruang:</b> nama ruang 48 → 56 px (+17%), ukuran 96 → 100 px kuning Bold, shadow dua lapis yang lebih jelas di latar cerah, dan animasi pop-up lebih minimal (skala 0.92 → 1.03 → 1, naik 18 px).</li>
+<li><b>Colour grading:</b> white balance dibetulkan mengikut masa berdasarkan dinding putih sebenar. Green tint dan yellow tint dikurangkan, exposure diseimbangkan antara ruang, dan feature wall serta kabinet kekal.</li>
+<li><b>Hook:</b> konsep sama, dikecilkan ~10% dan dinaikkan ke langit supaya tidak menutup bumbung sepanjang 3 saat.</li>
+<li><b>Penutup:</b> RM383,000 dibesarkan 104 → 124 px dan dipaparkan ±2.6 s dengan pop-up.</li>
+</ul></div>
 <h2>A. Analisis video RAW</h2>
 <div class="box"><ul>
 <li><b>Fail:</b> “silent tour” daripada folder Google Drive (berjaya diakses dan dimuat turun).</li>
@@ -55,32 +63,41 @@ Jumlah: <b>5 bilik tidur dan 4 bilik air</b>, sepadan dengan maklumat rumah.</di
 
 <h2>B. Speed ramping timeline</h2>
 <div class="legend"><span style="background:var(--fast)">Laju (≥1.6x)</span><span style="background:var(--slow)">Perlahan (&lt;1.0x)</span><span style="border:1px solid var(--line)">Normal 1.0–1.5x</span></div>
-<p class="sub">Setiap pertukaran kelajuan menggunakan curve licin (cosine ramp ~0.6 s). Laju minimum 0.85x dan maksimum 3.0x. Jadual meliputi 0:00 hingga 1:40.24 tanpa jurang: setiap segmen bermula tepat di mana segmen sebelumnya tamat.</p>
+<p class="sub">Setiap pertukaran kelajuan menggunakan curve licin (cosine ramp ~0.6 s). Paparan ruang 0.85x; perpindahan 2.0x–3.0x; hook 1.0x. Jadual meliputi 0:00 hingga 1:40.24 tanpa jurang: setiap segmen bermula tepat di mana segmen sebelumnya tamat.</p>
 <div class="tw"><table><thead><tr><th>Timestamp RAW</th><th>Ruang / aktiviti</th><th>Speed</th><th>Grafik</th><th>Timestamp akhir</th></tr></thead><tbody>{rows}</tbody></table></div>
-<div class="box"><b>Anggaran durasi akhir: {fmt(p['total_out'])} ({p['total_out']} s)</b>, dalam julat sasaran 60–75 s (+0.3 s). Output 30 fps.</div>
+<div class="box"><b>Anggaran durasi akhir: {fmt(p['total_out'])} ({p['total_out']} s)</b>, melebihi sasaran 75 s kerana setiap ruang kini diperlahankan ke 0.85x seperti diminta. Semua 16 ruang mendapat ≥2.1 s grafik. Output 30 fps.</div>
 
 <h2>C. Storyboard (screenshot sebenar daripada RAW + grafik cadangan)</h2>
-<p class="sub">Setiap kad ialah satu segmen. Biru = bahagian dipercepat, kuning = bahagian paparan ruang (perlahan/normal). Grade warna cadangan sudah diaplikasikan.</p>
+<p class="sub">Setiap kad ialah satu segmen. Biru = bahagian dipercepat, kuning = bahagian paparan ruang (perlahan/normal). Grade warna baharu (white balance setiap ruang) sudah diaplikasikan.</p>
 <div class="grid">{cards}</div>
 
 <h2>D. Preview grafik</h2>
 <div class="prev">
-<figure><img src="{g(0)}"><figcaption><b>Opening hook (0:00–0:03)</b><span>Harga asas bermula: Poppins SemiBold 36px, putih · BANGLO RM383K: ExtraBold 88px, putih · SIAP ADA: ExtraBold 58px, putih · 5 BILIK TIDUR!: ExtraBold 132px, kuning #FFD23F. Muncul berperingkat dengan pop-up, center.</span></figcaption></figure>
+<figure><img src="{g(0)}"><figcaption><b>Opening hook (0:00–0:03)</b><span>Harga asas bermula: Poppins SemiBold 34px, putih · BANGLO RM383K: ExtraBold 80px, putih · SIAP ADA: ExtraBold 52px, putih · 5 BILIK TIDUR!: ExtraBold 118px, kuning #FFD23F. Bermula y=200 px, di langit, tidak menutup bumbung. Muncul berperingkat dengan pop-up, center.</span></figcaption></figure>
 <figure><img src="{g(1)}"><figcaption><b>Maklumat rumah 1 (0:03–0:06)</b><span>Ikon lokasi + Kg. Bunut Susu, Pasir Mas: SemiBold 44px, putih · garis kuning · 2,320 KPS: Bold 84px, kuning. Di bahagian atas, tidak bertindih dengan grafik ruang.</span></figcaption></figure>
 <figure><img src="{g(16)}"><figcaption><b>Maklumat rumah 2 (patah balik ke koridor)</b><span>5 Bilik Tidur / 4 Bilik Air: Bold 76px, kuning. Dipaparkan sebelum masuk ke bilik-bilik.</span></figcaption></figure>
-<figure><img src="{g(5)}"><figcaption><b>Room pop-up</b><span>Nama: Poppins SemiBold 48px, putih, letter-spacing 3px · Ukuran: Bold 96px, kuning. Pusat menegak ~y 1150–1330 px (bawah-tengah, di atas zon UI TikTok/Reels). Pop-up 0.38 s, fade-out 0.35 s, bunyi soft pop.</span></figcaption></figure>
-<figure><img src="{g(35)}"><figcaption><b>Penutup (1:12–1:15)</b><span>Harga asas bermula / RM383,000 di bahagian atas, kekal hingga frame terakhir. Tiada CTA atau outro berasingan.</span></figcaption></figure>
-<figure><img src="{img('sb/grade_1.6.jpg')}"><figcaption><b>Grade warna: kiri asal, kanan cadangan</b><span>Contrast +6%, saturation +4%, midtone +2%. Natural, warna rumah dikekalkan.</span></figcaption></figure>
-<figure><img src="{img('sb/grade_58.jpg')}"><figcaption><b>Grade dalaman: kiri asal, kanan cadangan</b><span>Tiada sharpening tambahan, tiada kesan sinematik berlebihan.</span></figcaption></figure>
+<figure><img src="{g(5)}"><figcaption><b>Room pop-up</b><span>Nama: Poppins SemiBold 56px (+17%), putih, letter-spacing 3px · Ukuran: Bold 100px, kuning. Pusat menegak ~y 1150–1330 px (bawah-tengah, di atas zon UI TikTok/Reels). Pop-up minimal 0.42 s, fade-out 0.35 s, bunyi soft pop.</span></figcaption></figure>
+<figure><img src="{g(35)}"><figcaption><b>Penutup (1:12–1:15)</b><span>Harga asas bermula (44 px) / RM383,000 (124 px, kuning), pop-up, kekal ±2.6 s hingga frame terakhir. Tiada CTA atau outro berasingan.</span></figcaption></figure>
 </div>
 <div class="box"><b>Alignment:</b> semua blok grafik selebar 1080 px dengan <code>text-align:center</code>, jadi setiap baris tepat di tengah secara mendatar. Saiz font dan kedudukan room pop-up sama untuk semua 16 ruang. Shadow hitam halus: <code>0 3px 18px rgba(0,0,0,.55)</code>.</div>
 
+<h2>D2. Colour grading: sebelum (kiri) / selepas (kanan)</h2>
+<p class="sub">White balance diukur pada piksel dinding/siling putih setiap 0.25 s dan dilicinkan (~0.75 s) supaya tiada kelipan. Pembetulan dihadkan ±10–14% per saluran. Exposure ditarik perlahan ke tahap seragam (gamma 0.92–1.15). Contrast +5%, saturation +3%. Tiada filter atau sharpening tambahan.</p>
+<div class="prev">
+<figure><img src="{img('sb/grade_19.5.jpg')}"><figcaption><b>Ruang tamu</b><span>Kurang kuning pada dinding. Lampu LED cove kekal hangat.</span></figcaption></figure>
+<figure><img src="{img('sb/grade_30.0.jpg')}"><figcaption><b>Ruang C</b><span>Green tint dibuang, dinding putih neutral.</span></figcaption></figure>
+<figure><img src="{img('sb/grade_41.5.jpg')}"><figcaption><b>Ruang dobi</b><span>Green tint dibuang. Jubin corak kekal.</span></figcaption></figure>
+<figure><img src="{img('sb/grade_57.5.jpg')}"><figcaption><b>Bilik air A</b><span>Lebih neutral, jubin gelap kekal.</span></figcaption></figure>
+<figure><img src="{img('sb/grade_74.5.jpg')}"><figcaption><b>Bilik tidur C</b><span>Dinding krim → putih. Feature wall biru kekal.</span></figcaption></figure>
+<figure><img src="{img('sb/grade_99.0.jpg')}"><figcaption><b>Penutup</b><span>Kurang kuning, kayu siling kekal.</span></figcaption></figure>
+</div>
 <h2>E. Pengesahan &amp; perkara yang perlu anda putuskan</h2>
 <div class="box"><ul>
-<li>✅ <b>100% footage dikekalkan.</b> Tiada potongan, tiada susunan diubah, tiada footage luar, tiada ulangan. Video berjalan dari frame pertama (0:00) hingga frame terakhir (1:40.24).</li>
-<li>✅ <b>Tiada freeze frame dan tiada frame berulang.</b> Laju minimum 0.85x pada sumber 48 fps memberi ≥40 frame sumber sesaat untuk output 30 fps.</li>
+<li>✅ <b>100% footage dikekalkan.</b> Tiada potongan, tiada susunan diubah, tiada footage luar, tiada ulangan. Jadual B bersambung tanpa jurang. Video berjalan dari frame pertama (0:00) hingga frame terakhir (1:40.24).</li>
+<li>✅ <b>Tiada freeze frame dan tiada frame berulang.</b> Laju minimum 0.85x pada sumber 48 fps memberi ≥40 frame sumber sesaat untuk output 30 fps (perlu ≥30), jadi slow motion licin tanpa interpolasi atau ghosting.</li>
 <li>ℹ️ Nota teknikal: speed-up memampatkan masa, jadi sebahagian frame tidak dipaparkan (contoh pada 3x, satu daripada tiga frame). Semua bahagian perjalanan tetap kelihatan; ini sifat semula jadi teknik speed ramp.</li>
 <li>✅ Ukuran: semua dimensi diambil tepat daripada jadual anda. Hanya nama dan dimensi dipaparkan, tanpa jumlah kps.</li>
+<li>✅ Kesemua 16 ruang disemak semula: nama dan dimensi sepadan dengan jadual anda (Veranda 17’×7’, Ruang tamu 22’×17’, Ruang makan 17’×12’, Ruang keluarga 15’×12’, Dapur kering 12’×10’, Dapur basah 12’×12’, Ruang dobi 5’×12’, Bilik tidur utama 17’×17’, Bilik tidur 2–5 12’×12’, Bilik air 1–4 7’×5’).</li>
 <li>✅ Semua grafik center aligned dan tidak bertindih: hook dan maklumat di atas, ukuran ruang di bawah-tengah, dan tidak pernah serentak.</li>
 <li>✅ Anggaran durasi: <b>{fmt(p['total_out'])}</b>.</li>
 </ul></div>

@@ -4,20 +4,20 @@
   @font-face{font-family:'Poppins';font-weight:600;src:url(assets/fonts/Poppins-SemiBold.ttf)}
   @font-face{font-family:'Poppins';font-weight:700;src:url(assets/fonts/Poppins-Bold.ttf)}
   @font-face{font-family:'Poppins';font-weight:800;src:url(assets/fonts/Poppins-ExtraBold.ttf)}
-  :root{--yellow:#FFD23F;--shadow:0 3px 18px rgba(0,0,0,.55),0 1px 4px rgba(0,0,0,.6);}
+  :root{--yellow:#FFD23F;--shadow:0 2px 6px rgba(0,0,0,.55),0 4px 22px rgba(0,0,0,.45);}
   html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:'Poppins',sans-serif;color:#fff}
   .g{position:absolute;left:0;width:1080px;text-align:center;opacity:0;transform-origin:50% 50%;text-shadow:var(--shadow)}
   .ln{display:block;white-space:nowrap}
   /* hook – centred in the sky above the house */
-  #hook{top:270px}
-  #hk0{font-weight:600;font-size:36px;letter-spacing:2px;opacity:.95}
-  #hk1{font-weight:800;font-size:88px;line-height:1.05;margin-top:2px}
-  #hk2{font-weight:800;font-size:58px;line-height:1.1;margin-top:10px}
-  #hk3{font-weight:800;font-size:132px;line-height:1.02;color:var(--yellow);letter-spacing:-1px}
+  #hook{top:200px}
+  #hk0{font-weight:600;font-size:34px;letter-spacing:2px;opacity:.95}
+  #hk1{font-weight:800;font-size:80px;line-height:1.05;margin-top:2px}
+  #hk2{font-weight:800;font-size:52px;line-height:1.1;margin-top:6px}
+  #hk3{font-weight:800;font-size:118px;line-height:1.02;color:var(--yellow);letter-spacing:-1px}
   /* room pop-up – lower-middle, above platform UI */
   #room{top:1150px}
-  #rmN{font-weight:600;font-size:48px;letter-spacing:3px;line-height:1.1}
-  #rmD{font-weight:700;font-size:96px;line-height:1.05;color:var(--yellow);margin-top:6px}
+  #rmN{font-weight:600;font-size:56px;letter-spacing:3px;line-height:1.1}
+  #rmD{font-weight:700;font-size:100px;line-height:1.05;color:var(--yellow);margin-top:4px}
   /* house info – top band, never at the same time as a room pop-up */
   #info{top:250px}
   .iA{font-weight:600;font-size:44px;line-height:1.2;display:flex;justify-content:center;align-items:center;gap:12px}
@@ -25,8 +25,8 @@
   .iB{font-weight:700;font-size:84px;line-height:1.05;color:var(--yellow)}
   #info2{top:250px}
   #price{top:250px}
-  #price .iA{font-size:40px;letter-spacing:1px}
-  #price .iB{font-size:104px}
+  #price .iA{font-size:44px;letter-spacing:1px}
+  #price .iB{font-size:124px}
 </style></head>
 <body>
 <div id="hook" class="g">
@@ -46,12 +46,12 @@ const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 function popS(p,from){ // from -> 1.05 -> 1
   if(p<=0) return from; if(p>=1) return 1;
-  return p<.65? from+(1.05-from)*eo(p/.65) : 1.05-.05*eio((p-.65)/.35);
+  return p<.65? from+(1.03-from)*eo(p/.65) : 1.03-.03*eio((p-.65)/.35);
 }
-function show(el,t,a,b,{dur=.38,from=.82,out=.35}={}){
+function show(el,t,a,b,{dur=.42,from=.92,out=.35}={}){
   if(t<a||t>=b){el.style.opacity=0;return 0;}
   const p=(t-a)/dur, o=clamp(p/.45)*clamp((b-t)/out);
-  el.style.opacity=o; el.style.transform=`translateY(${(1-clamp(p))*14}px) scale(${popS(p,from)})`; return o;
+  el.style.opacity=o; el.style.transform=`translateY(${(1-eo(clamp(p)))*18}px) scale(${popS(p,from)})`; return o;
 }
 window.render=function(t){
   let vis=false;
