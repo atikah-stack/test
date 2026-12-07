@@ -1,0 +1,7 @@
+assets/src/
+assets/video/
+renders/
+__pycache__/
+assets/bgm/*.wav
+.hyperframes/
+assets/audio/

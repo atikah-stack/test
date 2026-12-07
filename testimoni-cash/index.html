@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "MontserratL"; font-weight: 600; src: url("assets/fonts/montserrat-latin-600-normal.woff") format("woff"); }
+      @font-face { font-family: "MontserratL"; font-weight: 700; src: url("assets/fonts/montserrat-latin-700-normal.woff") format("woff"); }
+      @font-face { font-family: "MontserratL"; font-weight: 800; src: url("assets/fonts/montserrat-latin-800-normal.woff") format("woff"); }
+      @font-face { font-family: "MontserratL"; font-weight: 900; src: url("assets/fonts/montserrat-latin-900-normal.woff") format("woff"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; background: #000; font-family: "MontserratL", Montserrat, sans-serif; }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .hl { position: absolute; left: 0; width: 1080px; text-align: center; transform-origin: 50% 50%; font-weight: 900; white-space: nowrap; color: #fff;
+             text-shadow: 0 4px 8px rgba(0,0,0,.45), 0 8px 24px rgba(0,0,0,.40); }
+      .hl.gold { color: #FFC83D; }
+      #shade { position: absolute; left: 0; top: 0; width: 1080px; height: 820px;
+               background: linear-gradient(180deg, rgba(10,14,22,.66) 0%, rgba(10,14,22,.40) 30%, rgba(10,14,22,.12) 65%, rgba(10,14,22,0) 100%); }
+      .scrim { position: absolute; left: 100px; width: 880px; border-radius: 80px; background: rgba(8,12,20,.55); filter: blur(55px); }
+      .cap { position: absolute; left: 0; width: 1080px; top: 1262px; display: flex; justify-content: center; z-index: 30; }
+      .cb { display: inline-block; transform-origin: 50% 50%; background: rgba(0,0,0,.83); color: #fff; font-weight: 700; font-size: 50px; line-height: 66px;
+             padding: 12px 32px 14px; border-radius: 16px; text-align: center; white-space: nowrap; }
+      #flow { position: absolute; left: 145px; width: 790px; transform-origin: 50% 50%; top: 280px; height: 120px; border-radius: 18px; background: rgba(0,0,0,.83);
+               display: flex; align-items: center; justify-content: center; gap: 16px; white-space: nowrap; padding-left: 4px; font-weight: 800; font-size: 40px; color: rgba(255,255,255,.37); }
+      #flow .ar { font-family: "DejaVu Sans", sans-serif; font-weight: 700; font-size: 38px; }
+      #flow > span { white-space: nowrap; display: inline-block; }
+      #tag { position: absolute; left: 0; width: 1080px; top: 290px; display: flex; justify-content: center; }
+      #tag .tb { transform-origin: 50% 50%; display: inline-flex; align-items: center; gap: 16px; background: rgba(0,0,0,.83); border-radius: 14px; padding: 14px 22px 14px 22px;
+                  font-weight: 600; font-size: 34px; color: #fff; }
+      #tag .bar { width: 6px; height: 34px; border-radius: 3px; background: #FFC83D; }
+      #endshade { position: absolute; inset: 0; background: rgba(0,0,0,.45); }
+      #black { position: absolute; inset: 0; background: #000; opacity: 0; }
+      #vig { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 55% at 50% 42%, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%); }
+      #qshade { position: absolute; left: 0; top: 0; width: 1080px; height: 560px;
+               background: linear-gradient(180deg, rgba(10,14,22,.62) 0%, rgba(10,14,22,.35) 45%, rgba(10,14,22,0) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="38.2" data-width="1080" data-height="1920">
+      <video id="base" class="clip full" src="assets/video/base.mp4" data-start="0" data-duration="38.2" data-media-start="0" data-track-index="1" muted playsinline></video>
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="38.2" data-media-start="0" data-track-index="2" data-volume="1"></audio>
+
+      <!-- HOOK -->
+      <div id="hook" class="clip" data-start="0" data-duration="2.95" data-track-index="10" style="position:absolute;inset:0;z-index:10">
+        <div id="shade"></div>
+        <div id="h1" class="hl" style="top:262px;font-size:64px;line-height:1">BINA RUMAH</div>
+        <div id="h2" class="hl gold" style="top:334px;font-size:122px;line-height:1">BAYAR CASH</div>
+        <div id="h3" class="hl" style="top:468px;font-size:60px;line-height:1">MACAM MANA NAK</div>
+        <div id="h4" class="hl gold" style="top:538px;font-size:66px;line-height:1">PERCAYA KONTRAKTOR?</div>
+      </div>
+
+      <!-- GUNA WANG SENDIRI -->
+      <div id="gw" class="clip" data-start="4.27" data-duration="1.76" data-track-index="11" style="position:absolute;inset:0;z-index:10">
+        <div class="scrim" style="top:600px;height:330px"></div>
+        <div id="gw1" class="hl" style="top:640px;font-size:118px;line-height:1">GUNA WANG</div>
+        <div id="gw2" class="hl gold" style="top:767px;font-size:118px;line-height:1">SENDIRI</div>
+      </div>
+
+      <!-- BAYARAN DIBUAT, PROGRESS DAH SAMPAI? -->
+      <div id="q" class="clip" data-start="13.0" data-duration="4.70" data-track-index="12" style="position:absolute;inset:0;z-index:10">
+        <div id="vig"></div>
+        <div id="qshade"></div>
+        <div id="q1" class="hl" style="top:272px;font-size:58px;line-height:1">BAYARAN DIBUAT,</div>
+        <div id="q2" class="hl gold" style="top:344px;font-size:58px;line-height:1">PROGRESS DAH SAMPAI?</div>
+      </div>
+
+      <!-- TRUST -->
+      <div id="tr" class="clip" data-start="23.2" data-duration="2.47" data-track-index="13" style="position:absolute;inset:0;z-index:10">
+        <div class="scrim" style="top:270px;height:260px"></div>
+        <div id="tr1" class="hl gold" style="top:310px;font-size:170px;line-height:1;letter-spacing:6px;text-indent:6px">TRUST</div>
+      </div>
+
+      <!-- PENUTUP (tanpa logo, tanpa CTA) -->
+      <div id="end" class="clip" data-start="34.2" data-duration="4.00" data-track-index="15" style="position:absolute;inset:0;z-index:10">
+        <div id="endshade"></div>
+        <div id="e1" class="hl" style="top:800px;font-size:58px;line-height:1">Bina rumah bukan sekadar</div>
+        <div id="e2" class="hl" style="top:872px;font-size:58px;line-height:1">soal bayaran,</div>
+        <div id="e3" class="hl gold" style="top:966px;font-size:64px;line-height:1">tetapi soal kepercayaan.</div>
+        <div id="black"></div>
+      </div>
+
+      <!-- CAPTIONS -->
+      <div id="c0" class="cap clip" data-start="0.03" data-duration="2.39" data-track-index="20"><span class="cb">Bila cash ni,<br>kena berhati-hatilah.</span></div>
+      <div id="c1" class="cap clip" data-start="2.45" data-duration="1.80" data-track-index="20"><span class="cb">Sebab bila kita dah keluarkan</span></div>
+      <div id="c2" class="cap clip" data-start="4.25" data-duration="1.33" data-track-index="20"><span class="cb">duit kita sendiri,</span></div>
+      <div id="c3" class="cap clip" data-start="5.60" data-duration="2.00" data-track-index="20"><span class="cb">tapi bila cash ni,</span></div>
+      <div id="c4" class="cap clip" data-start="7.60" data-duration="2.85" data-track-index="20"><span class="cb">kita punya expertise tu<br>tak sampai tahap tu.</span></div>
+      <div id="c5" class="cap clip" data-start="10.45" data-duration="2.33" data-track-index="20"><span class="cb">Kita tak tahu stage kat mana,<br>sebab kita dengar.</span></div>
+      <div id="c6" class="cap clip" data-start="12.80" data-duration="1.40" data-track-index="20"><span class="cb">Orang kata dah claim,</span></div>
+      <div id="c7" class="cap clip" data-start="14.20" data-duration="2.22" data-track-index="20"><span class="cb">dah sampai stage ni,<br>dah claim.</span></div>
+      <div id="c8" class="cap clip" data-start="16.42" data-duration="1.43" data-track-index="20"><span class="cb">Tapi sebenarnya tak sampai.</span></div>
+      <div id="c9" class="cap clip" data-start="17.85" data-duration="1.93" data-track-index="20"><span class="cb">Banyak jadi macam tu lah.</span></div>
+      <div id="c10" class="cap clip" data-start="19.83" data-duration="2.75" data-track-index="20"><span class="cb">Jadi, kepercayaan tu<br>bila dah ada,</span></div>
+      <div id="c11" class="cap clip" data-start="22.58" data-duration="3.04" data-track-index="20"><span class="cb">orang kata ada trust,<br>dia tak ada masalah.</span></div>
+      <div id="c12" class="cap clip" data-start="25.67" data-duration="1.53" data-track-index="20"><span class="cb">Tenang je, tak ada fikir.</span></div>
+      <div id="c13" class="cap clip" data-start="27.20" data-duration="3.25" data-track-index="20"><span class="cb">Benda ni tak siap ke,<br>dah claim tak siap ke.</span></div>
+      <div id="c14" class="cap clip" data-start="30.52" data-duration="1.72" data-track-index="20"><span class="cb">So, dengan Mahligai ni<br>tak ada isu tu.</span></div>
+      <div id="c15" class="cap clip" data-start="32.24" data-duration="1.91" data-track-index="20"><span class="cb">Dia memang betul-betul<br>puas hati.</span></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // hook: 4 baris pop-up halus berperingkat (paksi animasi di tengah X=540)
+      ["#h1", "#h2", "#h3", "#h4"].forEach((s, i) => {
+        tl.fromTo(s, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.7)" }, [0.08, 0.22, 0.55, 0.70][i]);
+      });
+      tl.to("#hook", { opacity: 0, duration: 0.25, ease: "sine.in" }, 2.7);
+      // GUNA WANG SENDIRI
+      tl.fromTo("#gw .scrim", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 4.27);
+      tl.fromTo(["#gw1", "#gw2"], { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)", stagger: 0.14 }, 4.29);
+      tl.to("#gw", { opacity: 0, duration: 0.2 }, 5.83);
+      // soalan: suspens ringan (vignette perlahan, baris 2 masuk pada "dah sampai stage ni", denyut halus)
+      tl.fromTo(["#vig", "#qshade"], { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 13.0);
+      tl.fromTo("#q1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 13.10);
+      tl.fromTo("#q2", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 14.25);
+      tl.to("#q2", { scale: 1.04, duration: 0.18, ease: "sine.out", yoyo: true, repeat: 1 }, 16.45);
+      tl.to("#q", { opacity: 0, duration: 0.25 }, 17.45);
+      // TRUST: suasana tenang
+      tl.fromTo("#tr .scrim", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 23.2);
+      tl.fromTo("#tr1", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 23.2);
+      tl.to("#tr", { opacity: 0, duration: 0.25 }, 25.42);
+      // penutup + fade-out sinematik
+      tl.fromTo("#endshade", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 34.2);
+      tl.fromTo(["#e1", "#e2", "#e3"], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", stagger: 0.3 }, 34.45);
+      tl.to("#black", { opacity: 1, duration: 1.2, ease: "sine.inOut" }, 37.00);
+      // captions: pop-up gaya sitcom
+      tl.fromTo("#c0 .cb", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2)" }, 0.03);
+      tl.fromTo("#c1 .cb", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2)" }, 2.45);
+      tl.fromTo("#c2 .cb", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2)" }, 4.25);
+      tl.fromTo("#c3 .cb", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2)" }, 5.60);
+      tl.fromTo("#c4 .cb", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2)" }, 7.60);
+      tl.fromTo("#c5 .cb", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2)" }, 10.45);
+      tl.fromTo("#c6 .cb", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2)" }, 12.80);
+      tl.fromTo("#c7 .cb", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2)" }, 14.20);
+      tl.fromTo("#c8 .cb", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2)" }, 16.42);
+      tl.fromTo("#c9 .cb", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2)" }, 17.85);
+      tl.fromTo("#c10 .cb", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2)" }, 19.83);
+      tl.fromTo("#c11 .cb", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2)" }, 22.58);
+      tl.fromTo("#c12 .cb", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2)" }, 25.67);
+      tl.fromTo("#c13 .cb", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2)" }, 27.20);
+      tl.fromTo("#c14 .cb", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2)" }, 30.52);
+      tl.fromTo("#c15 .cb", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2)" }, 32.24);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
