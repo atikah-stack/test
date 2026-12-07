@@ -73,11 +73,12 @@ def after(i):
 # each cut starts and ends in a gap between two speech islands. Fillers joined to the next word with no gap
 # (most "So" here) are kept: cutting them clipped the next word in testing.
 CUTS_EXPLICIT = [
+    (178.45, 182.70, "teragak-agak: jeda 4.5 s + bunyi “emm” antara “So” dan “kita konsep memang” (tiada perkataan; dulu 3 lompatan)"),
     (225.02, 226.80, "tersasul: “dryer dengan apa” → “Ada washing machine dengan dryer lah.”"),
     (266.42, 267.40, "filler: “Okey” sebelum “so kita akan tour”"),
     (273.25, 279.25, "ulangan: “Okay. So, okay. So ni bilik saya.” (sama dengan “This is my room”)"),
     (289.75, 291.55, "ayat tergantung: “Okey so ni ruang.”"),
-    (295.95, 306.10, "terlupa: “Ha tengok dia dah lupa. Dia dah lupa dah apa nak cakap.”"),
+    (295.95, 306.17, "terlupa: “Ha tengok dia dah lupa. Dia dah lupa dah apa nak cakap.”"),
 ]
 P0 = 160.90                                          # after the "So" island (160.60–160.69), before "next kita"
 P1 = 337.80                                          # after "Bye." (island ends 337.67)
@@ -131,17 +132,24 @@ SEGS, n = [], HOOK
 for s, e in KEEP:
     SEGS.append((s, e, round(n, 3)))
     n += e - s
-PT = round(n + 0.5, 2)
+PT = round(n + 0.3, 2)                               # "Bye" runs to the end of the source take
 
 # ---------------------------------------------------------------- the V3 voice, and what is actually heard in it
 import hashlib, os, sys
 SIG = hashlib.md5(json.dumps(SEGS).encode()).hexdigest()[:12]
 VOICE3, TR3 = "assets/audio/part2v3-voice.wav", "assets/audio/transcript-part2v3.json"
 F_ = int(0.03 * sr)
+LIFT = {}   # measured: speech level across every cut stays within ±6 dB (natural variation) — no clip-gain needed
+FADE_IN = {306.17: 0.05}                                                 # sustained sound right at the cut: softer onset
 _parts = [np.zeros(int(HOOK * sr), np.float32)]
 for s_, e_, o_ in SEGS:
-    c_ = a[int(s_ * sr):int(e_ * sr)].copy(); r_ = np.linspace(0, 1, F_, dtype=np.float32)
-    c_[:F_] *= r_; c_[-F_:] *= r_[::-1]; _parts.append(c_)
+    c_ = a[int(s_ * sr):int(e_ * sr)].copy()
+    if s_ in LIFT:
+        g_db, th, tz = LIFT[s_]; tt = s_ + np.arange(len(c_)) / sr
+        env = np.where(tt <= th, g_db, np.where(tt >= tz, 0.0, g_db * (tz - tt) / (tz - th)))
+        c_ *= (10 ** (env / 20)).astype(np.float32)
+    fi = int(FADE_IN.get(s_, 0.03) * sr)
+    c_[:fi] *= np.linspace(0, 1, fi, dtype=np.float32); c_[-F_:] *= np.linspace(1, 0, F_, dtype=np.float32); _parts.append(c_)
 with wave.open(VOICE3, "wb") as wo:
     wo.setnchannels(1); wo.setsampwidth(2); wo.setframerate(sr)
     wo.writeframes(np.concatenate(_parts).clip(-32768, 32767).astype(np.int16).tobytes())
@@ -247,10 +255,11 @@ rows, js, scenes = [], [], []
 for i, (s, e, o) in enumerate(SEGS):
     d = round(e - s, 3)
     z = 1.0 if i % 2 == 0 else 1.06            # alternate framing so the remaining jump cuts read as deliberate
-    rows.append(f'      <video id="p{i:03d}" class="shot clip" src="{SRC}" muted playsinline data-start="{o}" data-duration="{d}" '
+    dv = round(PT - o, 3) if i == len(SEGS) - 1 else d   # last shot holds to the final frame (no black)
+    rows.append(f'      <video id="p{i:03d}" class="shot clip" src="{SRC}" muted playsinline data-start="{o}" data-duration="{dv}" '
                 f'data-media-start="{s}" data-track-index="{i % 2}" style="z-index:{1 + i % 2};transform-origin:50% 40%;transform:scale({z})"></video>')
-    rows.append(f'      <audio id="a{i:03d}" class="clip" src="{VOICE}" data-start="{o}" data-duration="{d}" data-media-start="{s}" '
-                f'data-volume="0.7" data-fade-in="0.03" data-fade-out="0.03" data-track-index="{10 + i % 2}"></audio>')
+# the whole edited voice as ONE file: the same audio as the audio preview the client approved
+rows.append(f'      <audio id="voice" class="clip" src="{VOICE3}" data-start="0" data-duration="{round(n, 2)}" data-volume="0.7" data-track-index="10"></audio>')
 for k, (st, d, f, ms, note) in enumerate(shots):
     sid = f"b{k:02d}"
     if f.endswith(".png"):
@@ -272,8 +281,8 @@ def host(cid, s, d, z, kind="graphics"):
 
 hl = [("BAKAL ADA", "w", 66), ("COFFEE BAR &", "y", 84), ("BILIK KARAOKE", "y", 84), ("DALAM RUMAH!", "w", 66)]
 write_scene("p3hook", HOOK, f"""
-    #p3h {{ position:absolute; left:0; right:0; top:250px; padding:70px 162px 80px 60px; display:flex; flex-direction:column; align-items:center;
-      text-align:center; background:radial-gradient(ellipse 64% 50% at 46% 50%, rgba(0,0,0,.46) 0%, rgba(0,0,0,.22) 50%, rgba(0,0,0,0) 80%); }}
+    #p3h {{ position:absolute; left:0; right:0; top:250px; padding:70px 162px 80px 162px; display:flex; flex-direction:column; align-items:center;
+      text-align:center; background:radial-gradient(ellipse 64% 50% at 50% 50%, rgba(0,0,0,.46) 0%, rgba(0,0,0,.22) 50%, rgba(0,0,0,0) 80%); }}
     .hl {{ font-weight:900; text-transform:uppercase; white-space:nowrap; line-height:1.04; text-shadow:{SHADOW}; }}""",
             f'    <div id="p3h" class="clip" data-start="0" data-duration="{HOOK}" data-track-index="0">\n' +
             "\n".join(f'      <div id="p3h-{k}" class="hl" style="color:{W if c == "w" else Y};font-size:{z}px">{t}</div>' for k, (t, c, z) in enumerate(hl)) +
@@ -284,18 +293,18 @@ host("p3hook", 0.0, HOOK, 60)
 
 for k, (s, title, sub) in enumerate(LABELS):
     d, cid = 2.8, f"p3lbl{k}"
-    size = 58 if len(title) <= 15 else 48
+    size = 58 if len(title) <= 15 else (44 if len(title) <= 19 else 41)
     subhtml = f'<div id="{cid}-s" class="ls">{sub}</div>' if sub else ""
     write_scene(cid, d, f"""
-    #{cid}-w {{ position:absolute; left:60px; right:162px; top:320px; display:flex; justify-content:center; }}
-    #{cid}-p {{ display:flex; align-items:center; gap:22px; padding:20px 40px 20px 30px; border-radius:60px; background:rgba(12,12,12,.66);
+    #{cid}-w {{ position:absolute; left:162px; right:162px; top:320px; display:flex; justify-content:center; }}
+    #{cid}-p {{ display:flex; align-items:center; gap:22px; padding:20px 46px 20px 46px; text-align:center; border-radius:60px; background:rgba(12,12,12,.66);
       box-shadow:0 10px 30px rgba(0,0,0,.25); }}
     #{cid}-bar {{ width:12px; height:56px; border-radius:6px; background:{Y}; }}
     #{cid}-t {{ color:#FFFFFF; font-weight:800; font-size:{size}px; letter-spacing:0.04em; white-space:nowrap; line-height:1.05; }}
     .ls {{ color:{Y}; font-weight:600; font-size:30px; letter-spacing:0.02em; white-space:nowrap; margin-top:2px; }}""",
                 f'    <div id="{cid}-w" class="clip" data-start="0" data-duration="{d}" data-track-index="0"><div id="{cid}-p">'
                 f'<div id="{cid}-bar"></div><div><div id="{cid}-t">{title}</div>{subhtml}</div></div></div>',
-                f'    tl.fromTo("#{cid}-p", {{ opacity:0, x:-40 }}, {{ opacity:1, x:0, duration:0.45, ease:"power3.out" }}, 0);\n'
+                f'    tl.fromTo("#{cid}-p", {{ opacity:0, scale:0.9 }}, {{ opacity:1, scale:1, duration:0.4, ease:"back.out(1.6)" }}, 0);\n'
                 f'    tl.to("#{cid}-p", {{ opacity:0, duration:0.3, ease:"sine.in" }}, {d - 0.35});')
     host(cid, s, d, 62)
 
@@ -303,17 +312,17 @@ BED = '<svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="#FFD4
 BATH = '<svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="#FFD43B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24h40v4a10 10 0 0 1-10 10H14A10 10 0 0 1 4 28z"/><path d="M10 24V11a4 4 0 0 1 8 0M14 38l-2 5M34 38l2 5"/></svg>'
 d = round(SPEC1 - SPEC0, 2)
 write_scene("p3spec", d, f"""
-    #sp {{ position:absolute; left:60px; right:162px; top:470px; display:flex; flex-direction:column; align-items:center; gap:18px;
+    #sp {{ position:absolute; left:162px; right:162px; top:470px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:18px;
       padding:34px 30px; border-radius:30px; background:rgba(12,12,12,.62); }}
-    .row {{ display:flex; align-items:center; gap:22px; }}
-    .st {{ color:#FFFFFF; font-weight:800; font-size:64px; text-transform:uppercase; white-space:nowrap; text-shadow:{SHADOW}; }}
+    .row {{ display:flex; align-items:center; justify-content:center; gap:22px; }}
+    .st {{ color:#FFFFFF; font-weight:800; font-size:60px; text-transform:uppercase; white-space:nowrap; text-shadow:{SHADOW}; }}
     .st b {{ color:{Y}; }}""",
             f'    <div id="sp" class="clip" data-start="0" data-duration="{d}" data-track-index="0">\n'
             f'      <div id="sp1" class="row">{BED}<div class="st"><b>6</b> BILIK TIDUR</div></div>\n'
             f'      <div id="sp2" class="row">{BATH}<div class="st"><b>6</b> BILIK AIR</div></div>\n    </div>',
             '    tl.fromTo("#sp", { opacity:0, scale:0.94 }, { opacity:1, scale:1, duration:0.4, ease:"back.out(1.6)" }, 0);\n'
             '    tl.fromTo("#sp1", { opacity:0, y:18 }, { opacity:1, y:0, duration:0.35, ease:"power2.out" }, 0.1);\n'
-            f'    tl.fromTo("#sp2", {{ opacity:0, y:18 }}, {{ opacity:1, y:0, duration:0.35, ease:"power2.out" }}, {round(SPEC2 - SPEC0, 2)});\n'
+            f'    tl.fromTo("#sp2", {{ opacity:0, y:18 }}, {{ opacity:1, y:0, duration:0.35, ease:"power2.out" }}, 0.1);\n'
             f'    tl.to("#sp", {{ opacity:0, duration:0.3, ease:"sine.in" }}, {d - 0.35});')
 host("p3spec", SPEC0, d, 64)
 
@@ -321,12 +330,12 @@ PEN = '<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#1414
 for k, (st, d, f, *_r) in enumerate([x for x in shots if x[2].endswith(".png")]):
     cid = f"p3ill{k}"
     write_scene(cid, d, f"""
-    #{cid}-t {{ position:absolute; left:60px; right:162px; top:1090px; display:flex; justify-content:center; }}
+    #{cid}-t {{ position:absolute; left:162px; right:162px; top:1090px; display:flex; justify-content:center; }}
     #{cid}-tp {{ display:flex; align-items:center; gap:14px; padding:14px 30px; border-radius:40px; background:{Y}; color:#141414;
       font-weight:800; font-size:40px; letter-spacing:0.06em; text-transform:uppercase; white-space:nowrap; box-shadow:0 8px 26px rgba(0,0,0,.45); }}
     #{cid}-tp svg {{ flex:none; }}""",
                 f'    <div id="{cid}-t" class="clip" data-start="0" data-duration="{d}" data-track-index="0"><div id="{cid}-tp">{PEN}Ilustrasi Cadangan</div></div>',
-                f'    tl.fromTo("#{cid}-tp", {{ opacity:0, y:12 }}, {{ opacity:1, y:0, duration:0.3, ease:"power2.out" }}, 0);')
+                f'    tl.set("#{cid}-tp", {{ opacity:1 }}, 0);')
     host(cid, st, d, 66)
 
 # ---------------------------------------------------------------- subtitles (from the raw audio's words)
@@ -356,10 +365,12 @@ for i, w in enumerate([]):
         continue                                   # filler sounds are not written in the subtitles
     t = FIX.get(w["t"].lower(), w["t"])
     kept.append((s2n(w["s"]), s2n(min(w["e"], w["s"] + 1.2)), t))
-WOV = [(72.30, "Main", "Min"), (73.88, "pantry", "pantry,"), (75.22, "lagi.", "lagi"), (75.52, "Dalaman", "dalaman"),
-       (88.84, "Saya", "Kita")]                      # client: owner calls herself "Min"; "Kita pun ada sediakan…"
+WOV = [(s2n(236.14), "Main", "Min"), (s2n(237.72), "pantry", "pantry,"), (s2n(239.06), "lagi.", "lagi"), (s2n(239.36), "Dalaman", "dalaman"),
+       (s2n(257.59), "Saya", "Kita")]                      # client: owner calls herself "Min"; "Kita pun ada sediakan…"
 for ts_, old, new in WOV:
-    hit = [i for i, w in enumerate(kept) if abs(w[0] - ts_) < 0.15 and _n(w[2]) == _n(old)]
+    hit = [i for i, w in enumerate(kept) if abs(w[0] - ts_) < 0.3 and _n(w[2]) == _n(old)]
+    if not hit and any(abs(w[0] - ts_) < 0.3 and _n(w[2]) == _n(new) for w in kept):
+        continue                                   # already heard that way
     assert len(hit) == 1, (ts_, old, hit)
     kept[hit[0]] = (kept[hit[0]][0], kept[hit[0]][1], new)
 PROPER.add("Min")
@@ -372,7 +383,7 @@ for w in kept:
         sents.append(cur); cur = []
 if cur:
     sents.append(cur)
-MAXC = 40
+MAXC = 34
 groups = []
 for sn in sents:
     total = sum(len(x[2]) + 1 for x in sn)
@@ -413,9 +424,9 @@ for k, g in enumerate(groups):
     sjs.append(f'    tl.fromTo("#c{k:03d} .ln", {{ opacity:0, y:14, scale:0.97 }}, {{ opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }}, {round(s, 2)});')
     captxt.append((round(s, 2), plain))
 write_scene("p3subs", PT, f"""
-    /* 50 px (V2 was 44 px); text bottom at 1440 px, above the 20% band the apps cover */
-    .cap {{ position:absolute; left:60px; right:162px; top:1230px; height:210px; display:flex; align-items:flex-end; justify-content:center; }}
-    .ln {{ max-width:858px; text-align:center; color:#FFFFFF; font-weight:600; font-size:50px; line-height:1.22; padding:14px 34px;
+    /* 56 px (V2 44 px, V3 50 px), centred on x=540; text bottom at 1440 px, above the 20% band the apps cover */
+    .cap {{ position:absolute; left:162px; right:162px; top:1230px; height:210px; display:flex; align-items:flex-end; justify-content:center; }}
+    .ln {{ max-width:756px; text-align:center; color:#FFFFFF; font-weight:600; font-size:56px; line-height:1.2; padding:12px 26px;
       border-radius:40px; background:radial-gradient(ellipse 70% 80% at 50% 50%, rgba(0,0,0,.5) 0%, rgba(0,0,0,.28) 55%, rgba(0,0,0,0) 100%);
       text-shadow:0 2px 3px rgba(0,0,0,.95), 0 0 14px rgba(0,0,0,.7); -webkit-text-stroke:1.2px rgba(0,0,0,.5); }}
     .k {{ color:{Y}; }}""", "\n".join(srows), "\n".join(sjs))
@@ -426,7 +437,6 @@ SFX += [(round(s + 0.02, 2), "pop.mp3", 0.6, 0.12) for cid, s, d in scenes if ci
 for k, (st, f, d, v) in enumerate(sorted(SFX)):
     rows.append(f'      <audio id="x{k:02d}" class="clip" src="assets/sfx/{f}" data-start="{st}" data-duration="{d}" data-volume="{v}" '
                 f'data-fade-out="0.2" data-track-index="{13 + k % 2}"></audio>')
-rows.append(f'      <div id="fade" class="clip" data-start="0" data-duration="{PT}" data-track-index="9" data-layout-ignore></div>')
 open("parts/part2v3.html", "w").write(f"""<!doctype html>
 <html lang="ms" data-resolution="portrait">
   <head>
@@ -438,7 +448,6 @@ open("parts/part2v3.html", "w").write(f"""<!doctype html>
       html, body {{ margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; }}
       #root {{ width: 100%; height: 100%; background: #0b0b0b; font-family: "Montserrat", sans-serif; }}
       .shot {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }}
-      #fade {{ position: absolute; inset: 0; z-index: 95; background: #0b0b0b; opacity: 0; pointer-events: none; }}
     </style>
   </head>
   <body>
@@ -448,7 +457,6 @@ open("parts/part2v3.html", "w").write(f"""<!doctype html>
     <script>
       const tl = gsap.timeline({{ paused: true }});
 {chr(10).join(js)}
-      tl.fromTo("#fade", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.45, ease: "sine.in" }}, {round(PT - 0.45, 2)});
       window.__timelines["main"] = tl;
     </script>
   </body>
@@ -555,9 +563,9 @@ with open("PART2-V3.md", "w") as f:
     for (s1, e1, o1), (s2, e2, o2) in zip(SEGS, SEGS[1:]):
         why = [w for a_, b_, w in merged if a_ < s2 and b_ > e1]
         f.write(f"| {mmss(o2)} | {'; '.join(why) or 'jeda'} | {s2 - e1:.2f} s |\n")
-    f.write("\nNota semakan: di 1:58.4 (selepas potongan 'dia dah lupa') suara bersambung terus — transkrip semula menunjukkan "
-            "'cakap' tamat 306.02 s dan 'Rumah' mula 306.24 s; potongan di 306.10 s, audio V3 terus ke 'Rumah ni ada 6 bilik'. "
-            "Sila dengar titik ini.\n")
+    f.write("\nNota semakan V3 rev. 3: (1) 0:20 — tiga lompatan kecil dalam jeda 'So … kita konsep memang' diganti satu potongan bersih; "
+            "(2) selepas potongan 'dia dah lupa', titik masuk dialih dari 306.10 s ke 306.17 s (celah bunyi paling rendah tepat sebelum 'Rumah'); "
+            "(3) penutup: footage berjalan hingga frame terakhir, tiada skrin hitam / fade hitam selepas 'Bye'.\n")
 json.dump({"PT": PT, "scenes": scenes, "shots": shots, "SEGS": SEGS, "captions": captxt}, open("parts/part2v3.json", "w"), indent=1)
 print("V3:", PT, "s;", len(SEGS), "segments;", len(shots), "overlays;", len(groups), "captions;",
       len(merged), "cuts")

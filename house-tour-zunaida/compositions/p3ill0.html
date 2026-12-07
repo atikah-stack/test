@@ -1,7 +1,7 @@
 <template>
   <style>
     #root { position:absolute; inset:0; font-family:"Montserrat",sans-serif; }
-    #p3ill0-t { position:absolute; left:60px; right:162px; top:1090px; display:flex; justify-content:center; }
+    #p3ill0-t { position:absolute; left:162px; right:162px; top:1090px; display:flex; justify-content:center; }
     #p3ill0-tp { display:flex; align-items:center; gap:14px; padding:14px 30px; border-radius:40px; background:#FFD43B; color:#141414;
       font-weight:800; font-size:40px; letter-spacing:0.06em; text-transform:uppercase; white-space:nowrap; box-shadow:0 8px 26px rgba(0,0,0,.45); }
     #p3ill0-tp svg { flex:none; }
@@ -11,7 +11,7 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#p3ill0-tp", { opacity:0, y:12 }, { opacity:1, y:0, duration:0.3, ease:"power2.out" }, 0);
+    tl.set("#p3ill0-tp", { opacity:1 }, 0);
     window.__timelines["p3ill0"] = tl;
   </script>
 </template>

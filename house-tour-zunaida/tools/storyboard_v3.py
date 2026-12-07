@@ -27,7 +27,7 @@ rows = (len(fs) + cols - 1) // cols
 fb = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 16)
 fr = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 14)
 out = Image.new('RGB', (cols * W + (cols + 1) * pad, rows * (H + top) + (rows + 1) * pad + 70), (17, 17, 17)); d = ImageDraw.Draw(out)
-d.text((pad, 16), f"PART 2 V3 (rev. 2) — STORYBOARD · tempoh {int(PT // 60)}:{PT % 60:04.1f} · hook BAKAL ADA · tiada muzik · tiada outro · frame sebenar", fill=(255, 255, 255), font=fb)
+d.text((pad, 16), f"PART 2 V3 (rev. 3, final refinement) — STORYBOARD · tempoh {int(PT // 60)}:{PT % 60:04.1f} · hook BAKAL ADA · tiada muzik · tiada outro · frame sebenar", fill=(255, 255, 255), font=fb)
 d.text((pad, 42), "masa BARU (V3) · masa ASAL (Part 2 lama) · fail overlay (biru) atau footage asal owner", fill=(180, 180, 180), font=fr)
 for i, f in enumerate(fs):
     t = at_(f); src = n2src(t)

@@ -1,157 +1,173 @@
 <template>
   <style>
     #root { position:absolute; inset:0; font-family:"Montserrat",sans-serif; }
-    /* 50 px (V2 was 44 px); text bottom at 1440 px, above the 20% band the apps cover */
-    .cap { position:absolute; left:60px; right:162px; top:1230px; height:210px; display:flex; align-items:flex-end; justify-content:center; }
-    .ln { max-width:858px; text-align:center; color:#FFFFFF; font-weight:600; font-size:50px; line-height:1.22; padding:14px 34px;
+    /* 56 px (V2 44 px, V3 50 px), centred on x=540; text bottom at 1440 px, above the 20% band the apps cover */
+    .cap { position:absolute; left:162px; right:162px; top:1230px; height:210px; display:flex; align-items:flex-end; justify-content:center; }
+    .ln { max-width:756px; text-align:center; color:#FFFFFF; font-weight:600; font-size:56px; line-height:1.2; padding:12px 26px;
       border-radius:40px; background:radial-gradient(ellipse 70% 80% at 50% 50%, rgba(0,0,0,.5) 0%, rgba(0,0,0,.28) 55%, rgba(0,0,0,0) 100%);
       text-shadow:0 2px 3px rgba(0,0,0,.95), 0 0 14px rgba(0,0,0,.7); -webkit-text-stroke:1.2px rgba(0,0,0,.5); }
     .k { color:#FFD43B; }
   </style>
   <div id="root" data-composition-id="p3subs" data-width="1080" data-height="1920">
-    <div id="c000" class="cap clip" data-start="3.01" data-duration="2.67" data-track-index="0"><div class="ln">Next kita pergi ke <span class="k">coffee</span> <span class="k">bar</span> lah.</div></div>
-    <div id="c001" class="cap clip" data-start="5.68" data-duration="1.72" data-track-index="0"><div class="ln"><span class="k">Coffee</span> <span class="k">bar</span> ni tempat untuk</div></div>
-    <div id="c002" class="cap clip" data-start="7.4" data-duration="1.94" data-track-index="0"><div class="ln">minum kopi sambil berborak juga.</div></div>
-    <div id="c003" class="cap clip" data-start="9.34" data-duration="2.66" data-track-index="0"><div class="ln">So, sebab kerusi kat sini tak cukup.</div></div>
-    <div id="c004" class="cap clip" data-start="12" data-duration="1.68" data-track-index="0"><div class="ln">Kami letak kat sini tiga</div></div>
-    <div id="c005" class="cap clip" data-start="13.68" data-duration="0.98" data-track-index="0"><div class="ln">kat sana tiga.</div></div>
-    <div id="c006" class="cap clip" data-start="14.66" data-duration="2.0" data-track-index="0"><div class="ln">So, mungkin semua boleh</div></div>
-    <div id="c007" class="cap clip" data-start="16.66" data-duration="1.5" data-track-index="0"><div class="ln">duduk kat atas lah.</div></div>
-    <div id="c008" class="cap clip" data-start="18.16" data-duration="1.5" data-track-index="0"><div class="ln">Tak perlu duduk kat bawah.</div></div>
-    <div id="c009" class="cap clip" data-start="19.66" data-duration="4.56" data-track-index="0"><div class="ln">So, kita konsep memang</div></div>
-    <div id="c010" class="cap clip" data-start="24.22" data-duration="2.56" data-track-index="0"><div class="ln">saya punya nak ada <span class="k">island.</span></div></div>
-    <div id="c011" class="cap clip" data-start="26.78" data-duration="1.64" data-track-index="0"><div class="ln">So, dia suka <span class="k">island.</span></div></div>
-    <div id="c012" class="cap clip" data-start="28.42" data-duration="1.8" data-track-index="0"><div class="ln">So, lama dah memang mimpi nak</div></div>
-    <div id="c013" class="cap clip" data-start="30.22" data-duration="2.26" data-track-index="0"><div class="ln">adakan <span class="k">island</span> dekat dalam rumah.</div></div>
-    <div id="c014" class="cap clip" data-start="32.48" data-duration="2.88" data-track-index="0"><div class="ln">So, tercapailah impian nak ada <span class="k">island.</span></div></div>
-    <div id="c015" class="cap clip" data-start="35.36" data-duration="0.92" data-track-index="0"><div class="ln">Alhamdulillah.</div></div>
-    <div id="c016" class="cap clip" data-start="36.28" data-duration="1.12" data-track-index="0"><div class="ln">Alhamdulillah.</div></div>
-    <div id="c017" class="cap clip" data-start="37.4" data-duration="3.86" data-track-index="0"><div class="ln">So, next kita pergi ke area kitchen.</div></div>
-    <div id="c018" class="cap clip" data-start="41.26" data-duration="2.87" data-track-index="0"><div class="ln">So, kita ada minta interior</div></div>
-    <div id="c019" class="cap clip" data-start="44.13" data-duration="2.73" data-track-index="0"><div class="ln">designer untuk buat <span class="k">kabinet</span> lah.</div></div>
-    <div id="c020" class="cap clip" data-start="46.86" data-duration="1.58" data-track-index="0"><div class="ln">Yang ni <span class="k">custom</span> <span class="k">made.</span></div></div>
-    <div id="c021" class="cap clip" data-start="48.44" data-duration="3.4" data-track-index="0"><div class="ln">Daripada <span class="k">Sri</span> <span class="k">Dekor</span> yang buat</div></div>
-    <div id="c022" class="cap clip" data-start="51.84" data-duration="2.34" data-track-index="0"><div class="ln"><span class="k">custom</span> <span class="k">made</span> <span class="k">kabinet</span> ni semualah.</div></div>
-    <div id="c023" class="cap clip" data-start="54.18" data-duration="3.4" data-track-index="0"><div class="ln">Termasuk <span class="k">bar,</span> <span class="k">island</span> dengan <span class="k">kabinet.</span></div></div>
-    <div id="c024" class="cap clip" data-start="57.58" data-duration="1.62" data-track-index="0"><div class="ln">Sampai kat sini lah.</div></div>
-    <div id="c025" class="cap clip" data-start="59.2" data-duration="1.74" data-track-index="0"><div class="ln">Termasuk juga kita ada</div></div>
-    <div id="c026" class="cap clip" data-start="60.94" data-duration="2.38" data-track-index="0"><div class="ln">area <span class="k">laundry</span> kat sini.</div></div>
-    <div id="c027" class="cap clip" data-start="63.32" data-duration="2.68" data-track-index="0"><div class="ln">Ada <span class="k">washing</span> <span class="k">machine</span> dengan <span class="k">dryer</span> lah.</div></div>
-    <div id="c028" class="cap clip" data-start="66" data-duration="1.92" data-track-index="0"><div class="ln">So, kita complete lah kat sini.</div></div>
-    <div id="c029" class="cap clip" data-start="67.92" data-duration="2.04" data-track-index="0"><div class="ln">Tak perlu tambah apa-apa lagi lah.</div></div>
-    <div id="c030" class="cap clip" data-start="69.96" data-duration="0.5" data-track-index="0"><div class="ln">Betul.</div></div>
-    <div id="c031" class="cap clip" data-start="70.46" data-duration="0.87" data-track-index="0"><div class="ln">Apa-apa simpan boleh</div></div>
-    <div id="c032" class="cap clip" data-start="71.33" data-duration="0.97" data-track-index="0"><div class="ln">simpan dalam store.</div></div>
-    <div id="c033" class="cap clip" data-start="72.3" data-duration="1.92" data-track-index="0"><div class="ln">Min nak buat sebagai <span class="k">pantry</span></div></div>
-    <div id="c034" class="cap clip" data-start="74.22" data-duration="2.72" data-track-index="0"><div class="ln">tapi belum siap lagi dalaman dia.</div></div>
-    <div id="c035" class="cap clip" data-start="76.94" data-duration="3.84" data-track-index="0"><div class="ln">So, nanti akan siapkan <span class="k">pantry.</span></div></div>
-    <div id="c036" class="cap clip" data-start="80.78" data-duration="1.82" data-track-index="0"><div class="ln">Sebelah ruang makan</div></div>
-    <div id="c037" class="cap clip" data-start="82.6" data-duration="2.06" data-track-index="0"><div class="ln">kita ada bilik <span class="k">karaoke.</span></div></div>
-    <div id="c038" class="cap clip" data-start="84.66" data-duration="2.24" data-track-index="0"><div class="ln">Tapi masih dalam proses.</div></div>
-    <div id="c039" class="cap clip" data-start="86.9" data-duration="0.82" data-track-index="0"><div class="ln">Belum siap lagi.</div></div>
-    <div id="c040" class="cap clip" data-start="87.72" data-duration="1.1" data-track-index="0"><div class="ln">Belum siap lagi.</div></div>
-    <div id="c041" class="cap clip" data-start="88.84" data-duration="2.06" data-track-index="0"><div class="ln">Kita pun ada sediakan satu tempat</div></div>
-    <div id="c042" class="cap clip" data-start="90.9" data-duration="2.32" data-track-index="0"><div class="ln">untuk <span class="k">gosok</span> <span class="k">baju</span> lah area sini.</div></div>
-    <div id="c043" class="cap clip" data-start="93.22" data-duration="2.64" data-track-index="0"><div class="ln">Tapi ni masih… semua masih</div></div>
-    <div id="c044" class="cap clip" data-start="95.86" data-duration="1.0" data-track-index="0"><div class="ln">dalam proses lagi lah.</div></div>
-    <div id="c045" class="cap clip" data-start="96.86" data-duration="0.82" data-track-index="0"><div class="ln">Masih tak siap lagi.</div></div>
-    <div id="c046" class="cap clip" data-start="97.68" data-duration="2.36" data-track-index="0"><div class="ln">So, kita akan tour</div></div>
-    <div id="c047" class="cap clip" data-start="100.04" data-duration="1.24" data-track-index="0"><div class="ln">dekat dalam bilik saya.</div></div>
-    <div id="c048" class="cap clip" data-start="101.28" data-duration="1.76" data-track-index="0"><div class="ln">So, this is my room.</div></div>
-    <div id="c049" class="cap clip" data-start="103.04" data-duration="3.22" data-track-index="0"><div class="ln">So, kenapa saya pilih tema</div></div>
-    <div id="c050" class="cap clip" data-start="106.26" data-duration="2.66" data-track-index="0"><div class="ln">warna <span class="k">coklat</span> sebab saya nak</div></div>
-    <div id="c051" class="cap clip" data-start="108.92" data-duration="1.9" data-track-index="0"><div class="ln">macam je style <span class="k">muji</span> sikit.</div></div>
-    <div id="c052" class="cap clip" data-start="110.82" data-duration="2.78" data-track-index="0"><div class="ln">Sebab saya suka aesthetic punya vibe.</div></div>
-    <div id="c053" class="cap clip" data-start="113.6" data-duration="3.17" data-track-index="0"><div class="ln">Saya suka keluasan bilik apa</div></div>
-    <div id="c054" class="cap clip" data-start="116.77" data-duration="1.35" data-track-index="0"><div class="ln">semua okay je dengan saya.</div></div>
-    <div id="c055" class="cap clip" data-start="118.12" data-duration="2.56" data-track-index="0"><div class="ln">Rumah ni ada <span class="k">6</span> bilik.</div></div>
-    <div id="c056" class="cap clip" data-start="120.68" data-duration="2.56" data-track-index="0"><div class="ln"><span class="k">6</span> bilik tidur dan <span class="k">6</span> bilik air.</div></div>
-    <div id="c057" class="cap clip" data-start="123.24" data-duration="2.04" data-track-index="0"><div class="ln">So, yang ni yang last bilik air</div></div>
-    <div id="c058" class="cap clip" data-start="125.28" data-duration="3.22" data-track-index="0"><div class="ln">dia berkongsi dengan… apa, dapur lah.</div></div>
-    <div id="c059" class="cap clip" data-start="128.5" data-duration="1.54" data-track-index="0"><div class="ln">Yang lain tu satu bilik</div></div>
-    <div id="c060" class="cap clip" data-start="130.04" data-duration="1.94" data-track-index="0"><div class="ln">satu bilik air lah.</div></div>
-    <div id="c061" class="cap clip" data-start="131.98" data-duration="2.08" data-track-index="0"><div class="ln">So, setakat inilah untuk</div></div>
-    <div id="c062" class="cap clip" data-start="134.06" data-duration="1.26" data-track-index="0"><div class="ln">house tour hari ni.</div></div>
-    <div id="c063" class="cap clip" data-start="135.32" data-duration="2.88" data-track-index="0"><div class="ln">So, sangat berpuas hati dengan</div></div>
-    <div id="c064" class="cap clip" data-start="138.2" data-duration="1.5" data-track-index="0"><div class="ln">hasil kerja <span class="k">Mahligai</span> <span class="k">Idaman.</span></div></div>
-    <div id="c065" class="cap clip" data-start="139.7" data-duration="1.48" data-track-index="0"><div class="ln">Siapa yang nak buat rumah tu</div></div>
-    <div id="c066" class="cap clip" data-start="141.18" data-duration="1.64" data-track-index="0"><div class="ln">boleh pilih <span class="k">Mahligai</span> <span class="k">Idaman</span> lah.</div></div>
-    <div id="c067" class="cap clip" data-start="142.82" data-duration="1.8" data-track-index="0"><div class="ln">Okay, terima kasih hari ni.</div></div>
-    <div id="c068" class="cap clip" data-start="144.62" data-duration="2.02" data-track-index="0"><div class="ln">Jangan lupa like, follow and share.</div></div>
-    <div id="c069" class="cap clip" data-start="146.64" data-duration="1.4" data-track-index="0"><div class="ln">Bye.</div></div>
+    <div id="c000" class="cap clip" data-start="3.01" data-duration="1.49" data-track-index="0"><div class="ln">Next kita pergi</div></div>
+    <div id="c001" class="cap clip" data-start="4.5" data-duration="1.18" data-track-index="0"><div class="ln">ke <span class="k">coffee</span> <span class="k">bar</span> lah.</div></div>
+    <div id="c002" class="cap clip" data-start="5.68" data-duration="1.72" data-track-index="0"><div class="ln"><span class="k">Coffee</span> <span class="k">bar</span> ni tempat untuk</div></div>
+    <div id="c003" class="cap clip" data-start="7.4" data-duration="1.94" data-track-index="0"><div class="ln">minum kopi sambil berborak juga.</div></div>
+    <div id="c004" class="cap clip" data-start="9.34" data-duration="1.62" data-track-index="0"><div class="ln">So, sebab kerusi</div></div>
+    <div id="c005" class="cap clip" data-start="10.96" data-duration="1.04" data-track-index="0"><div class="ln">kat sini tak cukup.</div></div>
+    <div id="c006" class="cap clip" data-start="12.0" data-duration="1.68" data-track-index="0"><div class="ln">Kami letak kat sini tiga</div></div>
+    <div id="c007" class="cap clip" data-start="13.68" data-duration="0.98" data-track-index="0"><div class="ln">kat sana tiga.</div></div>
+    <div id="c008" class="cap clip" data-start="14.66" data-duration="2.0" data-track-index="0"><div class="ln">So, mungkin semua boleh</div></div>
+    <div id="c009" class="cap clip" data-start="16.66" data-duration="1.5" data-track-index="0"><div class="ln">duduk kat atas lah.</div></div>
+    <div id="c010" class="cap clip" data-start="18.16" data-duration="1.32" data-track-index="0"><div class="ln">Tak perlu duduk kat bawah.</div></div>
+    <div id="c011" class="cap clip" data-start="19.48" data-duration="2.55" data-track-index="0"><div class="ln">So, kita konsep memang</div></div>
+    <div id="c012" class="cap clip" data-start="22.03" data-duration="2.56" data-track-index="0"><div class="ln">saya punya nak ada <span class="k">island.</span></div></div>
+    <div id="c013" class="cap clip" data-start="24.59" data-duration="1.64" data-track-index="0"><div class="ln">So, dia suka <span class="k">island.</span></div></div>
+    <div id="c014" class="cap clip" data-start="26.23" data-duration="1.8" data-track-index="0"><div class="ln">So, lama dah memang mimpi nak</div></div>
+    <div id="c015" class="cap clip" data-start="28.03" data-duration="2.26" data-track-index="0"><div class="ln">adakan <span class="k">island</span> dekat dalam rumah.</div></div>
+    <div id="c016" class="cap clip" data-start="30.29" data-duration="0.4" data-track-index="0"><div class="ln">So</div></div>
+    <div id="c017" class="cap clip" data-start="30.69" data-duration="2.48" data-track-index="0"><div class="ln">tercapailah impian nak ada <span class="k">island.</span></div></div>
+    <div id="c018" class="cap clip" data-start="33.17" data-duration="0.92" data-track-index="0"><div class="ln">Alhamdulillah.</div></div>
+    <div id="c019" class="cap clip" data-start="34.09" data-duration="1.12" data-track-index="0"><div class="ln">Alhamdulillah.</div></div>
+    <div id="c020" class="cap clip" data-start="35.21" data-duration="1.84" data-track-index="0"><div class="ln">So, next kita pergi</div></div>
+    <div id="c021" class="cap clip" data-start="37.05" data-duration="2.02" data-track-index="0"><div class="ln">ke area kitchen.</div></div>
+    <div id="c022" class="cap clip" data-start="39.07" data-duration="2.87" data-track-index="0"><div class="ln">So, kita ada minta interior</div></div>
+    <div id="c023" class="cap clip" data-start="41.94" data-duration="2.73" data-track-index="0"><div class="ln">designer untuk buat <span class="k">kabinet</span> lah.</div></div>
+    <div id="c024" class="cap clip" data-start="44.67" data-duration="1.58" data-track-index="0"><div class="ln">Yang ni <span class="k">custom</span> <span class="k">made.</span></div></div>
+    <div id="c025" class="cap clip" data-start="46.25" data-duration="3.4" data-track-index="0"><div class="ln">Daripada <span class="k">Sri</span> <span class="k">Dekor</span> yang buat</div></div>
+    <div id="c026" class="cap clip" data-start="49.65" data-duration="2.34" data-track-index="0"><div class="ln"><span class="k">custom</span> <span class="k">made</span> <span class="k">kabinet</span> ni semualah.</div></div>
+    <div id="c027" class="cap clip" data-start="51.99" data-duration="1.9" data-track-index="0"><div class="ln">Termasuk <span class="k">bar</span></div></div>
+    <div id="c028" class="cap clip" data-start="53.89" data-duration="1.5" data-track-index="0"><div class="ln"><span class="k">island</span> dengan <span class="k">kabinet.</span></div></div>
+    <div id="c029" class="cap clip" data-start="55.39" data-duration="1.62" data-track-index="0"><div class="ln">Sampai kat sini lah.</div></div>
+    <div id="c030" class="cap clip" data-start="57.01" data-duration="1.74" data-track-index="0"><div class="ln">Termasuk juga kita ada</div></div>
+    <div id="c031" class="cap clip" data-start="58.75" data-duration="2.38" data-track-index="0"><div class="ln">area <span class="k">laundry</span> kat sini.</div></div>
+    <div id="c032" class="cap clip" data-start="61.13" data-duration="1.84" data-track-index="0"><div class="ln">Ada <span class="k">washing</span> <span class="k">machine</span></div></div>
+    <div id="c033" class="cap clip" data-start="62.97" data-duration="0.84" data-track-index="0"><div class="ln">dengan <span class="k">dryer</span> lah.</div></div>
+    <div id="c034" class="cap clip" data-start="63.81" data-duration="1.92" data-track-index="0"><div class="ln">So, kita complete lah kat sini.</div></div>
+    <div id="c035" class="cap clip" data-start="65.73" data-duration="1.2" data-track-index="0"><div class="ln">Tak perlu tambah</div></div>
+    <div id="c036" class="cap clip" data-start="66.93" data-duration="0.84" data-track-index="0"><div class="ln">apa-apa lagi lah.</div></div>
+    <div id="c037" class="cap clip" data-start="67.77" data-duration="0.5" data-track-index="0"><div class="ln">Betul.</div></div>
+    <div id="c038" class="cap clip" data-start="68.27" data-duration="0.87" data-track-index="0"><div class="ln">Apa-apa simpan boleh</div></div>
+    <div id="c039" class="cap clip" data-start="69.14" data-duration="0.97" data-track-index="0"><div class="ln">simpan dalam store.</div></div>
+    <div id="c040" class="cap clip" data-start="70.11" data-duration="1.92" data-track-index="0"><div class="ln">Min nak buat sebagai <span class="k">pantry</span></div></div>
+    <div id="c041" class="cap clip" data-start="72.03" data-duration="2.72" data-track-index="0"><div class="ln">tapi belum siap lagi dalaman dia.</div></div>
+    <div id="c042" class="cap clip" data-start="74.75" data-duration="3.84" data-track-index="0"><div class="ln">So, nanti akan siapkan <span class="k">pantry.</span></div></div>
+    <div id="c043" class="cap clip" data-start="78.59" data-duration="1.82" data-track-index="0"><div class="ln">Sebelah ruang makan</div></div>
+    <div id="c044" class="cap clip" data-start="80.41" data-duration="2.06" data-track-index="0"><div class="ln">kita ada bilik <span class="k">karaoke.</span></div></div>
+    <div id="c045" class="cap clip" data-start="82.47" data-duration="2.24" data-track-index="0"><div class="ln">Tapi masih dalam proses.</div></div>
+    <div id="c046" class="cap clip" data-start="84.71" data-duration="0.82" data-track-index="0"><div class="ln">Belum siap lagi.</div></div>
+    <div id="c047" class="cap clip" data-start="85.53" data-duration="1.1" data-track-index="0"><div class="ln">Belum siap lagi.</div></div>
+    <div id="c048" class="cap clip" data-start="86.65" data-duration="2.06" data-track-index="0"><div class="ln">Kita pun ada sediakan satu tempat</div></div>
+    <div id="c049" class="cap clip" data-start="88.71" data-duration="2.32" data-track-index="0"><div class="ln">untuk <span class="k">gosok</span> <span class="k">baju</span> lah area sini.</div></div>
+    <div id="c050" class="cap clip" data-start="91.03" data-duration="2.64" data-track-index="0"><div class="ln">Tapi ni masih… semua masih</div></div>
+    <div id="c051" class="cap clip" data-start="93.67" data-duration="1.0" data-track-index="0"><div class="ln">dalam proses lagi lah.</div></div>
+    <div id="c052" class="cap clip" data-start="94.67" data-duration="0.82" data-track-index="0"><div class="ln">Masih tak siap lagi.</div></div>
+    <div id="c053" class="cap clip" data-start="95.49" data-duration="2.36" data-track-index="0"><div class="ln">So, kita akan tour</div></div>
+    <div id="c054" class="cap clip" data-start="97.85" data-duration="1.24" data-track-index="0"><div class="ln">dekat dalam bilik saya.</div></div>
+    <div id="c055" class="cap clip" data-start="99.09" data-duration="1.76" data-track-index="0"><div class="ln">So, this is my room.</div></div>
+    <div id="c056" class="cap clip" data-start="100.85" data-duration="3.22" data-track-index="0"><div class="ln">So, kenapa saya pilih tema</div></div>
+    <div id="c057" class="cap clip" data-start="104.07" data-duration="2.66" data-track-index="0"><div class="ln">warna <span class="k">coklat</span> sebab saya nak</div></div>
+    <div id="c058" class="cap clip" data-start="106.73" data-duration="1.9" data-track-index="0"><div class="ln">macam je style <span class="k">muji</span> sikit.</div></div>
+    <div id="c059" class="cap clip" data-start="108.63" data-duration="2.78" data-track-index="0"><div class="ln">Sebab saya suka aesthetic punya vibe.</div></div>
+    <div id="c060" class="cap clip" data-start="111.41" data-duration="3.17" data-track-index="0"><div class="ln">Saya suka keluasan bilik apa</div></div>
+    <div id="c061" class="cap clip" data-start="114.58" data-duration="1.35" data-track-index="0"><div class="ln">semua okay je dengan saya.</div></div>
+    <div id="c062" class="cap clip" data-start="115.93" data-duration="2.55" data-track-index="0"><div class="ln">Rumah ni ada <span class="k">6</span> bilik.</div></div>
+    <div id="c063" class="cap clip" data-start="118.48" data-duration="2.5" data-track-index="0"><div class="ln"><span class="k">6</span> bilik tidur dan <span class="k">6</span> bilik air.</div></div>
+    <div id="c064" class="cap clip" data-start="120.98" data-duration="2.04" data-track-index="0"><div class="ln">So, yang ni yang last bilik air</div></div>
+    <div id="c065" class="cap clip" data-start="123.02" data-duration="3.22" data-track-index="0"><div class="ln">dia berkongsi dengan… apa, dapur lah.</div></div>
+    <div id="c066" class="cap clip" data-start="126.24" data-duration="1.54" data-track-index="0"><div class="ln">Yang lain tu satu bilik</div></div>
+    <div id="c067" class="cap clip" data-start="127.78" data-duration="1.94" data-track-index="0"><div class="ln">satu bilik air lah.</div></div>
+    <div id="c068" class="cap clip" data-start="129.72" data-duration="2.08" data-track-index="0"><div class="ln">So, setakat inilah untuk</div></div>
+    <div id="c069" class="cap clip" data-start="131.8" data-duration="1.26" data-track-index="0"><div class="ln">house tour hari ni.</div></div>
+    <div id="c070" class="cap clip" data-start="133.06" data-duration="2.88" data-track-index="0"><div class="ln">So, sangat berpuas hati dengan</div></div>
+    <div id="c071" class="cap clip" data-start="135.94" data-duration="1.5" data-track-index="0"><div class="ln">hasil kerja <span class="k">Mahligai</span> <span class="k">Idaman.</span></div></div>
+    <div id="c072" class="cap clip" data-start="137.44" data-duration="1.48" data-track-index="0"><div class="ln">Siapa yang nak buat rumah tu</div></div>
+    <div id="c073" class="cap clip" data-start="138.92" data-duration="1.64" data-track-index="0"><div class="ln">boleh pilih <span class="k">Mahligai</span> <span class="k">Idaman</span> lah.</div></div>
+    <div id="c074" class="cap clip" data-start="140.56" data-duration="1.8" data-track-index="0"><div class="ln">Okay, terima kasih hari ni.</div></div>
+    <div id="c075" class="cap clip" data-start="142.36" data-duration="0.9" data-track-index="0"><div class="ln">Jangan lupa like</div></div>
+    <div id="c076" class="cap clip" data-start="143.26" data-duration="1.62" data-track-index="0"><div class="ln">follow and share.</div></div>
+    <div id="c077" class="cap clip" data-start="144.88" data-duration="1.01" data-track-index="0"><div class="ln">Bye.</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#c000 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 3.01);
-    tl.fromTo("#c001 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 5.68);
-    tl.fromTo("#c002 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 7.4);
-    tl.fromTo("#c003 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 9.34);
-    tl.fromTo("#c004 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 12);
-    tl.fromTo("#c005 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 13.68);
-    tl.fromTo("#c006 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 14.66);
-    tl.fromTo("#c007 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 16.66);
-    tl.fromTo("#c008 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 18.16);
-    tl.fromTo("#c009 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 19.66);
-    tl.fromTo("#c010 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 24.22);
-    tl.fromTo("#c011 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 26.78);
-    tl.fromTo("#c012 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 28.42);
-    tl.fromTo("#c013 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 30.22);
-    tl.fromTo("#c014 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 32.48);
-    tl.fromTo("#c015 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 35.36);
-    tl.fromTo("#c016 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 36.28);
-    tl.fromTo("#c017 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 37.4);
-    tl.fromTo("#c018 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 41.26);
-    tl.fromTo("#c019 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 44.13);
-    tl.fromTo("#c020 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 46.86);
-    tl.fromTo("#c021 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 48.44);
-    tl.fromTo("#c022 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 51.84);
-    tl.fromTo("#c023 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 54.18);
-    tl.fromTo("#c024 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 57.58);
-    tl.fromTo("#c025 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 59.2);
-    tl.fromTo("#c026 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 60.94);
-    tl.fromTo("#c027 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 63.32);
-    tl.fromTo("#c028 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 66);
-    tl.fromTo("#c029 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 67.92);
-    tl.fromTo("#c030 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 69.96);
-    tl.fromTo("#c031 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 70.46);
-    tl.fromTo("#c032 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 71.33);
-    tl.fromTo("#c033 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 72.3);
-    tl.fromTo("#c034 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 74.22);
-    tl.fromTo("#c035 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 76.94);
-    tl.fromTo("#c036 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 80.78);
-    tl.fromTo("#c037 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 82.6);
-    tl.fromTo("#c038 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 84.66);
-    tl.fromTo("#c039 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 86.9);
-    tl.fromTo("#c040 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 87.72);
-    tl.fromTo("#c041 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 88.84);
-    tl.fromTo("#c042 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 90.9);
-    tl.fromTo("#c043 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 93.22);
-    tl.fromTo("#c044 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 95.86);
-    tl.fromTo("#c045 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 96.86);
-    tl.fromTo("#c046 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 97.68);
-    tl.fromTo("#c047 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 100.04);
-    tl.fromTo("#c048 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 101.28);
-    tl.fromTo("#c049 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 103.04);
-    tl.fromTo("#c050 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 106.26);
-    tl.fromTo("#c051 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 108.92);
-    tl.fromTo("#c052 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 110.82);
-    tl.fromTo("#c053 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 113.6);
-    tl.fromTo("#c054 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 116.77);
-    tl.fromTo("#c055 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 118.12);
-    tl.fromTo("#c056 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 120.68);
-    tl.fromTo("#c057 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 123.24);
-    tl.fromTo("#c058 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 125.28);
-    tl.fromTo("#c059 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 128.5);
-    tl.fromTo("#c060 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 130.04);
-    tl.fromTo("#c061 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 131.98);
-    tl.fromTo("#c062 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 134.06);
-    tl.fromTo("#c063 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 135.32);
-    tl.fromTo("#c064 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 138.2);
-    tl.fromTo("#c065 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 139.7);
-    tl.fromTo("#c066 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 141.18);
-    tl.fromTo("#c067 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 142.82);
-    tl.fromTo("#c068 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 144.62);
-    tl.fromTo("#c069 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 146.64);
+    tl.fromTo("#c001 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 4.5);
+    tl.fromTo("#c002 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 5.68);
+    tl.fromTo("#c003 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 7.4);
+    tl.fromTo("#c004 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 9.34);
+    tl.fromTo("#c005 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 10.96);
+    tl.fromTo("#c006 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 12.0);
+    tl.fromTo("#c007 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 13.68);
+    tl.fromTo("#c008 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 14.66);
+    tl.fromTo("#c009 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 16.66);
+    tl.fromTo("#c010 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 18.16);
+    tl.fromTo("#c011 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 19.48);
+    tl.fromTo("#c012 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 22.03);
+    tl.fromTo("#c013 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 24.59);
+    tl.fromTo("#c014 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 26.23);
+    tl.fromTo("#c015 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 28.03);
+    tl.fromTo("#c016 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 30.29);
+    tl.fromTo("#c017 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 30.69);
+    tl.fromTo("#c018 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 33.17);
+    tl.fromTo("#c019 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 34.09);
+    tl.fromTo("#c020 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 35.21);
+    tl.fromTo("#c021 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 37.05);
+    tl.fromTo("#c022 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 39.07);
+    tl.fromTo("#c023 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 41.94);
+    tl.fromTo("#c024 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 44.67);
+    tl.fromTo("#c025 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 46.25);
+    tl.fromTo("#c026 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 49.65);
+    tl.fromTo("#c027 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 51.99);
+    tl.fromTo("#c028 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 53.89);
+    tl.fromTo("#c029 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 55.39);
+    tl.fromTo("#c030 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 57.01);
+    tl.fromTo("#c031 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 58.75);
+    tl.fromTo("#c032 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 61.13);
+    tl.fromTo("#c033 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 62.97);
+    tl.fromTo("#c034 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 63.81);
+    tl.fromTo("#c035 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 65.73);
+    tl.fromTo("#c036 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 66.93);
+    tl.fromTo("#c037 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 67.77);
+    tl.fromTo("#c038 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 68.27);
+    tl.fromTo("#c039 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 69.14);
+    tl.fromTo("#c040 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 70.11);
+    tl.fromTo("#c041 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 72.03);
+    tl.fromTo("#c042 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 74.75);
+    tl.fromTo("#c043 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 78.59);
+    tl.fromTo("#c044 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 80.41);
+    tl.fromTo("#c045 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 82.47);
+    tl.fromTo("#c046 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 84.71);
+    tl.fromTo("#c047 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 85.53);
+    tl.fromTo("#c048 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 86.65);
+    tl.fromTo("#c049 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 88.71);
+    tl.fromTo("#c050 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 91.03);
+    tl.fromTo("#c051 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 93.67);
+    tl.fromTo("#c052 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 94.67);
+    tl.fromTo("#c053 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 95.49);
+    tl.fromTo("#c054 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 97.85);
+    tl.fromTo("#c055 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 99.09);
+    tl.fromTo("#c056 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 100.85);
+    tl.fromTo("#c057 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 104.07);
+    tl.fromTo("#c058 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 106.73);
+    tl.fromTo("#c059 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 108.63);
+    tl.fromTo("#c060 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 111.41);
+    tl.fromTo("#c061 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 114.58);
+    tl.fromTo("#c062 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 115.93);
+    tl.fromTo("#c063 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 118.48);
+    tl.fromTo("#c064 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 120.98);
+    tl.fromTo("#c065 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 123.02);
+    tl.fromTo("#c066 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 126.24);
+    tl.fromTo("#c067 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 127.78);
+    tl.fromTo("#c068 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 129.72);
+    tl.fromTo("#c069 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 131.8);
+    tl.fromTo("#c070 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 133.06);
+    tl.fromTo("#c071 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 135.94);
+    tl.fromTo("#c072 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 137.44);
+    tl.fromTo("#c073 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 138.92);
+    tl.fromTo("#c074 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 140.56);
+    tl.fromTo("#c075 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 142.36);
+    tl.fromTo("#c076 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 143.26);
+    tl.fromTo("#c077 .ln", { opacity:0, y:14, scale:0.97 }, { opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.6)" }, 144.88);
     window.__timelines["p3subs"] = tl;
   </script>
 </template>

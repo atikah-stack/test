@@ -1,14 +1,14 @@
 <template>
   <style>
     #root { position:absolute; inset:0; font-family:"Montserrat",sans-serif; }
-    #sp { position:absolute; left:60px; right:162px; top:470px; display:flex; flex-direction:column; align-items:center; gap:18px;
+    #sp { position:absolute; left:162px; right:162px; top:470px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:18px;
       padding:34px 30px; border-radius:30px; background:rgba(12,12,12,.62); }
-    .row { display:flex; align-items:center; gap:22px; }
-    .st { color:#FFFFFF; font-weight:800; font-size:64px; text-transform:uppercase; white-space:nowrap; text-shadow:0 6px 22px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.5); }
+    .row { display:flex; align-items:center; justify-content:center; gap:22px; }
+    .st { color:#FFFFFF; font-weight:800; font-size:60px; text-transform:uppercase; white-space:nowrap; text-shadow:0 6px 22px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.5); }
     .st b { color:#FFD43B; }
   </style>
   <div id="root" data-composition-id="p3spec" data-width="1080" data-height="1920">
-    <div id="sp" class="clip" data-start="0" data-duration="6.56" data-track-index="0">
+    <div id="sp" class="clip" data-start="0" data-duration="6.49" data-track-index="0">
       <div id="sp1" class="row"><svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="#FFD43B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 36V12M5 28h38v8M43 28v-6a5 5 0 0 0-5-5H22v11"/><circle cx="13" cy="22" r="4"/></svg><div class="st"><b>6</b> BILIK TIDUR</div></div>
       <div id="sp2" class="row"><svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="#FFD43B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24h40v4a10 10 0 0 1-10 10H14A10 10 0 0 1 4 28z"/><path d="M10 24V11a4 4 0 0 1 8 0M14 38l-2 5M34 38l2 5"/></svg><div class="st"><b>6</b> BILIK AIR</div></div>
     </div>
@@ -17,8 +17,8 @@
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#sp", { opacity:0, scale:0.94 }, { opacity:1, scale:1, duration:0.4, ease:"back.out(1.6)" }, 0);
     tl.fromTo("#sp1", { opacity:0, y:18 }, { opacity:1, y:0, duration:0.35, ease:"power2.out" }, 0.1);
-    tl.fromTo("#sp2", { opacity:0, y:18 }, { opacity:1, y:0, duration:0.35, ease:"power2.out" }, 3.98);
-    tl.to("#sp", { opacity:0, duration:0.3, ease:"sine.in" }, 6.21);
+    tl.fromTo("#sp2", { opacity:0, y:18 }, { opacity:1, y:0, duration:0.35, ease:"power2.out" }, 0.1);
+    tl.to("#sp", { opacity:0, duration:0.3, ease:"sine.in" }, 6.140000000000001);
     window.__timelines["p3spec"] = tl;
   </script>
 </template>
