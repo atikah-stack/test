@@ -17,7 +17,7 @@ Perbandingan: `preview/06_hook_reference_vs_baharu.jpg`, `preview/07_counter_ref
 | Elemen | Kini |
 |---|---|
 | Hook | `[ikon kepala biru] : Dah besar panjang pun` / `nak berkepit dengan mak!` — sentence case, putih sepenuhnya, SemiBold 59 px (v3, dari 52), outline hitam 4 px (dari 3) + bayang lembut, ikon 70 px (dari 62), tiada kuning, 2 baris center, x 137–951 (jarak tepi 137/128 px), y ≈ 478–621. Muncul serentak fade 0.1 s (0.35 s), hilang fade 0.1 s (4.9 s) |
-| Counter | `SEKURANG-KURANGNYA,` / `TAK PERLU TUNGGU RAYA` / `UNTUK JENGUK MAK.` — Montserrat Black 900 (v3), putih, "JENGUK MAK." kuning, bayang hitam halus; baris 1–2 58 px (dari 52, +12%), punchline 74 px (dari 68), x 115–966 (jarak tepi 115/113 px), y ≈ 412–606. Baris masuk satu demi satu (8.1 / 8.4 / 8.7 s, fade 0.12 s dari blur halus), hilang serentak 0.13 s (13.9 s) |
+| Counter | `SEKURANG-KURANGNYA,` / `TAK PERLU TUNGGU RAYA` / `UNTUK JENGUK MAK.` — Montserrat Black 900 (v3), putih, "JENGUK MAK." kuning, bayang hitam halus; baris 1–2 55 px, punchline 70 px (final: v3 dikecilkan ~5% untuk cover), x 138–942 (jarak tepi 138/137 px), y ≈ 412–594. Baris masuk satu demi satu (8.1 / 8.4 / 8.7 s, fade 0.12 s dari blur halus), hilang serentak 0.13 s (13.9 s) |
 | Footage | Clean & natural: grade cerah & jelas (tiada light leak, tiada kilauan pada footage) |
 | Peralihan | Dissolve 0.3 s (seperti diluluskan); ke outro potong ke hitam dan outro naik dari hitam (seperti reference) |
 | Kekal | Pin "Rumah Mak" + motion tracking, closing "Dua rumah, satu pagar. ❤️", outro khas 2.0 s termasuk animasi keluar, 20.0 s, 1080×1920 30 fps, tanpa audio, safe zone |
@@ -34,3 +34,10 @@ Bina: `python3 build.py BREF` (lalai).
 - Closing "Dua rumah, satu pagar. ❤️" Medium 500 → SemiBold 600 (52 px, x 183–897).
 - Semua teks center, jarak tepi ≥ 113 px (safe zone 90 px), dalam kawasan cover 3:4 (y 240–1680).
 - Tiada perubahan pada ayat, footage, grading, pin, timing, transition, animasi atau outro.
+
+## Final — counter dikecilkan ~5%
+
+- Counter 58 → 55 px, punchline 74 → 70 px; weight 900, warna, hierarchy dan center kekal. Jarak tepi kini 138/137 px.
+- Hook, pin, closing, animasi, timing dan outro tidak diubah.
+- Export: `export/DUA_RUMAH_SATU_PAGAR_VersiB_1080x1920_30fps_HQ.mp4` — H.264 High, 1080×1920 (9:16), 30 fps, 600 frame, 20.000 s, ≈15.8 Mbps, tanpa trek audio, faststart.
+- QC: `preview/08_final_qc.jpg`.

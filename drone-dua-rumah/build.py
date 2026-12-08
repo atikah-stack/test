@@ -163,9 +163,9 @@ REF_CSS = f"""      /* reference typography — all text centred on x = 540, ins
       #hook-1 {{ display: flex; align-items: center; gap: 10px; }}
       #hook-ico {{ flex: none; filter: drop-shadow(0 2px 4px rgba(0,0,0,.45)); }}
       #counter {{ position: absolute; left: 0; right: 0; top: 400px; padding: 0 90px; display: flex; flex-direction: column; align-items: center; text-align: center; }}
-      .ct {{ color: #FFFFFF; font-weight: 900; font-size: 58px; line-height: 1.18; letter-spacing: 0; white-space: nowrap;
+      .ct {{ color: #FFFFFF; font-weight: 900; font-size: 55px; line-height: 1.18; letter-spacing: 0; white-space: nowrap;
         text-shadow: 0 2px 6px rgba(0,0,0,.6), 0 0 3px rgba(0,0,0,.45); }}
-      .ct-big {{ font-size: 74px; line-height: 1.14; }}"""
+      .ct-big {{ font-size: 70px; line-height: 1.14; }}"""
 OLD_CSS = f"""      #hook {{ position: absolute; left: 0; right: 0; top: {"250px; padding: 100px 90px 110px" if REF else "300px; padding: 60px 90px 70px"}; display: flex; flex-direction: column; align-items: center;
         text-align: center; gap: 6px; background: radial-gradient(ellipse 62% 50% at 50% {"60%, rgba(0,0,0,.6) 0%, rgba(0,0,0,.32) 40%, rgba(0,0,0,0) 70%" if REF else "50%, rgba(0,0,0,.42) 0%, rgba(0,0,0,.2) 55%, rgba(0,0,0,0) 82%"}); }}
       #hook-ico {{ margin-bottom: 10px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.45)); }}
