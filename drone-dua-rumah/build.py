@@ -8,13 +8,13 @@ import json
 TRACK = json.load(open("tools/pin_track.json"))   # [[clip time, x, y]] from tools/track_pin.py (d0157)
 
 TOTAL = 20.0
-X = 0.5                     # cross-dissolve length
+X = 0.3                     # cross-dissolve length
 
 # (id, file, start, end, media start, note)
 SHOTS = [
-    ("s1", "d0162.mp4", 0.0, 7.5, 1.45, "HOOK + pullback: banglo klien dari depan; pokok palma masuk di hujung (wipe semula jadi)"),
-    ("s2", "d0157.mp4", 7.0, 14.5, 0.2, "REVEAL: rumah ibu (atap merah) di depan, banglo klien di belakang — satu kawasan"),
-    ("s3", "d0156.mp4", 14.0, 18.25, 7.8, "WIDE: banglo + rumah ibu + pagar, sawah di belakang"),
+    ("s1", "d0162.mp4", 0.0, 7.3, 1.45, "HOOK + pullback: banglo klien dari depan; pokok palma masuk di hujung (wipe semula jadi)"),
+    ("s2", "d0157.mp4", 7.0, 14.3, 0.2, "REVEAL: rumah ibu (atap merah) di depan, banglo klien di belakang — satu kawasan"),
+    ("s3", "d0156.mp4", 14.0, 18.3, 7.8, "WIDE: banglo + rumah ibu + pagar, sawah di belakang"),
 ]
 OUTRO = (18.0, TOTAL)
 
@@ -38,9 +38,10 @@ for i, (sid, f, s, e, ms, note) in enumerate(SHOTS):
 js.append(f'      tl.fromTo("#s3", {{ scale: 1.0 }}, {{ scale: 1.06, duration: {SHOTS[2][3] - SHOTS[2][2]}, ease: "none" }}, {SHOTS[2][2]});')
 
 # ---- outro (special outro image from the client Drive folder, 941x1672 -> 1080x1920, proportions kept, exactly 2 s incl. exit)
+#      full screen; CTA block raised 120 px into the safe zone by tools/outro_safe.py (no element scaled)
 o0, o1 = OUTRO
 rows.append(f'      <div id="outro" class="clip" data-start="{o0}" data-duration="{round(o1 - o0, 3)}" data-track-index="4" style="z-index:30">\n'
-            '        <div id="o-zoom"><img id="o-img" src="assets/outro/outro-khas-1080.jpg" alt="Mahligai Idaman — nak bina banglo idaman? hubungi kami segera" /></div>\n'
+            '        <div id="o-zoom"><img id="o-img" src="assets/outro/outro-khas-1080-safe.jpg" alt="Mahligai Idaman — nak bina banglo idaman? hubungi kami segera" /></div>\n'
             '        <div id="o-shine" data-layout-ignore></div>\n'
             '        <div id="o-cta" data-layout-ignore></div>\n'
             '      </div>')
@@ -54,7 +55,7 @@ js += [f'      tl.fromTo("#outro", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.
 # ---- "Rumah Mak" location pin: tip sits on the tracked roof point; follows it frame by frame (S2 = d0157)
 s2 = SHOTS[1]
 p0, p1 = PIN_T
-PIN_SVG = ('<svg id="pin-ico" viewBox="0 0 48 64" width="46" height="61" aria-label="📍"><path fill="#E8343F" stroke="#FFFFFF" stroke-width="3" '
+PIN_SVG = ('<svg id="pin-ico" viewBox="0 0 48 64" width="58" height="77" aria-label="📍"><path fill="#E8343F" stroke="#FFFFFF" stroke-width="3" '
            'd="M24 61C24 61 4 37 4 23a20 20 0 0 1 40 0c0 14-20 38-20 38z"/><circle cx="24" cy="23" r="7.5" fill="#FFFFFF"/></svg>')
 rows.append(f'      <div id="pin" class="clip" data-start="{p0}" data-duration="{round(p1 - p0, 2)}" data-track-index="8" data-layout-ignore style="z-index:35">\n'
             f'        <div id="pin-pop">{PIN_SVG}<div id="pin-lbl">Rumah Mak</div></div>\n      </div>')
@@ -110,23 +111,24 @@ html = f"""<!doctype html>
       .hl {{ font-weight: 900; font-size: 52px; line-height: 1.08; letter-spacing: 0.005em; white-space: nowrap; text-transform: uppercase; text-shadow: {SHADOW}; }}
       #counter {{ position: absolute; left: 0; right: 0; top: 330px; padding: 46px 162px 56px; display: flex; flex-direction: column; align-items: center;
         text-align: center; background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(0,0,0,.4) 0%, rgba(0,0,0,.18) 55%, rgba(0,0,0,0) 82%); }}
-      .ct {{ color: #FFFFFF; font-weight: 600; font-size: 50px; line-height: 1.3; white-space: nowrap; text-shadow: {SHADOW}; }}
+      .ct {{ color: #FFFFFF; font-weight: 600; font-size: 56px; line-height: 1.3; white-space: nowrap; text-shadow: {SHADOW}; }}
       .y {{ color: {Y}; }}
       #close {{ position: absolute; left: 162px; right: 162px; top: 1330px; display: flex; align-items: center; justify-content: center; gap: 16px;
         padding: 26px 0; background: radial-gradient(ellipse 58% 60% at 50% 50%, rgba(0,0,0,.42) 0%, rgba(0,0,0,.18) 55%, rgba(0,0,0,0) 85%); }}
-      #close-t {{ color: #FFFFFF; font-weight: 500; font-size: 52px; letter-spacing: 0.02em; white-space: nowrap; text-shadow: {SHADOW}; }}
+      #close-t {{ color: #FFFFFF; font-weight: 500; font-size: 52px; letter-spacing: 0.02em; white-space: nowrap;
+        text-shadow: 0 2px 4px rgba(0,0,0,.7), 0 4px 18px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.5); }}
       #heart {{ flex: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,.5)); }}
       #pin {{ position: absolute; left: 0; top: 0; width: 0; height: 0; }}
       #pin-pop {{ position: absolute; left: 0; top: 0; transform-origin: 0 0; }}
-      #pin-ico {{ position: absolute; left: -23px; top: -61px; transform-origin: 50% 100%; filter: drop-shadow(0 3px 6px rgba(0,0,0,.45)); }}
-      #pin-lbl {{ position: absolute; left: 30px; top: -64px; padding: 7px 18px 8px; border-radius: 30px; background: #FFFFFF; color: #1b1b1b;
-        font-weight: 700; font-size: 28px; line-height: 1.1; white-space: nowrap; transform-origin: 0 50%; box-shadow: 0 3px 10px rgba(0,0,0,.35); }}
+      #pin-ico {{ position: absolute; left: -29px; top: -77px; transform-origin: 50% 100%; filter: drop-shadow(0 3px 6px rgba(0,0,0,.45)); }}
+      #pin-lbl {{ position: absolute; left: 38px; top: -77px; padding: 8px 22px 9px; border-radius: 34px; background: #FFFFFF; color: #1b1b1b;
+        font-weight: 700; font-size: 34px; line-height: 1.1; white-space: nowrap; transform-origin: 0 50%; box-shadow: 0 3px 10px rgba(0,0,0,.35); }}
       #outro {{ position: absolute; inset: 0; overflow: hidden; background: #06231a; opacity: 0; }}
       #o-zoom {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 50%; }}
       #o-img {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: contain; }}
       #o-shine {{ position: absolute; inset: 0; mix-blend-mode: screen;
         background: linear-gradient(105deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.5) 50%, rgba(255,255,255,0) 62%); }}
-      #o-cta {{ position: absolute; left: 92px; top: 1445px; width: 898px; height: 127px; border-radius: 40px; border: 5px solid #FFC83D;
+      #o-cta {{ position: absolute; left: 92px; top: 1325px; width: 898px; height: 127px; border-radius: 40px; border: 5px solid #FFC83D;
         box-shadow: 0 0 40px #FFC83D, inset 0 0 22px rgba(255,200,61,.6); opacity: 0; }}
     </style>
   </head>
@@ -144,5 +146,5 @@ html = f"""<!doctype html>
 </html>
 """
 open("index.html", "w").write(html)
-json.dump({"TOTAL": TOTAL, "SHOTS": SHOTS, "OUTRO": OUTRO, "HOOK": HOOK_T, "COUNTER": COUNTER_T, "CLOSE": CLOSE_T, "PIN": PIN_T, "OUTRO_IMG": "assets/outro/outro-khas-1080.jpg"}, open("timeline.json", "w"), indent=1)
+json.dump({"TOTAL": TOTAL, "SHOTS": SHOTS, "OUTRO": OUTRO, "HOOK": HOOK_T, "COUNTER": COUNTER_T, "CLOSE": CLOSE_T, "PIN": PIN_T, "OUTRO_IMG": "assets/outro/outro-khas-1080-safe.jpg"}, open("timeline.json", "w"), indent=1)
 print("built", TOTAL, "s")

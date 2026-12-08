@@ -15,7 +15,7 @@ rows = (len(fs) + cols - 1) // cols
 fb = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 16); fr = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13)
 img = Image.new('RGB', (cols * W + (cols + 1) * pad, rows * (H + top + pad) + 80), (17, 17, 17)); d = ImageDraw.Draw(img)
 d.text((pad, 14), f"DUA RUMAH, SATU PAGAR — STORYBOARD · {J['TOTAL']:.1f} s termasuk outro · 1080×1920 · 30 fps · TANPA AUDIO · frame sebenar", fill=(255, 255, 255), font=fb)
-d.text((pad, 40), "footage D-Log M → Rec.709 (natural warm) · slow motion 0.83× · dissolve 0.5 s antara shot", fill=(180, 180, 180), font=fr)
+d.text((pad, 40), "footage D-Log M → Rec.709 (natural warm) · slow motion 0.83× · dissolve 0.3 s antara shot", fill=(180, 180, 180), font=fr)
 for i, f in enumerate(fs):
     t = at(f); sc, clip, txt = scene(t)
     x = pad + (i % cols) * (W + pad); y = 80 + (i // cols) * (H + top + pad)
