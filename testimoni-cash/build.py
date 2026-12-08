@@ -1,6 +1,8 @@
 # Angle 03 Bina Rumah Bayar Cash. Jana index.html (HyperFrames): base.mp4 (gambar) + mix.wav (audio) + grafik & caption.
 # Tema (diluluskan): putih / golden yellow #FFC83D / hitam, Montserrat Black untuk tajuk,
-# Safe zone media sosial: semua grafik dalam x 180-900, y 250-1470 (atas 250, bawah 450, kiri/kanan 180).
+# Saiz grafik standard V3 / Angle 01 dikekalkan. Safe zone media sosial: kedudukan dilaras dahulu, bukan saiz:
+#  - atas >= 250 px (tab), bawah <= 1470 px (nama/penerangan), lajur ikon kanan x > ~960 pada y ~1000-1650
+#    -> caption & grafik pada y > 950 kekal dalam x 130-950; grafik atas (y < 950) boleh guna lebar penuh dengan margin >= 50 px.
 # caption Montserrat Bold putih dalam kotak hitam bucu bulat 83%.
 import json, html
 TL = json.load(open('timeline.json')); TOTAL = TL['total']; DIAL_END = TL['dial_end']
@@ -11,10 +13,10 @@ CAPS = [  # (mula, tamat, baris...)  masa filem
     (4.25, 5.58, ['duit kita sendiri,']),
     (5.60, 7.60, ['tapi bila cash ni,']),
     (7.60, 10.45, ['kita punya expertise tu', 'tak sampai tahap tu.']),
-    (10.45, 12.78, ['Kita tak tahu', 'stage ke mana,', 'sebab kita dengar.']),
+    (10.45, 12.78, ['Kita tak tahu stage ke mana,', 'sebab kita dengar.']),
     (12.80, 14.20, ['Orang kata dah claim,']),
     (14.20, 16.42, ['dah sampai stage ni,', 'dah claim.']),
-    (16.42, 17.76, ['Tapi sebenarnya', 'tak sampai.']),
+    (16.42, 17.76, ['Tapi sebenarnya tak sampai.']),
     (17.76, 19.78, ['Haa, banyak jadi', 'macam tu lah.']),
     (19.83, 22.58, ['Jadi, kepercayaan tu', 'bila dah ada,']),
     (22.58, 25.62, ['orang kata ada trust,', 'dia tak ada masalah.']),
@@ -65,8 +67,8 @@ page = f'''<!doctype html>
       .hl.gold {{ color: #FFC83D; }}
       #shade {{ position: absolute; left: 0; top: 0; width: 1080px; height: 820px;
                background: linear-gradient(180deg, rgba(10,14,22,.66) 0%, rgba(10,14,22,.40) 30%, rgba(10,14,22,.12) 65%, rgba(10,14,22,0) 100%); }}
-      .scrim {{ position: absolute; left: 180px; width: 720px; border-radius: 80px; background: rgba(8,12,20,.55); filter: blur(55px); }}
-      .cap {{ position: absolute; left: 0; width: 1080px; top: 1240px; display: flex; justify-content: center; z-index: 30; }}
+      .scrim {{ position: absolute; left: 100px; width: 880px; border-radius: 80px; background: rgba(8,12,20,.55); filter: blur(55px); }}
+      .cap {{ position: absolute; left: 0; width: 1080px; top: 1262px; display: flex; justify-content: center; z-index: 30; }}
       .cb {{ display: inline-block; transform-origin: 50% 50%; background: rgba(0,0,0,.83); color: #fff; font-weight: 700; font-size: 50px; line-height: 66px;
              padding: 12px 32px 14px; border-radius: 16px; text-align: center; white-space: nowrap; }}
       #flow {{ position: absolute; left: 145px; width: 790px; transform-origin: 50% 50%; top: 280px; height: 120px; border-radius: 18px; background: rgba(0,0,0,.83);
@@ -92,37 +94,37 @@ page = f'''<!doctype html>
       <!-- HOOK -->
       <div id="hook" class="clip" data-start="0" data-duration="{HOOK_OUT+0.25:.2f}" data-track-index="10" style="position:absolute;inset:0;z-index:10">
         <div id="shade"></div>
-        <div id="h1" class="hl gold" style="top:300px;font-size:64px;line-height:1">BINA RUMAH CASH?</div>
-        <div id="h2" class="hl" style="top:388px;font-size:42px;line-height:1">INI YANG PALING DIRISAUKAN!</div>
+        <div id="h1" class="hl gold" style="top:300px;font-size:88px;line-height:1">BINA RUMAH CASH?</div>
+        <div id="h2" class="hl" style="top:408px;font-size:58px;line-height:1">INI YANG PALING DIRISAUKAN!</div>
       </div>
 
       <!-- GUNA WANG SENDIRI -->
       <div id="gw" class="clip" data-start="{GW0}" data-duration="{GW1-GW0:.2f}" data-track-index="11" style="position:absolute;inset:0;z-index:10">
-        <div class="scrim" style="top:610px;height:300px"></div>
-        <div id="gw1" class="hl" style="top:650px;font-size:100px;line-height:1">GUNA WANG</div>
-        <div id="gw2" class="hl gold" style="translate:2px 0;top:762px;font-size:100px;line-height:1">SENDIRI</div>
+        <div class="scrim" style="top:600px;height:330px"></div>
+        <div id="gw1" class="hl" style="top:640px;font-size:118px;line-height:1">GUNA WANG</div>
+        <div id="gw2" class="hl gold" style="translate:2px 0;top:767px;font-size:118px;line-height:1">SENDIRI</div>
       </div>
 
       <!-- BAYARAN DIBUAT, PROGRESS DAH SAMPAI? -->
       <div id="q" class="clip" data-start="{Q0}" data-duration="{Q1-Q0:.2f}" data-track-index="12" style="position:absolute;inset:0;z-index:10">
         <div id="vig"></div>
         <div id="qshade"></div>
-        <div id="q1" class="hl" style="translate:-1px 0;top:276px;font-size:51px;line-height:1">BAYARAN DIBUAT,</div>
-        <div id="q2" class="hl gold" style="top:340px;font-size:51px;line-height:1">PROGRESS DAH SAMPAI?</div>
+        <div id="q1" class="hl" style="translate:-1px 0;top:272px;font-size:58px;line-height:1">BAYARAN DIBUAT,</div>
+        <div id="q2" class="hl gold" style="top:344px;font-size:58px;line-height:1">PROGRESS DAH SAMPAI?</div>
       </div>
 
       <!-- KEPERCAYAAN -->
       <div id="tr" class="clip" data-start="{TR0}" data-duration="{TR1-TR0:.2f}" data-track-index="13" style="position:absolute;inset:0;z-index:10">
-        <div class="scrim" style="top:276px;height:200px"></div>
-        <div id="tr1" class="hl gold" style="top:336px;font-size:82px;line-height:1;letter-spacing:3px;text-indent:3px">KEPERCAYAAN</div>
+        <div class="scrim" style="top:270px;height:220px"></div>
+        <div id="tr1" class="hl gold" style="top:330px;font-size:98px;line-height:1;letter-spacing:3px;text-indent:3px">KEPERCAYAAN</div>
       </div>
 
       <!-- PENUTUP (tanpa logo, tanpa CTA) -->
       <div id="end" class="clip" data-start="{E0}" data-duration="{TOTAL-E0:.2f}" data-track-index="15" style="position:absolute;inset:0;z-index:10">
         <div id="endshade"></div>
-        <div id="e1" class="hl" style="translate:-1px 0;top:810px;font-size:48px;line-height:1">Bina rumah bukan sekadar</div>
-        <div id="e2" class="hl" style="top:870px;font-size:48px;line-height:1">soal bayaran,</div>
-        <div id="e3" class="hl gold" style="top:948px;font-size:53px;line-height:1">tetapi soal kepercayaan.</div>
+        <div id="e1" class="hl" style="translate:-1px 0;top:700px;font-size:58px;line-height:1">Bina rumah bukan sekadar</div>
+        <div id="e2" class="hl" style="top:772px;font-size:58px;line-height:1">soal bayaran,</div>
+        <div id="e3" class="hl gold" style="top:866px;font-size:64px;line-height:1">tetapi soal kepercayaan.</div>
         <div id="black"></div>
       </div>
 
