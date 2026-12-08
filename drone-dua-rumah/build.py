@@ -3,7 +3,7 @@
 Clips in assets/clips/ come from tools/prep_clips.sh: D-Log M -> Rec.709 (natural warm), 25 -> 30 fps by playing
 every source frame once (0.833x slow motion), so clip time = source time x 1.2.
 """
-import json, sys
+import json, os, sys
 
 VERSION = (sys.argv[1] if len(sys.argv) > 1 else "BREF").upper()   # A = 3 footage (Revisi 3), B = 4 footage, BREF = B + TikTok reference style
 REF = VERSION == "BREF"
@@ -103,9 +103,9 @@ if REF:
     #    both lines appear together with a ~0.1 s opacity fade and leave with a ~0.1 s fade (no movement).
     #  COUNTER (twist) = UPPERCASE Montserrat ExtraBold, white + yellow key words, subtle black shadow, punch line bigger;
     #    lines come in one by one (~0.3 s apart) with a ~0.12 s fade out of a slight blur; all lines leave together in ~0.13 s.
-    HEAD = ('<svg id="hook-ico" viewBox="0 0 100 100" width="70" height="70" aria-label="🗣️"><path fill="#3A97FF" '
-            'd="M30 100C30 88 22 80 20 62C16 30 36 8 58 8C76 8 86 20 86 34L94 48C95 50 94 52 91 52L88 52L89 60C89 63 87 65 84 65'
-            'L84 70C84 76 78 79 70 77L64 76L66 100Z"/></svg>')
+    # Real 🗣️ (Speaking Head) emoji image — EMOJI=apple (iOS look, default) or EMOJI=noto (Apache-2.0)
+    EMOJI = os.environ.get("EMOJI", "apple")
+    HEAD = (f'<img id="hook-ico" src="assets/emoji/speaking-head-{EMOJI}.png" width="72" height="72" alt="🗣️">')
     rows.append(f'      <div id="hook" class="clip" data-start="{h0}" data-duration="{round(h1 - h0, 2)}" data-track-index="5" style="z-index:40">\n'
                 f'        <div id="hook-1" class="hk">{HEAD}<span>: Dah besar panjang pun</span></div>\n'
                 '        <div id="hook-2" class="hk">nak berkepit dengan mak!</div>\n'
