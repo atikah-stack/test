@@ -65,8 +65,8 @@ page = f'''<!doctype html>
       .hl {{ position: absolute; left: 0; width: 1080px; text-align: center; transform-origin: 50% 50%; font-weight: 900; white-space: nowrap; color: #fff;
              text-shadow: 0 4px 8px rgba(0,0,0,.45), 0 8px 24px rgba(0,0,0,.40); }}
       .hl.gold {{ color: #FFC83D; }}
-      #shade {{ position: absolute; left: 0; top: 0; width: 1080px; height: 820px;
-               background: linear-gradient(180deg, rgba(10,14,22,.66) 0%, rgba(10,14,22,.40) 30%, rgba(10,14,22,.12) 65%, rgba(10,14,22,0) 100%); }}
+      #shade {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1000px;   /* ikut hook yang diturunkan ke y 490-640 */
+               background: linear-gradient(180deg, rgba(10,14,22,.66) 0%, rgba(10,14,22,.52) 45%, rgba(10,14,22,.30) 66%, rgba(10,14,22,0) 100%); }}
       .scrim {{ position: absolute; left: 100px; width: 880px; border-radius: 80px; background: rgba(8,12,20,.55); filter: blur(55px); }}
       .cap {{ position: absolute; left: 0; width: 1080px; top: 1262px; display: flex; justify-content: center; z-index: 30; }}
       .cb {{ display: inline-block; transform-origin: 50% 50%; background: rgba(0,0,0,.83); color: #fff; font-weight: 700; font-size: 50px; line-height: 66px;
@@ -94,8 +94,9 @@ page = f'''<!doctype html>
       <!-- HOOK -->
       <div id="hook" class="clip" data-start="0" data-duration="{HOOK_OUT+0.25:.2f}" data-track-index="10" style="position:absolute;inset:0;z-index:10">
         <div id="shade"></div>
-        <div id="h1" class="hl gold" style="top:300px;font-size:88px;line-height:1">BINA RUMAH CASH?</div>
-        <div id="h2" class="hl" style="top:408px;font-size:58px;line-height:1">INI YANG PALING DIRISAUKAN!</div>
+        <!-- hook: Black 900 + stroke sewarna (lebih tebal), margin kiri/kanan ~105 px, dalam crop cover 9:16/4:5/3:4/1:1 -->
+        <div id="h1" class="hl gold" style="translate:-1px 0;top:490px;font-size:80px;line-height:1;letter-spacing:-1px;text-indent:-1px;-webkit-text-stroke:2.5px #FFC83D">BINA RUMAH CASH?</div>
+        <div id="h2" class="hl" style="translate:-1px 0;top:590px;font-size:53px;line-height:1;letter-spacing:-0.5px;text-indent:-0.5px;-webkit-text-stroke:1.8px #FFFFFF">INI YANG PALING DIRISAUKAN!</div>
       </div>
 
       <!-- GUNA WANG SENDIRI -->
