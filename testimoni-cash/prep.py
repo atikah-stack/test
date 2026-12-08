@@ -52,7 +52,9 @@ SHOTS = [  # (f0, f1, kind, src/file, offset, crop/vf, push)
     (S('S5b', 3), S('S6'), 'A', RAW, None, CLOSE, 0),
     (S('S6'), S('S6', 3), 'O', 'copy_94BE.mov', 0.3, '', 0.05),          # S6 reveal drone rumah
     (S('S6', 3), DIAL_END, 'A', RAW, None, WIDE2, 0.05),                # "betul-betul puas hati" wajah klien
-    (DIAL_END, TOTAL, 'O', 'copy_BE74.mov', 1.0, 'transpose=2', 0.04),  # penutup
+    (DIAL_END, TOTAL, 'O', 'copy_BE74.mov', 1.0,
+     'transpose=2,scale=-2:1920:flags=lanczos,crop=1080:1920:1160:0,unsharp=5:5:0.35:5:5:0', 0.04),  # penutup: kandungan landskap 1920x1080
+     # disimpan sisi dalam raster potret -> pusing dahulu, skala seragam (aspek dikunci) isi 9:16, crop tengah pada gable rumah
 ]
 from grades import GRADES
 CONFORM = {'IMG_3102.mov', 'IMG_3064.mov', 'IMG_3089.mov', 'IMG_3783.mov', 'copy_94BE.mov', 'copy_BE74.mov'}
