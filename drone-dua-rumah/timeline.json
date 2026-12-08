@@ -1,18 +1,30 @@
 {
- "VERSION": "A",
+ "VERSION": "BREF",
+ "LEAK": [
+  6.8,
+  1.0
+ ],
  "TOTAL": 20.0,
  "SHOTS": [
   [
-   "s1",
-   "d0162.mp4",
+   "s0",
+   "d0161r.mp4",
    0.0,
+   3.3,
+   1.0,
+   "HOOK a: sudut rendah depan-kiri merentasi pagar & laman \u2014 rumah ibu belum kelihatan"
+  ],
+  [
+   "s1",
+   "d0162r.mp4",
+   3.0,
    7.3,
-   1.45,
-   "HOOK + pullback: banglo klien dari depan; pokok palma masuk di hujung (wipe semula jadi)"
+   4.45,
+   "HOOK b + pullback: banglo dari depan; pokok palma masuk di hujung (wipe semula jadi)"
   ],
   [
    "s2",
-   "d0157.mp4",
+   "d0157r.mp4",
    7.0,
    14.3,
    0.2,
@@ -20,9 +32,9 @@
   ],
   [
    "s3",
-   "d0156.mp4",
+   "d0156r.mp4",
    14.0,
-   18.3,
+   18.0,
    7.8,
    "WIDE: banglo + rumah ibu + pagar, sawah di belakang"
   ]

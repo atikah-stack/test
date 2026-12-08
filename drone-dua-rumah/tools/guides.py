@@ -3,7 +3,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 D = sys.argv[1]
 f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 26)
-for name, t in [("01_hook", "3s"), ("02_counter_pin", "10.2s"), ("03_closing", "16.4s"), ("04_outro", "19s")]:
+for name, t in [("01_hook", "2.8s"), ("02_counter_pin", "10.2s"), ("03_closing", "16.4s"), ("04_outro", "19s")]:
     im = Image.open(f"{D}/" + next(x for x in __import__("os").listdir(D) if x.endswith(f"-at-{t}.png"))).convert("RGB")
     im.save(f"preview/{name}.jpg", quality=92)
     d = ImageDraw.Draw(im)
