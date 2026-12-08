@@ -1,0 +1,102 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  @font-face{font-family:'Montserrat';font-weight:100 900;src:url(assets/fonts/Montserrat-VF.ttf)}
+  @font-face{font-family:'Poppins';font-weight:600;src:url(assets/fonts/Poppins-SemiBold.ttf)}
+  @font-face{font-family:'Poppins';font-weight:700;src:url(assets/fonts/Poppins-Bold.ttf)}
+  @font-face{font-family:'Poppins';font-weight:800;src:url(assets/fonts/Poppins-ExtraBold.ttf)}
+  :root{--yellow:#FFD23F;--shadow:0 2px 6px rgba(0,0,0,.55),0 4px 22px rgba(0,0,0,.45);}
+  html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:'Poppins',sans-serif;color:#fff}
+  .g{position:absolute;left:0;width:1080px;text-align:center;opacity:0;transform-origin:50% 50%;text-shadow:var(--shadow)}
+  .ln{display:block;white-space:nowrap}
+  /* hook – Mahligai Idaman standard hook (rm280-banglo / hook-kolam) */
+  #shade{position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(180deg,rgba(0,0,0,.40),rgba(0,0,0,.18) 45%,rgba(0,0,0,0));opacity:0}
+  #hook{position:absolute;left:0;right:0;top:330px;opacity:0;font-family:'Montserrat',sans-serif}
+  #hook .hd{display:block;width:max-content;margin:0 auto;font-weight:800;line-height:1;letter-spacing:-0.005em;text-transform:uppercase;white-space:nowrap;color:#fff;
+    text-shadow:0 6px 22px rgba(0,0,0,.42),0 2px 6px rgba(0,0,0,.30);transform-origin:50% 60%;opacity:0}
+  #hook .y{color:#EEC55B}
+  /* room pop-up – lower-middle, above platform UI */
+  #room{top:1150px}
+  #rmN{font-weight:600;font-size:65px;letter-spacing:2px;line-height:1.1}
+  #rmD{font-weight:700;font-size:108px;line-height:1.05;color:var(--yellow);margin-top:2px}
+  /* house info – top band, never at the same time as a room pop-up */
+  #info{top:265px}
+  .iA{font-weight:600;font-size:44px;line-height:1.2;display:flex;justify-content:center;align-items:center;gap:12px}
+  .rule{width:90px;height:4px;border-radius:2px;background:var(--yellow);margin:18px auto 16px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+  .iB{font-weight:700;font-size:84px;line-height:1.05;color:var(--yellow)}
+  #info2{top:265px}
+  #feat{top:1150px}
+  #ftA{font-weight:600;font-size:62px;letter-spacing:2px;line-height:1.1}
+  #ftB{font-weight:700;font-size:92px;line-height:1.05;color:var(--yellow);margin-top:2px}
+  #price{top:265px}
+  #price .iA{font-size:44px;letter-spacing:1px}
+  #price .iB{font-size:116px;font-weight:800}
+</style></head>
+<body>
+<div id="shade"></div>
+<div id="hook">
+  <div id="h1" class="hd" style="font-weight:700">BANGLO SPLIT-LEVEL</div>
+  <div id="h2" class="hd y">JOM TOUR!</div>
+</div>
+<div id="info" class="g"><div class="iA"><svg width="30" height="38" viewBox="0 0 24 30" style="filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))"><path d="M12 0C5.4 0 0 5.2 0 11.7 0 20.4 12 30 12 30s12-9.6 12-18.3C24 5.2 18.6 0 12 0zm0 16.2a4.6 4.6 0 1 1 0-9.2 4.6 4.6 0 0 1 0 9.2z" fill="#FFD23F"/></svg><span id="infoA"></span></div><div class="rule"></div><div id="infoB" class="iB"></div></div>
+<div id="info2" class="g"><div id="info2A" class="iB" style="font-size:66px"></div><div id="info2B" class="iB" style="font-size:66px;margin-top:6px"></div><div id="info2C" class="iB" style="font-size:66px;margin-top:6px"></div></div>
+<div id="feat" class="g"><span id="ftA" class="ln"></span><span id="ftB" class="ln"></span></div>
+<div id="price" class="g"><div id="priceA" class="iA"></div><div class="rule"></div><div id="priceB" class="iB"></div></div>
+<div id="room" class="g"><span id="rmN" class="ln"></span><span id="rmD" class="ln"></span></div>
+<script>
+window.GFX = window.GFX || [];
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+function popS(p,from){ // from -> 1.05 -> 1
+  if(p<=0) return from; if(p>=1) return 1;
+  return p<.65? from+(1.03-from)*eo(p/.65) : 1.03-.03*eio((p-.65)/.35);
+}
+function show(el,t,a,b,{dur=.42,from=.92,out=.35}={}){
+  if(t<a||t>=b){el.style.opacity=0;return 0;}
+  const p=(t-a)/dur, o=clamp(p/.45)*clamp((b-t)/out);
+  el.style.opacity=o; el.style.transform=`translateY(${(1-eo(clamp(p)))*18}px) scale(${popS(p,from)})`; return o;
+}
+function fitHook(){const W=660;for(const id of ['h1','h2']){const el=$(id);el.style.fontSize='100px';const w=el.getBoundingClientRect().width;el.style.fontSize=(100*W/w).toFixed(2)+'px';}
+  $('h2').style.marginTop='12px';}
+document.fonts.ready.then(fitHook); fitHook();
+window.render=function(t){
+  let vis=false;
+  for(const id of ['hook','shade','info','info2','price','room','feat']) $(id).style.opacity=0;
+  for(const g of GFX){
+    const [a,b]=g.out; if(t<a||t>=b) continue;
+    if(g.kind==='hook'){
+      // reference-style hook: smooth pop-up (gentle overshoot), staggered, 3 s
+      const L=t-a, D=b-a, ex=clamp((L-(D-0.28))/0.28), exO=1-ex*ex;
+      $('hook').style.opacity=exO; $('hook').style.transform=`translateY(${-14*ex*ex}px)`;
+      $('shade').style.opacity=clamp(L/0.25)*exO;
+      const back=x=>{x=clamp(x);const c=1.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+      [['h1',0.05],['h2',0.20]].forEach(([id,t0])=>{
+        const x=(L-t0)/0.34, e=back(x), el=$(id);
+        el.style.opacity=clamp(x/0.45); el.style.transform=`translateY(${24*(1-e)}px) scale(${0.82+0.18*e})`;
+      });
+      vis=true;
+    } else if(g.kind==='room'){
+      $('rmN').textContent=g.t1; $('rmD').textContent=g.t2;
+      vis = show($('room'),t,a,b)>0 || vis;
+    } else if(g.kind==='info'){
+      $('infoA').textContent=g.t1; $('infoB').textContent=g.t2;
+      vis = show($('info'),t,a,b,{from:.9})>0 || vis;
+    } else if(g.kind==='feat'){
+      $('ftA').textContent=g.t1; $('ftB').textContent=g.t2; $('ftA').style.display=g.t1?'block':'none';
+      $('feat').style.transform='none';
+      for(const [id,fs] of [['ftA',62],['ftB',92]]){const el=$(id);el.style.fontSize=fs+'px';el.style.display=el.textContent?'block':'none';
+        const r=document.createRange();r.selectNodeContents(el);const w=r.getBoundingClientRect().width;if(w>660)el.style.fontSize=(fs*660/w).toFixed(1)+'px';}
+      vis = show($('feat'),t,a,b)>0 || vis;
+    } else if(g.kind==='info2'){
+      $('info2A').textContent=g.t1; $('info2B').textContent=g.t2; $('info2C').textContent=g.t3||'';
+      vis = show($('info2'),t,a,b,{from:.9})>0 || vis;
+    } else if(g.kind==='price'){
+      $('priceA').textContent=g.t1; $('priceB').textContent=g.t2;
+      vis = show($('price'),t,a,b,{from:.9,out:.01})>0 || vis;
+    }
+  }
+  return vis;
+};
+</script>
+</body></html>

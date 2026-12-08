@@ -1,0 +1,7 @@
+raw.*
+*.mp4
+*.mov
+sb/
+ov/
+ovf/
+*.npy
