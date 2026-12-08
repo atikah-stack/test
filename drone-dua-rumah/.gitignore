@@ -10,3 +10,4 @@ work-*/
 assets/raw/
 assets/clips/
 export/*_HQ.mp4
+*.whl
