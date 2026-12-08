@@ -1,0 +1,45 @@
+{
+ "TOTAL": 20.0,
+ "SHOTS": [
+  [
+   "s1",
+   "d0162.mp4",
+   0.0,
+   7.5,
+   1.45,
+   "HOOK + pullback: banglo klien dari depan; pokok palma masuk di hujung (wipe semula jadi)"
+  ],
+  [
+   "s2",
+   "d0157.mp4",
+   7.0,
+   14.5,
+   0.2,
+   "REVEAL: rumah ibu (atap merah) di depan, banglo klien di belakang \u2014 satu kawasan"
+  ],
+  [
+   "s3",
+   "d0156.mp4",
+   14.0,
+   18.25,
+   7.8,
+   "WIDE: banglo + rumah ibu + pagar, sawah di belakang"
+  ]
+ ],
+ "OUTRO": [
+  18.0,
+  20.0
+ ],
+ "HOOK": [
+  0.35,
+  4.9
+ ],
+ "COUNTER": [
+  8.1,
+  13.9
+ ],
+ "CLOSE": [
+  14.7,
+  17.85
+ ]
+}

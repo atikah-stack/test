@@ -1,0 +1,125 @@
+"""Drone storytelling — DUA RUMAH, SATU PAGAR (20 s, 9:16, silent).
+
+Clips in assets/clips/ come from tools/prep_clips.sh: D-Log M -> Rec.709 (natural warm), 25 -> 30 fps by playing
+every source frame once (0.833x slow motion), so clip time = source time x 1.2.
+"""
+import json
+
+TOTAL = 20.0
+X = 0.5                     # cross-dissolve length
+
+# (id, file, start, end, media start, note)
+SHOTS = [
+    ("s1", "d0162.mp4", 0.0, 7.5, 1.45, "HOOK + pullback: banglo klien dari depan; pokok palma masuk di hujung (wipe semula jadi)"),
+    ("s2", "d0157.mp4", 7.0, 14.5, 0.2, "REVEAL: rumah ibu (atap merah) di depan, banglo klien di belakang — satu kawasan"),
+    ("s3", "d0156.mp4", 14.0, 18.25, 7.8, "WIDE: banglo + rumah ibu + pagar, sawah di belakang"),
+]
+OUTRO = (18.0, TOTAL)
+
+# text (start, end)
+HOOK_T = (0.35, 4.9)
+COUNTER_T = (8.1, 13.9)
+CLOSE_T = (14.7, 17.85)
+
+Y, W = "#FFD43B", "#FFFFFF"
+SHADOW = "0 3px 10px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6)"
+
+rows, js = [], []
+for i, (sid, f, s, e, ms, note) in enumerate(SHOTS):
+    d = round(e - s, 3)
+    rows.append(f'      <!-- {note} -->\n      <video id="{sid}" class="shot clip" src="assets/clips/{f}" muted playsinline data-start="{s}" '
+                f'data-duration="{d}" data-media-start="{ms}" data-track-index="{i % 2}" style="z-index:{1 + i}"></video>')
+    if i:
+        js.append(f'      tl.fromTo("#{sid}", {{ opacity: 0 }}, {{ opacity: 1, duration: {X}, ease: "sine.inOut" }}, {s});')
+# gentle push on the wide so the last shot keeps moving under the closing line
+js.append(f'      tl.fromTo("#s3", {{ scale: 1.0 }}, {{ scale: 1.06, duration: {SHOTS[2][3] - SHOTS[2][2]}, ease: "none" }}, {SHOTS[2][2]});')
+
+# ---- outro (standard Mahligai Idaman card, full frame, original 9:16 proportions)
+o0, o1 = OUTRO
+rows.append(f'      <div id="outro" class="clip" data-start="{o0}" data-duration="{round(o1 - o0, 3)}" data-track-index="4" style="z-index:30">\n'
+            '        <div id="o-zoom"><img id="o-img" src="assets/outro/outro-1080.jpg" alt="Mahligai Idaman — hubungi kami" /></div>\n'
+            '        <div id="o-shine" data-layout-ignore></div>\n'
+            '        <div id="o-cta" data-layout-ignore></div>\n'
+            '      </div>')
+js += [f'      tl.fromTo("#outro", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3, ease: "sine.out" }}, {o0});',
+       f'      tl.fromTo("#o-zoom", {{ scale: 1.12, y: 40 }}, {{ scale: 1, y: 0, duration: 0.7, ease: "power3.out" }}, {o0});',
+       f'      tl.fromTo("#o-shine", {{ xPercent: -110 }}, {{ xPercent: 110, duration: 0.7, ease: "power2.inOut" }}, {o0 + 0.6});',
+       f'      tl.fromTo("#o-cta", {{ opacity: 0, scale: 1 }}, {{ opacity: 1, scale: 1.03, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 1 }}, {o0 + 0.85});',
+       f'      tl.to("#o-zoom", {{ scale: 1.03, duration: 0.3, ease: "sine.in" }}, {o1 - 0.3});',
+       f'      tl.to("#outro", {{ opacity: 0, duration: 0.3, ease: "sine.in" }}, {o1 - 0.3});']
+
+# ---- text
+h0, h1 = HOOK_T
+rows.append(f'      <div id="hook" class="clip" data-start="{h0}" data-duration="{round(h1 - h0, 2)}" data-track-index="5" style="z-index:40">\n'
+            '        <div id="hook-1" class="hl" style="color:#FFFFFF">DAH BESAR PANJANG PUN</div>\n'
+            '        <div id="hook-2" class="hl" style="color:#FFD43B">NAK BERKEPIT DENGAN MAK!</div>\n'
+            '      </div>')
+js += [f'      tl.fromTo("#hook", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, {h0});',
+       f'      tl.fromTo("#hook-1", {{ opacity: 0, y: 30, scale: 0.92 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.6)" }}, {h0});',
+       f'      tl.fromTo("#hook-2", {{ opacity: 0, y: 30, scale: 0.92 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.6)" }}, {h0 + 0.35});',
+       f'      tl.to("#hook", {{ opacity: 0, y: -10, duration: 0.4, ease: "sine.in" }}, {h1 - 0.4});']
+
+c0, c1 = COUNTER_T
+lines = ["Sekurang-kurangnya,", "tak perlu tunggu raya", 'untuk <span class="y">jenguk mak.</span>']
+rows.append(f'      <div id="counter" class="clip" data-start="{c0}" data-duration="{round(c1 - c0, 2)}" data-track-index="6" style="z-index:40">\n' +
+            "\n".join(f'        <div id="ct-{k}" class="ct">{t}</div>' for k, t in enumerate(lines)) + "\n      </div>")
+js += [f'      tl.fromTo("#ct-{k}", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.9, ease: "sine.out" }}, {round(c0 + 0.55 * k, 2)});' for k in range(3)]
+js.append(f'      tl.to("#counter", {{ opacity: 0, duration: 0.5, ease: "sine.in" }}, {c1 - 0.5});')
+
+k0, k1 = CLOSE_T
+HEART = ('<svg id="heart" viewBox="0 0 24 24" width="54" height="54" aria-label="❤️"><path fill="#E8343F" '
+         'd="M12 21s-7.5-4.6-10-9.3C.3 8.4 2 4.5 5.7 4.1 8 3.9 9.6 5 12 7.4 14.4 5 16 3.9 18.3 4.1 22 4.5 23.7 8.4 22 11.7 19.5 16.4 12 21 12 21z"/></svg>')
+rows.append(f'      <div id="close" class="clip" data-start="{k0}" data-duration="{round(k1 - k0, 2)}" data-track-index="7" style="z-index:40">\n'
+            f'        <div id="close-t">Dua rumah, satu pagar.</div>{HEART}\n      </div>')
+js += [f'      tl.fromTo("#close", {{ opacity: 0 }}, {{ opacity: 1, duration: 1.0, ease: "sine.out" }}, {k0});',
+       f'      tl.fromTo("#heart", {{ scale: 0.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.6, ease: "back.out(2)" }}, {k0 + 0.8});',
+       f'      tl.to("#close", {{ opacity: 0, duration: 0.35, ease: "sine.in" }}, {k1 - 0.35});']
+
+html = f"""<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+      html, body {{ margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; }}
+      #root {{ position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; font-family: "Montserrat", sans-serif; }}
+      .shot {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 45%; }}
+      /* all text: centred on x = 540, inside the TikTok / Reels safe zone (x 90-990 at the top, below y 288) */
+      #hook {{ position: absolute; left: 0; right: 0; top: 300px; padding: 60px 90px 70px; display: flex; flex-direction: column; align-items: center;
+        text-align: center; gap: 6px; background: radial-gradient(ellipse 62% 50% at 50% 50%, rgba(0,0,0,.42) 0%, rgba(0,0,0,.2) 55%, rgba(0,0,0,0) 82%); }}
+      .hl {{ font-weight: 900; font-size: 52px; line-height: 1.08; letter-spacing: 0.005em; white-space: nowrap; text-transform: uppercase; text-shadow: {SHADOW}; }}
+      #counter {{ position: absolute; left: 0; right: 0; top: 330px; padding: 46px 162px 56px; display: flex; flex-direction: column; align-items: center;
+        text-align: center; background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(0,0,0,.4) 0%, rgba(0,0,0,.18) 55%, rgba(0,0,0,0) 82%); }}
+      .ct {{ color: #FFFFFF; font-weight: 600; font-size: 50px; line-height: 1.3; white-space: nowrap; text-shadow: {SHADOW}; }}
+      .y {{ color: {Y}; }}
+      #close {{ position: absolute; left: 162px; right: 162px; top: 1330px; display: flex; align-items: center; justify-content: center; gap: 16px;
+        padding: 26px 0; background: radial-gradient(ellipse 58% 60% at 50% 50%, rgba(0,0,0,.42) 0%, rgba(0,0,0,.18) 55%, rgba(0,0,0,0) 85%); }}
+      #close-t {{ color: #FFFFFF; font-weight: 500; font-size: 52px; letter-spacing: 0.02em; white-space: nowrap; text-shadow: {SHADOW}; }}
+      #heart {{ flex: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,.5)); }}
+      #outro {{ position: absolute; inset: 0; overflow: hidden; background: #06231a; opacity: 0; }}
+      #o-zoom {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 50%; }}
+      #o-img {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: contain; }}
+      #o-shine {{ position: absolute; inset: 0; mix-blend-mode: screen;
+        background: linear-gradient(105deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.5) 50%, rgba(255,255,255,0) 62%); }}
+      #o-cta {{ position: absolute; left: 92px; top: 1440px; width: 898px; height: 96px; border-radius: 60px; border: 5px solid #FFC83D;
+        box-shadow: 0 0 40px #FFC83D, inset 0 0 22px rgba(255,200,61,.6); opacity: 0; }}
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-fps="30" data-width="1080" data-height="1920">
+{chr(10).join(rows)}
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {{}};
+      const tl = gsap.timeline({{ paused: true }});
+{chr(10).join(js)}
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
+"""
+open("index.html", "w").write(html)
+json.dump({"TOTAL": TOTAL, "SHOTS": SHOTS, "OUTRO": OUTRO, "HOOK": HOOK_T, "COUNTER": COUNTER_T, "CLOSE": CLOSE_T}, open("timeline.json", "w"), indent=1)
+print("built", TOTAL, "s")

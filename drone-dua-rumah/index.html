@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; font-family: "Montserrat", sans-serif; }
+      .shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 45%; }
+      /* all text: centred on x = 540, inside the TikTok / Reels safe zone (x 90-990 at the top, below y 288) */
+      #hook { position: absolute; left: 0; right: 0; top: 300px; padding: 60px 90px 70px; display: flex; flex-direction: column; align-items: center;
+        text-align: center; gap: 6px; background: radial-gradient(ellipse 62% 50% at 50% 50%, rgba(0,0,0,.42) 0%, rgba(0,0,0,.2) 55%, rgba(0,0,0,0) 82%); }
+      .hl { font-weight: 900; font-size: 52px; line-height: 1.08; letter-spacing: 0.005em; white-space: nowrap; text-transform: uppercase; text-shadow: 0 3px 10px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6); }
+      #counter { position: absolute; left: 0; right: 0; top: 330px; padding: 46px 162px 56px; display: flex; flex-direction: column; align-items: center;
+        text-align: center; background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(0,0,0,.4) 0%, rgba(0,0,0,.18) 55%, rgba(0,0,0,0) 82%); }
+      .ct { color: #FFFFFF; font-weight: 600; font-size: 50px; line-height: 1.3; white-space: nowrap; text-shadow: 0 3px 10px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6); }
+      .y { color: #FFD43B; }
+      #close { position: absolute; left: 162px; right: 162px; top: 1330px; display: flex; align-items: center; justify-content: center; gap: 16px;
+        padding: 26px 0; background: radial-gradient(ellipse 58% 60% at 50% 50%, rgba(0,0,0,.42) 0%, rgba(0,0,0,.18) 55%, rgba(0,0,0,0) 85%); }
+      #close-t { color: #FFFFFF; font-weight: 500; font-size: 52px; letter-spacing: 0.02em; white-space: nowrap; text-shadow: 0 3px 10px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6); }
+      #heart { flex: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,.5)); }
+      #outro { position: absolute; inset: 0; overflow: hidden; background: #06231a; opacity: 0; }
+      #o-zoom { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 50%; }
+      #o-img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: contain; }
+      #o-shine { position: absolute; inset: 0; mix-blend-mode: screen;
+        background: linear-gradient(105deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.5) 50%, rgba(255,255,255,0) 62%); }
+      #o-cta { position: absolute; left: 92px; top: 1440px; width: 898px; height: 96px; border-radius: 60px; border: 5px solid #FFC83D;
+        box-shadow: 0 0 40px #FFC83D, inset 0 0 22px rgba(255,200,61,.6); opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20.0" data-fps="30" data-width="1080" data-height="1920">
+      <!-- HOOK + pullback: banglo klien dari depan; pokok palma masuk di hujung (wipe semula jadi) -->
+      <video id="s1" class="shot clip" src="assets/clips/d0162.mp4" muted playsinline data-start="0.0" data-duration="7.5" data-media-start="1.45" data-track-index="0" style="z-index:1"></video>
+      <!-- REVEAL: rumah ibu (atap merah) di depan, banglo klien di belakang — satu kawasan -->
+      <video id="s2" class="shot clip" src="assets/clips/d0157.mp4" muted playsinline data-start="7.0" data-duration="7.5" data-media-start="0.2" data-track-index="1" style="z-index:2"></video>
+      <!-- WIDE: banglo + rumah ibu + pagar, sawah di belakang -->
+      <video id="s3" class="shot clip" src="assets/clips/d0156.mp4" muted playsinline data-start="14.0" data-duration="4.25" data-media-start="7.8" data-track-index="0" style="z-index:3"></video>
+      <div id="outro" class="clip" data-start="18.0" data-duration="2.0" data-track-index="4" style="z-index:30">
+        <div id="o-zoom"><img id="o-img" src="assets/outro/outro-1080.jpg" alt="Mahligai Idaman — hubungi kami" /></div>
+        <div id="o-shine" data-layout-ignore></div>
+        <div id="o-cta" data-layout-ignore></div>
+      </div>
+      <div id="hook" class="clip" data-start="0.35" data-duration="4.55" data-track-index="5" style="z-index:40">
+        <div id="hook-1" class="hl" style="color:#FFFFFF">DAH BESAR PANJANG PUN</div>
+        <div id="hook-2" class="hl" style="color:#FFD43B">NAK BERKEPIT DENGAN MAK!</div>
+      </div>
+      <div id="counter" class="clip" data-start="8.1" data-duration="5.8" data-track-index="6" style="z-index:40">
+        <div id="ct-0" class="ct">Sekurang-kurangnya,</div>
+        <div id="ct-1" class="ct">tak perlu tunggu raya</div>
+        <div id="ct-2" class="ct">untuk <span class="y">jenguk mak.</span></div>
+      </div>
+      <div id="close" class="clip" data-start="14.7" data-duration="3.15" data-track-index="7" style="z-index:40">
+        <div id="close-t">Dua rumah, satu pagar.</div><svg id="heart" viewBox="0 0 24 24" width="54" height="54" aria-label="❤️"><path fill="#E8343F" d="M12 21s-7.5-4.6-10-9.3C.3 8.4 2 4.5 5.7 4.1 8 3.9 9.6 5 12 7.4 14.4 5 16 3.9 18.3 4.1 22 4.5 23.7 8.4 22 11.7 19.5 16.4 12 21 12 21z"/></svg>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s2", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 7.0);
+      tl.fromTo("#s3", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 14.0);
+      tl.fromTo("#s3", { scale: 1.0 }, { scale: 1.06, duration: 4.25, ease: "none" }, 14.0);
+      tl.fromTo("#outro", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, 18.0);
+      tl.fromTo("#o-zoom", { scale: 1.12, y: 40 }, { scale: 1, y: 0, duration: 0.7, ease: "power3.out" }, 18.0);
+      tl.fromTo("#o-shine", { xPercent: -110 }, { xPercent: 110, duration: 0.7, ease: "power2.inOut" }, 18.6);
+      tl.fromTo("#o-cta", { opacity: 0, scale: 1 }, { opacity: 1, scale: 1.03, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 1 }, 18.85);
+      tl.to("#o-zoom", { scale: 1.03, duration: 0.3, ease: "sine.in" }, 19.7);
+      tl.to("#outro", { opacity: 0, duration: 0.3, ease: "sine.in" }, 19.7);
+      tl.fromTo("#hook", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.35);
+      tl.fromTo("#hook-1", { opacity: 0, y: 30, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.35);
+      tl.fromTo("#hook-2", { opacity: 0, y: 30, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.7);
+      tl.to("#hook", { opacity: 0, y: -10, duration: 0.4, ease: "sine.in" }, 4.5);
+      tl.fromTo("#ct-0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.9, ease: "sine.out" }, 8.1);
+      tl.fromTo("#ct-1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.9, ease: "sine.out" }, 8.65);
+      tl.fromTo("#ct-2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.9, ease: "sine.out" }, 9.2);
+      tl.to("#counter", { opacity: 0, duration: 0.5, ease: "sine.in" }, 13.4);
+      tl.fromTo("#close", { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "sine.out" }, 14.7);
+      tl.fromTo("#heart", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(2)" }, 15.5);
+      tl.to("#close", { opacity: 0, duration: 0.35, ease: "sine.in" }, 17.5);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
