@@ -41,3 +41,9 @@ Bina: `python3 build.py BREF` (lalai).
 - Hook, pin, closing, animasi, timing dan outro tidak diubah.
 - Export: `export/DUA_RUMAH_SATU_PAGAR_VersiB_1080x1920_30fps_HQ.mp4` — H.264 High, 1080×1920 (9:16), 30 fps, 600 frame, 20.000 s, ≈15.8 Mbps, tanpa trek audio, faststart.
 - QC: `preview/08_final_qc.jpg`.
+
+## Final 2 — emoji hook
+
+- Ikon kepala biru custom diganti emoji sebenar 🗣️ Apple/iOS (`assets/emoji/speaking-head-apple.png`, 72 px). Teks, outline, kedudukan, animasi dan semua elemen lain tidak berubah.
+- Nota lesen: imej emoji Apple © Apple Inc., tidak dilesenkan untuk kegunaan komersial; dipilih oleh klien. Alternatif Noto (Apache-2.0): `EMOJI=noto python3 build.py`.
+- Export dirender semula: 600 frame, 20.000 s, H.264 High, 1080×1920, 30 fps, tanpa audio, faststart.
