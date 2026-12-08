@@ -3,10 +3,10 @@ from PIL import Image, ImageDraw, ImageFont
 D, out = sys.argv[1], sys.argv[2]; J = json.load(open('timeline.json'))
 RAW = {"d0162.mp4": "dji_fly_20260909_132556_0162 (…_video_d_logm.mov)", "d0157.mp4": "dji_fly_20260909_132234_0157", "d0156.mp4": "dji_fly_20260909_132142_0156"}
 def scene(t):
-    if t >= J['OUTRO'][0]: return "05 OUTRO", "outro standard MI", "—"
+    if t >= J['OUTRO'][0]: return "05 OUTRO", "outro khas (Drive) · 2.0 s", "masuk zoom + kilau, keluar fade"
     if t < 5.0: return "01 HOOK", "0162 (banglo klien)", "DAH BESAR PANJANG PUN / NAK BERKEPIT DENGAN MAK!"
     if t < 7.0: return "02 PULLBACK", "0162 (palma masuk)", "tiada teks"
-    if t < 14.0: return "03 REVEAL + COUNTER", "0157 (rumah ibu + banglo)", "Sekurang-kurangnya, tak perlu tunggu raya untuk jenguk mak."
+    if t < 14.0: return "03 REVEAL + COUNTER", "0157 · pin Rumah Mak", "Sekurang-kurangnya, tak perlu tunggu raya untuk jenguk mak."
     return "04 WIDE + CLOSING", "0156 (wide, satu pagar)", "Dua rumah, satu pagar. ❤️"
 at = lambda f: float(re.search(r'at-([0-9.]+)s', f).group(1))
 fs = sorted(glob.glob(D + '/frame-*.png'), key=at)

@@ -5,6 +5,8 @@ every source frame once (0.833x slow motion), so clip time = source time x 1.2.
 """
 import json
 
+TRACK = json.load(open("tools/pin_track.json"))   # [[clip time, x, y]] from tools/track_pin.py (d0157)
+
 TOTAL = 20.0
 X = 0.5                     # cross-dissolve length
 
@@ -20,6 +22,7 @@ OUTRO = (18.0, TOTAL)
 HOOK_T = (0.35, 4.9)
 COUNTER_T = (8.1, 13.9)
 CLOSE_T = (14.7, 17.85)
+PIN_T = (8.5, 14.05)        # "Rumah Mak" pin during the reveal, tracked to the red roof
 
 Y, W = "#FFD43B", "#FFFFFF"
 SHADOW = "0 3px 10px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6)"
@@ -34,10 +37,10 @@ for i, (sid, f, s, e, ms, note) in enumerate(SHOTS):
 # gentle push on the wide so the last shot keeps moving under the closing line
 js.append(f'      tl.fromTo("#s3", {{ scale: 1.0 }}, {{ scale: 1.06, duration: {SHOTS[2][3] - SHOTS[2][2]}, ease: "none" }}, {SHOTS[2][2]});')
 
-# ---- outro (standard Mahligai Idaman card, full frame, original 9:16 proportions)
+# ---- outro (special outro image from the client Drive folder, 941x1672 -> 1080x1920, proportions kept, exactly 2 s incl. exit)
 o0, o1 = OUTRO
 rows.append(f'      <div id="outro" class="clip" data-start="{o0}" data-duration="{round(o1 - o0, 3)}" data-track-index="4" style="z-index:30">\n'
-            '        <div id="o-zoom"><img id="o-img" src="assets/outro/outro-1080.jpg" alt="Mahligai Idaman — hubungi kami" /></div>\n'
+            '        <div id="o-zoom"><img id="o-img" src="assets/outro/outro-khas-1080.jpg" alt="Mahligai Idaman — nak bina banglo idaman? hubungi kami segera" /></div>\n'
             '        <div id="o-shine" data-layout-ignore></div>\n'
             '        <div id="o-cta" data-layout-ignore></div>\n'
             '      </div>')
@@ -47,6 +50,21 @@ js += [f'      tl.fromTo("#outro", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.
        f'      tl.fromTo("#o-cta", {{ opacity: 0, scale: 1 }}, {{ opacity: 1, scale: 1.03, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 1 }}, {o0 + 0.85});',
        f'      tl.to("#o-zoom", {{ scale: 1.03, duration: 0.3, ease: "sine.in" }}, {o1 - 0.3});',
        f'      tl.to("#outro", {{ opacity: 0, duration: 0.3, ease: "sine.in" }}, {o1 - 0.3});']
+
+# ---- "Rumah Mak" location pin: tip sits on the tracked roof point; follows it frame by frame (S2 = d0157)
+s2 = SHOTS[1]
+p0, p1 = PIN_T
+PIN_SVG = ('<svg id="pin-ico" viewBox="0 0 48 64" width="46" height="61" aria-label="📍"><path fill="#E8343F" stroke="#FFFFFF" stroke-width="3" '
+           'd="M24 61C24 61 4 37 4 23a20 20 0 0 1 40 0c0 14-20 38-20 38z"/><circle cx="24" cy="23" r="7.5" fill="#FFFFFF"/></svg>')
+rows.append(f'      <div id="pin" class="clip" data-start="{p0}" data-duration="{round(p1 - p0, 2)}" data-track-index="8" data-layout-ignore style="z-index:35">\n'
+            f'        <div id="pin-pop">{PIN_SVG}<div id="pin-lbl">Rumah Mak</div></div>\n      </div>')
+pts = [[round(s2[2] + (ct - s2[4]), 4), x, y] for ct, x, y in TRACK if p0 - 0.1 <= s2[2] + (ct - s2[4]) <= p1 + 0.1]
+js.append(f'      const PIN = {json.dumps(pts, separators=(",", ":"))};')
+js.append('      tl.set("#pin", { x: PIN[0][1], y: PIN[0][2] }, PIN[0][0]);')
+js.append('      for (let i = 1; i < PIN.length; i++) tl.to("#pin", { x: PIN[i][1], y: PIN[i][2], duration: PIN[i][0] - PIN[i - 1][0], ease: "none" }, PIN[i - 1][0]);')
+js += [f'      tl.fromTo("#pin-ico", {{ scale: 0, y: -24 }}, {{ scale: 1, y: 0, duration: 0.55, ease: "back.out(2.2)" }}, {p0 + 0.05});',
+       f'      tl.fromTo("#pin-lbl", {{ opacity: 0, x: -14, scale: 0.85 }}, {{ opacity: 1, x: 0, scale: 1, duration: 0.45, ease: "back.out(1.8)" }}, {p0 + 0.35});',
+       f'      tl.to("#pin-pop", {{ opacity: 0, scale: 0.85, duration: 0.3, ease: "sine.in" }}, {round(p1 - 0.3, 2)});']
 
 # ---- text
 h0, h1 = HOOK_T
@@ -98,12 +116,17 @@ html = f"""<!doctype html>
         padding: 26px 0; background: radial-gradient(ellipse 58% 60% at 50% 50%, rgba(0,0,0,.42) 0%, rgba(0,0,0,.18) 55%, rgba(0,0,0,0) 85%); }}
       #close-t {{ color: #FFFFFF; font-weight: 500; font-size: 52px; letter-spacing: 0.02em; white-space: nowrap; text-shadow: {SHADOW}; }}
       #heart {{ flex: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,.5)); }}
+      #pin {{ position: absolute; left: 0; top: 0; width: 0; height: 0; }}
+      #pin-pop {{ position: absolute; left: 0; top: 0; transform-origin: 0 0; }}
+      #pin-ico {{ position: absolute; left: -23px; top: -61px; transform-origin: 50% 100%; filter: drop-shadow(0 3px 6px rgba(0,0,0,.45)); }}
+      #pin-lbl {{ position: absolute; left: 30px; top: -64px; padding: 7px 18px 8px; border-radius: 30px; background: #FFFFFF; color: #1b1b1b;
+        font-weight: 700; font-size: 28px; line-height: 1.1; white-space: nowrap; transform-origin: 0 50%; box-shadow: 0 3px 10px rgba(0,0,0,.35); }}
       #outro {{ position: absolute; inset: 0; overflow: hidden; background: #06231a; opacity: 0; }}
       #o-zoom {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 50%; }}
       #o-img {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: contain; }}
       #o-shine {{ position: absolute; inset: 0; mix-blend-mode: screen;
         background: linear-gradient(105deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.5) 50%, rgba(255,255,255,0) 62%); }}
-      #o-cta {{ position: absolute; left: 92px; top: 1440px; width: 898px; height: 96px; border-radius: 60px; border: 5px solid #FFC83D;
+      #o-cta {{ position: absolute; left: 92px; top: 1445px; width: 898px; height: 127px; border-radius: 40px; border: 5px solid #FFC83D;
         box-shadow: 0 0 40px #FFC83D, inset 0 0 22px rgba(255,200,61,.6); opacity: 0; }}
     </style>
   </head>
@@ -121,5 +144,5 @@ html = f"""<!doctype html>
 </html>
 """
 open("index.html", "w").write(html)
-json.dump({"TOTAL": TOTAL, "SHOTS": SHOTS, "OUTRO": OUTRO, "HOOK": HOOK_T, "COUNTER": COUNTER_T, "CLOSE": CLOSE_T}, open("timeline.json", "w"), indent=1)
+json.dump({"TOTAL": TOTAL, "SHOTS": SHOTS, "OUTRO": OUTRO, "HOOK": HOOK_T, "COUNTER": COUNTER_T, "CLOSE": CLOSE_T, "PIN": PIN_T, "OUTRO_IMG": "assets/outro/outro-khas-1080.jpg"}, open("timeline.json", "w"), indent=1)
 print("built", TOTAL, "s")
