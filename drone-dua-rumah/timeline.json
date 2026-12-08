@@ -1,9 +1,6 @@
 {
  "VERSION": "BREF",
- "LEAK": [
-  6.8,
-  1.0
- ],
+ "LEAK": null,
  "TOTAL": 20.0,
  "SHOTS": [
   [
