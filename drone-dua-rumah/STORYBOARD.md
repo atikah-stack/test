@@ -1,5 +1,5 @@
 # DRONE STORYTELLING — DUA RUMAH, SATU PAGAR
-Pakej semakan sebelum final render — **Revisi 3** (BELUM DIRENDER — menunggu kelulusan)
+Pakej semakan sebelum final render — **Revisi 3** (versi B 4 footage: lihat FOOTAGE-REVIEW.md) (BELUM DIRENDER — menunggu kelulusan)
 
 Perubahan revisi 2: pin lokasi 📍 "Rumah Mak" dengan motion tracking ketika reveal; outro diganti dengan gambar outro khas baharu dari Drive.
 
@@ -20,7 +20,7 @@ Semua footage asal = DJI D-Log M, 25 fps, tiada audio. Diproses:
 - Skala 1080×1920 kekal nisbah (crop tengah sahaja, tiada regangan/distortion)
 
 ## 2. Storyboard visual
-`storyboard.jpg` — 22 frame sebenar dari 0.15 s hingga 19.95 s.
+`storyboard_A_3footage.jpg` — 22 frame sebenar dari 0.15 s hingga 19.95 s.
 
 ## 3. Timeline (jumlah 20.0 s)
 | Masa | Shot | Isi | Peralihan |

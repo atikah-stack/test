@@ -3,7 +3,9 @@
 Clips in assets/clips/ come from tools/prep_clips.sh: D-Log M -> Rec.709 (natural warm), 25 -> 30 fps by playing
 every source frame once (0.833x slow motion), so clip time = source time x 1.2.
 """
-import json
+import json, sys
+
+VERSION = (sys.argv[1] if len(sys.argv) > 1 else "A").upper()   # A = 3 footage (Revisi 3), B = 4 footage
 
 TRACK = json.load(open("tools/pin_track.json"))   # [[clip time, x, y]] from tools/track_pin.py (d0157)
 
@@ -11,11 +13,19 @@ TOTAL = 20.0
 X = 0.3                     # cross-dissolve length
 
 # (id, file, start, end, media start, note)
-SHOTS = [
+SHOTS_A = [
     ("s1", "d0162.mp4", 0.0, 7.3, 1.45, "HOOK + pullback: banglo klien dari depan; pokok palma masuk di hujung (wipe semula jadi)"),
     ("s2", "d0157.mp4", 7.0, 14.3, 0.2, "REVEAL: rumah ibu (atap merah) di depan, banglo klien di belakang — satu kawasan"),
     ("s3", "d0156.mp4", 14.0, 18.3, 7.8, "WIDE: banglo + rumah ibu + pagar, sawah di belakang"),
 ]
+SHOTS_B = [
+    ("s0", "d0161.mp4", 0.0, 3.3, 1.0, "HOOK a: sudut rendah depan-kiri merentasi pagar & laman — rumah ibu belum kelihatan"),
+    ("s1", "d0162.mp4", 3.0, 7.3, 4.45, "HOOK b + pullback: banglo dari depan; pokok palma masuk di hujung (wipe semula jadi)"),
+    SHOTS_A[1],
+    SHOTS_A[2],
+]
+SHOTS = SHOTS_A if VERSION == "A" else SHOTS_B
+SH = {sh[1]: sh for sh in SHOTS}
 OUTRO = (18.0, TOTAL)
 
 # text (start, end)
@@ -35,7 +45,8 @@ for i, (sid, f, s, e, ms, note) in enumerate(SHOTS):
     if i:
         js.append(f'      tl.fromTo("#{sid}", {{ opacity: 0 }}, {{ opacity: 1, duration: {X}, ease: "sine.inOut" }}, {s});')
 # gentle push on the wide so the last shot keeps moving under the closing line
-js.append(f'      tl.fromTo("#s3", {{ scale: 1.0 }}, {{ scale: 1.06, duration: {SHOTS[2][3] - SHOTS[2][2]}, ease: "none" }}, {SHOTS[2][2]});')
+w = SH["d0156.mp4"]
+js.append(f'      tl.fromTo("#{w[0]}", {{ scale: 1.0 }}, {{ scale: 1.06, duration: {round(w[3] - w[2], 3)}, ease: "none" }}, {w[2]});')
 
 # ---- outro (special outro image from the client Drive folder, 941x1672 -> 1080x1920, proportions kept, exactly 2 s incl. exit)
 #      full screen; CTA block raised 120 px into the safe zone by tools/outro_safe.py (no element scaled)
@@ -53,7 +64,7 @@ js += [f'      tl.fromTo("#outro", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.
        f'      tl.to("#outro", {{ opacity: 0, duration: 0.3, ease: "sine.in" }}, {o1 - 0.3});']
 
 # ---- "Rumah Mak" location pin: tip sits on the tracked roof point; follows it frame by frame (S2 = d0157)
-s2 = SHOTS[1]
+s2 = SH["d0157.mp4"]
 p0, p1 = PIN_T
 PIN_SVG = ('<svg id="pin-ico" viewBox="0 0 48 64" width="58" height="77" aria-label="📍"><path fill="#E8343F" stroke="#FFFFFF" stroke-width="3" '
            'd="M24 61C24 61 4 37 4 23a20 20 0 0 1 40 0c0 14-20 38-20 38z"/><circle cx="24" cy="23" r="7.5" fill="#FFFFFF"/></svg>')
@@ -146,5 +157,5 @@ html = f"""<!doctype html>
 </html>
 """
 open("index.html", "w").write(html)
-json.dump({"TOTAL": TOTAL, "SHOTS": SHOTS, "OUTRO": OUTRO, "HOOK": HOOK_T, "COUNTER": COUNTER_T, "CLOSE": CLOSE_T, "PIN": PIN_T, "OUTRO_IMG": "assets/outro/outro-khas-1080-safe.jpg"}, open("timeline.json", "w"), indent=1)
-print("built", TOTAL, "s")
+json.dump({"VERSION": VERSION, "TOTAL": TOTAL, "SHOTS": SHOTS, "OUTRO": OUTRO, "HOOK": HOOK_T, "COUNTER": COUNTER_T, "CLOSE": CLOSE_T, "PIN": PIN_T, "OUTRO_IMG": "assets/outro/outro-khas-1080-safe.jpg"}, open("timeline.json", "w"), indent=1)
+print("built version", VERSION, TOTAL, "s,", len(SHOTS), "shots")
