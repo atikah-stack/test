@@ -97,7 +97,7 @@
     26.5
    ],
    "speed": 0.85,
-   "label": "Ruang makan (perlu sahkan)",
+   "label": "Ruang makan",
    "kind": "reveal",
    "out": [
     18.99,
@@ -123,7 +123,7 @@
     31.0
    ],
    "speed": 0.75,
-   "label": "Ruang keluarga (perlu sahkan)",
+   "label": "Ruang keluarga",
    "kind": "reveal",
    "out": [
     23.33,
@@ -227,7 +227,7 @@
     54.6
    ],
    "speed": 0.85,
-   "label": "Bilik tidur A (pintu corak daun)",
+   "label": "Bilik tidur utama",
    "kind": "reveal",
    "out": [
     41.44,
@@ -253,7 +253,7 @@
     58.8
    ],
    "speed": 0.75,
-   "label": "Bilik air A",
+   "label": "Bilik air 1",
    "kind": "reveal",
    "out": [
     46.81,
@@ -279,7 +279,7 @@
     66.6
    ],
    "speed": 0.85,
-   "label": "Bilik tidur B (dinding hijau)",
+   "label": "Bilik tidur 2",
    "kind": "reveal",
    "out": [
     51.61,
@@ -305,7 +305,7 @@
     70.4
    ],
    "speed": 0.75,
-   "label": "Bilik air B (jubin hijau)",
+   "label": "Bilik air 2",
    "kind": "reveal",
    "out": [
     56.04,
@@ -331,7 +331,7 @@
     76.3
    ],
    "speed": 0.85,
-   "label": "Bilik tidur C (dinding biru, tiada aircond)",
+   "label": "Bilik tidur 3",
    "kind": "reveal",
    "out": [
     59.88,
@@ -357,7 +357,7 @@
     81.8
    ],
    "speed": 0.85,
-   "label": "Bilik tidur D (dinding biru, ada aircond)",
+   "label": "Bilik tidur 4",
    "kind": "reveal",
    "out": [
     64.61,
@@ -383,7 +383,7 @@
     84.8
    ],
    "speed": 0.75,
-   "label": "Bilik air C (jubin gelap)",
+   "label": "Bilik air 3",
    "kind": "reveal",
    "out": [
     69.59,
@@ -409,7 +409,7 @@
     90.8
    ],
    "speed": 0.85,
-   "label": "Bilik tidur E (dinding merah jambu)",
+   "label": "Bilik tidur 5",
    "kind": "reveal",
    "out": [
     73.35,
@@ -435,7 +435,7 @@
     94.9
    ],
    "speed": 0.75,
-   "label": "Bilik air D (jubin hijau)",
+   "label": "Bilik air 4",
    "kind": "reveal",
    "out": [
     78.73,
