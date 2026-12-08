@@ -40,7 +40,7 @@ CLOSE_T = (14.7, 17.85)
 PIN_T = (8.5, 14.05)        # "Rumah Mak" pin during the reveal, tracked to the red roof
 
 Y, W = "#FFD43B", "#FFFFFF"
-OUTLINE = "3.0px 0.0px 0 #000, 2.6px 1.5px 0 #000, 1.5px 2.6px 0 #000, 0.0px 3.0px 0 #000, -1.5px 2.6px 0 #000, -2.6px 1.5px 0 #000, -3.0px 0.0px 0 #000, -2.6px -1.5px 0 #000, -1.5px -2.6px 0 #000, -0.0px -3.0px 0 #000, 1.5px -2.6px 0 #000, 2.6px -1.5px 0 #000, 0 3px 8px rgba(0,0,0,.45)"   # hook: clear black outline like the reference
+OUTLINE = "4.0px 0.0px 0 #000, 3.8px 1.4px 0 #000, 3.1px 2.6px 0 #000, 2.0px 3.5px 0 #000, 0.7px 3.9px 0 #000, -0.7px 3.9px 0 #000, -2.0px 3.5px 0 #000, -3.1px 2.6px 0 #000, -3.8px 1.4px 0 #000, -4.0px 0.0px 0 #000, -3.8px -1.4px 0 #000, -3.1px -2.6px 0 #000, -2.0px -3.5px 0 #000, -0.7px -3.9px 0 #000, 0.7px -3.9px 0 #000, 2.0px -3.5px 0 #000, 3.1px -2.6px 0 #000, 3.8px -1.4px 0 #000, 0 4px 10px rgba(0,0,0,.5)"   # hook: clear 4 px black outline like the reference
 SHADOW = "0 3px 10px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6)"
 if REF:   # reference typography: soft dark glow around the letters instead of a hard drop shadow
     SHADOW = "0 0 16px rgba(0,0,0,.55), 0 2px 5px rgba(0,0,0,.7)"
@@ -103,7 +103,7 @@ if REF:
     #    both lines appear together with a ~0.1 s opacity fade and leave with a ~0.1 s fade (no movement).
     #  COUNTER (twist) = UPPERCASE Montserrat ExtraBold, white + yellow key words, subtle black shadow, punch line bigger;
     #    lines come in one by one (~0.3 s apart) with a ~0.12 s fade out of a slight blur; all lines leave together in ~0.13 s.
-    HEAD = ('<svg id="hook-ico" viewBox="0 0 100 100" width="62" height="62" aria-label="🗣️"><path fill="#3A97FF" '
+    HEAD = ('<svg id="hook-ico" viewBox="0 0 100 100" width="70" height="70" aria-label="🗣️"><path fill="#3A97FF" '
             'd="M30 100C30 88 22 80 20 62C16 30 36 8 58 8C76 8 86 20 86 34L94 48C95 50 94 52 91 52L88 52L89 60C89 63 87 65 84 65'
             'L84 70C84 76 78 79 70 77L64 76L66 100Z"/></svg>')
     rows.append(f'      <div id="hook" class="clip" data-start="{h0}" data-duration="{round(h1 - h0, 2)}" data-track-index="5" style="z-index:40">\n'
@@ -159,13 +159,13 @@ js += [f'      tl.fromTo("#close", {{ opacity: 0 }}, {{ opacity: 1, duration: 1.
 
 REF_CSS = f"""      /* reference typography — all text centred on x = 540, inside the TikTok / Reels / FB safe zone */
       #hook {{ position: absolute; left: 0; right: 0; top: 470px; padding: 0 90px; display: flex; flex-direction: column; align-items: center; text-align: center; }}
-      .hk {{ color: #FFFFFF; font-weight: 600; font-size: 52px; line-height: 1.32; white-space: nowrap; text-shadow: {OUTLINE}; }}
-      #hook-1 {{ display: flex; align-items: center; gap: 8px; }}
+      .hk {{ color: #FFFFFF; font-weight: 600; font-size: 59px; line-height: 1.3; white-space: nowrap; text-shadow: {OUTLINE}; }}
+      #hook-1 {{ display: flex; align-items: center; gap: 10px; }}
       #hook-ico {{ flex: none; filter: drop-shadow(0 2px 4px rgba(0,0,0,.45)); }}
       #counter {{ position: absolute; left: 0; right: 0; top: 400px; padding: 0 90px; display: flex; flex-direction: column; align-items: center; text-align: center; }}
-      .ct {{ color: #FFFFFF; font-weight: 800; font-size: 52px; line-height: 1.2; letter-spacing: 0.01em; white-space: nowrap;
+      .ct {{ color: #FFFFFF; font-weight: 900; font-size: 58px; line-height: 1.18; letter-spacing: 0; white-space: nowrap;
         text-shadow: 0 2px 6px rgba(0,0,0,.6), 0 0 3px rgba(0,0,0,.45); }}
-      .ct-big {{ font-size: 68px; line-height: 1.15; }}"""
+      .ct-big {{ font-size: 74px; line-height: 1.14; }}"""
 OLD_CSS = f"""      #hook {{ position: absolute; left: 0; right: 0; top: {"250px; padding: 100px 90px 110px" if REF else "300px; padding: 60px 90px 70px"}; display: flex; flex-direction: column; align-items: center;
         text-align: center; gap: 6px; background: radial-gradient(ellipse 62% 50% at 50% {"60%, rgba(0,0,0,.6) 0%, rgba(0,0,0,.32) 40%, rgba(0,0,0,0) 70%" if REF else "50%, rgba(0,0,0,.42) 0%, rgba(0,0,0,.2) 55%, rgba(0,0,0,0) 82%"}); }}
       #hook-ico {{ margin-bottom: 10px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.45)); }}
@@ -192,7 +192,7 @@ html = f"""<!doctype html>
       .y {{ color: {Y}; }}
       #close {{ position: absolute; left: 162px; right: 162px; top: 1330px; display: flex; align-items: center; justify-content: center; gap: 16px;
         padding: 26px 0; background: radial-gradient(ellipse 58% 60% at 50% 50%, rgba(0,0,0,.42) 0%, rgba(0,0,0,.18) 55%, rgba(0,0,0,0) 85%); }}
-      #close-t {{ color: #FFFFFF; font-weight: 500; font-size: 52px; letter-spacing: 0.02em; white-space: nowrap;
+      #close-t {{ color: #FFFFFF; font-weight: 600; font-size: 52px; letter-spacing: 0.02em; white-space: nowrap;
         text-shadow: 0 2px 4px rgba(0,0,0,.7), 0 4px 18px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.5); }}
       #heart {{ flex: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,.5)); }}
       #pin {{ position: absolute; left: 0; top: 0; width: 0; height: 0; }}

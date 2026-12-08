@@ -16,8 +16,8 @@ Perbandingan: `preview/06_hook_reference_vs_baharu.jpg`, `preview/07_counter_ref
 ## Adaptasi dalam Versi B (0161, 0162, 0157, 0156)
 | Elemen | Kini |
 |---|---|
-| Hook | `[ikon kepala biru] : Dah besar panjang pun` / `nak berkepit dengan mak!` — sentence case, putih sepenuhnya, SemiBold 52 px, outline hitam 3 px + bayang lembut, tiada kuning, 2 baris center, y ≈ 480–590. Muncul serentak fade 0.1 s (0.35 s), hilang fade 0.1 s (4.9 s) |
-| Counter | `SEKURANG-KURANGNYA,` / `TAK PERLU TUNGGU RAYA` / `UNTUK JENGUK MAK.` — ExtraBold, putih, "JENGUK MAK." kuning, bayang hitam halus; baris 1–2 52 px, punchline 68 px. Baris masuk satu demi satu (8.1 / 8.4 / 8.7 s, fade 0.12 s dari blur halus), hilang serentak 0.13 s (13.9 s) |
+| Hook | `[ikon kepala biru] : Dah besar panjang pun` / `nak berkepit dengan mak!` — sentence case, putih sepenuhnya, SemiBold 59 px (v3, dari 52), outline hitam 4 px (dari 3) + bayang lembut, ikon 70 px (dari 62), tiada kuning, 2 baris center, x 137–951 (jarak tepi 137/128 px), y ≈ 478–621. Muncul serentak fade 0.1 s (0.35 s), hilang fade 0.1 s (4.9 s) |
+| Counter | `SEKURANG-KURANGNYA,` / `TAK PERLU TUNGGU RAYA` / `UNTUK JENGUK MAK.` — Montserrat Black 900 (v3), putih, "JENGUK MAK." kuning, bayang hitam halus; baris 1–2 58 px (dari 52, +12%), punchline 74 px (dari 68), x 115–966 (jarak tepi 115/113 px), y ≈ 412–606. Baris masuk satu demi satu (8.1 / 8.4 / 8.7 s, fade 0.12 s dari blur halus), hilang serentak 0.13 s (13.9 s) |
 | Footage | Clean & natural: grade cerah & jelas (tiada light leak, tiada kilauan pada footage) |
 | Peralihan | Dissolve 0.3 s (seperti diluluskan); ke outro potong ke hitam dan outro naik dari hitam (seperti reference) |
 | Kekal | Pin "Rumah Mak" + motion tracking, closing "Dua rumah, satu pagar. ❤️", outro khas 2.0 s termasuk animasi keluar, 20.0 s, 1080×1920 30 fps, tanpa audio, safe zone |
@@ -25,3 +25,12 @@ Perbandingan: `preview/06_hook_reference_vs_baharu.jpg`, `preview/07_counter_ref
 Nota: reference ada satu peralihan cahaya lembut antara shot 1 dan 2 (≈8.4–9.0 s). Ia **tidak** dimasukkan kerana diminta visual drone clean tanpa efek — boleh ditambah versi halus jika mahu.
 
 Bina: `python3 build.py BREF` (lalai).
+
+
+## Revisi v3 — minor typography
+
+- Hook 52 → 59 px, outline 3 → 4 px, ikon 62 → 70 px.
+- Counter ExtraBold → Black 900; 52 → 58 px (+12%); punchline "JENGUK MAK." 68 → 74 px, kuning.
+- Closing "Dua rumah, satu pagar. ❤️" Medium 500 → SemiBold 600 (52 px, x 183–897).
+- Semua teks center, jarak tepi ≥ 113 px (safe zone 90 px), dalam kawasan cover 3:4 (y 240–1680).
+- Tiada perubahan pada ayat, footage, grading, pin, timing, transition, animasi atau outro.
