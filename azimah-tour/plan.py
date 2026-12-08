@@ -1,14 +1,14 @@
 import json, numpy as np
-RAW_END=316.04
+RAW_END=313.8   # footage ends before the camera pushes into the TV glass (cameraman reflection from raw 314.9)
 # (raw_start, raw_end, speed, label, kind)  kind: hook/walk/reveal/door/feature/stairs/end
 SEG=[
 (0.0,3.0,1.0,"Hook – fasad dari jalan","hook"),
 (3.0,6.0,1.0,"Menghampiri rumah (info lokasi)","walk"),
-(6.0,9.3,1.0,"Imprint concrete","feature"),
-(9.3,12.9,1.0,"Landskap halaman","feature"),
-(12.9,16.6,1.0,"Fasad split-level","feature"),
-(16.6,20.0,1.0,"Porch","feature"),
-(20.0,23.4,1.0,"Porch (ukuran)","reveal"),
+(6.0,9.4,1.0,"Imprint concrete (callout)","feature"),
+(9.4,12.8,1.0,"Landskap halaman (callout)","feature"),
+(12.8,15.4,1.0,"Struktur split-level (callout)","feature"),
+(15.4,20.4,0.7,"Porch 4 kereta – slow 0.7x (optical-flow)","porch"),
+(20.4,23.4,1.6,"Ke veranda","walk"),
 (23.4,29.4,2.0,"Ke tangga pintu masuk (info bilik)","walk"),
 (29.4,34.4,1.0,"Veranda","reveal"),
 (34.4,41.6,2.5,"Pintu utama dibuka","door"),
@@ -65,11 +65,10 @@ SEG=tighten(SEG)
 GFX=[
 (0.05,2.95,"hook","",""),
 (3.1,5.95,"info","Kemaman, Terengganu","2,662 KPS"),
-(6.4,9.0,"feat","","IMPRINT CONCRETE"),
-(9.7,12.6,"feat","","LANDSKAP HALAMAN"),
-(13.3,16.3,"feat","","BANGLO SPLIT-LEVEL"),
-(17.0,19.7,"feat","PORCH LUAS","MUAT 4 KERETA!"),
-(20.4,23.2,"room","PORCH","27’ × 26’"),
+(6.2,8.9,"call","","IMPRINT CONCRETE","imprint"),
+(9.8,12.3,"call","","LANDSKAP HALAMAN","landskap"),
+(13.4,15.6,"call","STRUKTUR","SPLIT-LEVEL","split"),
+(15.95,20.2,"porch","PORCH 27’ × 26’","702 KPS","MUAT 4 KERETA!"),
 (23.9,29.2,"info2","4 Bilik Tidur","3 Bilik Air","1 Bilik Utiliti"),
 (29.8,34.1,"room","VERANDA","15’ × 5’"),
 (48.0,53.0,"room","RUANG TAMU","17’ × 15’"),
@@ -81,13 +80,13 @@ GFX=[
 (162.6,168.6,"room","RUANG DAPUR","10’ × 10’"),
 (184.0,189.6,"room","RUANG DOBI","6’ × 4’"),
 (197.4,203.0,"room","BILIK AIR 3","6’ × 4’"),
-(215.0,222.6,"feat","SPLIT-LEVEL","BAHAGIAN ATAS"),
+(215.0,222.6,"stairs","SPLIT-LEVEL","BAHAGIAN ATAS"),
 (225.4,231.8,"room","RUANG KELUARGA","13’ × 11’"),
 (237.6,243.4,"room","BILIK TIDUR 2","13’ × 10’"),
 (253.8,262.0,"room","BILIK TIDUR UTAMA","19’ × 13’"),
 (266.8,273.6,"room","WALK-IN CLOSET","8’ × 7’"),
 (289.4,295.4,"room","BILIK AIR 1","6’ × 5’"),
-(310.5,316.04,"price","Harga asas bermula","RM —"),
+# price graphic removed – harga asas belum disahkan (do not display)
 ]
 RAMP=0.9   # width of ease-in/ease-out window (raw seconds)
 def step(t):
@@ -113,6 +112,22 @@ GFX=[fit(g) for g in GFX]
 plan={"segments":[dict(raw=[a,b],speed=s,label=l,kind=k,out=[round(o(a),2),round(o(b),2)]) for a,b,s,l,k in SEG],
       "graphics":[dict(raw=[g[0],g[1]],kind=g[2],t1=g[3],t2=g[4],t3=(g[5] if len(g)>5 else ''),out=[round(o(g[0]),2),round(o(g[1]),2)]) for g in GFX],
       "total_out":round(o(RAW_END),2),"min_speed":float(sp.min()),"max_speed":float(sp.max())}
+import geom
+pts=np.loadtxt('../drive/pts.txt'); TRK=json.load(open('track.json')); FPS=25
+def raw_at(t_out): return float(np.interp(t_out,out,ts))
+def idx_at(r): return float(np.interp(r,pts,np.arange(len(pts))))
+from scipy.ndimage import gaussian_filter1d
+for g in plan["graphics"]:
+    if g["kind"]!="call": continue
+    tr=TRK[g["t3"]]; xy=np.array(tr["xy"]); n0=int(np.ceil(g["out"][0]*FPS)); n1=int(np.floor(g["out"][1]*FPS))
+    P=[]
+    for n in range(n0,n1+1):
+        ix=idx_at(raw_at(n/FPS)); k=ix-tr["i0"]; k=min(max(k,0),len(xy)-1)
+        p=np.array([np.interp(k,np.arange(len(xy)),xy[:,0]),np.interp(k,np.arange(len(xy)),xy[:,1])])
+        P.append(geom.apply_pt(geom.matrix(ix,n/FPS),p))
+    P=np.array(P); L=np.stack([gaussian_filter1d(P[:,0],10,mode='nearest'),gaussian_filter1d(P[:,1],10,mode='nearest')],1)
+    g["track"]=dict(n0=n0,dot=P.round(1).tolist(),lab=L.round(1).tolist())
+    print(g["t2"],"dot x",P[:,0].min().round(),P[:,0].max().round(),"y",P[:,1].min().round(),P[:,1].max().round())
 np.save("curve.npy",np.stack([ts,out]))
 json.dump(plan,open("plan.json","w"),ensure_ascii=False,indent=1)
 print("total",plan["total_out"],"min",plan["min_speed"],"max",plan["max_speed"])
