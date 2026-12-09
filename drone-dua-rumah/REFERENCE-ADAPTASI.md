@@ -46,4 +46,5 @@ Bina: `python3 build.py BREF` (lalai).
 
 - Ikon kepala biru custom diganti emoji sebenar 🗣️ Apple/iOS (`assets/emoji/speaking-head-apple.png`, 72 px). Teks, outline, kedudukan, animasi dan semua elemen lain tidak berubah.
 - Nota lesen: imej emoji Apple © Apple Inc., tidak dilesenkan untuk kegunaan komersial; dipilih oleh klien. Alternatif Noto (Apache-2.0): `EMOJI=noto python3 build.py`.
+- Hook kemudian dikecilkan ke 51 px (emoji 62 px), dinaikkan ke y 291–415, "nak" ke baris 1.
 - Export dirender semula: 600 frame, 20.000 s, H.264 High, 1080×1920, 30 fps, tanpa audio, faststart.
