@@ -1,0 +1,166 @@
+{
+ "streams": [
+  "video"
+ ],
+ "audio_streams": 0,
+ "codec": "h264",
+ "profile": "High",
+ "w": 1080,
+ "h": 1920,
+ "pix": "yuv420p",
+ "fps": "25/1",
+ "avg_fps": "25/1",
+ "frames": 4123,
+ "duration": 164.92,
+ "size_bytes": 262239397,
+ "bitrate_kbps": 12720,
+ "color": [
+  "bt709",
+  "bt709",
+  "bt709",
+  "tv"
+ ],
+ "faststart": true,
+ "md5": "1c6c0ea5b05b93cae41a5361079a0532",
+ "colour_check": [
+  [
+   0,
+   0,
+   0.624,
+   0.033
+  ],
+  [
+   873,
+   1258,
+   1.057,
+   0.037
+  ],
+  [
+   1067,
+   1595,
+   0.744,
+   0.033
+  ],
+  [
+   1164,
+   1712,
+   0.847,
+   0.131
+  ],
+  [
+   1261,
+   1948,
+   0.923,
+   0.031
+  ],
+  [
+   1358,
+   2068,
+   1.43,
+   0.065
+  ],
+  [
+   1455,
+   2353,
+   0.87,
+   0.028
+  ],
+  [
+   1552,
+   2642,
+   0.966,
+   0.077
+  ],
+  [
+   1649,
+   2755,
+   1.021,
+   0.027
+  ],
+  [
+   1746,
+   3046,
+   1.149,
+   0.069
+  ],
+  [
+   1940,
+   3458,
+   0.989,
+   0.093
+  ],
+  [
+   2037,
+   3749,
+   1.116,
+   0.074
+  ]
+ ],
+ "overlay_frames": 1760,
+ "safe_zone_violations": 0,
+ "overlay_bbox": [
+  104,
+  897,
+  260,
+  1451
+ ],
+ "sel": {
+  "first": 0,
+  "last": 7271,
+  "monotonic": true,
+  "repeats": 0,
+  "max_step": 3
+ },
+ "dims_ok": true,
+ "dims_mismatch": {},
+ "texts": [
+  "1 Bilik Utiliti",
+  "10’ × 10’",
+  "11’ × 9’",
+  "12’ × 11’",
+  "13’ × 10’",
+  "13’ × 11’",
+  "14’ × 11’",
+  "15’ × 5’",
+  "16’ × 8’",
+  "17’ × 15’",
+  "19’ × 13’",
+  "2,662 KPS",
+  "3 Bilik Air",
+  "4 Bilik Tidur",
+  "6’ × 4’",
+  "6’ × 5’",
+  "702 KPS",
+  "7’ × 5’",
+  "8’ × 7’",
+  "BAHAGIAN ATAS",
+  "BANGLO SPLIT-LEVEL",
+  "BILIK AIR 1",
+  "BILIK AIR 2",
+  "BILIK AIR 3",
+  "BILIK TIDUR 2",
+  "BILIK TIDUR 3",
+  "BILIK TIDUR 4",
+  "BILIK TIDUR UTAMA",
+  "BILIK UTILITI",
+  "Dibina oleh",
+  "IMPRINT CONCRETE",
+  "JOM TOUR!",
+  "Kemaman, Terengganu",
+  "LANDSKAP HALAMAN",
+  "MAHLIGAI IDAMAN",
+  "MUAT 4 KERETA!",
+  "PORCH 27’ × 26’",
+  "RUANG DAPUR",
+  "RUANG DOBI",
+  "RUANG KELUARGA",
+  "RUANG MAKAN",
+  "RUANG TAMU",
+  "SPLIT-LEVEL",
+  "STRUKTUR",
+  "VERANDA",
+  "WALK-IN CLOSET"
+ ],
+ "price_text": false,
+ "graphic_overlap": false
+}
