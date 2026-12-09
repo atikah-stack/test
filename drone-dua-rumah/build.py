@@ -105,10 +105,10 @@ if REF:
     #    lines come in one by one (~0.3 s apart) with a ~0.12 s fade out of a slight blur; all lines leave together in ~0.13 s.
     # Real 🗣️ (Speaking Head) emoji image — EMOJI=apple (iOS look, default) or EMOJI=noto (Apache-2.0)
     EMOJI = os.environ.get("EMOJI", "apple")
-    HEAD = (f'<img id="hook-ico" src="assets/emoji/speaking-head-{EMOJI}.png" width="72" height="72" alt="🗣️">')
+    HEAD = (f'<img id="hook-ico" src="assets/emoji/speaking-head-{EMOJI}.png" width="62" height="62" alt="🗣️">')
     rows.append(f'      <div id="hook" class="clip" data-start="{h0}" data-duration="{round(h1 - h0, 2)}" data-track-index="5" style="z-index:40">\n'
-                f'        <div id="hook-1" class="hk">{HEAD}<span>: Dah besar panjang pun</span></div>\n'
-                '        <div id="hook-2" class="hk">nak berkepit dengan mak!</div>\n'
+                f'        <div id="hook-1" class="hk">{HEAD}<span>: Dah besar panjang pun nak</span></div>\n'
+                '        <div id="hook-2" class="hk">berkepit dengan mak!</div>\n'
                 '      </div>')
     js += [f'      tl.fromTo("#hook", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.1, ease: "none" }}, {h0});',
            f'      tl.to("#hook", {{ opacity: 0, duration: 0.1, ease: "none" }}, {round(h1 - 0.1, 2)});']
@@ -158,9 +158,9 @@ js += [f'      tl.fromTo("#close", {{ opacity: 0 }}, {{ opacity: 1, duration: 1.
        f'      tl.to("#close", {{ opacity: 0, duration: 0.35, ease: "sine.in" }}, {k1 - 0.35});']
 
 REF_CSS = f"""      /* reference typography — all text centred on x = 540, inside the TikTok / Reels / FB safe zone */
-      #hook {{ position: absolute; left: 0; right: 0; top: 470px; padding: 0 90px; display: flex; flex-direction: column; align-items: center; text-align: center; }}
-      .hk {{ color: #FFFFFF; font-weight: 600; font-size: 59px; line-height: 1.3; white-space: nowrap; text-shadow: {OUTLINE}; }}
-      #hook-1 {{ display: flex; align-items: center; gap: 10px; }}
+      #hook {{ position: absolute; left: 0; right: 0; top: 284px; padding: 0 90px; display: flex; flex-direction: column; align-items: center; text-align: center; }}
+      .hk {{ color: #FFFFFF; font-weight: 600; font-size: 51px; line-height: 1.3; white-space: nowrap; text-shadow: {OUTLINE}; }}
+      #hook-1 {{ display: flex; align-items: center; gap: 8px; }}
       #hook-ico {{ flex: none; filter: drop-shadow(0 2px 4px rgba(0,0,0,.45)); }}
       #counter {{ position: absolute; left: 0; right: 0; top: 400px; padding: 0 90px; display: flex; flex-direction: column; align-items: center; text-align: center; }}
       .ct {{ color: #FFFFFF; font-weight: 900; font-size: 55px; line-height: 1.18; letter-spacing: 0; white-space: nowrap;
