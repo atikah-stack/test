@@ -1,0 +1,213 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Mahligai Idaman – approved storyboard design (same fonts, colours, sizes, placement).
+     v2 = animation refinement only: cubic-bezier easing, no overshoot/bounce, staggered reveals,
+     count-up numbers, Lucide icons (ISC, v0.460.0, single library), planar-tracked imprint ring. -->
+<style>
+  @font-face{font-family:'Montserrat';font-weight:100 900;src:url(assets/fonts/Montserrat-VF.ttf)}
+  @font-face{font-family:'Poppins';font-weight:600;src:url(assets/fonts/Poppins-SemiBold.ttf)}
+  @font-face{font-family:'Poppins';font-weight:700;src:url(assets/fonts/Poppins-Bold.ttf)}
+  @font-face{font-family:'Poppins';font-weight:800;src:url(assets/fonts/Poppins-ExtraBold.ttf)}
+  :root{--yellow:#FFD23F;--shadow:0 2px 6px rgba(0,0,0,.55),0 4px 22px rgba(0,0,0,.45);}
+  html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:'Poppins',sans-serif;color:#fff}
+  .g{position:absolute;left:0;width:1080px;text-align:center;opacity:0;text-shadow:var(--shadow)}
+  .ln{display:block;white-space:nowrap;will-change:transform,opacity}
+  .num{font-variant-numeric:tabular-nums}
+  svg.ic{overflow:visible;filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))}
+  svg.ic *{fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+  /* hook */
+  #shade{position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(180deg,rgba(0,0,0,.40),rgba(0,0,0,.18) 45%,rgba(0,0,0,0));opacity:0}
+  #hook{position:absolute;left:0;right:0;top:330px;opacity:0;font-family:'Montserrat',sans-serif}
+  #hook .hd{display:block;width:max-content;margin:0 auto;font-weight:800;line-height:1;letter-spacing:-0.005em;text-transform:uppercase;white-space:nowrap;color:#fff;
+    text-shadow:0 6px 22px rgba(0,0,0,.42),0 2px 6px rgba(0,0,0,.30);transform-origin:50% 60%;opacity:0}
+  #hook .y{color:#EEC55B}
+  /* room pop-up */
+  #room{top:1150px}
+  #rmN{font-weight:600;font-size:65px;letter-spacing:2px;line-height:1.1}
+  #rmD{font-weight:700;font-size:108px;line-height:1.05;color:var(--yellow);margin-top:2px}
+  /* location */
+  #info{top:265px}
+  .iA{font-weight:600;font-size:44px;line-height:1.2;display:flex;justify-content:center;align-items:center;gap:12px}
+  .rule{width:90px;height:4px;border-radius:2px;background:var(--yellow);margin:18px auto 16px;box-shadow:0 2px 8px rgba(0,0,0,.35);transform-origin:50% 50%}
+  .iB{font-weight:700;font-size:84px;line-height:1.05;color:var(--yellow)}
+  /* specs */
+  #info2{top:265px}
+  #info2 .row{display:flex;align-items:center;gap:22px;height:96px}
+  #info2 .box{display:inline-flex;flex-direction:column;align-items:flex-start;margin:0 auto}
+  #info2 svg{width:74px;height:74px}
+  #info2 .tx{font-weight:700;font-size:66px;color:var(--yellow);white-space:nowrap}
+  /* ending */
+  #feat{top:1150px}
+  #ftA{font-weight:600;font-size:62px;letter-spacing:2px;line-height:1.1}
+  #ftB{font-weight:700;font-size:92px;line-height:1.05;color:var(--yellow);margin-top:2px}
+  /* tracked callout */
+  #callSvg{position:absolute;left:0;top:0;opacity:0}
+  #callLab{position:absolute;top:0;left:0;text-align:center;opacity:0;text-shadow:var(--shadow)}
+  #clA{display:block;font-weight:600;font-size:40px;letter-spacing:3px;line-height:1.1;white-space:nowrap}
+  #clB{display:block;font-weight:700;font-size:62px;line-height:1.05;color:var(--yellow);white-space:nowrap}
+  /* porch */
+  #porch{top:1060px}
+  #poA{font-weight:600;font-size:62px;letter-spacing:2px;line-height:1.12}
+  #poDim{display:block;margin:6px auto 4px;width:560px;height:30px;overflow:visible;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+  #poB{font-weight:800;font-size:112px;line-height:1.02;color:var(--yellow)}
+  #poC{font-weight:700;font-size:62px;line-height:1.12}
+  #cars{display:flex;justify-content:center;gap:24px;margin-top:8px}
+  #cars svg{width:70px;height:70px}
+  /* stairs */
+  #stairs{top:1150px}
+  #arrow{position:absolute;left:465px;top:905px;width:150px;height:240px;opacity:0;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+  #arrow path{fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+</style></head>
+<body>
+<div id="shade"></div>
+<div id="hook">
+  <div id="h1" class="hd" style="font-weight:700">BANGLO SPLIT-LEVEL</div>
+  <div id="h2" class="hd y">JOM TOUR!</div>
+</div>
+<div id="info" class="g"><div class="iA"><svg id="pin" class="ic" width="40" height="40" viewBox="0 0 24 24"><path stroke="#FFD23F" d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle stroke="#FFD23F" cx="12" cy="10" r="3"/></svg><span id="infoA" class="ln"></span></div><div id="infoR" class="rule"></div><div id="infoB" class="iB num ln"></div></div>
+<div id="info2" class="g"><div class="box">
+  <div class="row"><svg class="ic" viewBox="0 0 24 24"><g stroke="#fff"><path pathLength="1" d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path pathLength="1" d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path pathLength="1" d="M12 4v6"/><path pathLength="1" d="M2 18h20"/></g></svg><span id="info2A" class="tx"></span></div>
+  <div class="row"><svg class="ic" viewBox="0 0 24 24"><g stroke="#fff"><path pathLength="1" d="M10 4 8 6"/><path pathLength="1" d="M17 19v2"/><path pathLength="1" d="M2 12h20"/><path pathLength="1" d="M7 19v2"/><path pathLength="1" d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></g></svg><span id="info2B" class="tx"></span></div>
+  <div class="row"><svg class="ic" viewBox="0 0 24 24"><g stroke="#fff"><path pathLength="1" d="M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14"/><path pathLength="1" d="M2 20h20"/><path pathLength="1" d="M14 12v.01"/></g></svg><span id="info2C" class="tx"></span></div>
+</div></div>
+<div id="feat" class="g"><span id="ftA" class="ln"></span><div id="ftR" class="rule" style="margin:14px auto 12px"></div><span id="ftB" class="ln"></span></div>
+<svg id="callSvg" width="1080" height="1920">
+  <polygon id="clP" fill="rgba(255,210,63,.10)" stroke="#FFD23F" stroke-width="3" pathLength="1" style="filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))"/>
+  <line id="clL" stroke="#fff" stroke-width="3" stroke-linecap="round" style="filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))"/>
+  <circle id="clR" r="17" fill="none" stroke="#fff" stroke-width="3" style="filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))"/><circle id="clD" r="7" fill="#FFD23F"/></svg>
+<div id="callLab"><span id="clA" class="ln"></span><span id="clB" class="ln"></span></div>
+<div id="porch" class="g"><span id="poA" class="ln"></span>
+  <svg id="poDim" viewBox="0 0 560 30"><g stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none">
+    <line id="dmL" x1="280" y1="15" x2="280" y2="15"/><line id="dmR" x1="280" y1="15" x2="280" y2="15"/>
+    <path id="dtL" d="M2 3v24 M2 15l12-7 M2 15l12 7"/><path id="dtR" d="M558 3v24 M558 15l-12-7 M558 15l-12 7"/></g></svg>
+  <span id="poB" class="ln num"></span><span id="poC" class="ln"></span>
+  <div id="cars"></div></div>
+<div id="stairs" class="g"><span id="stA" class="ln" style="font-weight:600;font-size:62px;letter-spacing:2px;line-height:1.1"></span><span id="stB" class="ln" style="font-weight:700;font-size:92px;line-height:1.05;color:var(--yellow)"></span></div>
+<svg id="arrow" viewBox="0 0 100 160"><path id="ar0" d="M14 136 L50 104 L86 136"/><path id="ar1" d="M14 94 L50 62 L86 94"/><path id="ar2" d="M14 52 L50 20 L86 52"/></svg>
+<div id="room" class="g"><span id="rmN" class="ln"></span><span id="rmD" class="ln"></span></div>
+<script>
+window.GFX = window.GFX || [];
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+// cubic-bezier(x1,y1,x2,y2) solver
+function bez(x1,y1,x2,y2){const A=(a,b)=>1-3*b+3*a,B=(a,b)=>3*b-6*a,C=a=>3*a,cv=(t,a,b)=>((A(a,b)*t+B(a,b))*t+C(a))*t,
+  sl=(t,a,b)=>3*A(a,b)*t*t+2*B(a,b)*t+C(a);
+  return x=>{x=clamp(x);let t=x;for(let i=0;i<8;i++){const s=sl(t,x1,x2);if(Math.abs(s)<1e-6)break;t-=(cv(t,x1,x2)-x)/s;}return cv(clamp(t),y1,y2);};}
+const EOUT=bez(.22,1,.36,1);      // entry: smooth deceleration, no overshoot
+const EIN=bez(.55,0,1,.45);       // exit
+const EIO=bez(.65,0,.35,1);       // in-out (count-up, lines)
+// entry 0.35 s (opacity in first 60 %), settle via easing tail, exit 0.30 s
+function anim(el,L,D,{delay=0,dur=.35,dy=16,s0=.95,out=.30,exitDelay=0}={}){
+  const p=clamp((L-delay)/dur), e=EOUT(p), x=clamp((L-(D-out-exitDelay))/out), xe=EIN(x);
+  const o=clamp(p/.6)*(1-xe);
+  el.style.opacity=o; el.style.transform=`translateY(${dy*(1-e)-6*xe}px) scale(${(s0+(1-s0)*e)*(1-.02*xe)})`; return o;
+}
+const fmt=n=>n.toLocaleString('en-US');
+function countUp(L,delay,dur,target){return Math.round(target*EIO(clamp((L-delay)/dur)));}
+function fitHook(){const W=660;for(const id of ['h1','h2']){const el=$(id);el.style.fontSize='100px';const w=el.getBoundingClientRect().width;el.style.fontSize=(100*W/w).toFixed(2)+'px';}
+  $('h2').style.marginTop='12px';}
+document.fonts.ready.then(fitHook); fitHook();
+const CAR='<svg class="ic" viewBox="0 0 24 24"><g stroke="#fff"><path pathLength="1" d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle pathLength="1" cx="7" cy="17" r="2"/><path pathLength="1" d="M9 17h6"/><circle pathLength="1" cx="17" cy="17" r="2"/></g></svg>';
+$('cars').innerHTML=CAR.repeat(4);
+function fitW(id,fs,W=660){const el=$(id);el.style.fontSize=fs+'px';const r=document.createRange();r.selectNodeContents(el);const w=r.getBoundingClientRect().width;if(w>W)el.style.fontSize=(fs*W/w).toFixed(1)+'px';}
+window.render=function(t){
+  let vis=false;
+  for(const id of ['hook','shade','info','info2','room','feat','callSvg','callLab','porch','stairs','arrow']) $(id).style.opacity=0;
+  for(const g of GFX){
+    const [a,b]=g.out; if(t<a||t>=b) continue;
+    const L=t-a, D=b-a;
+    if(g.kind==='hook'){
+      // staggered scale reveal; JOM TOUR! gets a slightly larger scale travel + 1.5 % settle (no bounce)
+      const x=clamp((L-(D-0.30))/0.30), xe=EIN(x);
+      $('hook').style.opacity=1-xe; $('hook').style.transform=`translateY(${-12*xe}px)`;
+      $('shade').style.opacity=EOUT(clamp(L/0.3))*(1-xe);
+      const p1=clamp((L-0.05)/0.40), e1=EOUT(p1);
+      $('h1').style.opacity=clamp(p1/.6); $('h1').style.transform=`translateY(${20*(1-e1)}px) scale(${0.94+0.06*e1})`;
+      const p2=clamp((L-0.17)/0.42), e2=EOUT(p2), st=clamp((L-0.59)/0.18), settle=1+0.015*Math.sin(Math.PI*st);
+      $('h2').style.opacity=clamp(p2/.6); $('h2').style.transform=`translateY(${24*(1-e2)}px) scale(${(0.90+0.10*e2)*settle})`;
+      vis=true;
+    } else if(g.kind==='room'){
+      $('rmN').textContent=g.t1; $('rmD').textContent=g.t2; $('room').style.opacity=1;
+      const o=anim($('rmN'),L,D,{delay:0}); anim($('rmD'),L,D,{delay:.10,dy:20}); vis=vis||o>0;
+    } else if(g.kind==='call'){
+      const T=g.track, n=Math.round(t*25)-T.n0, k=Math.max(0,Math.min(T.dot.length-1,n));
+      const [dx,dy]=T.dot[k], [lx]=T.lab[k];
+      const fo=1-EIN(clamp((L-(D-0.30))/0.30));
+      const pDot=EOUT(clamp(L/0.30)), pLine=EIO(clamp((L-0.18)/0.40)), pA=EOUT(clamp((L-0.40)/0.35)), pB=EOUT(clamp((L-0.50)/0.35));
+      $('clA').textContent=g.t1; $('clA').style.display=g.t1?'block':'none'; $('clB').textContent=g.t2;
+      const lab=$('callLab'); const w=lab.offsetWidth, h=lab.offsetHeight;
+      const GAP=g.t3==='imprint'?175:200;
+      let cx=Math.min(900-w/2,Math.max(100+w/2,lx)); let top=dy-GAP-h; top=Math.max(265,Math.min(1470-h,top));
+      lab.style.left=(cx-w/2)+'px'; lab.style.top=top+'px'; lab.style.opacity=fo;
+      $('clA').style.opacity=clamp(pA/.6); $('clA').style.transform=`translateY(${12*(1-pA)}px)`;
+      $('clB').style.opacity=clamp(pB/.6); $('clB').style.transform=`translateY(${14*(1-pB)}px)`;
+      const P=$('clP');
+      let ty=dy-17;                                   // leader-line target
+      if(g.plane){                                    // planar-tracked ring lying on the floor
+        const E=g.plane[Math.max(0,Math.min(g.plane.length-1,n))];
+        P.setAttribute('points',E.map(p=>p.join(',')).join(' ')); P.style.display='block';
+        P.style.strokeDasharray='1 1'; P.style.strokeDashoffset=1-EIO(clamp(L/0.45)); P.style.fillOpacity=pDot;
+        ty=Math.min(...E.map(p=>p[1]))-4;
+      } else P.style.display='none';
+      const y0=top+h+14, x0=cx;
+      const ln=$('clL'); ln.setAttribute('x1',x0); ln.setAttribute('y1',y0);
+      ln.setAttribute('x2',x0+(dx-x0)*pLine); ln.setAttribute('y2',y0+(ty-y0)*pLine); ln.style.opacity=pLine>0?1:0;
+      for(const id of ['clR','clD']){const c=$(id); c.setAttribute('cx',dx); c.setAttribute('cy',dy);}
+      $('clR').style.display=g.plane?'none':'block';
+      $('clR').setAttribute('r',17*pDot); $('clD').setAttribute('r',(g.plane?6:7)*pDot);
+      $('callSvg').style.opacity=fo; vis=true;
+    } else if(g.kind==='porch'){
+      // PORCH 27'x26' -> dimension line draws outward -> 702 KPS counts up -> MUAT 4 KERETA! -> 4 car icons staggered
+      $('poA').textContent=g.t1; $('poC').textContent=g.t3; $('porch').style.opacity=1;
+      const m=/^(\d[\d,]*)(.*)$/.exec(g.t2); const tgt=+m[1].replace(/,/g,'');
+      $('poB').textContent=fmt(countUp(L,.30,.90,tgt))+m[2];
+      const o=anim($('poA'),L,D,{delay:0}); anim($('poB'),L,D,{delay:.22,dy:20}); anim($('poC'),L,D,{delay:.55});
+      const pd=EIO(clamp((L-0.12)/0.50)), xo=1-EIN(clamp((L-(D-0.30))/0.30));
+      $('dmL').setAttribute('x1',280-270*pd); $('dmR').setAttribute('x2',280+270*pd);
+      for(const id of ['dtL','dtR']) $(id).style.opacity=clamp((pd-.85)/.15);
+      $('poDim').style.opacity=xo;
+      $('cars').querySelectorAll('svg').forEach((s,i)=>{const p=clamp((L-0.75-i*0.12)/0.45);
+        s.style.opacity=clamp(p/.4)*xo; s.style.transform=`translateY(${10*(1-EOUT(p))}px)`;
+        s.querySelectorAll('[pathLength]').forEach(e=>{e.style.strokeDasharray='1 1';e.style.strokeDashoffset=1-EIO(p);});});
+      vis=vis||o>0;
+    } else if(g.kind==='stairs'){
+      $('stA').textContent=g.t1; $('stB').textContent=g.t2; fitW('stA',62); fitW('stB',92); $('stairs').style.opacity=1;
+      const o=anim($('stA'),L,D,{delay:.15}); anim($('stB'),L,D,{delay:.25,dy:20});
+      const ao=clamp(L/0.30)*(1-EIN(clamp((L-(D-0.30))/0.30)));
+      $('arrow').style.opacity=ao;
+      for(let i=0;i<3;i++){ // chevrons light bottom -> top in the direction of travel (gentle 1.1 s cycle)
+        const ph=((L/1.1-i*0.2)%1+1)%1, v=Math.sin(Math.PI*clamp(ph/0.7));
+        const p=$('ar'+i); p.style.stroke=v>0.5?'#FFD23F':'#fff'; p.style.opacity=0.45+0.55*v; p.style.transform=`translateY(${-5*v}px)`;
+      }
+      vis=vis||ao>0||o>0;
+    } else if(g.kind==='info'){
+      // pin drops in -> location slides up -> rule draws -> 2,662 KPS counts up then holds
+      $('infoA').textContent=g.t1; $('info').style.opacity=1;
+      const m=/^(\d[\d,]*)(.*)$/.exec(g.t2); const tgt=+m[1].replace(/,/g,'');
+      $('infoB').textContent=fmt(countUp(L,.40,1.0,tgt))+m[2];
+      const pp=EOUT(clamp(L/0.40)), xo=1-EIN(clamp((L-(D-0.30))/0.30));
+      $('pin').style.opacity=clamp(pp/.5)*xo; $('pin').style.transform=`translateY(${-26*(1-pp)}px)`;
+      const o=anim($('infoA'),L,D,{delay:.10});
+      $('infoR').style.transform=`scaleX(${EIO(clamp((L-0.25)/0.40))})`; $('infoR').style.opacity=xo;
+      anim($('infoB'),L,D,{delay:.35,dy:20});
+      vis=vis||o>0||pp>0;
+    } else if(g.kind==='feat'){
+      $('ftA').textContent=g.t1; $('ftB').textContent=g.t2; fitW('ftA',62); fitW('ftB',92); $('feat').style.opacity=1;
+      const o=anim($('ftA'),L,D,{delay:0,dur:.45,s0:.97}); anim($('ftB'),L,D,{delay:.30,dur:.5,s0:.96,dy:18});
+      $('ftR').style.transform=`scaleX(${EIO(clamp((L-0.15)/0.45))})`; $('ftR').style.opacity=1-EIN(clamp((L-(D-0.30))/0.30));
+      vis=vis||o>0;
+    } else if(g.kind==='info2'){
+      $('info2A').textContent=g.t1; $('info2B').textContent=g.t2; $('info2C').textContent=g.t3||'';
+      const xo=1-EIN(clamp((L-(D-0.30))/0.30)); $('info2').style.opacity=1;
+      document.querySelectorAll('#info2 .row').forEach((r,i)=>{const p=clamp((L-0.05-i*0.12)/0.6);
+        const s=r.querySelector('svg'); s.style.opacity=clamp(p/.25)*xo;
+        s.querySelectorAll('[pathLength]').forEach(e=>{e.style.strokeDasharray='1 1';e.style.strokeDashoffset=1-EIO(p);});
+        anim(r.querySelector('.tx'),L,D,{delay:.18+i*.12,dy:0,s0:1});
+        const q=EOUT(clamp((L-0.18-i*0.12)/0.35)); r.querySelector('.tx').style.transform=`translateX(${-16*(1-q)}px)`;});
+      vis=vis||xo>0;
+    }
+  }
+  return vis;
+};
+</script>
+</body></html>
