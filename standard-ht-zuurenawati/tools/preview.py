@@ -17,9 +17,10 @@ def full_mix(variant, opt, track, dur, ev, dial, path):
     js = AU.master(path, d, m, sfx, dur)
     return start, t_drop, js
 
-def render_range(variant, a, b, name, opt="A", only_confirmed=True, split=False, safe=False, mixes=("A",), extra_ev=None):
-    segs, dial, tp, track, dur, ev = all_events(variant, only_confirmed)
+def render_range(variant, a, b, name, opt="A", only_confirmed=True, split=False, safe=False, mixes=("A",), extra_ev=None, font="A", out_dir=None, ev_filter=None):
+    segs, dial, tp, track, dur, ev = all_events(variant, only_confirmed, font)
     if extra_ev: ev = ev + extra_ev
+    if ev_filter: ev = [e for e in ev if ev_filter(e)]
     b = min(b, dur)
     k0, k1 = int(round(a * FPS)), int(round(b * FPS))
     # overlay for the excerpt (times shifted)
@@ -41,18 +42,26 @@ def render_range(variant, a, b, name, opt="A", only_confirmed=True, split=False,
         for (t0, t1, s) in track:
             if t < t1 - 1e-9: break
         tau = t - t0
-        R, sp = seg_pos(s, tau)
-        raw, nb = fetch(src, R, sp, s.get("blur", True))
-        g = s["gradeR"](R) if "gradeR" in s else s.get("grade", 1.0)
-        z = kf(s.get("zoom", []), tau, (1.0, .5, .5))
-        def post(f):
-            f = zoom_frame(f, *z)
-            if s.get("fade_out"):
-                te = t1 - t
-                if te < s["fade_out"]: f = f * max(0.0, te / s["fade_out"]) ** 1.5
-            if s.get("dim"): f = f * kf(s["dim"], tau, 1.0)
-            return f
-        f = post(grade(raw, g))
+        def frame_of(s, t0, t1, tau):
+            R, sp = seg_pos(s, tau)
+            raw, nb = fetch(src, R, sp, s.get("blur", True))
+            g = s["gradeR"](R) if "gradeR" in s else s.get("grade", 1.0)
+            z = kf(s.get("zoom", []), tau, (1.0, .5, .5))
+            def post(f):
+                f = zoom_frame(f, *z)
+                if s.get("fade_out"):
+                    te = t1 - (t0 + tau)
+                    if te < s["fade_out"]: f = f * max(0.0, te / s["fade_out"]) ** 1.5
+                if s.get("dim"): f = f * kf(s["dim"], tau, 1.0)
+                return f
+            return R, sp, nb, raw, post, post(grade(raw, g))
+        R, sp, nb, raw, post, f = frame_of(s, t0, t1, tau)
+        if s.get("xfade") and tau < s["xfade"]:       # cross-dissolve from the previous segment (which keeps running)
+            ip = [i for i, x in enumerate(track) if x[2] is s][0]
+            pa, pb, ps = track[ip - 1]
+            fp = frame_of(ps, pa, 1e9, t - pa)[-1]
+            w = tau / s["xfade"]; w = w * w * (3 - 2 * w)
+            f = fp * (1 - w) + f * w
         if split:
             o = post(raw.copy()); xm = W // 2
             f[:, :xm] = o[:, :xm]; f[:, xm - 2:xm + 2] = 255
@@ -71,7 +80,7 @@ def render_range(variant, a, b, name, opt="A", only_confirmed=True, split=False,
         mixp = f"{S}/mix_{variant}_{opt}.wav"
         if not os.path.exists(mixp): full_mix(variant, opt, track, dur, ev, dial, mixp)
         suffix = "" if len(mixes) == 1 else f"_muzik{opt}"
-        op = f"{OUT}/{name}{suffix}.mp4"
+        op = f"{out_dir or OUT}/{name}{suffix}.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmpv, "-ss", f"{a:.4f}", "-t", f"{b - a:.4f}", "-i", mixp, "-map", "0:v", "-map", "1:a",
                         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-af", "afade=t=in:d=0.08,afade=t=out:st=%.3f:d=0.25" % max(0, b - a - 0.25),
                         "-movflags", "+faststart", op], check=True)

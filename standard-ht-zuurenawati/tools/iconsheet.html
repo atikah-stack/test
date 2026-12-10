@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"PJS";src:url("fonts/plus-jakarta-sans-latin-600-normal.woff2");font-weight:600}
+@font-face{font-family:"PJS";src:url("fonts/plus-jakarta-sans-latin-500-normal.woff2");font-weight:500}
+body{margin:0;width:1400px;background:#55595f;font-family:PJS;color:#fff;padding:30px 0}
+h1{font-weight:600;font-size:30px;margin:0 40px 6px} p{font-weight:500;font-size:20px;margin:0 40px 24px;opacity:.85}
+.g{display:flex;flex-wrap:wrap;gap:18px;padding:0 40px}.c{width:200px;text-align:center;padding:18px 0;border-radius:14px;background:rgba(0,0,0,.18)}
+.c.k{outline:2px solid #FFD54A}
+svg{width:96px;height:96px;fill:none;stroke:#FFD54A;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round} .s svg{width:60px;height:60px}
+.n{font-weight:600;font-size:22px;margin-top:10px}.m{font-weight:500;font-size:16px;opacity:.8}
+</style><script src="icons.js"></script></head><body>
+<h1>Set ikon Phase 3 — outline, stroke 1.75, putih/kuning #FFD54A</h1>
+<p>Semua daripada Lucide 0.460.0 kecuali "Sejadah" (SVG custom pada grid 24×24 yang sama, stroke &amp; hujung bulat sama). Baris bawah = saiz sebenar dalam video (60 px).</p>
+<div class="g" id="g"></div>
+<script>
+ICONS["prayer-mat"]='<path d="M7.5 4h9l3.5 15H4z"/><path d="M6 19v2.5"/><path d="M10 19v2.5"/><path d="M14 19v2.5"/><path d="M18 19v2.5"/><path d="M8.6 16.5 9.3 11c.2-1.4 1.2-2.6 2.7-3.8 1.5 1.2 2.5 2.4 2.7 3.8l.7 5.5z"/>';
+const L=[["house","Banglo Setingkat","Lucide: house"],["ruler","2,928 KPS","Lucide: ruler"],["bed-double","Bilik Tidur","Lucide: bed-double"],["bath","Bilik Air","Lucide: bath"],["monitor","Mini Office","Lucide: monitor"],["prayer-mat","Bilik Solat","CUSTOM: sejadah",1],["cat","Bilik Khas Kucing","Lucide: cat"],["map-pin","Lokasi (penutup)","Lucide: map-pin"]];
+for(const [k,n,m,c] of L){document.getElementById("g").insertAdjacentHTML("beforeend",`<div class="c${c?' k':''}"><svg viewBox="0 0 24 24">${ICONS[k]}</svg><div class="s"><svg viewBox="0 0 24 24">${ICONS[k]}</svg></div><div class="n">${n}</div><div class="m">${m}</div></div>`)}
+</script></body></html>

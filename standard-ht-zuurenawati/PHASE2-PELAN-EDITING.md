@@ -2,6 +2,8 @@
 **Standard House Tour With Presenter · Pn. Zureenawati · Mahligai Idaman**
 Konsep: **PREMIUM ARCHITECTURAL FLOW**: intro presenter yang dinamik × tour seni bina dengan speed ramp sinematik ("FAST MOVEMENT, SLOW REVEAL").
 
+> **⚠ Dikemas kini oleh Phase 3:** tipografi, subtitle, kad klien, ikon, label ruang, muzik A dan penutup 13B kini mengikut **`PHASE3-PRA-RENDER.md`**. Dokumen ini disimpan sebagai rujukan.
+
 > **Status:** pelan + preview sahaja. **Video penuh BELUM dirender.** Fail sumber tidak diubah.
 > Semua preview dipotong daripada **satu timeline induk yang sama** (`plan.py`), jadi apa yang anda lihat dalam preview = apa yang tertulis dalam EDL di bawah.
 

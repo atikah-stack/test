@@ -6,11 +6,11 @@ const {chromium}=require('playwright'); const fs=require('fs'); const path=requi
   const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});
   const url='file://'+path.resolve(__dirname,'ov.html')+'#'+encodeURIComponent(fs.readFileSync(ev,'utf8'));
   await p.goto(url); await p.evaluate(async()=>{await Promise.all([...document.fonts].map(f=>f.load())); await document.fonts.ready;});
-  const fc=await p.evaluate(()=>['500 40px PoppinsX','600 40px PoppinsX','700 40px PoppinsX','800 40px MontX','700 40px MontX'].map(f=>f+':'+document.fonts.check(f)));
   const loaded=await p.evaluate(()=>[...document.fonts].map(f=>f.family+' '+f.weight+' '+f.status));
   console.log('fonts',JSON.stringify(loaded));
   if(loaded.some(s=>!s.endsWith(' loaded'))) {console.error('FONT NOT LOADED');process.exit(2)}
   await p.evaluate(()=>fitHooks());
+  const lint=await p.evaluate(()=>lint()); if(lint.length) console.log('LINT',JSON.stringify(lint));
   const n=Math.round(+dur*fps); const idx={};
   for(let k=0;k<n;k++){
     const bb=await p.evaluate(t=>render(t),k/fps);

@@ -20,7 +20,7 @@ def seg_pos(seg, tau):
             return R + T * (v0 * x + (v1 - v0) * (x ** 3 - x ** 4 / 2)), v0 + (v1 - v0) * e
         R += L; tau -= T
     L, v0, v1 = seg["pieces"][-1]
-    return R, v1
+    return R + v1 * max(0.0, tau), v1      # extrapolate past the end (used by cross-dissolves)
 
 def build_track(segs):
     t = 0.0; out = []

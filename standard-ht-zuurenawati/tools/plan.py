@@ -89,15 +89,15 @@ def tour(t_start):
         R = Rh + Lh
     return segs
 
-def ending(variant="A"):
+def ending(variant="B"):
     if variant == "A":   # stay in the Mini Office, settle to 1.0x with a slow push-in; summary + price; fade
         return [dict(R0=HERO[21][0] + HERO[21][1], pieces=[(0.6, HOLD_V, 1.0), (5.4, 1.0, 1.0)], gradeR=gradeR,
                      zoom=[(0, (1.0, .5, .45)), (6.4, (1.07, .5, .45))], tag="Penutup A: Mini Office + ringkasan + harga", kind="end", fade_out=0.9, blur=False, dim=[(0, 1.0), (0.9, 1.0), (2.2, 0.62)])]
     else:                # bookend: back to the exterior (house facade, presenter walking in)
         return [dict(R0=31.6, pieces=[(6.0, 1.0, 1.0)], grade=0.0, zoom=[(0, (1.0, .5, .42)), (6.0, (1.08, .5, .42))],
-                     tag="Penutup B: kembali ke luar rumah (bookend)", kind="end", fade_out=0.9, blur=False, dim=[(0, 1.0), (0.9, 1.0), (2.2, 0.62)])]
+                     tag="Penutup B: kembali ke luar rumah (bookend, crossfade 0.7 s)", kind="end", xfade=0.7, fade_out=0.9, blur=False, dim=[(0, 1.0), (0.9, 1.0), (2.2, 0.62)])]
 
-def full(variant="A"):
+def full(variant="B"):
     segs, dial, tp = presenter_section()
     segs = insert_broll(segs, out_of_src(16.40), out_of_src(18.22) - 0.02, 361.6, tag="B-roll Mini Office")
     segs = insert_broll(segs, out_of_src(18.22) - 0.02, out_of_src(23.67), 134.3, tag="B-roll Ruang Solat")
@@ -106,7 +106,7 @@ def full(variant="A"):
     return segs, dial, tp
 
 if __name__ == "__main__":
-    segs, dial, tp = full("A")
+    segs, dial, tp = full("B")
     track, dur = build_track(segs)
     for a, b, s in track:
         print(f"{a:7.2f}-{b:7.2f} ({b-a:5.2f}s) R0={s['R0']:7.2f} {s['tag']}  " + " ".join(f"[{L:.2f}R {v0:.1f}->{v1:.1f}]" for L, v0, v1 in s["pieces"]))
