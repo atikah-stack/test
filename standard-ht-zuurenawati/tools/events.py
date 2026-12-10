@@ -1,0 +1,77 @@
+import sys; sys.path.insert(0, "/tmp/claude-0/s/472480194831/scratchpad/eng")
+from plan import full, out_of_src, KEEP, HOLD_V
+from build import build_track
+from rooms import ROOMS
+import numpy as np
+
+ROOM = {r[0]: r for r in ROOMS}
+LABEL_Y = {1: 1330}           # porch: label over the dark driveway; others in the upper-middle band
+DEFAULT_LABEL_Y = 600
+
+def subtitles():
+    o = out_of_src
+    S = [(0.05, o(3.42), "Setiap bilik tidur mempunyai bilik air sendiri.", ["bilik air sendiri"]),
+         (o(3.80) + 0.05, o(7.30), "Layout dia tu, puan, sangat-sangat privacy tau.", ["privacy"]),
+         (o(7.56), o(10.24), "Rumah ni, banglo ni, hampir 3,000 kaki,", ["hampir 3,000 kaki"]),
+         (o(10.24), o(13.70), "iaitu 2,928 kaki persegi.", ["2,928 kaki persegi"]),
+         (o(14.0), o(16.42), "Ada 4 bilik tidur, 4 bilik air.", ["4 bilik tidur", "4 bilik air"]),
+         (o(16.52), o(20.62), "Ada satu mini ofis dan satu bilik solat.", ["mini ofis", "bilik solat"]),
+         (o(22.88), o(25.14), "Difahamkan juga satu daripada bilik tidur tu", []),
+         (o(25.14), o(29.05), "dijadikan bilik kucing yang saiznya mega dan luas.", ["bilik kucing"]),
+         (o(29.08), o(30.62), "Jomlah, kita house tour, jom!", [])]
+    return [dict(type="sub", t0=round(a, 3), t1=round(b, 3), y=318, text=t, hl=h) for a, b, t, h in S]
+
+def cards():
+    o = out_of_src; X = 96
+    return [
+        dict(type="card", t0=o(4.1), t1=o(7.3), x=X, y=1160, icon="house", title="Pn. Zureenawati", tw=500, label="Rumah klien"),
+        dict(type="card", t0=o(4.4), t1=o(7.3), x=X, y=1330, icon="map-pin", title="Kok Lanas", tw=500, label="Kelantan"),
+        dict(type="card", t0=o(10.40), t1=o(13.75), x=X, y=1250, icon="house", value="0", count=2928, cdelay=o(10.70) - o(10.40), cdur=o(12.6) - o(10.7), unit="KPS", label="Banglo Setingkat", sfx="pop"),
+        dict(type="card", t0=o(14.25), t1=o(16.45), x=X, y=1160, icon="bed-double", value="4", label="Bilik Tidur", sfx="pop"),
+        dict(type="card", t0=o(15.20), t1=o(16.45), x=X, y=1330, icon="bath", value="4", label="Bilik Air", sfx="pop"),
+        dict(type="card", t0=o(16.95), t1=o(20.62), x=X, y=1160, icon="monitor", value="1", label="Mini Office", sfx="pop"),
+        dict(type="card", t0=o(18.45), t1=o(20.62), x=X, y=1330, value="1", label="Bilik Solat", sfx="pop"),
+        dict(type="card", t0=o(25.20), t1=o(28.9), x=X, y=1250, icon="cat", title="Bilik Kucing", label="Bilik 4", sfx="pop"),
+    ]
+
+def hook():
+    return [dict(type="hook", t0=0.12, t1=2.75, y=540, fo=0.3,
+                 lines=[dict(t="4 BILIK TIDUR, TAPI SATU", size=56), dict(t="KHAS UNTUK KUCING!", size=74, y=1)])]
+
+def tour_events(track, only_confirmed=True):
+    ev = []
+    for a, b, s in track:
+        if s.get("kind") == "hold":
+            no, name, dim, e0, e1, conf = ROOM[s["room"]]
+            if only_confirmed and conf != "H": continue
+            ev.append(dict(type="room", t0=round(a + 0.18, 3), t1=round(b - 0.02, 3), y=LABEL_Y.get(no, DEFAULT_LABEL_Y), name=name, dim=dim, sfx="pop", room=no))
+    return ev
+
+def ending_events(track, variant):
+    a, b, s = [x for x in track if x[2].get("kind") == "end"][0]
+    return [dict(type="info", t0=a + 0.4, t1=b - 0.15, y=520,
+                 rows=[dict(icon="house", t="Banglo Setingkat · <b style='font-weight:700'>2,928 KPS</b>"), dict(icon="bed-double", t="4 Bilik Tidur · 4 Bilik Air", cls="b"),
+                       dict(icon="map-pin", t="Kok Lanas, Kelantan", cls="b")]),
+            dict(type="price", t0=a + 1.6, t1=b - 0.15, y=1060, label="Harga asas bermula", value="RM483,120", sfx="pop")]
+
+def all_events(variant="A", only_confirmed=True):
+    segs, dial, tp = full(variant)
+    track, dur = build_track(segs)
+    ev = hook() + subtitles() + cards() + tour_events(track, only_confirmed) + ending_events(track, variant)
+    return segs, dial, tp, track, dur, ev
+
+def sfx_events(track, ev, t_drop):
+    sx = [(t_drop, "riser", -17), (t_drop, "impact", -19)]
+    for a, b, s in track:
+        if s.get("kind") in ("travel",) and len(s["pieces"]) == 3:
+            L0, v0, v1 = s["pieces"][0]; T0 = 2 * L0 / (v0 + v1)
+            if v1 >= 3.0: sx.append((a + T0 * 0.9, "whoosh", -21))
+        if s.get("cut_in"): sx.append((a, "whoosh_s", -18))
+    for e in ev:
+        if e.get("sfx") == "pop": sx.append((e["t0"] + 0.02, "pop", -27))
+    return sx
+
+if __name__ == "__main__":
+    segs, dial, tp, track, dur, ev = all_events()
+    for e in ev: print(e["type"], e["t0"], e["t1"], e.get("text") or e.get("name") or e.get("title") or e.get("label") or "")
+    print(dur)
