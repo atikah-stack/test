@@ -5,7 +5,20 @@ Konsep: **PREMIUM ARCHITECTURAL FLOW**: intro presenter yang dinamik × tour sen
 > **Status:** pelan + preview sahaja. **Video penuh BELUM dirender.** Fail sumber tidak diubah.
 > Semua preview dipotong daripada **satu timeline induk yang sama** (`plan.py`), jadi apa yang anda lihat dalam preview = apa yang tertulis dalam EDL di bawah.
 
-**Perubahan ikut arahan terkini:** label ruang **hanya nama + ukuran** (contoh `RUANG TAMU / 17’ × 16’`). Tiada KPS untuk mana-mana ruang, termasuk ruang kucing. **2,928 KPS kekal** hanya pada spesifikasi utama rumah (kad kaunter di intro dan ringkasan penutup).
+### REVISI 1 (ikut maklum balas anda)
+
+| Perkara | Sebelum | Kini |
+|---|---|---|
+| Subtitle | Atas (y 318–440) | **Bawah**: pinggir bawah blok pada y 1395 (jalur 1250–1400), x 180–900 (jauh dari lajur butang kanan), tengah, maks 2 baris |
+| Hook | 0.12–2.75 s, y 540 | **0.12–5.0 s**, atas dalam kawasan langit (y 330–476), fade-out 0.45 s. Teks tidak berubah |
+| Kad spesifikasi | Kiri bawah, berkotak | **Atas, tengah, tanpa kotak** (bayang + scrim lembut), **+19% saiz**, satu maklumat pada satu masa |
+| Dua spesifikasi | Bertindan | **Kiri–kanan serentak** (4 Bilik Tidur \| 4 Bilik Air; 1 Mini Office \| 1 Bilik Solat) |
+| Bilik kucing | Kad biasa | **USP: "BILIK KHAS KUCING"** dengan cincin kuning dilukis, ikon kucing melantun + goyang kecil, huruf naik satu demi satu, "KUCING" kuning, garis bawah |
+| Kaunter 2,928 | Tamat 12.2 s (frame tengah kiraan nampak 2,855) | Tamat **tepat 2,928 pada 11.55 s** dan kekal 1.8 s |
+
+Dialog, audio bersih, speed ramp, 21 ruang dan label ruang **tidak berubah**. Guide safe zone hanya dalam imej semakan, **tidak** dalam render.
+
+**Perubahan sebelum ini:** label ruang **hanya nama + ukuran** (contoh `RUANG TAMU / 17’ × 16’`). Tiada KPS untuk mana-mana ruang, termasuk ruang kucing. **2,928 KPS kekal** hanya pada spesifikasi utama rumah (kad kaunter di intro dan ringkasan penutup).
 
 ---
 
@@ -118,12 +131,12 @@ Gambar rujukan bernombor: **`analisis/peta_21_ruang.jpg`**. Lencana: **H** = tin
 | # | Output | Durasi (s) | Sumber E (s) | Sedia ada | Kelajuan baharu & lengkung | Segmen | Overlay | Kesan |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0:00.00–0:03.54 | 3.54 | 0.00–3.52 | 1.00× | 1.0× | A-roll 1 | Subtitle; Hook | — |
-| 2 | 0:03.54–0:07.11 | 3.57 | 3.80–7.36 | 1.00× | 1.0× | A-roll 2 | Subtitle; Kad: Pn. Zureenawati; Kad: Kok Lanas | punch-in 1.07× |
-| 3 | 0:07.11–0:15.95 | 8.84 | 7.56–16.41 | 1.00× | 1.0× | A-roll 3 | Subtitle; Kad: 2928 Banglo Setingkat; Kad: 4 Bilik Tidur; Kad: 4 Bilik Air | — |
-| 4 | 0:15.95–0:17.75 | 1.80 | 209.10–209.63 | 4.08× | 1.2× | B-roll Mini Office | Subtitle; Kad: 4 Bilik Tidur; Kad: 4 Bilik Air; Kad: 1 Mini Office | — |
-| 5 | 0:17.75–0:20.90 | 3.15 | 91.75–93.96 | 1.70× | 1.2× | B-roll Ruang Solat | Subtitle; Kad: 1 Mini Office; Kad: 1 Bilik Solat | — |
-| 6 | 0:20.90–0:25.03 | 4.13 | 23.69–27.81 | 1.00× | 1.0× | A-roll 5 | Subtitle; Kad: Bilik Kucing | punch-in 1.03× |
-| 7 | 0:25.03–0:27.73 | 2.70 | 27.97–30.66 | 1.00× | 1.0× | A-roll 6 | Subtitle; Kad: Bilik Kucing | punch-in 1.08× |
+| 2 | 0:03.54–0:07.11 | 3.57 | 3.80–7.36 | 1.00× | 1.0× | A-roll 2 | Subtitle; Hook; Spek: Pn. Zureenawati; Spek: Kok Lanas, Kelantan | punch-in 1.07× |
+| 3 | 0:07.11–0:15.95 | 8.84 | 7.56–16.41 | 1.00× | 1.0× | A-roll 3 | Subtitle; Spek: Kok Lanas, Kelantan; Spek: Banglo Setingkat; Spek: 2928 KPS; Spek: 4 Bilik Tidur + 4 Bilik Air | — |
+| 4 | 0:15.95–0:17.75 | 1.80 | 209.10–209.63 | 4.08× | 1.2× | B-roll Mini Office | Subtitle; Spek: 4 Bilik Tidur + 4 Bilik Air; Spek: 1 Mini Office + 1 Bilik Solat | — |
+| 5 | 0:17.75–0:20.90 | 3.15 | 91.75–93.96 | 1.70× | 1.2× | B-roll Ruang Solat | Subtitle; Spek: 1 Mini Office + 1 Bilik Solat | — |
+| 6 | 0:20.90–0:25.03 | 4.13 | 23.69–27.81 | 1.00× | 1.0× | A-roll 5 | Subtitle; USP: BILIK KHAS KUCING | punch-in 1.03× |
+| 7 | 0:25.03–0:27.73 | 2.70 | 27.97–30.66 | 1.00× | 1.0× | A-roll 6 | Subtitle; USP: BILIK KHAS KUCING | punch-in 1.08× |
 | 8 | 0:27.73–0:28.23 | 0.50 | 30.66–31.04 | 1.00× | 1.0× | Pusing ke porch (1.0x) | — | — |
 | 9 | 0:28.23–0:30.25 | 2.02 | 31.04–33.30 | 1.70× | 1.0→2.1× (ease) · 2.1× · 2.1→1.2× (ease) | Laluan → PORCH | — | blend frame asli (motion blur) |
 | 10 | 0:30.25–0:32.75 | 2.50 | 33.30–35.06 | 1.70× | 1.2× | REVEAL 1. PORCH | Label: PORCH / 20’ × 20’ | — |
@@ -195,24 +208,37 @@ Gambar rujukan bernombor: **`analisis/peta_21_ruang.jpg`**. Lencana: **H** = tin
 |---|---|---|---|
 | Hook baris 1 | Montserrat ExtraBold 800 | 56 (auto-kecil jika >920 px) | Putih |
 | Hook baris 2 | Montserrat ExtraBold 800 | 74 | #FFD43B |
-| Subtitle | Poppins SemiBold 600 | 46, line-height 1.28, maks 2 baris seimbang | Putih + bayang lembut + outline nipis; kata kunci #FFD43B |
+| Subtitle | Poppins SemiBold 600 | 46, line-height 1.28, maks 2 baris seimbang, lebar 720 | Putih + bayang lembut + outline nipis; kata kunci #FFD43B. Bawah (pinggir bawah y 1395) |
 | Nama ruang | Poppins SemiBold 600 | 58, HURUF BESAR, jarak huruf 0.07em | Putih + bayang |
 | Ukuran ruang | Poppins Medium 500 | 40, jarak huruf 0.05em | Putih |
-| Keluasan rumah (2,928) | Poppins Bold 700 | 52 + unit "KPS" 28 | Putih, unit #FFD43B |
-| Info klien / lokasi | Poppins Medium 500 | 32 / label 26 | Putih |
+| Keluasan rumah (2,928) | Poppins Bold 700 | 62 + unit "KPS" 34 | Putih, unit #FFD43B |
+| Spesifikasi: nombor (4, 1) | Poppins Bold 700 | 62 | Putih |
+| Spesifikasi: label (Bilik Tidur …) | Poppins Medium 500 | 31 | Putih |
+| Spesifikasi: tajuk (Banglo Setingkat) | Poppins SemiBold 600 | 40 | Putih |
+| USP "BILIK KHAS KUCING" | Poppins SemiBold 600 | 48, jarak huruf 0.08em | Putih + "KUCING" #FFD43B |
+| Ikon spesifikasi | Lucide outline, stroke 1.75 | 60 (dahulu 48) | Putih + bayang |
+| Info klien / lokasi | Poppins Medium 500 | 40 / label 31 | Putih |
 | Harga asas — label | Poppins Medium 500 | 36 | Putih |
 | Harga asas — nilai | Montserrat Bold 700 | 96 | #FFD43B |
 
 **Palet:** #FFFFFF (utama), #FFD43B (selektif: kata kunci, unit, garisan, harga), #1F1F1F (kad lutsinar 46%).
 
 **Ikon (Lucide 0.460.0, outline, stroke 1.75):**
-- Disahkan wujud: `house`, `bed-double`, `bath`, `cat`, `monitor`, `map-pin`, `car`, `ruler`, `fence`.
-- **Tiada ikon masjid/sejadah dalam Lucide.** Cadangan untuk Bilik Solat: `moon-star`, atau **tanpa ikon** (seperti dalam preview sekarang). Menunggu kelulusan.
+- Disahkan wujud: `house`, `bed-double`, `bath`, `cat`, `monitor`, `map-pin`, `car`, `ruler`, `fence`, `user`, `moon-star`.
+- Ikon yang digunakan: klien `user`, lokasi `map-pin`, jenis rumah `house`, keluasan `ruler`, `bed-double`, `bath`, `monitor`, kucing `cat`.
+- **Tiada ikon masjid/sejadah dalam Lucide.** Bilik Solat kini guna `moon-star` dalam revised preview (anda minta ikon ruang solat). Boleh ditukar jika tidak sesuai.
 
 **Animasi:**
 - **Hook:** pop berperingkat (0.22 s antara baris, 0.45 s ease-back lembut, naik 34 px + skala 0.88→1), keluar fade 0.3 s.
 - **Subtitle:** pop halus per frasa (0.18 s: fade + naik 10 px + skala 0.965→1), keluar 0.12 s. **Bukan karaoke perkataan demi perkataan.**
-- **Kad spek:** fade + naik 22 px dalam 0.42 s, muncul berperingkat ikut perkataan yang disebut. Kaunter 0→2,928 berjalan **serentak dengan sebutan "2,928"**.
+- **Spesifikasi (atas):** pop-up halus (naik 28 px + fade + skala 0.9→1, 0.5 s). Item kanan menyusul 0.12 s selepas kiri. Item lama keluar (0.3 s) **sebelum** item baharu masuk. Urutan ikut dialog:
+  - 5.15 s Pn. Zureenawati (Klien)
+  - 6.70 s Kok Lanas, Kelantan
+  - 8.20 s Banglo Setingkat
+  - 9.85 s 2,928 KPS (kiraan bermula pada sebutan "2,928", berhenti tepat 2,928 pada 11.55 s)
+  - 13.55 s 4 Bilik Tidur | 4 Bilik Air
+  - 16.17 s 1 Mini Office | 1 Bilik Solat
+  - 22.37 s BILIK KHAS KUCING
 - **Label ruang:** muncul selepas deceleration selesai.
   - nama naik 20 px + fade (0.45 s);
   - garisan kuning 120×3 px dilukis dari tengah (bermula +0.18 s);
@@ -226,8 +252,9 @@ Gambar rujukan bernombor: **`analisis/peta_21_ruang.jpg`**. Lencana: **H** = tin
 - Semua teks dalam x 90–990, y 288–1536.
 - Tiada teks dalam zon butang kanan bawah (x>900, y>1100).
 - Hook (y 540–700) selamat untuk cover 3:4 (y 240–1680).
-- **Subtitle diletakkan di atas (y ≈318–440, kawasan langit/siling), bukan di bawah.** Dalam shot presenter, badan presenter memenuhi y ≈960–1800 di tengah, jadi subtitle bawah akan menutup presenter.
-- Kad spek di lajur kiri (x 96–~420) di atas driveway, tidak menutup presenter.
+- **Hierarki bahagian presenter:** atas = hook (0–5 s) kemudian spesifikasi (y 300–520); tengah = presenter & rumah; bawah = subtitle (y 1250–1400). Ketiga-tiganya tidak bertindih.
+- Subtitle di bawah melintasi bahagian badan/kaki presenter (bukan wajah); bayang + outline nipis mengekalkan kebolehbacaan.
+- Subtitle x 180–900, jadi tidak masuk lajur butang kanan TikTok/IG/FB (x>900, y>1100).
 - Label ruang di jalur atas-tengah (y ≈600). Porch: y ≈1330 di atas driveway gelap.
 
 **Colour correction (sama untuk semua, beza luar/dalam diadun licin di pintu):**
@@ -313,7 +340,7 @@ Penutup: tiada CTA, logo atau outro tambahan dimasukkan (menunggu kelulusan).
 ## KEPUTUSAN YANG DIPERLUKAN SEBELUM RENDER PENUH
 1. **Pemetaan ruang:** sahkan atau betulkan 14 ruang bertanda M/L (rujuk `peta_21_ruang.jpg`).
 2. **Muzik:** pilih A / B / C (atau beri trek berlesen sendiri).
-3. **Ikon Bilik Solat:** `moon-star` atau tanpa ikon.
+3. **Ikon Bilik Solat:** `moon-star` (dalam revised preview) diterima?
 4. **Penutup:** 13A (Mini Office) atau 13B (bookend luar rumah).
 5. **Subtitle "puan" atau "pun"** (dengar `00_semak_perkataan_audio.mp4`, klip 1).
 6. **Pagar BRC:** ada shot lain? Jika tiada, USP ini tidak dipaparkan.

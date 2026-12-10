@@ -23,6 +23,8 @@ for n,(a,b,s) in enumerate(track,1):
         if x["type"]=="room": ovt.append(f"Label: {x['name']} / {x['dim']}")
         elif x["type"]=="card": ovt.append("Kad: "+(x.get("title") or (str(x.get('count') or x.get('value'))+' '+x.get('label',''))))
         elif x["type"]=="hook": ovt.append("Hook")
+        elif x["type"]=="spec": ovt.append("Spek: "+" + ".join((str(i.get("title") or ((str(x.get("count")) if x.get("count") else i.get("value"))+" "+(i.get("unit") or i.get("label") or ""))).strip()) for i in x["items"]))
+        elif x["type"]=="usp": ovt.append("USP: "+x["text"])
         elif x["type"]=="price": ovt.append("Harga asas")
         elif x["type"]=="info": ovt.append("Ringkasan spek")
     if any(x["type"]=="sub" for x in ovs): ovt.insert(0,"Subtitle")

@@ -11,7 +11,7 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;background:transparent;o
 .sh{text-shadow:0 3px 14px rgba(0,0,0,.50),0 1px 3px rgba(0,0,0,.45)}
 .hook{left:80px;width:920px;text-align:center;font-family:MontX;font-weight:800;color:var(--w)}
 .hook .ln{display:block;line-height:1.12;opacity:0;transform-origin:50% 70%}
-.sub{left:110px;width:860px;text-align:center;text-wrap:balance;font-family:PoppinsX;font-weight:600;font-size:46px;line-height:1.28;color:var(--w);
+.sub{left:180px;width:720px;text-align:center;text-wrap:balance;font-family:PoppinsX;font-weight:600;font-size:46px;line-height:1.28;color:var(--w);
   text-shadow:0 2px 10px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.75),0 0 1px rgba(0,0,0,.9)}
 .hl{color:var(--y)}
 .card{display:flex;align-items:center;gap:16px;padding:15px 24px 15px 19px;border-radius:20px;background:rgba(31,31,31,.46);
@@ -34,6 +34,23 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;background:transparent;o
 .info svg{width:40px;height:40px;stroke:var(--w);stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .info .a{font-weight:500;font-size:36px}
 .info .b{font-weight:500;font-size:32px;opacity:.95}
+.spec{left:90px;width:900px;display:flex;justify-content:center;align-items:flex-start;gap:70px;color:var(--w);font-family:PoppinsX}
+.spec .it{display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0}
+.spec.dual .it{width:330px}
+.spec .ic{width:60px;height:60px;margin-bottom:12px}
+.spec .ic svg{width:60px;height:60px;stroke:var(--w);stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+.spec .v{font-weight:700;font-size:62px;line-height:1}
+.spec .u{font-weight:700;font-size:34px;margin-left:10px;color:var(--y)}
+.spec .t{font-size:40px;line-height:1.1}
+.spec .l{font-weight:500;font-size:31px;line-height:1.2;margin-top:6px;opacity:.96}
+.usp{left:90px;width:900px;text-align:center;color:var(--w);font-family:PoppinsX}
+.usp .badge{position:relative;width:118px;height:118px;margin:0 auto 12px}
+.usp .badge svg.ring{position:absolute;inset:0;width:118px;height:118px;transform:rotate(-90deg);filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+.usp .badge .cat{position:absolute;left:29px;top:29px;width:60px;height:60px}
+.usp .badge .cat svg{width:60px;height:60px;stroke:var(--w);stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+.usp .txt{font-weight:600;font-size:48px;letter-spacing:.08em;line-height:1.1;white-space:nowrap}
+.usp .txt span{display:inline-block;opacity:0}
+.usp .ul{display:block;margin:14px auto 0;width:200px;height:3px;background:var(--y);transform:scaleX(0);border-radius:2px;box-shadow:0 1px 6px rgba(0,0,0,.35)}
 .safe{left:0;top:0;width:1080px;height:1920px;opacity:1}
 .scrim::before{content:"";position:absolute;left:8%;right:8%;top:-18px;bottom:-18px;z-index:-1;border-radius:50%;
   background:radial-gradient(ellipse at center,rgba(0,0,0,.30) 0%,rgba(0,0,0,.16) 45%,rgba(0,0,0,0) 72%)}
@@ -53,7 +70,7 @@ function mk(cls,html,st){const d=document.createElement("div");d.className="el "
 function hlText(t,hl){let s=t.replace(/&/g,"&amp;").replace(/</g,"&lt;");(hl||[]).forEach(h=>{s=s.split(h).join(`<span class="hl">${h}</span>`)});s=s.replace(/([A-Za-z]+-[A-Za-z]+)/g,'<span style="white-space:nowrap">$1</span>');return s}
 const items=E.map(e=>{
   if(e.type=="hook"){e.d=mk("hook sh",e.lines.map((l,i)=>`<span class="ln" style="font-size:${l.size}px;${l.y?'color:var(--y)':''}">${l.t}</span>`).join(""),{top:e.y+"px"})}
-  if(e.type=="sub"){e.d=mk("sub",hlText(e.text,e.hl),{top:(e.y||560)+"px"})}
+  if(e.type=="sub"){e.d=mk("sub",hlText(e.text,e.hl),{bottom:(1920-(e.yb||1395))+"px"})}
   if(e.type=="card"){
     const body=e.value!==undefined?`<div><div><span class="v">${e.value}</span>${e.unit?`<span class="u">${e.unit}</span>`:""}</div>${e.label?`<div class="l">${e.label}</div>`:""}</div>`
                                    :`<div><div class="big" style="font-weight:${e.tw||600}">${e.title}</div>${e.label?`<div class="l">${e.label}</div>`:""}</div>`;
@@ -61,13 +78,24 @@ const items=E.map(e=>{
   if(e.type=="room"){e.d=mk("room sh scrim",`<span class="n">${e.name}</span><span class="ln"></span><span class="d">${e.dim}</span>`,{top:(e.y||470)+"px"});e.d.style.opacity=1}
   if(e.type=="price"){e.d=mk("price sh scrim",`<span class="lab">${e.label}</span><span class="val">${e.value}</span><span class="ln"></span>`,{top:e.y+"px"});e.d.style.opacity=1}
   if(e.type=="info"){e.d=mk("info sh scrim",e.rows.map(r=>`<div class="row">${r.icon?svg(r.icon):""}<span class="${r.cls||'a'}">${r.t}</span></div>`).join(""),{top:e.y+"px"});e.d.style.opacity=1}
+  if(e.type=="spec"){
+    const its=e.items.map(it=>{const val=it.value!==undefined?`<div><span class="v">${it.value}</span>${it.unit?`<span class="u">${it.unit}</span>`:""}</div>`:`<div class="t" style="font-weight:${it.tw||600}">${it.title}</div>`;
+      return `<div class="it"><div class="ic">${it.icon?svg(it.icon):""}</div>${val}${it.label?`<div class="l">${it.label}</div>`:""}</div>`}).join("");
+    e.d=mk("spec sh scrim "+(e.items.length>1?"dual":"single"),its,{top:e.y+"px"});e.d.style.opacity=1;e.v=e.d.querySelector(".v")}
+  if(e.type=="usp"){
+    const letters=[...e.text].map((c,i)=>`<span style="${i>=e.yfrom?'color:var(--y)':''}">${c==" "?"&nbsp;":c}</span>`).join("");
+    e.d=mk("usp sh scrim",`<div class="badge"><svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="#FFD43B" stroke-width="3" stroke-linecap="round" stroke-dasharray="351.9" stroke-dashoffset="351.9"/></svg><div class="cat">${svg(e.icon)}</div></div><div class="txt">${letters}</div><span class="ul"></span>`,{top:e.y+"px"});e.d.style.opacity=1}
   if(e.type=="safe"){e.d=mk("safe",`<svg width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
     <rect x="0" y="0" width="1080" height="1920" fill="none"/>
     <rect x="0" y="0" width="1080" height="240" fill="rgba(255,0,0,.18)"/><rect x="0" y="1680" width="1080" height="240" fill="rgba(255,0,0,.18)"/>
     <rect x="90" y="288" width="900" height="1248" fill="none" stroke="#00E5FF" stroke-width="4" stroke-dasharray="18 10"/>
     <rect x="900" y="1100" width="180" height="820" fill="rgba(255,140,0,.28)"/>
     <rect x="0" y="1536" width="1080" height="144" fill="rgba(255,140,0,.18)"/>
-    <text x="100" y="325" font-family="PoppinsX" font-weight="600" font-size="26" fill="#00E5FF">ZON SELAMAT TEKS 90–990 × 288–1536</text>
+    <rect x="90" y="300" width="900" height="400" fill="rgba(0,229,255,.07)" stroke="#00E5FF" stroke-width="2"/>
+    <text x="100" y="690" font-family="PoppinsX" font-weight="600" font-size="24" fill="#00E5FF">ATAS: hook / spesifikasi (y 300–700)</text>
+    <rect x="180" y="1250" width="720" height="150" fill="rgba(255,212,59,.07)" stroke="#FFD43B" stroke-width="2"/>
+    <text x="190" y="1243" font-family="PoppinsX" font-weight="600" font-size="24" fill="#FFD43B">BAWAH: subtitle (x 180–900, y 1250–1400)</text>
+    <text x="100" y="1528" font-family="PoppinsX" font-weight="600" font-size="22" fill="#00E5FF">had zon selamat y 1536</text>
     <text x="20" y="225" font-family="PoppinsX" font-weight="600" font-size="24" fill="#fff">Dipotong jika cover 3:4 (y&lt;240)</text>
     <text x="20" y="1712" font-family="PoppinsX" font-weight="600" font-size="24" fill="#fff">Dipotong jika cover 3:4 (y&gt;1680)</text>
     <text x="905" y="1140" font-family="PoppinsX" font-weight="600" font-size="22" fill="#fff">Butang</text><text x="905" y="1168" font-family="PoppinsX" font-weight="600" font-size="22" fill="#fff">TikTok/IG</text>
@@ -78,7 +106,7 @@ window.render=function(t){
   let vis=false;
   for(const e of items){
     const on=t>=e.t0-0.001&&t<=e.t1+0.001; if(e.type=="safe"){vis=true;continue}
-    if(!on){if(e.type=="room"||e.type=="price"||e.type=="info"){e.d.querySelectorAll("span,.row").forEach(x=>x.style.opacity=0);e.d.style.opacity=0}else e.d.style.opacity=0;continue}
+    if(!on){if(e.type=="spec"){e.d.querySelectorAll(".it").forEach(x=>x.style.opacity=0);e.d.style.opacity=0;continue}if(e.type=="room"||e.type=="price"||e.type=="info"){e.d.querySelectorAll("span,.row").forEach(x=>x.style.opacity=0);e.d.style.opacity=0}else e.d.style.opacity=0;continue}
     vis=true; const lt=t-e.t0, out=cl((e.t1-t)/(e.fo||0.3));
     if(e.type=="hook"){e.d.style.opacity=1;
       e.d.querySelectorAll(".ln").forEach((l,i)=>{const p=cl((lt-i*0.22)/0.45);
@@ -86,6 +114,18 @@ window.render=function(t){
     if(e.type=="sub"){const p=cl(lt/0.18);e.d.style.opacity=eo(p)*cl((e.t1-t)/0.12);e.d.style.transform=`translateY(${(1-eo(p))*10}px) scale(${0.965+0.035*eo(p)})`}
     if(e.type=="card"){const p=cl(lt/0.42);e.d.style.opacity=eo(p)*out;e.d.style.transform=`translateY(${(1-eo(p))*22}px)`;
       if(e.count&&e.v){const q=eio((lt-(e.cdelay||0.1))/(e.cdur||1.0));e.v.textContent=fmt(Math.round(e.count*q))}}
+    if(e.type=="spec"){e.d.style.opacity=1;
+      e.d.querySelectorAll(".it").forEach((it,i)=>{const p=cl((lt-i*0.12)/0.5);
+        it.style.opacity=eo(p)*out; it.style.transform=`translateY(${(1-eb(p))*28-(1-out)*10}px) scale(${0.9+0.1*eb(p)})`});
+      if(e.count&&e.v){const q=eio((lt-(e.cdelay||0.1))/(e.cdur||1.0));e.v.textContent=fmt(Math.round(e.count*q))}}
+    if(e.type=="usp"){e.d.style.opacity=out;const ring=e.d.querySelector("circle"),cat=e.d.querySelector(".cat"),ul=e.d.querySelector(".ul");
+      const pr=eio(lt/0.7); ring.setAttribute("stroke-dashoffset",(351.9*(1-pr)).toFixed(1));
+      const pc=cl((lt-0.12)/0.55); const sc=pc<=0?0:(1+0.22*Math.sin(pc*Math.PI)*Math.exp(-pc*1.2))*eb(pc);
+      const wig=8*Math.sin(Math.max(0,lt-0.35)*16)*Math.exp(-Math.max(0,lt-0.35)*3.2)*(lt>0.35?1:0);
+      cat.style.transform=`scale(${sc}) rotate(${wig}deg)`; cat.style.opacity=Math.min(1,pc*3);
+      e.d.querySelectorAll(".txt span").forEach((sp,i)=>{const p=cl((lt-0.35-i*0.03)/0.35);sp.style.opacity=eo(p);sp.style.transform=`translateY(${(1-eb(p))*22}px)`});
+      ul.style.transform=`scaleX(${eio((lt-0.85)/0.45)})`;
+      e.d.style.transform=`translateY(${-(1-out)*10}px)`}
     if(e.type=="room"){const n=e.d.querySelector(".n"),l=e.d.querySelector(".ln"),d=e.d.querySelector(".d");
       const a=cl(lt/0.45),b=cl((lt-0.18)/0.45),c=cl((lt-0.32)/0.45);
       e.d.style.opacity=1; const o=cl((e.t1-t)/0.4);

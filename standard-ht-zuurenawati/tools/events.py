@@ -19,23 +19,29 @@ def subtitles():
          (o(22.88), o(25.14), "Difahamkan juga satu daripada bilik tidur tu", []),
          (o(25.14), o(29.05), "dijadikan bilik kucing yang saiznya mega dan luas.", ["bilik kucing"]),
          (o(29.08), o(30.62), "Jomlah, kita house tour, jom!", [])]
-    return [dict(type="sub", t0=round(a, 3), t1=round(b, 3), y=318, text=t, hl=h) for a, b, t, h in S]
+    return [dict(type="sub", t0=round(a, 3), t1=round(b, 3), yb=SUB_YB, text=t, hl=h) for a, b, t, h in S]
+
+SPEC_Y = 330      # top band (sky), replaces the hook area after 5 s
+SUB_YB = 1395     # subtitle block bottom edge (band 1250-1400)
 
 def cards():
-    o = out_of_src; X = 96
+    """Animated house specifications: one idea at a time, synced to speech; previous item leaves before the next appears."""
+    o = out_of_src; Y = SPEC_Y
+    one = lambda t0, t1, **it: dict(type="spec", t0=round(t0, 3), t1=round(t1, 3), y=Y, fo=0.3, items=[it], sfx="pop")
     return [
-        dict(type="card", t0=o(4.1), t1=o(7.3), x=X, y=1160, icon="house", title="Pn. Zureenawati", tw=500, label="Rumah klien"),
-        dict(type="card", t0=o(4.4), t1=o(7.3), x=X, y=1330, icon="map-pin", title="Kok Lanas", tw=500, label="Kelantan"),
-        dict(type="card", t0=o(10.40), t1=o(13.75), x=X, y=1250, icon="house", value="0", count=2928, cdelay=o(10.70) - o(10.40), cdur=o(12.6) - o(10.7), unit="KPS", label="Banglo Setingkat", sfx="pop"),
-        dict(type="card", t0=o(14.25), t1=o(16.45), x=X, y=1160, icon="bed-double", value="4", label="Bilik Tidur", sfx="pop"),
-        dict(type="card", t0=o(15.20), t1=o(16.45), x=X, y=1330, icon="bath", value="4", label="Bilik Air", sfx="pop"),
-        dict(type="card", t0=o(16.95), t1=o(20.62), x=X, y=1160, icon="monitor", value="1", label="Mini Office", sfx="pop"),
-        dict(type="card", t0=o(18.45), t1=o(20.62), x=X, y=1330, value="1", label="Bilik Solat", sfx="pop"),
-        dict(type="card", t0=o(25.20), t1=o(28.9), x=X, y=1250, icon="cat", title="Bilik Kucing", label="Bilik 4", sfx="pop"),
+        one(5.15, 6.55, icon="user", title="Pn. Zureenawati", tw=500, label="Klien"),
+        one(6.70, 8.05, icon="map-pin", title="Kok Lanas, Kelantan", tw=500),
+        one(8.20, 9.72, icon="house", title="Banglo Setingkat"),
+        dict(one(9.85, 13.35, icon="ruler", value="0", unit="KPS"), count=2928, cdelay=round(o(10.70) - 9.85, 3), cdur=1.3),
+        dict(type="spec", t0=round(o(14.0), 3), t1=round(o(16.42), 3), y=Y, fo=0.3, sfx="pop",
+             items=[dict(icon="bed-double", value="4", label="Bilik Tidur"), dict(icon="bath", value="4", label="Bilik Air")]),
+        dict(type="spec", t0=round(o(16.52) + 0.1, 3), t1=round(o(20.62), 3), y=Y, fo=0.3, sfx="pop",
+             items=[dict(icon="monitor", value="1", label="Mini Office"), dict(icon="moon-star", value="1", label="Bilik Solat")]),
+        dict(type="usp", t0=round(o(25.14), 3), t1=round(o(29.05), 3), y=Y - 30, fo=0.35, icon="cat", text="BILIK KHAS KUCING", yfrom=11, sfx="pop"),
     ]
 
 def hook():
-    return [dict(type="hook", t0=0.12, t1=2.75, y=540, fo=0.3,
+    return [dict(type="hook", t0=0.12, t1=5.0, y=SPEC_Y, fo=0.45,
                  lines=[dict(t="4 BILIK TIDUR, TAPI SATU", size=56), dict(t="KHAS UNTUK KUCING!", size=74, y=1)])]
 
 def tour_events(track, only_confirmed=True):
