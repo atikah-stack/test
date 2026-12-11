@@ -7,7 +7,7 @@ F="/home/user/test/standard-ht-zuurenawati/assets/fonts/"
 fb=ImageFont.truetype(F+"Poppins-SemiBold.ttf",17); fm=ImageFont.truetype(F+"Poppins-Medium.ttf",13); fh=ImageFont.truetype(F+"Poppins-SemiBold.ttf",26)
 EV={1:"Porch beratap, kipas siling",2:"Disebut presenter; pintu sisi",3:"Bilik kecil kosong;|jenis ruang tidak jelas",4:"Lobi kecil; tiada paip/|mesin basuh kelihatan",
 5:"Tandas + rain shower",6:"Ruang terbuka berbumbung|jaring (E 66)",7:"Chandelier, siling berlapis",8:"Lantai kayu + tempat|wuduk (E 95.5)",
-9:"Bilik air; turutan selepas|Ruang Solat",10:"Bilik tidur; turutan senarai",11:"Ruang penghubung 2 bilik;|jenis ruang tidak pasti",
+9:"Bilik air; turutan selepas|Ruang Solat",10:"Bilik tidur; turutan senarai",11:"Disahkan klien:|Ruang Keluarga 12’ × 14’",
 12:"Bilik tidur + bilik air|en-suite (E 128.8)",13:"En-suite Bilik Tidur 2",14:"Chandelier ke-2, terus|ke dapur (E 139.9)",15:"Kabinet, ketuhar terbina",
 16:"Hood, singki, pintu|belakang kunci digital",17:"Soket dinding sahaja;|tiada mesin basuh",18:"Bilik kecil kosong;|tiada rak pantry",
 19:"Bilik besar + alkov",20:"Tab mandi, herringbone hitam",21:"Bilik kosong; tiada|perabot pejabat"}
@@ -27,6 +27,6 @@ for no,name,dim,e0,e1,conf in ROOMS:
 while len(tiles)%7: tiles.append(np.zeros_like(tiles[0])+31)
 sheet=np.vstack([np.hstack(tiles[i:i+7]) for i in range(0,len(tiles),7)])
 hdr=Image.new("RGB",(sheet.shape[1],52),(17,17,17)); d=ImageDraw.Draw(hdr)
-d.text((10,10),"PHASE 3 — SEMAKAN SEMULA PETA RUANG: 15 dilabel · 6 tanpa label (semua 21 ruang kekal dalam video)",font=fh,fill=(255,255,255))
+d.text((10,10),"PHASE 3 — SEMAKAN SEMULA PETA RUANG: 16 dilabel · 5 tanpa label (semua 21 ruang kekal dalam video)",font=fh,fill=(255,255,255))
 out=np.vstack([np.array(hdr),sheet])
 Image.fromarray(out).save("/home/user/test/standard-ht-zuurenawati/analisis/P3_semakan_peta_ruang.jpg",quality=85); print(out.shape)

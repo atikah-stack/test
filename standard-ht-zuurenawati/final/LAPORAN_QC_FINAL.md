@@ -1,7 +1,7 @@
 # LAPORAN QC AKHIR — Standard House Tour with Presenter, Pn. Zureenawati
 
 **Jenama:** Mahligai Idaman · **Konsep:** Premium Architectural Flow (Fast Movement, Slow Reveal)
-**Tarikh render:** 11 Disember 2026
+**Tarikh render:** 11 Disember 2026 · **Semakan 2:** label RUANG KELUARGA ditambah (lihat seksyen 7)
 
 ---
 
@@ -14,7 +14,7 @@
 | `COVER_9x16_1080x1920.jpg` | Cover 9:16: hook sahaja, tanpa subtitle |
 | `COVER_3x4_1080x1440.jpg` | Cover 3:4 (potongan grid profil), hook dalam kawasan selamat |
 | `ATRIBUSI_MUZIK_KAPSYEN.txt` | Teks atribusi muzik untuk kapsyen |
-| `QC_helaian_kawalan_final.jpg` | 26 bingkai daripada fail akhir untuk semakan visual |
+| `QC_helaian_kawalan_final.jpg` | 27 bingkai daripada fail akhir untuk semakan visual (termasuk Ruang Keluarga 1:19.3) |
 
 ---
 
@@ -72,8 +72,8 @@
 | Dua spesifikasi side-by-side | ✅ |
 | USP "BILIK KHAS KUCING" | ✅ |
 | Nama ruang **60 px** Bold; ukuran **44 px SemiBold kuning #FFD54A**; bayang lebih kuat | ✅ |
-| 15 label ruang disahkan; tiada KPS per ruang | ✅ |
-| 21 ruang kekal dalam video; 6 ruang tanpa label tidak dibuang | ✅ |
+| **16 label ruang** disahkan, termasuk **RUANG KELUARGA 12’ × 14’** (No. 11, disahkan klien, 1:18.4–1:20.4); tiada KPS per ruang | ✅ |
+| 21 ruang kekal dalam video; 5 ruang tanpa label (Stor, Ruang Dobi 2, Ruang Dobi, Pantry, Mini Office) tidak dibuang | ✅ |
 | Ringkasan ending dibesarkan ~12% (36→40 / 32→36 px, ikon 40→45 px) | ✅ |
 | Harga RM483,120 saiz tidak diubah (84 px) | ✅ |
 | Tiada BRC, tiada stock footage | ✅ |
@@ -100,3 +100,20 @@ Tiada lesen dibeli, seperti yang diarahkan.
 
 - Audio asal presenter direkam pada 17 kbps. Kualitinya telah dikemas secara ringan (EQ dan pengurangan hingar) tetapi tidak boleh dipulihkan sepenuhnya.
 - Rakaman goyang pada E 192–196 s (Bilik Air 1) dilalui dalam laluan pantas dan tidak dijadikan reveal.
+
+---
+
+## 7. Semakan 2 — penambahan label RUANG KELUARGA (disahkan klien)
+
+| Perkara | Butiran |
+|---|---|
+| Ruang | No. 11 **RUANG KELUARGA 12’ × 14’** (E 115.5–119.8 s), antara Bilik Tidur 3 dan Bilik Tidur 2 |
+| Masa dalam video | 1:18.44 – 1:20.41, semasa ruang diperlihatkan dengan jelas (hold 1.2×) |
+| Reka bentuk | Sama seperti label lain: Plus Jakarta Sans Bold 60 px putih; ukuran SemiBold 44 px kuning #FFD54A; center; atas-tengah (y 600); soft shadow; mask reveal; SFX pop halus yang sama |
+| Jumlah | 21 ruang: **16 dilabel**, 5 tanpa label |
+| Bahagian yang dirender semula | Bahagian video 1:11.2–1:46.8 sahaja; bahagian lain disalin terus tanpa encode semula |
+| Bukti tiada perubahan lain | Perbandingan frame-demi-frame dengan versi sebelum: frame 0:00–1:17.5 dan 1:24.7–2:22.4 **identik**. Frame 1:17.6–1:24.7 di luar label hanya berbeza pada tahap pembundaran encoder (PSNR ≥ 47.5 dB, tidak kelihatan) |
+| Audio | Muzik, dialog dan ducking identik dengan versi sebelum. Perbezaan hanya pada 1:18.0–1:19.0 (SFX pop label). Loudness kekal −14.1 / −14.2 LUFS, TP −1.4 / −1.5 dBFS |
+| Durasi, frame, sync | Kekal 142.40 s, 4,272 frame, 30 fps CFR; audio dan video sama panjang |
+| Safe zone | Lint automatik semula: tiada amaran |
+| Tidak diubah | Subtitle, muzik, speed ramp, hook, ending, harga, cover 9:16 & 3:4 |

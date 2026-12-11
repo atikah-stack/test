@@ -24,7 +24,7 @@ Semua preview diambil daripada **timeline induk yang sama** (`tools/plan.py` + `
 | 4 | `P4_dua_spesifikasi_side_by_side.mp4` | 0:13.3–0:20.5 | Dua pasangan side-by-side: Bilik Tidur + Bilik Air, kemudian Mini Office + Bilik Solat |
 | 5 | `P5_label_ruang_speed_ramp.mp4` | 0:46.2–1:07.0 | Label ruang + speed ramp: Tandas → Courtyard → ramp 7× → Ruang Tamu → Ruang Solat |
 | 6 | `P6_penutup_13B_bookend_exterior.mp4` | 2:11.8–2:22.4 | Ending 13B: Mini Office → crossfade 0.7 s → exterior, ringkasan + harga, fade |
-| 7 | `analisis/P3_semakan_peta_ruang.jpg` | — | Semakan semula pemetaan 21 ruang (15 dilabel, 6 tanpa label) |
+| 7 | `analisis/P3_semakan_peta_ruang.jpg` | — | Semakan semula pemetaan 21 ruang (kini 16 dilabel, 5 tanpa label) |
 | 7 | `P7b_label_ruang_15_bingkai.jpg` | — | Ke-15 label ruang pada bingkai reveal sebenar |
 | 8 | Seksyen 6 di bawah | — | Anggaran durasi terkini |
 | + | `P0_safe_zone_semakan.jpg` | 8 bingkai | Semakan zon selamat. **Garis panduan hanya untuk semakan; tidak akan ada dalam render akhir** |
@@ -95,7 +95,7 @@ Jika anda memilih B atau C, hanya font subtitle ditukar. Jika B/C dipilih, video
 | 8 | Ruang Solat | 14’ × 8’ | ✅ **Dinaikkan** | Lantai kayu (berbeza dengan ruang lain) + **tempat wuduk** bertingkat dengan paip (E 95.5) |
 | 9 | Bilik Air 3 | 8’ × 5’ | ✅ **Dinaikkan** | Bilik air (tandas, singki, rain shower); bersebelahan Ruang Solat, ikut turutan senarai |
 | 10 | Bilik Tidur 3 | 14’ × 12’ | ✅ **Dinaikkan** | Bilik tidur (kipas, tingkap, pintu bilik air hitam); ikut turutan. BT2 dan BT3 sama ukuran (14’ × 12’) |
-| 11 | Ruang Keluarga | 12’ × 14’ | ⛔ Tiada label | Ruang penghubung antara 2 bilik tidur dengan pintu kaca besar. Boleh jadi ruang keluarga atau lorong lebar |
+| 11 | Ruang Keluarga | 12’ × 14’ | ✅ Disahkan klien | Disahkan oleh klien selepas render akhir (E 115.5–119.8 s); label ditambah |
 | 12 | Bilik Tidur 2 | 14’ × 12’ | ✅ **Dinaikkan** | Bilik tidur dengan bilik air en-suite (E 128.8) |
 | 13 | Bilik Air 2 | 7’ × 5’ | ✅ **Dinaikkan** | En-suite Bilik Tidur 2 (masuk terus dari bilik) |
 | 14 | Ruang Makan | 12’ × 21’ | ✅ **Dinaikkan** | Chandelier kedua, ruang terbuka terus ke dapur (E 139.9) |
@@ -107,7 +107,7 @@ Jika anda memilih B atau C, hanya font subtitle ditukar. Jika B/C dipilih, video
 | 20 | Bilik Air 1 | 12’ × 7’ | ✅ Dilabel | Tab mandi bebas, herringbone hitam |
 | 21 | Mini Office | 10’ × 10’ | ⛔ Tiada label | Bilik kosong, tiada perabot pejabat. Padan ikut turutan (ruang terakhir) sahaja |
 
-**Ringkasan:** 15 dilabel, 6 tanpa label.
+**Ringkasan:** 16 dilabel, 5 tanpa label (Ruang Keluarga disahkan klien selepas render akhir).
 
 **Nota:**
 - Nombor BT2/BT3 dan BA2/BA3 berdasarkan turutan senarai anda. Jika susunan pelan berbeza, beritahu saya dan label boleh ditukar.
@@ -125,7 +125,7 @@ Jika anda memilih B atau C, hanya font subtitle ditukar. Jika B/C dipilih, video
 | 0:08.2–0:20.0 | Banglo Setingkat → 2,928 KPS → 4 Bilik Tidur \| 4 Bilik Air → 1 Mini Office \| 1 Bilik Solat (B-roll Mini Office 15.95–17.75, Ruang Solat 17.75–20.90) |
 | 0:22.4–0:26.1 | USP "BILIK KHAS KUCING" |
 | 0:27.7–0:30.3 | Pusing 1.0× → ramp ke porch (drop muzik) |
-| 0:30.3–2:16.4 | Tour 21 ruang: laluan pantas 2–7× + reveal 1.2× + 15 label |
+| 0:30.3–2:16.4 | Tour 21 ruang: laluan pantas 2–7× + reveal 1.2× + 16 label (Ruang Keluarga ditambah selepas pengesahan klien) |
 | 2:16.4–2:22.4 | Ending 13B: crossfade → exterior + ringkasan + harga → fade |
 
 Subtitle (masa output): 0.05–3.42 · 3.59–7.04 · 7.11–9.79 · 9.79–13.25 · 13.55–15.97 · 16.07–20.01 · 20.11–22.37 · 22.37–26.12 · 26.15–27.69.
