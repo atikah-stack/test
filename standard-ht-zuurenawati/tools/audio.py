@@ -38,12 +38,26 @@ def env_from_keys(keys, dur):
     ks = sorted(keys); xs = [k[0] for k in ks]; ys = [k[1] for k in ks]
     return (10 ** (np.interp(tt, xs, ys) / 20)).astype(np.float32)
 
+MUSIC_SPLICE = {}
 def music(opt, dur, t_drop_out=None, keys=None, start=None):
     path, drop, _ = MUSIC[opt]
     if start is None:
         start = (drop - t_drop_out) if (drop and t_drop_out is not None) else 0.0
     pre = max(0.0, -start)  # silence if needed
-    m = load(path, max(0.0, start), dur + 1, 2)
+    if opt == "A":
+        # Chill Wave is 240.07 s; aligned to the drop it would end at video 1:55.6. Extend it by repeating one
+        # 16-bar phrase (100 BPM -> 38.4 s): x[:P] + x[P-D:], P = 200.6 s, D refined to the sample (corr 0.98); the song's own outro then lands after the video, which fades with the picture.
+        full = load(path, 0.0, 241, 2); mono = full.mean(1)
+        P = int(200.6 * SR); D0 = int(38.4 * SR); w = int(1.5 * SR); best = (-2, D0)
+        a = mono[P:P + w]
+        for D in range(D0 - 240, D0 + 241, 4):
+            b = mono[P - D:P - D + w]; c = float(np.dot(a, b) / np.sqrt(np.dot(a, a) * np.dot(b, b) + 1e-12)); best = max(best, (c, D))
+        D = best[1]; xf = int(0.03 * SR); r = np.linspace(0, 1, xf, dtype=np.float32)[:, None]
+        ext = np.concatenate([full[:P - xf], full[P - xf:P] * (1 - r) + full[P - D - xf:P - D] * r, full[P - D:]])
+        MUSIC_SPLICE.update(P=P / SR, D=D / SR, corr=best[0], length=len(ext) / SR)
+        i0 = int(max(0.0, start) * SR); m = ext[i0:i0 + int((dur + 1) * SR)]
+    else:
+        m = load(path, max(0.0, start), dur + 1, 2)
     m = np.concatenate([np.zeros((int(pre * SR), 2), np.float32), m])[:int(dur * SR)]
     if len(m) < int(dur * SR): m = np.pad(m, ((0, int(dur * SR) - len(m)), (0, 0)))
     if keys: m = m * env_from_keys(keys, dur)[:, None]
