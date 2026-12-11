@@ -29,16 +29,16 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;background:transparent;o
 .mk>span{display:inline-block;transform:translateY(calc(110% + 28px))}
 /* client identity (cinematic architectural title) */
 .client{left:120px;width:840px;text-align:center;color:var(--w)}
-.client .nm{font-family:PJS;font-weight:700;font-size:46px;letter-spacing:.06em;line-height:1.1;white-space:nowrap}
+.client .nm{font-family:PJS;font-weight:700;font-size:50px;letter-spacing:.06em;line-height:1.1;white-space:nowrap}
 .client .ln{display:block;margin:16px auto 14px;width:110px;height:2px;background:var(--y);transform:scaleX(0);box-shadow:0 1px 6px rgba(0,0,0,.35)}
 .client .loc{font-family:PJS;font-weight:500;font-size:34px;letter-spacing:.03em;line-height:1.1}
 /* specifications */
 .spec{left:90px;width:900px;display:flex;justify-content:center;align-items:flex-start;gap:80px;color:var(--w);font-family:PJS}
 .spec .it{display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0}
 .spec.dual .it{width:320px}
-.spec .ic{width:60px;height:60px;margin-bottom:14px}
+.spec .ic{width:68px;height:68px;margin-bottom:14px}
 .ico{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75}
-.spec .ic svg{width:60px;height:60px;stroke:var(--y);filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.spec .ic svg{width:68px;height:68px;stroke:var(--y);filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
 .spec .v{font-weight:700;font-size:60px;line-height:1}
 .spec .v.cnt{font-family:MontX;font-weight:700;font-size:64px}
 .spec .u{font-weight:700;font-size:32px;margin-left:10px;color:var(--y)}
@@ -55,15 +55,18 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;background:transparent;o
 .usp .ul{display:block;margin:14px auto 0;width:200px;height:2px;background:var(--y);transform:scaleX(0);box-shadow:0 1px 6px rgba(0,0,0,.35)}
 /* room labels */
 .room{left:90px;width:900px;text-align:center;color:var(--w)}
-.room .n{font-family:PJS;font-weight:700;font-size:54px;letter-spacing:.08em;line-height:1.1;white-space:nowrap}
+.room .n{font-family:PJS;font-weight:700;font-size:60px;letter-spacing:.08em;line-height:1.1;white-space:nowrap}
 .room .ln{display:block;margin:14px auto 12px;width:100px;height:2px;background:var(--y);transform:scaleX(0);box-shadow:0 1px 6px rgba(0,0,0,.35)}
-.room .d{font-family:PJS;font-weight:500;font-size:38px;letter-spacing:.04em;line-height:1.1}
+.room .d{font-family:PJS;font-weight:600;font-size:44px;letter-spacing:.04em;line-height:1.1;color:var(--y)}
+/* label ruang: bayang lebih kuat untuk latar putih (lantai/siling) */
+.room.sh{text-shadow:0 2px 16px rgba(0,0,0,.62),0 1px 4px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.35)}
+.room.scrim::before{background:radial-gradient(ellipse at center,rgba(0,0,0,.36) 0%,rgba(0,0,0,.2) 45%,rgba(0,0,0,0) 72%)}
 /* ending */
 .info{left:90px;width:900px;text-align:center;font-family:PJS;color:var(--w)}
-.info .row{display:flex;justify-content:center;align-items:center;gap:14px;opacity:0;margin:8px 0}
-.info svg{width:40px;height:40px;stroke:var(--y);filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))}
-.info .a{font-weight:600;font-size:36px}
-.info .b{font-weight:500;font-size:32px}
+.info .row{display:flex;justify-content:center;align-items:center;gap:16px;opacity:0;margin:9px 0}
+.info svg{width:45px;height:45px;stroke:var(--y);filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))}
+.info .a{font-weight:600;font-size:40px}
+.info .b{font-weight:500;font-size:36px}
 .info b{font-weight:700}
 .price{left:90px;width:900px;text-align:center}
 .price .lab{font-family:PJS;font-weight:500;font-size:34px;color:var(--w);letter-spacing:.02em}
@@ -173,6 +176,7 @@ window.lint=function(){const out=[];
   for(const e of items){ if(e.type=="safe")continue;
     if(e.type=="sub"){const lh=parseFloat(getComputedStyle(e.d).lineHeight);const n=Math.round(e.d.getBoundingClientRect().height/lh);if(n>2)out.push("SUB>2 lines: "+e.text)}
     e.d.querySelectorAll(".nm,.n,.loc,.d,.txt,.it,.row,.val,.ln").forEach(x=>{const r=x.getBoundingClientRect();if(r.width>0&&(r.left<90||r.right>990))out.push(e.type+" outside x90-990: "+Math.round(r.left)+"-"+Math.round(r.right))});
+    {const r=e.d.getBoundingClientRect();if(e.type!="sub"&&(r.top<288||r.bottom>1536))out.push(e.type+" outside y288-1536: "+Math.round(r.top)+"-"+Math.round(r.bottom)+" "+(e.name||e.label||""))}
     if(e.type=="hook")e.d.querySelectorAll(".ln").forEach(x=>{const r=x.getBoundingClientRect();out.push("hook line font "+x.style.fontSize+" top "+Math.round(r.top))})}
   return out}
 </script>

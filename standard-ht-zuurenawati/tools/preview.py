@@ -11,13 +11,14 @@ def full_mix(variant, opt, track, dur, ev, dial, path):
     t_drop = [a for a, b, s in track if s.get("tag", "").startswith("Laluan → PORCH")][0]
     d = AU.dialogue(dial, dur)
     keys = [(0, -22), (25.6, -21), (27.6, -13), (t_drop, -9), (dur - 4.5, -9), (dur - 0.2, -40), (dur, -60)]
-    m, start = AU.music(opt, dur, t_drop_out=t_drop if AU.MUSIC[opt][1] else None, keys=keys)
+    if opt == "N": m, start = None, None       # no background music (dialogue + SFX only)
+    else: m, start = AU.music(opt, dur, t_drop_out=t_drop if AU.MUSIC[opt][1] else None, keys=keys)
     sfx = np.zeros((int(dur * AU.SR), 2), np.float32)
     AU.add_sfx(sfx, sfx_events(track, ev, t_drop))
     js = AU.master(path, d, m, sfx, dur)
     return start, t_drop, js
 
-def render_range(variant, a, b, name, opt="A", only_confirmed=True, split=False, safe=False, mixes=("A",), extra_ev=None, font="A", out_dir=None, ev_filter=None):
+def render_range(variant, a, b, name, opt="A", only_confirmed=True, split=False, safe=False, mixes=("A",), extra_ev=None, font="A", out_dir=None, ev_filter=None, crf="18", preset="medium", names=None, video_only=False):
     segs, dial, tp, track, dur, ev = all_events(variant, only_confirmed, font)
     if extra_ev: ev = ev + extra_ev
     if ev_filter: ev = [e for e in ev if ev_filter(e)]
@@ -34,7 +35,7 @@ def render_range(variant, a, b, name, opt="A", only_confirmed=True, split=False,
     tmpv = f"{S}/tmp_{name}.mp4"
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                             "-vf", "scale=out_color_matrix=bt709:in_range=pc:out_range=tv,format=yuv420p",
-                            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+                            "-c:v", "libx264", "-preset", preset, "-crf", crf, "-profile:v", "high", "-x264-params", "keyint=60:min-keyint=30", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                             "-color_range", "tv", "-movflags", "+faststart", tmpv], stdin=subprocess.PIPE)
     log = []
     for k in range(k0, k1):
@@ -75,12 +76,14 @@ def render_range(variant, a, b, name, opt="A", only_confirmed=True, split=False,
         enc.stdin.write(np.clip(f + 0.5, 0, 255).astype(np.uint8).tobytes())
         log.append(dict(k=k, t=round(t, 3), R=round(R, 3), E=round(PTS[min(len(PTS) - 1, int(round(R * 25)))], 3), v=round(sp, 3), blend=nb, seg=s["tag"]))
     enc.stdin.close(); enc.wait()
+    json.dump(log, open(f"{S}/log_{name}.json", "w"))
+    if video_only: return tmpv
     outs = []
     for opt in mixes:
         mixp = f"{S}/mix_{variant}_{opt}.wav"
         if not os.path.exists(mixp): full_mix(variant, opt, track, dur, ev, dial, mixp)
         suffix = "" if len(mixes) == 1 else f"_muzik{opt}"
-        op = f"{out_dir or OUT}/{name}{suffix}.mp4"
+        op = f"{out_dir or OUT}/{name}{suffix}.mp4" if not names else f"{out_dir or OUT}/{names[opt]}.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmpv, "-ss", f"{a:.4f}", "-t", f"{b - a:.4f}", "-i", mixp, "-map", "0:v", "-map", "1:a",
                         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-af", "afade=t=in:d=0.08,afade=t=out:st=%.3f:d=0.25" % max(0, b - a - 0.25),
                         "-movflags", "+faststart", op], check=True)

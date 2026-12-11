@@ -5,7 +5,7 @@ from rooms import ROOMS
 import numpy as np
 
 ROOM = {r[0]: r for r in ROOMS}
-LABEL_Y = {1: 1330, 7: 1400, 14: 1400}   # lower band where the upper band holds a key feature (porch roof, chandeliers); others upper-middle band
+LABEL_Y = {1: 1330, 7: 1386, 14: 1386}   # lower band where the upper band holds a key feature (porch roof, chandeliers); others upper-middle band
 DEFAULT_LABEL_Y = 600
 
 def subtitles(font="A"):
