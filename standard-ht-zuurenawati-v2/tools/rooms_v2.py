@@ -1,0 +1,23 @@
+# (no, name, dim, in, out, conf, note)
+ROOMS=[
+(1,"Porch","20’ × 20’",23.0,29.5,"H","Car porch, kipas siling besar, lantai jubin berbingkai"),
+(2,"Ruang Tamu","17’ × 16’",40.0,48.5,"H","Chandelier + kipas, siling berlapis"),
+(3,"Ruang Solat","14’ × 8’",55.0,60.5,"H","Pintu gelangsar kaca, lantai kayu"),
+(4,"Bilik Air 3","8’ × 5’",62.0,70.5,"H","Bersebelahan Ruang Solat, rain shower"),
+(5,"Ruang Keluarga","12’ × 14’",76.5,82.5,"H","Pintu kaca bergril di belakang, pintu coklat kanan"),
+(6,"Ruang Makan","12’ × 21’",83.0,89.5,"H","Chandelier ke-2, lampu dinding wash"),
+(7,"Dapur Kering","12’ × 14’",90.0,95.5,"H","Kabinet putih, ketuhar terbina"),
+(8,"Dapur Basah","9’ × 8’",96.0,99.6,"H","Hood, kabinet L, singki"),
+(9,"Ruang Dobi","5’ × 8’",100.0,103.5,"M","Jubin dinding herringbone separuh tinggi, pintu belakang kunci digital"),
+(10,"Pantry","7’ × 7’",108.0,114.5,"M","Bilik kecil berpintu coklat, kosong"),
+(11,"Bilik Tidur 3","14’ × 12’",124.0,131.0,"M","Bilik tidur pertama di sayap kiri"),
+(12,"Bilik Tidur 2","14’ × 12’",135.5,145.5,"M","Bilik tidur dengan bilik air en-suite"),
+(13,"Bilik Air 2","7’ × 5’",146.0,150.5,"H","En-suite Bilik Tidur 2"),
+(14,"Bilik Tidur Utama","16’ × 15’",163.5,169.5,"H","Bilik terbesar, tingkap dua sisi"),
+(15,"Walk-in Closet","12’ × 8’",170.0,175.5,"M","Ruang alkov berlampu dinding, tiada almari"),
+(16,"Bilik Air 1","12’ × 7’",176.0,199.5,"H","Tab mandi, jubin herringbone hitam, shower kaca"),
+(17,"Mini Office","10’ × 10’",213.0,219.5,"M","Bilik bertingkap besar di koridor sisi"),
+(18,"Bilik Tidur 4 (Bilik Kucing)","12’ × 11’",237.5,244.5,"M","Masuk dari pintu sisi porch"),
+(19,"Tandas 4","5’ × 5’",245.0,259.5,"H","Dalam Bilik Kucing"),
+(20,"Courtyard","12’ × 5’",263.5,272.9,"H","Jaring besi, bumbung terbuka, presenter melambai"),
+]
