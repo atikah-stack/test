@@ -1,5 +1,5 @@
 const { chromium } = require('playwright'); const fs=require('fs');
-(async()=>{const plan=JSON.parse(fs.readFileSync(__dirname+'/plan_h.json')); const [,,outDir,n0,n1,...ts]=process.argv;
+(async()=>{const plan=JSON.parse(fs.readFileSync(__dirname+'/'+(process.env.PLAN||'plan_h.json'))); const [,,outDir,n0,n1,...ts]=process.argv;
 const b=await chromium.launch(); const pg=await b.newPage({viewport:{width:1080,height:1920}});
 await pg.addInitScript(g=>{window.GFX=g}, plan.graphics); await pg.goto('file://'+__dirname+'/overlay_h.html');
 await pg.evaluate(async()=>{for(const s of ['600 40px Poppins','700 40px Poppins','800 40px Poppins','700 40px Montserrat','800 40px Montserrat']) await document.fonts.load(s); await document.fonts.ready; fitHook();});

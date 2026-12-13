@@ -1,11 +1,14 @@
 # Abe MI | En. Hanif – proposed edit (phase 1, for approval). Source: Drive raw (CapCut export, 59.94 fps, 174.75 s).
 # Clip A = src 0.32–3.64 (drops "Bawah"; ends on "...sebuah banglo"), Clip B = src 7.971–end (one continuous take).
 # Removed: 0.00–0.32 ("Bawah") and 3.64–7.971 ("berkonsepkan moden tradisional yang macam ni" + 1.8 s silence).
-import json, numpy as np
+import json, sys, numpy as np
+VAR=sys.argv[1] if len(sys.argv)>1 else 'A'
+A0,A1=(0.03,6.55) if VAR=='A' else (None,None)
+B0=7.965; TALK_END=20.60
 pts=np.loadtxt('../pts.txt'); FPS=30
-SEG=[(0.32,3.64,1.0,'Hook: "RM280,000, anda boleh bina sebuah banglo"','talk'),
-(7.971,20.10,1.0,'Presenter: lokasi, konsep, Mahligai Idaman, "Jom!"','talk'),
-(20.10,28.0,2.0,'Berjalan ke rumah (fasad depan)','walk'),
+SEG=([(A0,A1,1.0,'Presenter ayat 1 penuh: "Bawah RM280,000 ... yang macam ni."','talk')] if VAR=='A' else [])+[
+(B0,TALK_END,1.0,'Presenter: lokasi, konsep, Mahligai Idaman, "Jom!"','talk'),
+(TALK_END,28.0,2.0,'Berjalan ke rumah (fasad depan)','walk'),
 (28.0,30.0,1.5,'Menghampiri porch','walk'),
 (30.0,36.5,1.0,'Entrance + pintu utama dibuka','room'),
 (36.5,43.0,1.0,'Ruang Tamu','room'),
@@ -34,38 +37,37 @@ SEG=[(0.32,3.64,1.0,'Hook: "RM280,000, anda boleh bina sebuah banglo"','talk'),
 (167.0,174.75,1.0,'Penutup: ruang depan + thumbs up','room')]
 # Clip A: constant 1x. Clip B: speed per source frame; slow sections are "dilated" by T/2 before Hann smoothing so every
 # ease (0.8 s of source time) happens inside the faster section and talk/room sections keep their exact speed.
-fA=np.where((pts>=0.32)&(pts<3.64))[0]
-fB=np.where(pts>=7.971)[0]; tB=pts[fB]
-sp=np.array([next(s[2] for s in SEG[1:] if s[0]<=t<s[1]+1e-6) for t in tB])
+fA=np.where((pts>=(A0 or 0))&(pts<(A1 or 0)))[0]
+fB=np.where(pts>=B0)[0]; tB=pts[fB]
+sp=np.array([next(s[2] for s in SEG if s[0] is not None and s[0]>=B0-1e-6 and s[0]<=t<s[1]+1e-6) for t in tB])
 dt=np.median(np.diff(pts)); T=0.8; h=int(round(T/2/dt))
 inv=1/sp; dil=np.array([inv[max(0,i-h):i+h+1].max() for i in range(len(inv))])
 k=np.hanning(2*h+1); k/=k.sum(); sm=np.convolve(np.pad(dil,h,mode='edge'),k,'valid')
 sm=np.where(dil==inv, np.maximum(sm,inv), sm); sm=np.minimum(sm,np.maximum(inv,sm))   # never faster than planned
 sm[sp<=1.0]=1/sp[sp<=1.0]                                                               # 1x sections exact
 outB=np.concatenate([[0],np.cumsum(sm[:-1]*np.diff(tB))])                               # output seconds (clip B) per source frame
-durA=3.64-0.32
+durA=(A1-A0) if VAR=='A' else 0.0
 # output frame -> source frame index
-nA=int(round(durA*FPS)); selA=[int(fA[np.argmin(abs(pts[fA]-(0.32+n/FPS)))]) for n in range(nA)]
+nA=int(round(durA*FPS)); selA=[int(fA[np.argmin(abs(pts[fA]-(A0+n/FPS)))]) for n in range(nA)]
 nB=int(np.floor(outB[-1]*FPS))+1; tsel=np.interp(np.arange(nB)/FPS,outB,tB)
 selB=[int(fB[np.argmin(abs(tB-t))]) for t in tsel]
-sel=np.array(selA+selB); np.save('sel_h.npy',sel)
+sel=np.array(selA+selB); np.save(f'sel_h{VAR}.npy',sel)
 def o(t):  # source time -> output time
-    if t<3.64: return t-0.32
+    if VAR=='A' and t<A1: return t-A0
     return durA+float(np.interp(t,tB,outB))
 P=dict(fps=FPS,frames=len(sel),total_out=round(len(sel)/FPS,2),src_total=174.75,
   segments=[dict(src=[a,b],speed=s,label=l,kind=k,out=[round(o(a),2),round(o(min(b,174.72)),2)]) for a,b,s,l,k in SEG],
-  removed=[dict(src=[0.0,0.32],why='Perkataan "Bawah" (bercanggah dengan harga rasmi "bermula")'),
-           dict(src=[3.64,7.971],why='"berkonsepkan moden tradisional yang macam ni" (bercanggah dengan "moden klasik") + 1.8 s senyap')])
+  variant=VAR, audio=dict(A=[A0,A1],B=[B0,20.75],talk_end=TALK_END))
 d=np.diff(sel); P['check']=dict(frames=len(sel),monotonic=bool((d>0).all()),repeats=int((d==0).sum()),max_speed=float(sp.max()),eased_s=T)
 # graphics (source times -> output)
-WORDS=[('RM280,000, anda boleh bina',0.32,2.48,['RM280,000,']),('sebuah banglo.',2.48,3.64,[]),
- ('Dari Kampung Cherang Lali,',7.971,9.12,[]),('Tanah Merah.',9.12,9.64,[]),('Abang MI nak persembahkan',9.64,10.58,[]),
+WORDS=([('Bawah RM280,000,',0.03,1.30,['RM280,000,']),('anda boleh bina sebuah banglo',1.30,3.66,[]),('berkonsepkan moden tradisional',3.66,4.98,[]),('yang macam ni.',4.98,6.45,[])] if VAR=='A' else [])+[
+ ('Dari Kampung Cherang Lali,',B0,9.12,[]),('Tanah Merah.',9.12,9.64,[]),('Abang MI nak persembahkan',9.64,10.58,[]),
  ('sebuah banglo berkonsepkan',10.58,12.80,[]),('moden klasik untuk anda semua.',12.80,14.72,['moden','klasik']),
  ('Tengok hasil binaan Mahligai Idaman.',14.72,17.40,['Mahligai','Idaman.']),('Jom kita masuk tour',17.56,18.72,[]),
- ('dalam rumah banglo ni.',18.72,19.80,[]),('Jom!',19.80,20.25,['Jom!'])]
-G=[dict(kind='hook',t1='BANGLO MODEN KLASIK',t2='BERMULA',t3='RM280,000!',src=[0.32,3.60])]
+ ('dalam rumah banglo ni.',18.72,19.80,[]),('Jom!',19.80,20.45,['Jom!'])]
+G=[dict(kind='hook',t1='BANGLO MODEN KLASIK',t2='BERMULA',t3='RM280,000!',src=[0.03,3.80] if VAR=='A' else [B0,B0+3.3])]
 G+=[dict(kind='sub',t1=w,hl=hl,src=[a,b]) for w,a,b,hl in WORDS]
-G+=[dict(kind='info',t1='En. Hanif',t2='Tanah Merah, Kelantan',src=[8.05,12.6]),
+G+=[dict(kind='info',t1='En. Hanif',t2='Tanah Merah, Kelantan',src=[8.05,12.6] if VAR=='A' else [11.4,15.2]),
     dict(kind='spec',t1='1,520 KPS',t2='4 Bilik Tidur',t3='3 Bilik Air',src=[20.9,27.6])]
 ROOMS=[('Entrance',"15’ × 6’",31.3,35.6),('Ruang Tamu',"15’ × 16’",37.6,42.6),('Ruang Keluarga',"12’ × 19’",47.4,51.6),
  ('Bilik Tidur Utama',"15’ × 18’",59.0,63.6),('Bilik Air 1',"5’ × 7’",71.4,75.2),('Bilik Tidur 2',"11’ × 12’",89.2,94.0),
@@ -75,7 +77,7 @@ G+=[dict(kind='room',t1=n,t2=d_,src=[a,b]) for n,d_,a,b in ROOMS]
 G+=[dict(kind='feat',t1='Dibina oleh',t2='MAHLIGAI IDAMAN',src=[168.2,174.4])]
 for g in G: g['out']=[round(o(g['src'][0]),3),round(o(g['src'][1]),3)]
 P['graphics']=G
-json.dump(P,open('plan_h.json','w'),ensure_ascii=False,indent=1)
+json.dump(P,open(f'plan_h{VAR}.json','w'),ensure_ascii=False,indent=1)
 print('TOTAL',P['total_out'],P['check'])
 for s in P['segments']: print(f"{s['src'][0]:7.2f}-{s['src'][1]:7.2f} {s['speed']:.1f}x -> {s['out'][0]:6.2f}-{s['out'][1]:6.2f}  {s['label']}")
 for g in G: print(g['kind'],g.get('t1'),g['out'])
