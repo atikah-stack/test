@@ -57,6 +57,15 @@ def out_of_src(src_t, teaser=False):
     if src_t > KEEP[-1][1]: return t
     raise ValueError(src_t)
 
+# ---------------- drone B-roll over the presenter (presenter audio continues) ----------------
+DRONE = "/tmp/claude-0/s/472480194831/scratchpad/drive_drone/copy_61E62782-3227-4298-8829-8249C0AEF32C.mov"
+DRONE_LEN = 7.967          # whole clip, 1.0x, 1080x1920 as delivered (16:9 shot on blurred 9:16 fill) - no stretch / crop / zoom
+BROLL_SRC0 = 7.73          # enters on "Sebab | rumah belakang saya ni" ...
+BROLL_DISSOLVE = 0.30      # subtle dissolve in; clean cut out on the sentence boundary at the existing edit (src 15.70 -> 16.24)
+def broll_window(teaser=False):
+    t0 = out_of_src(BROLL_SRC0, teaser)
+    return t0, t0 + DRONE_LEN
+
 # ---------------- tour ----------------
 def tour(ending="A"):
     segs = []; E = KEEP[-1][1]; vprev = 1.0

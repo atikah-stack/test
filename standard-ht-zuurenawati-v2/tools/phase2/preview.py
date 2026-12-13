@@ -8,6 +8,23 @@ import audio as AU
 OUT = "/home/user/test/standard-ht-zuurenawati-v2/preview"
 os.makedirs(OUT, exist_ok=True)
 
+class Drone:
+    """sequential decoder for the drone clip (30 fps, 240 frames); frame chosen by PTS"""
+    def __init__(s, path):
+        s.pts = [float(x.strip().rstrip(",")) for x in open(S + "/drone_pts.txt") if x.strip()]
+        s.p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", path, "-an", "-fps_mode", "passthrough", "-vf",
+                                "scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24", "-f", "rawvideo", "-"],
+                               stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=10 ** 8)
+        s.i = -1; s.fr = None
+    def get(s, td):
+        import bisect
+        j = max(0, min(len(s.pts) - 1, bisect.bisect_right(s.pts, td + 1e-4) - 1))
+        while s.i < j:
+            b = s.p.stdout.read(W * H * 3)
+            if len(b) < W * H * 3: break
+            s.fr = np.frombuffer(b, np.uint8).reshape(H, W, 3); s.i += 1
+        return s.fr, j
+
 def tour_start(track):
     return [a for a, b, s in track if s.get("kind") == "travel"][0]
 
@@ -20,7 +37,7 @@ def full_mix(opt, ending, teaser, track, dur, dial, path):
     js = AU.master(path, d, m, dur)
     json.dump(dict(opt=opt, ending=ending, teaser=teaser, loudnorm=js, music=AU.INFO.get(opt)), open(path + ".json", "w"))
 
-def render_range(a, b, name, ending="A", teaser=False, style="s1", mix="M2", safe=False, ev_filter=None, extra_ev=None, crf="18", hud=False, names=None):
+def render_range(a, b, name, ending="A", teaser=False, style="s1", mix="M2", safe=False, ev_filter=None, extra_ev=None, crf="18", hud=False, names=None, broll=False):
     segs, dial, tp, track, dur, ev = all_events(ending, teaser, style)
     if ev_filter: ev = [e for e in ev if ev_filter(e)]
     if extra_ev: ev = ev + extra_ev
@@ -37,6 +54,9 @@ def render_range(a, b, name, ending="A", teaser=False, style="s1", mix="M2", saf
                             "-c:v", "libx264", "-preset", "medium", "-crf", crf, "-profile:v", "high", "-x264-params", "keyint=60:min-keyint=30",
                             "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv", tmpv], stdin=subprocess.PIPE)
     log = []
+    from plan import broll_window, DRONE, BROLL_DISSOLVE
+    bw = broll_window(teaser) if broll else None
+    drone = Drone(DRONE) if broll else None
     def frame_of(s, t0, t1, tau, t):
         E, sp = seg_pos(s, tau)
         raw, nb = fetch(src, E, sp, s.get("blur", True))
@@ -57,6 +77,12 @@ def render_range(a, b, name, ending="A", teaser=False, style="s1", mix="M2", saf
             pa, pb, ps = track[i - 1]
             fp = frame_of(ps, pa, 1e9, t - pa, t)[-1]
             w = (t - t0) / s["xfade"]; w = w * w * (3 - 2 * w); f = fp * (1 - w) + f * w
+        dj = None
+        if bw and bw[0] <= t < bw[1]:
+            td = t - bw[0]; dfr, dj = drone.get(td)
+            dg = grade(dfr, 0.0)                               # same natural exterior grade as the presenter shot
+            w = min(1.0, td / BROLL_DISSOLVE); w = w * w * (3 - 2 * w)
+            f = f * (1 - w) + dg * w
         if od: f = composite(f, od, idx, k - k0)
         if hud:   # preview-only readout below the safe zone: source time and playback speed
             txt = f"src {E:6.2f}s   speed {sp:4.2f}x"; f = np.ascontiguousarray(np.clip(f + 0.5, 0, 255).astype(np.uint8))
@@ -65,7 +91,7 @@ def render_range(a, b, name, ending="A", teaser=False, style="s1", mix="M2", saf
             cv2.putText(f, s["tag"][:34], (96, 1815), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (0, 0, 0), 6, cv2.LINE_AA)
             cv2.putText(f, s["tag"][:34], (96, 1815), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (255, 255, 255), 2, cv2.LINE_AA)
         enc.stdin.write(np.clip(f + 0.5, 0, 255).astype(np.uint8).tobytes())
-        log.append(dict(k=k, t=round(t, 3), E=round(E, 3), v=round(sp, 3), blend=nb, seg=s["tag"]))
+        log.append(dict(k=k, t=round(t, 3), E=round(E, 3), v=round(sp, 3), blend=nb, seg=s["tag"], drone=dj))
     enc.stdin.close(); enc.wait()
     json.dump(log, open(f"{S}/log2_{name}.json", "w"))
     outs = []

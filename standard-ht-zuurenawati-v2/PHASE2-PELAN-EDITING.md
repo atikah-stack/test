@@ -187,6 +187,36 @@ Kelajuan perjalanan: **3–5×** secara biasa, sehingga **6×** untuk laluan pan
 
 Perbandingan: `P15_perbandingan_cover.jpg`. Cover diambil pada 0:02.5 dan memaparkan hook sahaja, tanpa subtitle.
 
+## 5B. B-roll drone di bahagian opening
+
+**Fail:** `copy_61E62782-3227-4298-8829-8249C0AEF32C.mov` (Google Drive, fail tambahan)
+
+| Perkara | Hasil |
+|---|---|
+| Format | HEVC, **1080 × 1920 (9:16)**, 30 fps (240 frame), **7.97 s**, BT.709 |
+| Kandungan | Shot drone **landskap 16:9** (orbit perlahan mengelilingi rumah) yang sudah diletakkan di tengah bingkai 9:16, pada **y 655–1263 (1080 × 608)**. Ruang atas dan bawah diisi salinan kabur klip yang sama (gaya CapCut) |
+| Penggunaan | **Fail digunakan seadanya**: tiada stretch, compress, crop atau zum; 1.0×, semua 240 frame. Bahagian kabur atas dan bawah menjadi latar yang bersih untuk kaunter, ikon dan subtitle |
+| Audio drone | Tidak digunakan. **Audio asal presenter berterusan** sepanjang overlay |
+| Gred | Gred eksterior Natural Architectural yang sama seperti shot presenter |
+
+**Penempatan (output, tanpa teaser):**
+
+| Masa | Visual | Dialog | Grafik |
+|---|---|---|---|
+| 0:00.0–0:05.0 | Presenter | "Haa, hok mana-mana hok bela kucing … patut tengok video ni." | Hook Susunan A (0.1–5.0) + subtitle |
+| 0:05.0–0:07.7 | Presenter | "Sebab apa saya patut tengok? Sebab …" | Kad klien + pin lokasi (5.2–8.5) |
+| **0:07.73–0:15.70** | **Drone** (dissolve halus 0.3 s masuk) | "… rumah belakang saya ni berkeluasan 2,829 kaki persegi. Ada 4 bilik, termasuk 1 bilik khas untuk bilik kucing lah." | **Kaunter 2,928 KPS** (8.75–12.70) + nota pembetulan · ikon [4 Bilik Tidur → 1 Bilik Khas Kucing] mengikut dialog (12.76 / 13.84) · subtitle |
+| 0:15.70–0:21.58 | Presenter (clean cut di sempadan ayat, framing punch-in) | "4 bilik air, 1 mini office dan juga 1 surau. Nak tengok bahagian dalam macam mana? Jom ikut saya!" | Ikon [4 Bilik Air → 1 Mini Office] → [1 Bilik Solat] · subtitle |
+| 0:21.58– | House tour bermula | — | — |
+
+- Drone masuk tepat pada perkataan "rumah belakang saya ni", jadi visual rumah selari dengan dialog. Klip 7.97 s dimainkan penuh dan berakhir tepat di sempadan ayat (0:15.70). Di titik itu juga potongan "Haa" berlaku, jadi potongan dialog tersebut kini tersembunyi di bawah peralihan drone → presenter.
+- Presenter kembali sebelum house tour bermula, iaitu ~5.9 s sebelum tour.
+- **Durasi keseluruhan tidak berubah**, kerana drone ialah overlay dan bukan sisipan: 2:12.6 (Ending A) / 2:14.8 (Ending B).
+- Jika teaser kucing dipakai, keseluruhan opening (termasuk drone) beranjak +1.4 s.
+- Nota: jika fail drone asal (landskap 4K, tanpa latar kabur) tersedia, pilihan lain boleh disediakan, contohnya pan menegak penuh skrin. Fail semasa sudah memadai dan tidak dimampatkan.
+
+Fail preview: `P16_opening_drone_dialog_sahaja.mp4` dan `P16_opening_drone_dengan_muzik_sementara_M2.mp4` (0:00–0:24, opening lengkap hingga permulaan tour), serta `P16_opening_drone_zon_selamat.mp4` (bahagian drone dengan garis panduan zon selamat).
+
 ## 6. Tiga gaya subtitle (pilih satu)
 
 | Gaya | Ciri | Fail preview |
@@ -253,8 +283,9 @@ Semua preview dirender daripada **pergerakan footage sebenar** dengan enjin yang
 | 14 | 2 ending | `P14_penutup_A_courtyard.mp4`, `P14_penutup_B_bookend_eksterior.mp4` | 13.3 / 15.5 s |
 | 15 | Zon selamat (dengan garis panduan 4:5, 1:1 dan margin hook) + cover 9:16 / 4:5 / 1:1 | `P15_zon_selamat.mp4`, `P15_perbandingan_cover.jpg`, `P15_cover_9x16.jpg`, `P15_cover_4x5_tengah.jpg`, `P15_cover_1x1_dianjak.jpg` | 16 s |
 | 16 | Anggaran durasi akhir | Ringkasan & bahagian 4 | — |
+| + | Opening lengkap dengan B-roll drone (hook A → drone + kaunter + ikon → presenter → tour) | `P16_opening_drone_dialog_sahaja.mp4`, `P16_opening_drone_dengan_muzik_sementara_M2.mp4`, `P16_opening_drone_zon_selamat.mp4` | 24.0 / 24.0 / 8.8 s |
 
-Preview P06 (S1–S3) dan P07 menggunakan audio dialog sahaja (tiada muzik), supaya penyelarasan subtitle dengan suara mudah disemak.
+Preview P07 dan P09 dibuat sebelum drone ditambah; **P16 menunjukkan opening yang terkini**. Preview P06 (S1–S3) dan P07 menggunakan audio dialog sahaja (tiada muzik), supaya penyelarasan subtitle dengan suara mudah disemak.
 
 ## 11. Zon selamat, cover & QC
 
