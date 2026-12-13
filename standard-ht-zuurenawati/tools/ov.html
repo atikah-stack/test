@@ -96,7 +96,7 @@ function mk(cls,html,st){const d=document.createElement("div");d.className="el "
 function hlText(t,hl){let s=t.replace(/&/g,"&amp;").replace(/</g,"&lt;");(hl||[]).forEach(h=>{s=s.split(h).join(`<span class="hl">${h}</span>`)});s=s.replace(/([A-Za-z]+-[A-Za-z]+)/g,'<span style="white-space:nowrap">$1</span>');return s}
 function reveal(span,p){const k=1-eq(p);span.style.transform=`translateY(calc(${k*110}% + ${k*28}px))`}  /* +28px clears the mask's bottom padding */
 const items=E.map(e=>{
-  if(e.type=="hook"){e.d=mk("hook sh",e.lines.map((l,i)=>`<span class="ln" style="font-size:${l.size}px;${l.y?'color:var(--y)':''}">${l.t}</span>`).join(""),{top:e.y+"px"})}
+  if(e.type=="hook"){e.d=mk("hook sh",e.lines.map((l,i)=>`<span class="ln" style="font-size:${l.size}px;letter-spacing:${l.ls||0}em;${l.lh?'line-height:'+l.lh+';':''}${l.y?'color:var(--y)':''}">${l.t}</span>`).join(""),{top:e.y+"px"})}
   if(e.type=="sub"){e.d=mk("sub f"+(e.f||"A"),hlText(e.text,e.hl),{bottom:(1920-(e.yb||1395))+"px"})}
   if(e.type=="client"){e.d=mk("client sh scrim",`<span class="mk"><span class="nm">${e.name}</span></span><span class="ln"></span><span class="mk"><span class="loc">${e.loc}</span></span>`,{top:e.y+"px"});e.d.style.opacity=1}
   if(e.type=="room"){e.d=mk("room sh scrim",`<span class="mk"><span class="n">${e.name}</span></span><span class="ln"></span><span class="mk"><span class="d">${e.dim}</span></span>`,{top:(e.y||600)+"px"});e.d.style.opacity=1}
@@ -133,7 +133,7 @@ window.render=function(t){
     vis=true; const lt=t-e.t0, out=cl((e.t1-t)/(e.fo||0.3));
     if(e.type=="hook"){e.d.style.opacity=1;
       e.d.querySelectorAll(".ln").forEach((l,i)=>{const p=cl((lt-i*0.22)/0.5);
-        l.style.opacity=Math.min(eo(p*1.6),1)*out;l.style.transform=`translateY(${(1-eb(p))*30 - (1-out)*10}px) scale(${0.9+0.1*eb(p)})`})}
+        l.style.opacity=Math.min(eo(p*1.6),1)*out;l.style.transform=`translateY(${(1-eb(p))*30 - (1-out)*10}px) scale(${0.9+0.1*eb(p)}) scaleX(${e.lines[i].sx||1})`})}
     if(e.type=="sub"){  /* smooth fade, 4px drift, no bounce, whole line at once */
       const p=cl(lt/0.2),q=cl((e.t1-t)/0.14);e.d.style.opacity=eo(p)*q;e.d.style.transform=`translateY(${(1-eo(p))*4}px)`}
     if(e.type=="client"||e.type=="room"){const m=e.d.querySelectorAll(".mk>span"),l=e.d.querySelector(".ln");

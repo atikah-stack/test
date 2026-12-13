@@ -7,7 +7,9 @@ import numpy as np
 ROOM = {r[0]: r for r in ROOMS}
 LABEL_Y = {1: 1330, 7: 1386, 14: 1386}   # lower band where the upper band holds a key feature (porch roof, chandeliers); others upper-middle band
 DEFAULT_LABEL_Y = 600
-NO_LABEL = {"MINI OFFICE", "STOR", "WARDROBE", "PANTRY"}   # client: no name/size graphic for these rooms (footage kept)
+NO_LABEL = set()   # (Dec 2026) client asked to ADD the labels of Stor, Pantry, Mini Office, Wardrobe -> no exclusions
+# rooms that are only passed through during a travel ramp (no reveal hold): label while the camera is inside them (source R range)
+PASS_ROOMS = [dict(name="WARDROBE", dim="12’ × 8’", R0=271.2, R1=277.9, before="BILIK AIR 1")]
 
 def subtitles(font="A"):
     """Sentence case, selective keyword highlight, whole-line fade. font: A Plus Jakarta Sans SemiBold, B Manrope Bold, C DM Sans SemiBold"""
@@ -43,7 +45,10 @@ def cards():
 
 def hook():
     return [dict(type="hook", t0=0.12, t1=5.0, y=SPEC_Y + 20, fo=0.45,
-                 lines=[dict(t="SETIAP BILIK TIDUR ADA", size=HOOK_SIZE[0]), dict(t="BILIK AIR?? MEWAHHH!!", size=HOOK_SIZE[1], y=1)])]
+                 lines=[dict(t="SETIAP BILIK TIDUR ADA", **HOOK_L1), dict(t="BILIK AIR?? MEWAHHH!!", y=1, **HOOK_L2)])]
+# typography refinement 2: both lines taller, line 1 widened; line 2 was already at the 840 px limit so it gains height with slightly tighter tracking
+HOOK_L1 = dict(size=56, sx=1.06)               # +7.7 % size, 106 % width
+HOOK_L2 = dict(size=66, sx=1.0, ls=-0.03)      # +6.5 % size, tracking -0.03 em keeps the line inside x 120-960 incl. shadow
 HOOK_SIZE = (52, 62)   # V1 correction: new copy; old hook was "4 BILIK TIDUR, TAPI SATU / KHAS UNTUK KUCING!" (52 / 70)
 
 def tour_events(track, only_confirmed=True):
@@ -54,6 +59,12 @@ def tour_events(track, only_confirmed=True):
             if only_confirmed and conf != "H": continue
             if name in NO_LABEL: continue
             ev.append(dict(type="room", t0=round(a + 0.18, 3), t1=round(b - 0.02, 3), y=LABEL_Y.get(no, DEFAULT_LABEL_Y), name=name, dim=dim, sfx="pop", room=no))
+    from build import seg_pos
+    for pr in PASS_ROOMS:
+        a, b, s = [x for x in track if x[2].get("tag") == "Laluan → " + pr["before"]][0]
+        ts = [a + k / 120 for k in range(int((b - a) * 120))]
+        t0 = next(t for t in ts if seg_pos(s, t - a)[0] >= pr["R0"]); t1 = next(t for t in ts if seg_pos(s, t - a)[0] >= pr["R1"])
+        ev.append(dict(type="room", t0=round(t0, 3), t1=round(t1, 3), y=DEFAULT_LABEL_Y, name=pr["name"], dim=pr["dim"], sfx="pop", room=pr["name"]))
     return ev
 
 def ending_events(track, variant):
