@@ -1,5 +1,5 @@
 import sys; sys.path.insert(0, "/tmp/claude-0/s/472480194831/scratchpad/eng")
-from plan import full, out_of_src, KEEP, HOLD_V
+from plan import full, out_of_src, KEEP, HOLD_V, SHIFT
 from build import build_track
 from rooms import ROOMS
 import numpy as np
@@ -7,12 +7,13 @@ import numpy as np
 ROOM = {r[0]: r for r in ROOMS}
 LABEL_Y = {1: 1330, 7: 1386, 14: 1386}   # lower band where the upper band holds a key feature (porch roof, chandeliers); others upper-middle band
 DEFAULT_LABEL_Y = 600
+NO_LABEL = {"MINI OFFICE", "STOR", "WARDROBE", "PANTRY"}   # client: no name/size graphic for these rooms (footage kept)
 
 def subtitles(font="A"):
     """Sentence case, selective keyword highlight, whole-line fade. font: A Plus Jakarta Sans SemiBold, B Manrope Bold, C DM Sans SemiBold"""
     o = out_of_src
-    S = [(0.05, o(3.42), "Setiap bilik tidur mempunyai bilik air sendiri.", ["bilik air sendiri"]),
-         (o(3.80) + 0.05, o(7.30), "Layout dia tu pon sangat-sangat privacy tau.", ["privacy"]),
+    S = [(0.05, o(3.76), "Setiap bilik tidur mempunyai bilik air sendiri.", ["bilik air sendiri"]),
+         (o(3.86), o(7.30), "Layout dia tu pon sangat-sangat privacy tau.", ["privacy"]),
          (o(7.56), o(10.24), "Rumah ni, banglo ni, hampir 3,000 kaki,", ["hampir 3,000 kaki"]),
          (o(10.24), o(13.70), "iaitu 2,928 kaki persegi.", ["2,928 kaki persegi"]),
          (o(14.0), o(16.42), "Ada 4 bilik tidur, 4 bilik air.", ["4 bilik tidur", "4 bilik air"]),
@@ -30,9 +31,9 @@ def cards():
     o = out_of_src; Y = SPEC_Y
     one = lambda t0, t1, **it: dict(type="spec", t0=round(t0, 3), t1=round(t1, 3), y=Y, fo=0.3, items=[it], sfx="pop")
     return [
-        dict(type="client", t0=5.15, t1=7.95, y=Y + 10, name="KEDIAMAN PN. ZUREENAWATI", loc="Kok Lanas, Kelantan", sfx="soft"),
-        one(8.20, 9.72, icon="house", title="Banglo Setingkat"),
-        dict(one(9.85, 13.35, icon="ruler", value="0", unit="KPS"), count=2928, cdelay=round(o(10.70) - 9.85, 3), cdur=1.3),
+        dict(type="client", t0=5.15 + SHIFT, t1=7.95 + SHIFT, y=Y + 10, name="KEDIAMAN PN. ZUREENAWATI", loc="Kok Lanas, Kelantan", sfx="soft"),
+        one(8.20 + SHIFT, 9.72 + SHIFT, icon="house", title="Banglo Setingkat"),
+        dict(one(9.85 + SHIFT, 13.35 + SHIFT, icon="ruler", value="0", unit="KPS"), count=2928, cdelay=round(o(10.70) - 9.85 - SHIFT, 3), cdur=1.3),
         dict(type="spec", t0=round(o(14.0), 3), t1=round(o(16.42), 3), y=Y, fo=0.3, sfx="pop",
              items=[dict(icon="bed-double", value="4", label="Bilik Tidur"), dict(icon="bath", value="4", label="Bilik Air")]),
         dict(type="spec", t0=round(o(16.52) + 0.1, 3), t1=round(o(20.62), 3), y=Y, fo=0.3, sfx="pop",
@@ -42,7 +43,8 @@ def cards():
 
 def hook():
     return [dict(type="hook", t0=0.12, t1=5.0, y=SPEC_Y + 20, fo=0.45,
-                 lines=[dict(t="4 BILIK TIDUR, TAPI SATU", size=52), dict(t="KHAS UNTUK KUCING!", size=70, y=1)])]
+                 lines=[dict(t="SETIAP BILIK TIDUR ADA", size=HOOK_SIZE[0]), dict(t="BILIK AIR?? MEWAHHH!!", size=HOOK_SIZE[1], y=1)])]
+HOOK_SIZE = (52, 62)   # V1 correction: new copy; old hook was "4 BILIK TIDUR, TAPI SATU / KHAS UNTUK KUCING!" (52 / 70)
 
 def tour_events(track, only_confirmed=True):
     ev = []
@@ -50,6 +52,7 @@ def tour_events(track, only_confirmed=True):
         if s.get("kind") == "hold":
             no, name, dim, e0, e1, conf = ROOM[s["room"]]
             if only_confirmed and conf != "H": continue
+            if name in NO_LABEL: continue
             ev.append(dict(type="room", t0=round(a + 0.18, 3), t1=round(b - 0.02, 3), y=LABEL_Y.get(no, DEFAULT_LABEL_Y), name=name, dim=dim, sfx="pop", room=no))
     return ev
 

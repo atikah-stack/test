@@ -25,8 +25,12 @@ def travel(D, vin, vout, vmax=None, lo=2.0, hi=6.0, target=1.8):
     return [(La, vin, vmax), (D - La - Ld, vmax, vmax), (Ld, vmax, vout)]
 
 # ---------------- presenter section ----------------
-KEEP = [(0.00, 3.54), (3.80, 7.37), (7.56, 19.24), (19.40, 20.68), (22.84, 27.80), (27.96, 30.66)]
-REMOVED = [(3.54, 3.80, "filler “haa”"), (7.37, 7.56, "“Okey”"), (19.24, 19.40, "jeda dipendekkan"),
+# V1 minor correction (Dec 2026): the first cut used to be at 3.54 s, which clipped the last syllable "-ri" of "sendiri"
+# (pitch/formant check: /i/ vowel 3.55-3.78 s, falling intonation). It now ends at 3.785 s, at the dip before the "aa" that
+# leads straight into "layout" (no pause there, so nothing is removed: the cut only switches the punch-in framing).
+KEEP = [(0.00, 3.785), (3.785, 7.37), (7.56, 19.24), (19.40, 20.68), (22.84, 27.80), (27.96, 30.66)]
+SHIFT = 0.26   # everything after the first sentence now plays 0.26 s later than in the approved V1 (absolute timings + 0.26)
+REMOVED = [(3.785, 3.785, "(tiada lagi: dahulu 3.54-3.80 dipotong dan memotong '-ri' dalam 'sendiri')"), (7.37, 7.56, "“Okey”"), (19.24, 19.40, "jeda dipendekkan"),
            (20.68, 22.84, "“Okey, dan dikatakan dan …” (frasa tergantung + jeda)"), (27.80, 27.96, "jeda dipendekkan")]
 PZ = [1.0, 1.07, 1.0, 1.0, 1.035, 1.08]       # alternate framing on every jump cut (punch-in)
 PC = (0.55, 0.56)

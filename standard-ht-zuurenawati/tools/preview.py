@@ -2,6 +2,7 @@ import sys; sys.path.insert(0, "/tmp/claude-0/s/472480194831/scratchpad/pylib");
 import json, os, subprocess, numpy as np, cv2
 from build import *
 from events import all_events, sfx_events
+from plan import SHIFT
 import audio as AU
 
 OUT = "/home/user/test/standard-ht-zuurenawati/preview"
@@ -10,7 +11,7 @@ os.makedirs(OUT, exist_ok=True)
 def full_mix(variant, opt, track, dur, ev, dial, path):
     t_drop = [a for a, b, s in track if s.get("tag", "").startswith("Laluan → PORCH")][0]
     d = AU.dialogue(dial, dur)
-    keys = [(0, -22), (25.6, -21), (27.6, -13), (t_drop, -9), (dur - 4.5, -9), (dur - 0.2, -40), (dur, -60)]
+    keys = [(0, -22), (25.6 + SHIFT, -21), (27.6 + SHIFT, -13), (t_drop, -9), (dur - 4.5, -9), (dur - 0.2, -40), (dur, -60)]
     if opt == "N": m, start = None, None       # no background music (dialogue + SFX only)
     else: m, start = AU.music(opt, dur, t_drop_out=t_drop if AU.MUSIC[opt][1] else None, keys=keys)
     sfx = np.zeros((int(dur * AU.SR), 2), np.float32)
@@ -80,7 +81,7 @@ def render_range(variant, a, b, name, opt="A", only_confirmed=True, split=False,
     if video_only: return tmpv
     outs = []
     for opt in mixes:
-        mixp = f"{S}/mix_{variant}_{opt}.wav"
+        mixp = f"{S}/mix_{variant}_{opt}_fix1.wav"
         if not os.path.exists(mixp): full_mix(variant, opt, track, dur, ev, dial, mixp)
         suffix = "" if len(mixes) == 1 else f"_muzik{opt}"
         op = f"{out_dir or OUT}/{name}{suffix}.mp4" if not names else f"{out_dir or OUT}/{names[opt]}.mp4"
