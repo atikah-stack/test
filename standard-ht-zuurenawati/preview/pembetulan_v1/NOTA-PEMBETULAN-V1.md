@@ -26,15 +26,34 @@ Salah faham sebelum ini telah dibetulkan: keempat-empat label kini **ditambah**.
 |---|---|---|---|
 | STOR | 6’ × 5’ | 0:40.73–0:42.53 | Presenter membuka pintu bilik kecil, dan ruang stor kelihatan di balik pintu (reveal 1.2×) |
 | PANTRY | 7’ × 7’ | 1:48.68–1:50.31 | Bilik kecil kosong berpintu coklat selepas Ruang Dobi (reveal 1.2×) |
-| WARDROBE | 12’ × 8’ | 1:56.03–1:57.14 | Alkov wardrobe selepas Bilik Tidur Utama (sumber R 271.2–277.9). Kamera melaluinya pada 6×, jadi label dipaparkan selama ruang itu kelihatan, kira-kira 1.1 s |
-| MINI OFFICE | 10’ × 10’ | 2:13.83–2:16.63 | Bilik bertingkap besar dengan kipas siling (reveal 1.2×) |
+| WARDROBE | 12’ × 8’ | **1:56.32–1:58.55 (2.23 s)** | Alkov wardrobe selepas Bilik Tidur Utama (sumber R 271.2–277.9). Dilalui pada **3×** (lihat bahagian 3B) |
+| MINI OFFICE | 10’ × 10’ | 2:15.44–2:18.24 | Bilik bertingkap besar dengan kipas siling (reveal 1.2×) |
 
 - Gaya sama dengan 16 label lain: Plus Jakarta Sans, nama putih / ukuran kuning, mask reveal, soft shadow, y 600, SFX pop yang sama. Tiada KPS.
 - Wardrobe dan Walk-in Closet ialah ruang yang sama; nama WARDROBE digunakan.
-- **Bilik Air 1** kekal bermula 1:59.25, iaitu selepas kamera berada di dalam bilik air (disemak frame demi frame). Label Wardrobe hilang pada 1:57.14, sebelum kamera keluar dari alkov.
-- Speed ramp tidak diubah.
+- **Bilik Air 1** bermula pada 2:00.85, iaitu selepas kamera berada di dalam bilik air (disemak frame demi frame). Label Wardrobe hilang pada 1:58.55, sebelum kamera keluar dari alkov.
 
-## 1B. Hook — pelarasan typography (pembetulan 2)
+## 3B. Speed ramp Wardrobe — diperlahankan setempat (pembetulan 3)
+Hanya laluan Bilik Tidur Utama → Bilik Air 1 yang diubah. Laluan lain tidak disentuh.
+
+| Bahagian laluan (sumber R) | Sebelum | Selepas |
+|---|---|---|
+| Keluar Bilik Tidur Utama (269.2–270.1) | 1.2× → 6× | 1.2× → **3×** (ramp 0.45 s) |
+| Dalam Wardrobe (270.1–278.2) | 6× | **3× tetap** |
+| Selepas Wardrobe (278.2–280.9) | 6× | 3× → 6× (ramp lembut 0.6 s) |
+| Laluan ke bilik air (280.9–286.8) | 6× | 6× (tidak berubah) |
+| Masuk Bilik Air 1 (286.8–288.4) | 6× → 1.2× | 6× → 1.2× (tidak berubah) |
+
+- Semua ramp menggunakan lengkung smoothstep, jadi tiada lompatan kelajuan. Perubahan maksimum ialah 0.31× setiap frame pada ramp baharu, lebih lembut daripada ramp masuk ke Bilik Air 1 yang sedia ada (0.53×).
+- Laluan ini bertambah **+1.605 s**, daripada 3.56 s kepada 5.17 s. Durasi keseluruhan menjadi **2:24.26** (sebelum ini 2:22.65).
+- **Sync semula:** semua event selepas 1:55.51 dianjak tepat +1.605 s. Ini disemak secara automatik antara timeline lama dan baharu.
+  - Label: BILIK AIR 1 (2:00.85) dan MINI OFFICE (2:15.44). Tempoh paparan kedua-dua label tidak berubah.
+  - Ending: kad info dan kad harga.
+  - SFX: pop, whoosh dan whoosh_s. Bilangan SFX kekal 48, tiada yang ditambah atau dibuang.
+  - Muzik: lagu yang sama dengan penjajaran drop yang sama. Fade akhir mengikut durasi baharu.
+- Semua yang sebelum 1:55.51 tidak berubah langsung: hook (locked), dialog presenter, subtitle, kad, label 1–19 dan muzik.
+
+## 1B. Hook — pelarasan typography (pembetulan 2) — DILULUSKAN & DIKUNCI
 | | Sebelum | Selepas |
 |---|---|---|
 | Baris 1 (putih) | 52 px, lebar 100 % | **56 px (+7.7 %), lebar 106 %** |
@@ -61,4 +80,5 @@ Speed ramp, muzik, SFX, gaya subtitle, colour grade, motion graphics lain, ukura
 | `PV4b_hook_sebelum_selepas_zon_selamat.mp4` | Sebelah-menyebelah: sebelum dan selepas, dengan garis x 120 / 960, cover 3:4 (merah jambu) dan 4:5 (hijau) |
 | `PV4c_hook_baharu_garis_panduan.mp4` | Hook baharu saiz penuh dengan garis panduan |
 | `PV4_cover_9x16 / 3x4 / 4x5` | Cover dengan hook baharu, tanpa subtitle |
-| `PV5_empat_label_tambahan.mp4` | Label STOR, PANTRY, WARDROBE (diikuti Bilik Air 1) dan MINI OFFICE |
+| `PV5_empat_label_tambahan.mp4` | Label STOR, PANTRY, WARDROBE (versi 6× lama) dan MINI OFFICE |
+| `PV6_wardrobe_3x_ke_bilik_air_1.mp4` | **Semakan terakhir:** Bilik Tidur Utama → Wardrobe (3×) → Bilik Air 1, dengan muzik dan SFX |

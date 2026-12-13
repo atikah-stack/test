@@ -81,7 +81,7 @@ def render_range(variant, a, b, name, opt="A", only_confirmed=True, split=False,
     if video_only: return tmpv
     outs = []
     for opt in mixes:
-        mixp = f"{S}/mix_{variant}_{opt}_fix1.wav"
+        mixp = f"{S}/mix_{variant}_{opt}_fix2.wav"
         if not os.path.exists(mixp): full_mix(variant, opt, track, dur, ev, dial, mixp)
         suffix = "" if len(mixes) == 1 else f"_muzik{opt}"
         op = f"{out_dir or OUT}/{name}{suffix}.mp4" if not names else f"{out_dir or OUT}/{names[opt]}.mp4"

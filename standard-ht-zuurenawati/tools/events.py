@@ -84,7 +84,7 @@ def all_events(variant="B", only_confirmed=True, font="A"):
 def sfx_events(track, ev, t_drop):
     sx = [(t_drop, "riser", -17), (t_drop, "impact", -19)]
     for a, b, s in track:
-        if s.get("kind") in ("travel",) and len(s["pieces"]) == 3:
+        if s.get("kind") in ("travel",) and len(s["pieces"]) >= 3:   # (the Wardrobe pass has 5 pieces: same single whoosh on its first ramp)
             L0, v0, v1 = s["pieces"][0]; T0 = 2 * L0 / (v0 + v1)
             if v1 >= 3.0: sx.append((a + T0 * 0.9, "whoosh", -21))
         if s.get("cut_in"): sx.append((a, "whoosh_s", -18))

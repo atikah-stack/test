@@ -73,6 +73,22 @@ HERO = {1: (35.0, 3.0), 2: (54.8, 3.0), 3: (61.2, 2.4), 4: (68.5, 2.4), 5: (78.9
 LABEL_Y = {1: 1350}
 CUTS = {(314.0, 344.0): "match-cut bingkai pintu (buang dinding kosong bilik kecil + laluan berulang)"}
 
+# V1 minor adjustment (Dec 2026): the Wardrobe alcove (source R 271.2-277.9) is only passed through on the way to Bilik Air 1.
+# At 6x its label was readable for ~1.1 s; the travel now settles at 3x while the camera is inside the wardrobe, then eases
+# up to the normal cruise and down into the Bilik Air 1 reveal (all ramps smoothstep-eased, no hard speed change).
+SLOW_PASS = {20: dict(R0=271.2, R1=278.2, v=3.0, ramp_up=0.6)}
+
+def travel_slow_pass(Rs, Re, vin, vout, sp, hi=6.0):
+    v = sp["v"]
+    L1 = RAMP * (vin + v) / 2                     # 1.2x -> 3x
+    assert Rs + L1 <= sp["R0"], "must already be at the slow speed when the wardrobe starts"
+    L2 = sp["R1"] - (Rs + L1)                     # constant 3x through the wardrobe
+    L3 = sp["ramp_up"] * (v + hi) / 2             # 3x -> cruise, a little longer than a normal ramp for a softer pick-up
+    L5 = RAMP * (hi + vout) / 2                   # cruise -> hold speed into the reveal (unchanged)
+    L4 = Re - sp["R1"] - L3 - L5
+    assert L4 > 0
+    return [(L1, vin, v), (L2, v, v), (L3, v, hi), (L4, hi, hi), (L5, hi, vout)]
+
 def tour(t_start):
     segs = []; labels = []; R = 30.66
     # transition: presenter turns at 1.0x, then ramp up to porch
@@ -88,7 +104,8 @@ def tour(t_start):
         else:
             vin = 1.0 if no == 1 else HOLD_V
             hi = 3.5 if no == 1 else (7.0 if Rh - R > 20 else 6.0)
-            segs.append(dict(R0=R, pieces=travel(Rh - R, vin, HOLD_V, hi=hi), gradeR=gradeR, tag=f"Laluan → {name}", kind="travel"))
+            pieces = travel_slow_pass(R, Rh, vin, HOLD_V, SLOW_PASS[no], hi=hi) if no in SLOW_PASS else travel(Rh - R, vin, HOLD_V, hi=hi)
+            segs.append(dict(R0=R, pieces=pieces, gradeR=gradeR, tag=f"Laluan → {name}", kind="travel"))
         segs.append(dict(R0=Rh, pieces=[(Lh, HOLD_V, HOLD_V)], gradeR=gradeR, tag=f"REVEAL {no}. {name}", kind="hold", room=no, blur=False))
         R = Rh + Lh
     return segs
