@@ -34,9 +34,13 @@ def subtitles(style="s1", teaser=False):
                        words=[[w, round(o(s) - t0, 3), 0, h] for w, s, h in ws]))
     return ev
 
+HOOK_LAYOUT = "A"   # A: sky above the roof (4:5 centre-safe); B: inside the 1:1 centre crop (y >= 420)
+HOOK_Y = {"A": 296, "B": 432}
 def hook():
-    return [dict(type="hook", t0=0.10, t1=5.0, y=TOP_Y + 10, fo=0.45,
-                 lines=[dict(t="KALAU KORANG CAT LOVERS,", size=58), dict(t="WAJIB TENGOK RUMAH NI!", size=70, y=1)])]
+    return [dict(type="hook3", t0=0.10, t1=5.0, y=HOOK_Y[HOOK_LAYOUT], fo=0.45, maxw=800,
+                 lines=[dict(t="KALAU KORANG", w=600, size=54),
+                        dict(t="CAT LOVERS,", w=800, size=82, y=1, sx=1.08, ls=0.02, pulse=0.03),
+                        dict(t="WAJIB TENGOK RUMAH NI!", w=700, size=58)])]
 
 def cards(teaser=False):
     o = lambda x: out_of_src(x, teaser); Y = TOP_Y
@@ -44,10 +48,10 @@ def cards(teaser=False):
     return [
         dict(type="client", t0=5.2, t1=round(c0 - 0.25, 3), y=Y + 10, fo=0.4, name="KEDIAMAN PN. ZUREENAWATI", loc="Kok Lanas, Kelantan"),
         # area: counter starts with the spoken figure (9.40) and lands on the true area 2,928 as it ends (~11.0); correction note follows
-        dict(type="counter", t0=round(c0, 3), t1=round(o(13.15), 3), y=Y, title="KELUASAN SEBENAR RUMAH", count=2928, unit="KPS",
-             cdelay=round(o(9.40) - c0, 3), cdur=1.6, ndelay=round(o(11.30) - c0, 3), note="Pembetulan keluasan: <b>2,928 KPS</b>"),
-        dict(type="spec", t0=round(o(13.25), 3), t1=round(o(15.56) + 0.12, 3), y=Y, fo=0.3,
-             items=[dict(icon="bed-double", value="4", label="Bilik Tidur"), dict(icon="cat", value="1", label="Bilik Khas Kucing", d=round(o(13.84) - o(13.25), 3))]),
+        dict(type="counter", t0=round(c0, 3), t1=round(o(12.70), 3), y=Y, title="KELUASAN SEBENAR RUMAH", count=2928, unit="KPS",
+             cdelay=round(o(9.40) - c0, 3), cdur=1.6, ndelay=round(o(11.05) - c0, 3), note="Pembetulan keluasan: <b>2,928 KPS</b>"),
+        dict(type="spec", t0=round(o(12.76), 3), t1=round(o(15.56) + 0.12, 3), y=Y, fo=0.3,
+             items=[dict(icon="bed-double", value="4", label="Bilik Tidur"), dict(icon="cat", value="1", label="Bilik Khas Kucing", d=round(o(13.84) - o(12.76), 3))]),
         dict(type="spec", t0=round(o(16.26), 3), t1=round(o(18.45), 3), y=Y, fo=0.3,
              items=[dict(icon="bath", value="4", label="Bilik Air"), dict(icon="monitor", value="1", label="Mini Office", d=round(o(17.0) - o(16.26), 3))]),
         dict(type="spec", t0=round(o(18.55), 3), t1=round(o(20.40), 3), y=Y, fo=0.3, items=[dict(icon="prayer-mat", value="1", label="Bilik Solat")]),

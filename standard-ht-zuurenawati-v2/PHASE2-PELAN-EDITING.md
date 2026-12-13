@@ -10,7 +10,7 @@
 > **Ringkasan untuk keputusan pantas**
 > 1. **Master baharu** (tanpa subtitle CapCut) telah dianalisis semula. Ia ialah **take yang sama, frame demi frame**, seperti fail V2 lama. Bezanya hanya pada kawasan subtitle yang kini bersih. Audio pula **sama secara bit**: suara presenter ada pada 0–22.1 s, dan selepas itu sifar digital hingga tamat.
 > 2. **Dialog asal dikekalkan**, termasuk frasa "2,829 kaki persegi". Satu sahaja yang dibuang: "Haa" pengisi sebelum "4 bilik air" (0.54 s). Keluasan sebenar dipaparkan melalui **animated counter 2,928 KPS** dengan tajuk "Keluasan sebenar rumah" dan nota "Pembetulan keluasan: 2,928 KPS".
-> 3. **Hook:** "KALAU KORANG CAT LOVERS," (putih) / "WAJIB TENGOK RUMAH NI!" (kuning), Montserrat ExtraBold, atas-tengah, 0.1–5.0 s.
+> 3. **Hook (dikemas kini):** 3 baris, iaitu "KALAU KORANG" (SemiBold, putih) / "CAT LOVERS," (ExtraBold, kuning, lebar 108 %) / "WAJIB TENGOK RUMAH NI!" (Bold, putih). Lebar maksimum 800 px (x 140–940), dalam kawasan langit, 0.1–5.0 s. Lihat bahagian 5A untuk konflik potongan 1:1.
 > 4. **Kesemua 20 ruang ada label** (nama + ukuran sahaja). Label hanya muncul semasa slow reveal, tidak ketika kamera bergerak laju.
 > 5. **Anggaran durasi sebenar** (dikira daripada timeline yang dirender): **2:12.6** (Ending A) atau **2:14.8** (Ending B). Tambah **1.4 s** jika teaser kucing dipakai.
 > 6. **Keputusan yang diperlukan daripada anda** ada di bahagian 12.
@@ -90,7 +90,50 @@ Titik whip / pusingan laju yang dilalui pada kelajuan tinggi (tidak dijadikan re
 
 Kelajuan perjalanan: **3–5×** secara biasa, sehingga **6×** untuk laluan panjang atau berulang (koridor, hall). Setiap ramp memecut dan memperlahan secara licin dalam 0.5 s.
 
-TIMELINE_TABLE
+| # | Output | Tempoh | Sumber (E) | Kelajuan | Bahagian |
+|---|---|---|---|---|---|
+| 1 | 0:00.00–0:15.70 | 15.70 s | 0.00–15.70 | 1.00× | Presenter 1 |
+| 2 | 0:15.70–0:21.58 | 5.88 s | 16.24–22.12 | 1.00× | Presenter 2 |
+| 3 | 0:21.58–0:23.10 | 1.52 s | 22.12–24.60 | 1.00× → 2.00× → 0.80× | Laluan → PORCH |
+| 4 | 0:23.10–0:25.70 | 2.60 s | 24.60–26.68 | 0.80× | REVEAL 1. PORCH |
+| 5 | 0:25.70–0:29.88 | 4.18 s | 26.68–41.80 | 0.80× → 4.00× → 0.75× | Laluan → RUANG TAMU |
+| 6 | 0:29.88–0:32.88 | 3.00 s | 41.80–44.05 | 0.75× | REVEAL 2. RUANG TAMU |
+| 7 | 0:32.88–0:35.86 | 2.98 s | 44.05–55.60 | 0.75× → 4.50× → 0.80× | Laluan → RUANG SOLAT |
+| 8 | 0:35.86–0:38.46 | 2.60 s | 55.60–57.68 | 0.80× | REVEAL 3. RUANG SOLAT |
+| 9 | 0:38.46–0:40.90 | 2.44 s | 57.68–66.80 | 0.80× → 4.50× → 0.80× | Laluan → BILIK AIR 3 |
+| 10 | 0:40.90–0:43.30 | 2.40 s | 66.80–68.72 | 0.80× | REVEAL 4. BILIK AIR 3 |
+| 11 | 0:43.30–0:45.73 | 2.44 s | 68.72–78.80 | 0.80× → 5.00× → 0.80× | Laluan → RUANG KELUARGA |
+| 12 | 0:45.73–0:48.33 | 2.60 s | 78.80–80.88 | 0.80× | REVEAL 5. RUANG KELUARGA |
+| 13 | 0:48.33–0:49.88 | 1.54 s | 80.88–84.40 | 0.80× → 3.00× → 0.75× | Laluan → RUANG MAKAN |
+| 14 | 0:49.88–0:52.68 | 2.80 s | 84.40–86.50 | 0.75× | REVEAL 6. RUANG MAKAN |
+| 15 | 0:52.68–0:54.47 | 1.79 s | 86.50–91.40 | 0.75× → 3.50× → 0.80× | Laluan → DAPUR KERING |
+| 16 | 0:54.47–0:57.07 | 2.60 s | 91.40–93.48 | 0.80× | REVEAL 7. DAPUR KERING |
+| 17 | 0:57.07–0:58.34 | 1.27 s | 93.48–96.20 | 0.80× → 3.00× → 0.85× | Laluan → DAPUR BASAH |
+| 18 | 0:58.34–1:00.74 | 2.40 s | 96.20–98.24 | 0.85× | REVEAL 8. DAPUR BASAH |
+| 19 | 1:00.74–1:02.11 | 1.38 s | 98.24–100.90 | 0.85× → 2.50× → 1.00× | Laluan → RUANG DOBI |
+| 20 | 1:02.11–1:04.31 | 2.20 s | 100.90–103.10 | 1.00× | REVEAL 9. RUANG DOBI |
+| 21 | 1:04.31–1:06.47 | 2.16 s | 103.10–110.20 | 1.00× → 4.00× → 0.90× | Laluan → PANTRY |
+| 22 | 1:06.47–1:08.87 | 2.40 s | 110.20–112.36 | 0.90× | REVEAL 10. PANTRY |
+| 23 | 1:08.87–1:11.57 | 2.70 s | 112.36–126.00 | 0.90× → 6.00× → 0.80× | Laluan → BILIK TIDUR 3 |
+| 24 | 1:11.57–1:14.17 | 2.60 s | 126.00–128.08 | 0.80× | REVEAL 11. BILIK TIDUR 3 |
+| 25 | 1:14.17–1:17.14 | 2.96 s | 128.08–140.80 | 0.80× → 5.00× → 0.80× | Laluan → BILIK TIDUR 2 |
+| 26 | 1:17.14–1:19.74 | 2.60 s | 140.80–142.88 | 0.80× | REVEAL 12. BILIK TIDUR 2 |
+| 27 | 1:19.74–1:21.67 | 1.94 s | 142.88–147.60 | 0.80× → 3.00× → 0.85× | Laluan → BILIK AIR 2 |
+| 28 | 1:21.67–1:24.07 | 2.40 s | 147.60–149.64 | 0.85× | REVEAL 13. BILIK AIR 2 |
+| 29 | 1:24.07–1:27.05 | 2.98 s | 149.64–164.90 | 0.85× → 6.00× → 0.75× | Laluan → BILIK TIDUR UTAMA |
+| 30 | 1:27.05–1:29.85 | 2.80 s | 164.90–167.00 | 0.75× | REVEAL 14. BILIK TIDUR UTAMA |
+| 31 | 1:29.85–1:31.42 | 1.57 s | 167.00–170.60 | 0.75× → 3.00× → 0.85× | Laluan → WALK-IN CLOSET |
+| 32 | 1:31.42–1:33.82 | 2.40 s | 170.60–172.64 | 0.85× | REVEAL 15. WALK-IN CLOSET |
+| 33 | 1:33.82–1:36.31 | 2.49 s | 172.64–182.00 | 0.85× → 4.50× → 0.70× | Laluan → BILIK AIR 1 |
+| 34 | 1:36.31–1:39.31 | 3.00 s | 182.00–184.10 | 0.70× | REVEAL 16. BILIK AIR 1 |
+| 35 | 1:39.31–1:44.99 | 5.68 s | 184.10–215.60 | 0.70× → 6.00× → 1.00× | Laluan → MINI OFFICE |
+| 36 | 1:44.99–1:47.99 | 3.00 s | 215.60–218.60 | 1.00× | REVEAL 17. MINI OFFICE |
+| 37 | 1:47.99–1:51.79 | 3.80 s | 218.60–238.80 | 1.00× → 6.00× → 0.60× | Laluan → BILIK TIDUR 4 |
+| 38 | 1:51.79–1:56.79 | 5.00 s | 238.80–241.80 | 0.60× | REVEAL 18. BILIK TIDUR 4 |
+| 39 | 1:56.79–1:59.58 | 2.79 s | 241.80–253.60 | 0.60× → 5.00× → 0.85× | Laluan → TANDAS 4 |
+| 40 | 1:59.58–2:01.98 | 2.40 s | 253.60–255.64 | 0.85× | REVEAL 19. TANDAS 4 |
+| 41 | 2:01.98–2:04.64 | 2.67 s | 255.64–265.80 | 0.85× → 4.50× → 0.80× | Laluan → COURTYARD |
+| 42 | 2:04.64–2:12.64 | 8.00 s | 265.80–272.20 | 0.80× | REVEAL 20. COURTYARD + Penutup A (lambaian) |
 
 **Pecahan durasi (Ending A):** presenter 21.6 s · perjalanan laju 51.3 s · slow reveal 59.8 s.
 
@@ -104,7 +147,7 @@ TIMELINE_TABLE
 
 | Elemen | Fon / warna | Kedudukan | Masa (output) |
 |---|---|---|---|
-| Hook | Montserrat ExtraBold; baris 1 putih, baris 2 kuning #FFD54A | Atas-tengah, y ≈ 340 | 0.10–5.00 s. Setiap baris naik dari mask dengan blur-in dan jarak huruf mengetat; baris 2 "berdenyut" sekali; keluar dengan fade + angkat |
+| Hook | 3 baris Montserrat (lihat 5A) | Atas-tengah, x 140–940, y 296–495 | 0.10–5.00 s. Setiap baris muncul berturutan (fade + naik 22 px + scale 90 → 100 % + blur-in); "CAT LOVERS," berdenyut sekali (3 %); keluar dengan fade + angkat |
 | Klien | PJS 700 "KEDIAMAN PN. ZUREENAWATI" + garis kuning + ikon pin lokasi + "Kok Lanas, Kelantan" | Atas | 5.20–8.50 s |
 | Kaunter keluasan | Tajuk PJS "KELUASAN SEBENAR RUMAH"; nombor Montserrat 700; "KPS" kuning | Atas | 8.75–13.15 s. Kiraan bermula ketika presenter menyebut angka (9.40 s) dan **mendarat pada 2,928** pada 11.0 s |
 | Nota pembetulan | ⓘ "Pembetulan keluasan: **2,928 KPS**" (PJS 500, kecil) | Bawah kaunter | 11.30–13.15 s |
@@ -117,6 +160,28 @@ TIMELINE_TABLE
 - Kaunter 2,928 sentiasa dominan. Subtitle "2,829" pula kekal putih biasa (tidak diserlahkan), jadi dua angka keluasan tidak bersaing.
 - Ikon Bilik Solat: Lucide tiada ikon sejadah, jadi ikon tersuai dilukis mengikut grid dan gaya garisan Lucide.
 - **Logo:** tiada fail logo dalam folder. Preview menggunakan wordmark teks "MAHLIGAI IDAMAN". Sila hantar fail logo (PNG lutsinar atau SVG) jika mahu logo sebenar.
+
+## 5A. Semakan hook (3 baris) & potongan cover
+
+| Baris | Teks | Tipografi | Saiz akhir |
+|---|---|---|---|
+| 1 | KALAU KORANG | Montserrat SemiBold (600), putih | 54 px, lebar 456 px |
+| 2 | CAT LOVERS, | Montserrat ExtraBold (800), kuning #FFD54A, **lebar mendatar 108 %**, jarak huruf +0.02 em | 82 px, lebar 652 px (termasuk denyut 3 %) |
+| 3 | WAJIB TENGOK RUMAH NI! | Montserrat Bold (700), putih | 55 px (diperkecil automatik daripada 58 px supaya tidak melebihi 800 px), lebar 787 px |
+
+- Ketiga-tiga baris diselaraskan di tengah, dengan jarak baris rapat (1.04) dan bayang lembut.
+- **Had keselamatan:** blok hook berada pada x 146–934 (margin kiri/kanan ≥ 140 px) dengan lebar maksimum 800 px. Saiz ini diukur pada skala paling besar animasi (selepas regangan 108 % dan denyut 3 %), jadi teks tidak terpotong semasa animasi. Jika teks melebihi 800 px, saiz fon dikecilkan secara automatik.
+- **Konflik yang diukur:**
+  - Dalam shot pembukaan, puncak bumbung berada pada **y ≈ 523–570 px**.
+  - Potongan cover **1:1 di tengah** bermula pada **y 420**. Jadi ruang langit di dalam potongan 1:1 hanya ~110 px, tidak cukup untuk 3 baris tanpa menutup bumbung.
+  - Kerana itu dua susunan disediakan:
+
+| Susunan | Kedudukan | 9:16 | 4:5 tengah (y 285–1635) | 1:1 tengah (y 420–1500) | Bumbung |
+|---|---|---|---|---|---|
+| **A (disyorkan)** | y 296–495, 28 px di atas puncak bumbung | ✔ | ✔ | Baris 1–2 terpotong. ✔ jika potongan 1:1 dianjak ke atas (y 250–1330); kebanyakan platform membenarkan pelarasan potongan cover | **Tidak ditutup** |
+| B | y 432–631 | ✔ | ✔ | ✔ | Baris 3 melintasi bumbung |
+
+Fail: `P05_hook_tanpa_teaser.mp4` dan `P05_hook_dengan_teaser_kucing.mp4` (susunan A), `P05_hook_susunan_B_tengah_1x1.mp4` (susunan B), `P15_perbandingan_cover.jpg`, `P15_cover_A_*.jpg`, `P15_cover_B_*.jpg`.
 
 ## 6. Tiga gaya subtitle (pilih satu)
 
@@ -169,11 +234,36 @@ Kedua-duanya tanpa stretch dan tanpa upscale; hanya punch-in ≤ 6 %.
 
 Semua preview dirender daripada **pergerakan footage sebenar** dengan enjin yang sama yang akan digunakan untuk render akhir. Ini **petikan**, bukan render penuh.
 
-PREVIEW_TABLE
+| # | Deliverable | Fail | Durasi |
+|---|---|---|---|
+| 1–4 | Analisis teknikal, transkrip, pemetaan ruang, timeline & speed ramp | Dokumen ini (bahagian 1–4) | — |
+| 5 | Hook | `P05_hook_tanpa_teaser.mp4`, `P05_hook_dengan_teaser_kucing.mp4`, `P05_hook_susunan_B_tengah_1x1.mp4` | 6.0 / 7.4 / 6.0 s |
+| 6 | 3 gaya subtitle (seluruh bahagian presenter) | `P06_subtitle_gaya_S1.mp4`, `…S2.mp4`, `…S3.mp4` | 22.1 s setiap satu |
+| 7 | Pembetulan keluasan (dialog 2,829 + kaunter 2,928 + nota) | `P07_pembetulan_keluasan.mp4` | 9.5 s |
+| 8 | Kaunter animasi (elemen sahaja) | `P08_kaunter_animasi.mp4` | 4.5 s |
+| 9 | Ikon spesifikasi sebelah-menyebelah | `P09_ikon_spesifikasi_sebelah_menyebelah.mp4` | 8.1 s |
+| 10 | Speed ramp antara ruang (Ruang Tamu → Ruang Keluarga), dengan bacaan masa sumber & kelajuan di bawah zon selamat (untuk semakan sahaja) | `P10_speed_ramp_antara_ruang.mp4` | 19.0 s |
+| 11 | Label kesemua 20 ruang (petikan reveal setiap ruang, disambung) | `P11_label_20_ruang.mp4` | 62.1 s |
+| 12 | Sorotan bilik kucing (Mini Office → koridor 6× → reveal 0.6× + lencana USP) | `P12_sorotan_bilik_kucing.mp4` | 13.3 s |
+| 13 | 3 pilihan muzik (petikan sama) | `P13_muzik_M1_…`, `P13_muzik_M2_…`, `P13_muzik_M3_…` | 30 s setiap satu |
+| 14 | 2 ending | `P14_penutup_A_courtyard.mp4`, `P14_penutup_B_bookend_eksterior.mp4` | 13.3 / 15.5 s |
+| 15 | Zon selamat (dengan garis panduan 4:5, 1:1 dan margin hook) + cover | `P15_zon_selamat.mp4`, `P15_perbandingan_cover.jpg`, `P15_cover_*.jpg` | 16 s |
+| 16 | Anggaran durasi akhir | Ringkasan & bahagian 4 | — |
+
+Preview P06 (S1–S3) dan P07 menggunakan audio dialog sahaja (tiada muzik), supaya penyelarasan subtitle dengan suara mudah disemak.
 
 ## 11. Zon selamat, cover & QC
 
-QC_SECTION
+- **Zon selamat:** setiap elemen diperiksa secara automatik (lint) pada setiap render.
+  - Hasil: **tiada pelanggaran**. Semua elemen berada dalam x 90–990, y 288–1536, dan subtitle dalam x 180–900 (tepi bawah ≤ y 1395, maksimum 2 baris).
+  - Hook berada dalam x 140–940 dengan lebar maksimum 800 px.
+- **Cover:** cover diambil pada 0:02.5, hook sahaja tanpa subtitle. Perbandingan 9:16, 4:5 dan 1:1 ada dalam `P15_perbandingan_cover.jpg` (lihat 5A).
+- **Speed ramp** (log setiap frame, P10):
+  - kelajuan maksimum 5.0× dalam petikan (6.0× pada laluan panjang);
+  - perubahan kelajuan paling besar 0.42× setiap frame, iaitu licin dan tanpa lonjakan;
+  - masa sumber sentiasa bergerak ke hadapan (tiada frame berulang atau undur).
+- **Kebolehbacaan label:** semua 20 label disemak pada saiz penuh, termasuk di atas dinding jubin cerah (Bilik Air 3, Dapur Basah). Teks putih dan kuning kekal jelas dengan bayang lembut dan scrim halus.
+- **Audio:** mix −14.1 LUFS, true peak −1.5 dBFS, sama untuk M1, M2 dan M3. Dialog −14.5 LUFS di bahagian presenter, dan muzik tidak menenggelamkan suara.
 
 ## 12. Keputusan yang diperlukan sebelum render penuh
 

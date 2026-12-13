@@ -19,6 +19,10 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;background:transparent;o
   text-shadow:0 4px 18px rgba(0,0,0,.50),0 1px 3px rgba(0,0,0,.45)}
 .hook .ln{display:block;line-height:1.16;white-space:nowrap;overflow:hidden;padding:6px 30px 14px;margin:-6px -30px -14px}
 .hook .ln>span{display:inline-block}
+/* hook v3: 3 lines, centred block x 140-940 (max 800 px) */
+.hook3{left:140px;width:800px;text-align:center;font-family:MontX;color:var(--w);text-shadow:0 4px 16px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.40)}
+.hook3 .l{display:block;line-height:1.04;white-space:nowrap}
+.hook3 .l>span{display:inline-block;transform-origin:50% 60%;will-change:transform,opacity,filter}
 /* subtitles: sentence case, no box/panel, soft shadow, bottom-centre, max 2 lines */
 .sub{left:180px;width:720px;text-align:center;text-wrap:balance;font-family:PJS;color:var(--w);
   text-shadow:0 2px 12px rgba(0,0,0,.60),0 1px 3px rgba(0,0,0,.55)}
@@ -42,8 +46,8 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;background:transparent;o
 .counter .num{font-family:MontX;font-weight:700;font-size:104px;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
 .counter .u{font-family:MontX;font-weight:700;font-size:46px;color:var(--y);margin-left:16px}
 .counter .ln{display:block;margin:6px auto 14px;width:120px;height:2px;background:var(--y);transform:scaleX(0);box-shadow:0 1px 6px rgba(0,0,0,.35)}
-.counter .note{font-family:PJS;font-weight:500;font-size:28px;letter-spacing:.02em;display:inline-flex;align-items:center;gap:10px;opacity:0}
-.counter .note svg{width:30px;height:30px;stroke:var(--y)}
+.counter .note{font-family:PJS;font-weight:500;font-size:31px;letter-spacing:.02em;display:inline-flex;align-items:center;gap:10px;opacity:0}
+.counter .note svg{width:32px;height:32px;stroke:var(--y)}
 .counter .note b{font-weight:700;color:var(--y)}
 /* specifications (icon + value + label), side-by-side when paired */
 .spec{left:90px;width:900px;display:flex;justify-content:center;align-items:flex-start;gap:80px;color:var(--w);font-family:PJS}
@@ -108,6 +112,7 @@ function mk(cls,html,st){const d=document.createElement("div");d.className="el "
 function reveal(span,p){const k=1-eq(p);span.style.transform=`translateY(calc(${k*110}% + ${k*28}px))`}
 const items=E.map(e=>{
   if(e.type=="hook"){e.d=mk("hook",e.lines.map(l=>`<span class="ln" style="font-size:${l.size}px;${l.y?'color:var(--y)':''}"><span>${l.t}</span></span>`).join(""),{top:e.y+"px"})}
+  if(e.type=="hook3"){e.d=mk("hook3",e.lines.map(l=>`<div class="l"><span style="font-weight:${l.w};font-size:${l.size}px;letter-spacing:${l.ls||0}em;${l.y?'color:var(--y)':''}">${l.t}</span></div>`).join(""),{top:e.y+"px"});e.d.style.opacity=1}
   if(e.type=="sub"){ /* words: [[text, s, e, highlight]] relative to t0 */
     e.d=mk("sub "+(e.style||"s1"),e.words.map(w=>`<span class="w${w[3]?' hl':''}">${esc(w[0])}</span>`).join(" "),{bottom:(1920-(e.yb||1395))+"px"});
     e.ws=[...e.d.querySelectorAll(".w")]}
@@ -136,7 +141,13 @@ const items=E.map(e=>{
     <text x="20" y="225" font-family="PJS" font-weight="600" font-size="24" fill="#fff">Dipotong jika cover 3:4 (y&lt;240)</text>
     <text x="20" y="1712" font-family="PJS" font-weight="600" font-size="24" fill="#fff">Dipotong jika cover 3:4 (y&gt;1680)</text>
     <text x="905" y="1140" font-family="PJS" font-weight="600" font-size="22" fill="#fff">Butang</text><text x="905" y="1168" font-family="PJS" font-weight="600" font-size="22" fill="#fff">TikTok/IG</text>
-    <text x="20" y="1570" font-family="PJS" font-weight="600" font-size="22" fill="#fff">Kapsyen/nama akaun platform</text></svg>`)}
+    <text x="20" y="1570" font-family="PJS" font-weight="600" font-size="22" fill="#fff">Kapsyen/nama akaun platform</text>
+    <rect x="2" y="285" width="1076" height="1350" fill="none" stroke="#7CFF6B" stroke-width="3" stroke-dasharray="6 8"/>
+    <text x="830" y="1626" font-family="PJS" font-weight="600" font-size="22" fill="#7CFF6B">Cover 4:5</text>
+    <rect x="6" y="420" width="1068" height="1080" fill="none" stroke="#FF6BD6" stroke-width="3" stroke-dasharray="6 8"/>
+    <text x="840" y="1492" font-family="PJS" font-weight="600" font-size="22" fill="#FF6BD6">Cover 1:1</text>
+    <line x1="140" y1="288" x2="140" y2="700" stroke="#fff" stroke-width="2" stroke-dasharray="4 6"/><line x1="940" y1="288" x2="940" y2="700" stroke="#fff" stroke-width="2" stroke-dasharray="4 6"/>
+    <text x="148" y="690" font-family="PJS" font-weight="600" font-size="20" fill="#fff">hook x 140–940</text></svg>`)}
   return e});
 function hideAll(e){e.d.style.opacity=0;e.d.querySelectorAll(".it,.row,.txt span").forEach(x=>x.style.opacity=0)}
 window.render=function(t){
@@ -150,6 +161,12 @@ window.render=function(t){
       e.d.querySelectorAll(".ln").forEach((l,i)=>{const p=cl((lt-i*0.32)/0.75),s=l.firstChild,k=1-eq(p);
         s.style.opacity=eo(p*1.4); s.style.transform=`translateY(${k*105}%)`; s.style.filter=`blur(${k*6}px)`; s.style.letterSpacing=`${k*0.06}em`;
         const pulse=i==1?1+0.025*Math.sin(cl((lt-1.3)/0.5)*Math.PI):1; l.style.transform=`scale(${pulse})`})}
+    if(e.type=="hook3"){ /* each line: fade + rise + scale-up 0.90->1.00 + blur-in; line 2 one gentle 3 % pulse; exit = fade + lift. Max scale <= fitted size, never wider than 800 px */
+      e.d.style.opacity=eo(out); e.d.style.transform=`translateY(${-(1-eo(out))*12}px)`;
+      e.d.querySelectorAll(".l>span").forEach((sp,i)=>{const L=e.lines[i],p=cl((lt-i*0.28)/0.62),k=eq(p);
+        const pulse=L.pulse?1+L.pulse*Math.sin(cl((lt-1.45)/0.55)*Math.PI):1;
+        sp.style.opacity=eo(p*1.3); sp.style.filter=`blur(${(1-k)*6}px)`;
+        sp.style.transform=`translateY(${(1-k)*22}px) scale(${(0.9+0.1*k)*pulse}) scaleX(${L.sx||1})`})}
     if(e.type=="sub"){
       const fi=cl(lt/0.2), fo=cl((e.t1-t)/0.14);
       if((e.style||"s1")=="s1"){e.d.style.opacity=eo(fi)*fo;e.d.style.transform=`translateY(${(1-eo(fi))*4}px)`}
@@ -197,6 +214,8 @@ window.fitHooks=function(){
   const fit=(el,maxw)=>{const d=el.style.display;el.style.display="inline-block";let s=parseFloat(getComputedStyle(el).fontSize);
     while(el.getBoundingClientRect().width>maxw&&s>24){s-=1;el.style.fontSize=s+"px"};el.style.display=d};
   items.filter(e=>e.type=="hook").forEach(e=>e.d.querySelectorAll(".ln>span").forEach(l=>fit(l,860)));
+  items.filter(e=>e.type=="hook3").forEach(e=>e.d.querySelectorAll(".l>span").forEach((sp,i)=>{const L=e.lines[i],k=(L.sx||1)*(1+(L.pulse||0));
+    sp.style.transform="none";let s=L.size;while(sp.getBoundingClientRect().width*k>(e.maxw||800)&&s>24){s-=1;sp.style.fontSize=s+"px"};L.fit=s}));
   items.filter(e=>e.type=="client").forEach(e=>fit(e.d.querySelector(".nm"),840));
   items.filter(e=>e.type=="room").forEach(e=>fit(e.d.querySelector(".n"),840));
 }
@@ -207,6 +226,8 @@ window.lint=function(){const out=[];
       const r=e.d.getBoundingClientRect();if(r.left<180-1||r.right>900+1||r.bottom>1396)out.push("sub box "+Math.round(r.left)+"-"+Math.round(r.right)+" bottom "+Math.round(r.bottom))}
     e.d.querySelectorAll(".nm,.n,.loc,.d,.txt,.it,.row,.val,.num,.note,.ti,.wm,.ln>span").forEach(x=>{const r=x.getBoundingClientRect();if(r.width>0&&(r.left<90||r.right>990))out.push(e.type+" outside x90-990: "+Math.round(r.left)+"-"+Math.round(r.right))});
     {const r=e.d.getBoundingClientRect();if(e.type!="sub"&&(r.top<288||r.bottom>1536))out.push(e.type+" outside y288-1536: "+Math.round(r.top)+"-"+Math.round(r.bottom)+" "+(e.name||e.label||""))}
+    if(e.type=="hook3"){let x0=1e9,x1=-1e9;e.d.querySelectorAll(".l>span").forEach((sp,i)=>{const L=e.lines[i],k=(L.sx||1)*(1+(L.pulse||0));sp.style.transform="none";const r=sp.getBoundingClientRect(),c=(r.left+r.right)/2,w=r.width*k;x0=Math.min(x0,c-w/2);x1=Math.max(x1,c+w/2);out.push(`INFO hook3 line ${i+1} font ${L.fit}px width@max ${Math.round(w)}`)});
+      const R=e.d.getBoundingClientRect();out.push(`INFO hook3 block x ${Math.round(x0)}-${Math.round(x1)} y ${Math.round(R.top)}-${Math.round(R.bottom)}`);if(x0<140||x1>940)out.push("hook3 outside x140-940")}
     if(e.type=="hook")e.d.querySelectorAll(".ln>span").forEach(x=>{const r=x.getBoundingClientRect();out.push("INFO hook line font "+x.style.fontSize+" x "+Math.round(r.left)+"-"+Math.round(r.right))})}
   return out}
 </script>
