@@ -162,11 +162,11 @@ window.render=function(t){
         s.style.opacity=eo(p*1.4); s.style.transform=`translateY(${k*105}%)`; s.style.filter=`blur(${k*6}px)`; s.style.letterSpacing=`${k*0.06}em`;
         const pulse=i==1?1+0.025*Math.sin(cl((lt-1.3)/0.5)*Math.PI):1; l.style.transform=`scale(${pulse})`})}
     if(e.type=="hook3"){ /* each line: fade + rise + scale-up 0.90->1.00 + blur-in; line 2 one gentle 3 % pulse; exit = fade + lift. Max scale <= fitted size, never wider than 800 px */
-      e.d.style.opacity=eo(out); e.d.style.transform=`translateY(${-(1-eo(out))*12}px)`;
+      e.d.style.opacity=eo(out); e.d.style.transform=`scale(${0.98+0.02*eo(out)})`;   /* exit: fade + slight shrink, never leaves its box */
       e.d.querySelectorAll(".l>span").forEach((sp,i)=>{const L=e.lines[i],p=cl((lt-i*0.28)/0.62),k=eq(p);
         const pulse=L.pulse?1+L.pulse*Math.sin(cl((lt-1.45)/0.55)*Math.PI):1;
-        sp.style.opacity=eo(p*1.3); sp.style.filter=`blur(${(1-k)*6}px)`;
-        sp.style.transform=`translateY(${(1-k)*22}px) scale(${(0.9+0.1*k)*pulse}) scaleX(${L.sx||1})`})}
+        sp.style.opacity=eo(p*1.3); sp.style.filter=`blur(${(1-k)*4}px)`;
+        sp.style.transform=`translateY(${(1-k)*12}px) scale(${(0.9+0.1*k)*pulse}) scaleX(${L.sx||1})`})}
     if(e.type=="sub"){
       const fi=cl(lt/0.2), fo=cl((e.t1-t)/0.14);
       if((e.style||"s1")=="s1"){e.d.style.opacity=eo(fi)*fo;e.d.style.transform=`translateY(${(1-eo(fi))*4}px)`}

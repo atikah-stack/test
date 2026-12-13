@@ -10,7 +10,7 @@
 > **Ringkasan untuk keputusan pantas**
 > 1. **Master baharu** (tanpa subtitle CapCut) telah dianalisis semula. Ia ialah **take yang sama, frame demi frame**, seperti fail V2 lama. Bezanya hanya pada kawasan subtitle yang kini bersih. Audio pula **sama secara bit**: suara presenter ada pada 0–22.1 s, dan selepas itu sifar digital hingga tamat.
 > 2. **Dialog asal dikekalkan**, termasuk frasa "2,829 kaki persegi". Satu sahaja yang dibuang: "Haa" pengisi sebelum "4 bilik air" (0.54 s). Keluasan sebenar dipaparkan melalui **animated counter 2,928 KPS** dengan tajuk "Keluasan sebenar rumah" dan nota "Pembetulan keluasan: 2,928 KPS".
-> 3. **Hook (dikemas kini):** 3 baris, iaitu "KALAU KORANG" (SemiBold, putih) / "CAT LOVERS," (ExtraBold, kuning, lebar 108 %) / "WAJIB TENGOK RUMAH NI!" (Bold, putih). Lebar maksimum 800 px (x 140–940), dalam kawasan langit, 0.1–5.0 s. Lihat bahagian 5A untuk konflik potongan 1:1.
+> 3. **Hook DILULUSKAN (Susunan A):** 3 baris, iaitu "KALAU KORANG" (SemiBold, putih) / "CAT LOVERS," (ExtraBold, kuning, lebar 108 %) / "WAJIB TENGOK RUMAH NI!" (Bold, putih). Hook berada dalam kawasan langit, x 146–934, 0.1–5.0 s. Cover 4:5 menggunakan center crop; cover 1:1 dianjak ke atas.
 > 4. **Kesemua 20 ruang ada label** (nama + ukuran sahaja). Label hanya muncul semasa slow reveal, tidak ketika kamera bergerak laju.
 > 5. **Anggaran durasi sebenar** (dikira daripada timeline yang dirender): **2:12.6** (Ending A) atau **2:14.8** (Ending B). Tambah **1.4 s** jika teaser kucing dipakai.
 > 6. **Keputusan yang diperlukan daripada anda** ada di bahagian 12.
@@ -147,7 +147,7 @@ Kelajuan perjalanan: **3–5×** secara biasa, sehingga **6×** untuk laluan pan
 
 | Elemen | Fon / warna | Kedudukan | Masa (output) |
 |---|---|---|---|
-| Hook | 3 baris Montserrat (lihat 5A) | Atas-tengah, x 140–940, y 296–495 | 0.10–5.00 s. Setiap baris muncul berturutan (fade + naik 22 px + scale 90 → 100 % + blur-in); "CAT LOVERS," berdenyut sekali (3 %); keluar dengan fade + angkat |
+| Hook | 3 baris Montserrat (lihat 5A) | Atas-tengah, x 146–934, y 296–495 | 0.10–5.00 s. Setiap baris muncul berturutan (fade + naik 12 px + scale 90 → 100 % + blur-in); "CAT LOVERS," berdenyut sekali (3 %); keluar dengan fade + mengecil 2 % |
 | Klien | PJS 700 "KEDIAMAN PN. ZUREENAWATI" + garis kuning + ikon pin lokasi + "Kok Lanas, Kelantan" | Atas | 5.20–8.50 s |
 | Kaunter keluasan | Tajuk PJS "KELUASAN SEBENAR RUMAH"; nombor Montserrat 700; "KPS" kuning | Atas | 8.75–13.15 s. Kiraan bermula ketika presenter menyebut angka (9.40 s) dan **mendarat pada 2,928** pada 11.0 s |
 | Nota pembetulan | ⓘ "Pembetulan keluasan: **2,928 KPS**" (PJS 500, kecil) | Bawah kaunter | 11.30–13.15 s |
@@ -161,27 +161,31 @@ Kelajuan perjalanan: **3–5×** secara biasa, sehingga **6×** untuk laluan pan
 - Ikon Bilik Solat: Lucide tiada ikon sejadah, jadi ikon tersuai dilukis mengikut grid dan gaya garisan Lucide.
 - **Logo:** tiada fail logo dalam folder. Preview menggunakan wordmark teks "MAHLIGAI IDAMAN". Sila hantar fail logo (PNG lutsinar atau SVG) jika mahu logo sebenar.
 
-## 5A. Semakan hook (3 baris) & potongan cover
+## 5A. Hook 3 baris — DILULUSKAN (Susunan A)
+
+**Status:** diluluskan oleh klien (Susunan A). Saiz fon, warna, kedudukan dan susunan dikunci. Tiada pembesaran atau regangan tambahan.
 
 | Baris | Teks | Tipografi | Saiz akhir |
 |---|---|---|---|
 | 1 | KALAU KORANG | Montserrat SemiBold (600), putih | 54 px, lebar 456 px |
-| 2 | CAT LOVERS, | Montserrat ExtraBold (800), kuning #FFD54A, **lebar mendatar 108 %**, jarak huruf +0.02 em | 82 px, lebar 652 px (termasuk denyut 3 %) |
-| 3 | WAJIB TENGOK RUMAH NI! | Montserrat Bold (700), putih | 55 px (diperkecil automatik daripada 58 px supaya tidak melebihi 800 px), lebar 787 px |
+| 2 | CAT LOVERS, | Montserrat ExtraBold (800), kuning #FFD54A, lebar mendatar 108 %, jarak huruf +0.02 em | 82 px, lebar 652 px (termasuk denyut 3 %) |
+| 3 | WAJIB TENGOK RUMAH NI! | Montserrat Bold (700), putih | 55 px (dikecilkan automatik daripada 58 px supaya tidak melebihi 800 px), lebar 787 px |
 
 - Ketiga-tiga baris diselaraskan di tengah, dengan jarak baris rapat (1.04) dan bayang lembut.
-- **Had keselamatan:** blok hook berada pada x 146–934 (margin kiri/kanan ≥ 140 px) dengan lebar maksimum 800 px. Saiz ini diukur pada skala paling besar animasi (selepas regangan 108 % dan denyut 3 %), jadi teks tidak terpotong semasa animasi. Jika teks melebihi 800 px, saiz fon dikecilkan secara automatik.
-- **Konflik yang diukur:**
-  - Dalam shot pembukaan, puncak bumbung berada pada **y ≈ 523–570 px**.
-  - Potongan cover **1:1 di tengah** bermula pada **y 420**. Jadi ruang langit di dalam potongan 1:1 hanya ~110 px, tidak cukup untuk 3 baris tanpa menutup bumbung.
-  - Kerana itu dua susunan disediakan:
+- Hook berada sepenuhnya di kawasan langit, iaitu **y 296–495**. Puncak bumbung dalam shot ini berada pada y ≈ 523–570, jadi hook tidak menutup bumbung.
+- **Zon selamat sepanjang animasi (diukur pada setiap frame, 0–5 s, termasuk halo blur):** x 146–934 · y 296–512.
+  - Margin kiri dan kanan ≥ 140 px, dengan lebar maksimum 800 px.
+  - Kekal di atas bumbung, dan tiada teks terpotong semasa scale-up.
+  - Untuk memastikan ini, animasi masuk diperhalus kepada naik 12 px + blur 4 px + scale 90 → 100 %, dan animasi keluar kepada fade + mengecil 2 % (tidak lagi bergerak ke atas).
+- **Potongan cover (diluluskan):**
 
-| Susunan | Kedudukan | 9:16 | 4:5 tengah (y 285–1635) | 1:1 tengah (y 420–1500) | Bumbung |
-|---|---|---|---|---|---|
-| **A (disyorkan)** | y 296–495, 28 px di atas puncak bumbung | ✔ | ✔ | Baris 1–2 terpotong. ✔ jika potongan 1:1 dianjak ke atas (y 250–1330); kebanyakan platform membenarkan pelarasan potongan cover | **Tidak ditutup** |
-| B | y 432–631 | ✔ | ✔ | ✔ | Baris 3 melintasi bumbung |
+| Format | Potongan | Fail |
+|---|---|---|
+| 9:16 | Penuh 1080 × 1920 | `P15_cover_9x16.jpg` |
+| 4:5 | **Center crop**, y 285–1635 (1080 × 1350) | `P15_cover_4x5_tengah.jpg` |
+| 1:1 | **Dianjak ke atas**, y 250–1330 (1080 × 1080). Hook utuh | `P15_cover_1x1_dianjak.jpg` |
 
-Fail: `P05_hook_tanpa_teaser.mp4` dan `P05_hook_dengan_teaser_kucing.mp4` (susunan A), `P05_hook_susunan_B_tengah_1x1.mp4` (susunan B), `P15_perbandingan_cover.jpg`, `P15_cover_A_*.jpg`, `P15_cover_B_*.jpg`.
+Perbandingan: `P15_perbandingan_cover.jpg`. Cover diambil pada 0:02.5 dan memaparkan hook sahaja, tanpa subtitle.
 
 ## 6. Tiga gaya subtitle (pilih satu)
 
@@ -237,7 +241,7 @@ Semua preview dirender daripada **pergerakan footage sebenar** dengan enjin yang
 | # | Deliverable | Fail | Durasi |
 |---|---|---|---|
 | 1–4 | Analisis teknikal, transkrip, pemetaan ruang, timeline & speed ramp | Dokumen ini (bahagian 1–4) | — |
-| 5 | Hook | `P05_hook_tanpa_teaser.mp4`, `P05_hook_dengan_teaser_kucing.mp4`, `P05_hook_susunan_B_tengah_1x1.mp4` | 6.0 / 7.4 / 6.0 s |
+| 5 | Hook (Susunan A, diluluskan) | `P05_hook_tanpa_teaser.mp4`, `P05_hook_dengan_teaser_kucing.mp4` | 6.0 / 7.4 s |
 | 6 | 3 gaya subtitle (seluruh bahagian presenter) | `P06_subtitle_gaya_S1.mp4`, `…S2.mp4`, `…S3.mp4` | 22.1 s setiap satu |
 | 7 | Pembetulan keluasan (dialog 2,829 + kaunter 2,928 + nota) | `P07_pembetulan_keluasan.mp4` | 9.5 s |
 | 8 | Kaunter animasi (elemen sahaja) | `P08_kaunter_animasi.mp4` | 4.5 s |
@@ -247,7 +251,7 @@ Semua preview dirender daripada **pergerakan footage sebenar** dengan enjin yang
 | 12 | Sorotan bilik kucing (Mini Office → koridor 6× → reveal 0.6× + lencana USP) | `P12_sorotan_bilik_kucing.mp4` | 13.3 s |
 | 13 | 3 pilihan muzik (petikan sama) | `P13_muzik_M1_…`, `P13_muzik_M2_…`, `P13_muzik_M3_…` | 30 s setiap satu |
 | 14 | 2 ending | `P14_penutup_A_courtyard.mp4`, `P14_penutup_B_bookend_eksterior.mp4` | 13.3 / 15.5 s |
-| 15 | Zon selamat (dengan garis panduan 4:5, 1:1 dan margin hook) + cover | `P15_zon_selamat.mp4`, `P15_perbandingan_cover.jpg`, `P15_cover_*.jpg` | 16 s |
+| 15 | Zon selamat (dengan garis panduan 4:5, 1:1 dan margin hook) + cover 9:16 / 4:5 / 1:1 | `P15_zon_selamat.mp4`, `P15_perbandingan_cover.jpg`, `P15_cover_9x16.jpg`, `P15_cover_4x5_tengah.jpg`, `P15_cover_1x1_dianjak.jpg` | 16 s |
 | 16 | Anggaran durasi akhir | Ringkasan & bahagian 4 | — |
 
 Preview P06 (S1–S3) dan P07 menggunakan audio dialog sahaja (tiada muzik), supaya penyelarasan subtitle dengan suara mudah disemak.
@@ -257,7 +261,7 @@ Preview P06 (S1–S3) dan P07 menggunakan audio dialog sahaja (tiada muzik), sup
 - **Zon selamat:** setiap elemen diperiksa secara automatik (lint) pada setiap render.
   - Hasil: **tiada pelanggaran**. Semua elemen berada dalam x 90–990, y 288–1536, dan subtitle dalam x 180–900 (tepi bawah ≤ y 1395, maksimum 2 baris).
   - Hook berada dalam x 140–940 dengan lebar maksimum 800 px.
-- **Cover:** cover diambil pada 0:02.5, hook sahaja tanpa subtitle. Perbandingan 9:16, 4:5 dan 1:1 ada dalam `P15_perbandingan_cover.jpg` (lihat 5A).
+- **Cover:** cover diambil pada 0:02.5, hook sahaja tanpa subtitle. Format 9:16, 4:5 (center crop) dan 1:1 (dianjak ke atas) disediakan (lihat 5A).
 - **Speed ramp** (log setiap frame, P10):
   - kelajuan maksimum 5.0× dalam petikan (6.0× pada laluan panjang);
   - perubahan kelajuan paling besar 0.42× setiap frame, iaitu licin dan tanpa lonjakan;
