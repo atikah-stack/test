@@ -68,7 +68,7 @@ WORDS=([('Bawah RM280,000,',0.03,1.30,['RM280,000,']),('anda boleh bina sebuah b
 G=[dict(kind='hook',t1='BANGLO MODEN KLASIK',t2='BERMULA',t3='RM280,000!',src=[0.03,3.80] if VAR=='A' else [B0,B0+4.0])]
 G+=[dict(kind='sub',t1=w,hl=hl,src=[a,b]) for w,a,b,hl in WORDS]
 # Opening B order (no overlap): hook 0-4 s -> 3D perspective ~4 s -> En. Hanif / location -> specs (after talk)
-G+=([dict(kind='img3d',t1='Perspektif 3D',src=[B0+4.05,B0+8.05])] if VAR=='B' else [])
+G+=([dict(kind='img3d',t1='Perspektif 3D',src=[B0+4.0,B0+7.7])] if VAR=='B' else [])
 G+=[dict(kind='info',t1='En. Hanif',t2='Tanah Merah, Kelantan',src=[8.05,12.6] if VAR=='A' else [B0+8.25,TALK_END-0.15]),
     dict(kind='spec',t1='1,520 KPS',t2='4 Bilik Tidur',t3='3 Bilik Air',src=[20.9,27.6])]
 ROOMS=[('Entrance',"15’ × 6’",31.3,35.6),('Ruang Tamu',"15’ × 16’",37.6,42.6),('Ruang Keluarga',"12’ × 19’",47.4,51.6),

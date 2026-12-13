@@ -14,7 +14,7 @@ while n<N:
     if len(b)<FS: break
     while n<N and need[n]==i:
         g=np.frombuffer(b,np.uint8).reshape(H,W,3); p=f'{OV}/o_{n:05d}.png'
-        if os.path.exists(p): o=cv2.imread(p,cv2.IMREAD_UNCHANGED); a=o[...,3:4].astype(np.float32)/255; g=(g*(1-a)+o[...,:3]*a+0.5).astype(np.uint8)
+        if os.path.exists(p): o=cv2.imread(p,cv2.IMREAD_UNCHANGED); g=o[...,:3].copy() if o.ndim==3 and o.shape[2]==3 else (g*(1-o[...,3:4].astype(np.float32)/255)+o[...,:3]*(o[...,3:4].astype(np.float32)/255)+0.5).astype(np.uint8)
         enc.stdin.write(g.tobytes()); n+=1
     i+=1
 enc.stdin.close(); dec.kill(); enc.wait()

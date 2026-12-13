@@ -15,11 +15,11 @@
   svg.ic *{fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
   /* hook */
   #shade{position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(180deg,rgba(0,0,0,.34),rgba(0,0,0,.16) 50%,rgba(0,0,0,0));opacity:0}
-  #hook{position:absolute;left:0;right:0;top:455px;opacity:0;font-family:'Montserrat',sans-serif}
+  #hook{position:absolute;left:0;right:0;top:475px;opacity:0;font-family:'Montserrat',sans-serif}
   #hook .hd{display:block;width:max-content;margin:0 auto;font-weight:800;line-height:1;text-transform:uppercase;white-space:nowrap;
     text-shadow:0 6px 22px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.35);transform-origin:50% 60%;opacity:0}
-  #h1{font-weight:800!important;color:#fff}
-  #h2{font-weight:900!important}
+  #h1{font-weight:850!important;color:#fff;letter-spacing:.015em}
+  #h2{font-weight:900!important;letter-spacing:.015em}
   #h2 .w{color:#fff} #h2 .p{color:var(--gold)}
   /* subtitles */
   #sub{position:absolute;left:160px;width:760px;top:1300px;text-align:center;opacity:0;font-weight:600;font-size:48px;line-height:1.22;
@@ -44,18 +44,21 @@
   #feat{top:1150px}
   #ftA{font-weight:600;font-size:62px;letter-spacing:2px;line-height:1.1}
   #ftB{font-weight:700;font-size:92px;line-height:1.05;color:var(--yellow)}
-  /* 3D perspective card: top centre, 864x486 (16:9), no crop of the source frame, no blur */
-  #v3d{position:absolute;left:108px;top:205px;width:864px;height:486px;border-radius:16px;overflow:hidden;opacity:0;transform-origin:50% 0;
-    box-shadow:0 6px 14px rgba(0,0,0,.22),0 18px 44px rgba(0,0,0,.32);background:#cfd6dd}
-  #v3d img{display:block;width:864px;height:486px;object-fit:cover;transform-origin:50% 55%}
-  #v3dL{position:absolute;left:16px;top:16px;padding:7px 16px 6px;border-radius:999px;background:rgba(10,14,20,.58);color:#fff;
-    font-weight:600;font-size:24px;letter-spacing:.3px;line-height:1.2;white-space:nowrap}
+  /* 3D perspective: full-screen cinematic cutaway. Background = same image filling 9:16 + Gaussian blur + 25 % dark;
+     foreground = original 16:9 image, full width, centred, sharp (no blur). */
+  #v3d{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;opacity:0;background:#20262c}
+  #v3dB{position:absolute;left:50%;top:50%;width:3414px;height:1920px;margin:-960px 0 0 -1707px;filter:blur(36px);transform:scale(1.08)}
+  #v3dK{position:absolute;inset:0;background:rgba(0,0,0,.25)}
+  #v3dF{position:absolute;left:0;top:656px;width:1080px;height:608px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+  #v3dI{display:block;width:1080px;height:608px;transform-origin:50% 50%}
+  #v3dL{position:absolute;left:50%;top:588px;transform:translateX(-50%);padding:7px 18px 6px;border-radius:999px;background:rgba(10,14,20,.55);
+    color:#fff;font-weight:600;font-size:26px;letter-spacing:.4px;line-height:1.2;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 </style></head>
 <body>
 <div id="shade"></div>
 <div id="hook"><div id="h1" class="hd">BANGLO MODEN KLASIK</div><div id="h2" class="hd"><span class="w">BERMULA </span><span class="p">RM280,000!</span></div></div>
+<div id="v3d"><img id="v3dB" src="assets/hanif3d.jpg" alt=""><div id="v3dK"></div><div id="v3dF"><img id="v3dI" src="assets/hanif3d.jpg" alt=""></div><span id="v3dL">Perspektif 3D</span></div>
 <div id="sub"></div>
-<div id="v3d"><img id="v3dI" src="assets/hanif3d.jpg" alt=""><span id="v3dL">Perspektif 3D</span></div>
 <div id="info" class="g"><div class="box">
   <div class="row"><svg class="ic" viewBox="0 0 24 24"><g stroke="#FFD23F"><circle pathLength="1" cx="12" cy="8" r="5"/><path pathLength="1" d="M20 21a8 8 0 0 0-16 0"/></g></svg><span id="inA" class="tx"></span></div>
   <div class="row"><svg class="ic" viewBox="0 0 24 24"><g stroke="#FFD23F"><path pathLength="1" d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle pathLength="1" cx="12" cy="10" r="3"/></g></svg><span id="inB" class="tx"></span></div>
@@ -76,7 +79,8 @@ const EOUT=bez(.22,1,.36,1), EIN=bez(.55,0,1,.45), EIO=bez(.65,0,.35,1);
 function anim(el,L,D,{delay=0,dur=.35,dy=16,s0=.95,out=.30}={}){const p=clamp((L-delay)/dur),e=EOUT(p),x=EIN(clamp((L-(D-out))/out));
   const o=clamp(p/.6)*(1-x); el.style.opacity=o; el.style.transform=`translateY(${dy*(1-e)-6*x}px) scale(${(s0+(1-s0)*e)*(1-.02*x)})`; return o;}
 function fitW(el,fs,W){el.style.fontSize=fs+'px';const r=document.createRange();r.selectNodeContents(el);const w=r.getBoundingClientRect().width;if(w>W)el.style.fontSize=(fs*W/w).toFixed(1)+'px';}
-function fitHook(){for(const id of ['h1','h2']){const el=$(id);el.style.fontSize='100px';const w=el.getBoundingClientRect().width;el.style.fontSize=(100*(id==='h1'?660:704)/w).toFixed(2)+'px';} $('h2').style.marginTop='16px';}
+const HOOKW=window.HOOKW||[750,800];   // v2 x1.136 (x1.15 would be 810 px > 800 px safe width)
+function fitHook(){for(const id of ['h1','h2']){const el=$(id);el.style.fontSize='100px';const w=el.getBoundingClientRect().width;el.style.fontSize=(100*(id==='h1'?HOOKW[0]:HOOKW[1])/w).toFixed(2)+'px';} $('h2').style.marginTop='18px';}
 function rows(sel,L,D,col){document.querySelectorAll(sel+' .row').forEach((r,i)=>{const p=clamp((L-0.05-i*0.12)/0.55),xo=1-EIN(clamp((L-(D-0.3))/0.3));
   const s=r.querySelector('svg'); s.style.opacity=clamp(p/.25)*xo; s.querySelectorAll('[pathLength]').forEach(e=>{e.style.strokeDasharray='1 1';e.style.strokeDashoffset=1-EIO(p);});
   const tx=r.querySelector('.tx'); anim(tx,L,D,{delay:.15+i*.12,dy:0,s0:1}); tx.style.transform=`translateX(${-16*(1-EOUT(clamp((L-0.15-i*0.12)/0.35)))}px)`;});}
@@ -96,10 +100,9 @@ window.render=function(t){
     } else if(g.kind==='info'){ $('inA').textContent=g.t1; $('inB').textContent=g.t2; $('info').style.opacity=1; rows('#info',L,D); vis=true;
     } else if(g.kind==='spec'){ $('spA').textContent=g.t1; $('spB').textContent=g.t2; $('spC').textContent=g.t3;
       $('spec').style.opacity=1; rows('#spec',L,D); vis=true;
-    } else if(g.kind==='img3d'){ // fade + scale 95->100 %, image inside slow zoom 100->106 %
-      const p=clamp(L/0.5),e=EOUT(p),x=EIN(clamp((L-(D-0.4))/0.4)),V=$('v3d');
-      V.style.opacity=clamp(p/.7)*(1-x); V.style.transform=`scale(${(0.95+0.05*e)*(1-0.015*x)})`;
-      $('v3dI').style.transform=`scale(${1+0.06*clamp(L/D)})`; $('v3dL').style.opacity=clamp((L-0.35)/0.3); vis=true;
+    } else if(g.kind==='img3d'){ // 0.3 s cross dissolve in/out; slow zoom 100->105 % on the sharp foreground
+      const o=clamp(L/0.3)*(1-clamp((L-(D-0.3))/0.3)),z=L/D; $('v3d').style.opacity=o;
+      $('v3dI').style.transform=`scale(${1+0.05*z})`; $('v3dB').style.transform=`scale(${1.08+0.03*z})`; vis=true;
     } else if(g.kind==='room'){ $('rmN').textContent=g.t1; $('rmD').textContent=g.t2; fitW($('rmN'),62,760); $('room').style.opacity=1;
       const o=anim($('rmN'),L,D); anim($('rmD'),L,D,{delay:.1,dy:20}); vis=vis||o>0;
     } else if(g.kind==='feat'){ $('ftA').textContent=g.t1; $('ftB').textContent=g.t2; fitW($('ftB'),92,700); $('feat').style.opacity=1;
