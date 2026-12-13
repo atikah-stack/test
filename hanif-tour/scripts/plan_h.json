@@ -1,0 +1,773 @@
+{
+ "fps": 30,
+ "frames": 4016,
+ "total_out": 133.87,
+ "src_total": 174.75,
+ "segments": [
+  {
+   "src": [
+    0.32,
+    3.64
+   ],
+   "speed": 1.0,
+   "label": "Hook: \"RM280,000, anda boleh bina sebuah banglo\"",
+   "kind": "talk",
+   "out": [
+    0.0,
+    3.32
+   ]
+  },
+  {
+   "src": [
+    7.971,
+    20.1
+   ],
+   "speed": 1.0,
+   "label": "Presenter: lokasi, konsep, Mahligai Idaman, \"Jom!\"",
+   "kind": "talk",
+   "out": [
+    3.32,
+    15.45
+   ]
+  },
+  {
+   "src": [
+    20.1,
+    28.0
+   ],
+   "speed": 2.0,
+   "label": "Berjalan ke rumah (fasad depan)",
+   "kind": "walk",
+   "out": [
+    15.45,
+    19.67
+   ]
+  },
+  {
+   "src": [
+    28.0,
+    30.0
+   ],
+   "speed": 1.5,
+   "label": "Menghampiri porch",
+   "kind": "walk",
+   "out": [
+    19.67,
+    21.13
+   ]
+  },
+  {
+   "src": [
+    30.0,
+    36.5
+   ],
+   "speed": 1.0,
+   "label": "Entrance + pintu utama dibuka",
+   "kind": "room",
+   "out": [
+    21.13,
+    27.63
+   ]
+  },
+  {
+   "src": [
+    36.5,
+    43.0
+   ],
+   "speed": 1.0,
+   "label": "Ruang Tamu",
+   "kind": "room",
+   "out": [
+    27.63,
+    34.13
+   ]
+  },
+  {
+   "src": [
+    43.0,
+    46.5
+   ],
+   "speed": 1.6,
+   "label": "Pusingan siling → ruang keluarga",
+   "kind": "walk",
+   "out": [
+    34.13,
+    36.62
+   ]
+  },
+  {
+   "src": [
+    46.5,
+    52.0
+   ],
+   "speed": 1.0,
+   "label": "Ruang Keluarga",
+   "kind": "room",
+   "out": [
+    36.62,
+    42.12
+   ]
+  },
+  {
+   "src": [
+    52.0,
+    58.0
+   ],
+   "speed": 2.0,
+   "label": "Ke bilik tidur utama",
+   "kind": "walk",
+   "out": [
+    42.12,
+    45.53
+   ]
+  },
+  {
+   "src": [
+    58.0,
+    64.0
+   ],
+   "speed": 1.0,
+   "label": "Bilik Tidur Utama",
+   "kind": "room",
+   "out": [
+    45.53,
+    51.53
+   ]
+  },
+  {
+   "src": [
+    64.0,
+    70.5
+   ],
+   "speed": 2.0,
+   "label": "Pusingan → pintu bilik air 1",
+   "kind": "walk",
+   "out": [
+    51.53,
+    55.18
+   ]
+  },
+  {
+   "src": [
+    70.5,
+    75.5
+   ],
+   "speed": 1.0,
+   "label": "Bilik Air 1",
+   "kind": "room",
+   "out": [
+    55.18,
+    60.18
+   ]
+  },
+  {
+   "src": [
+    75.5,
+    88.0
+   ],
+   "speed": 2.5,
+   "label": "Laluan ke bilik tidur 2",
+   "kind": "walk",
+   "out": [
+    60.18,
+    65.66
+   ]
+  },
+  {
+   "src": [
+    88.0,
+    94.5
+   ],
+   "speed": 1.0,
+   "label": "Bilik Tidur 2",
+   "kind": "room",
+   "out": [
+    65.66,
+    72.16
+   ]
+  },
+  {
+   "src": [
+    94.5,
+    100.5
+   ],
+   "speed": 2.0,
+   "label": "Keluar → pintu bilik air 2",
+   "kind": "walk",
+   "out": [
+    72.16,
+    75.56
+   ]
+  },
+  {
+   "src": [
+    100.5,
+    107.0
+   ],
+   "speed": 1.0,
+   "label": "Bilik Air 2",
+   "kind": "room",
+   "out": [
+    75.56,
+    82.06
+   ]
+  },
+  {
+   "src": [
+    107.0,
+    112.0
+   ],
+   "speed": 2.0,
+   "label": "Ke bilik tidur 3",
+   "kind": "walk",
+   "out": [
+    82.06,
+    84.95
+   ]
+  },
+  {
+   "src": [
+    112.0,
+    117.0
+   ],
+   "speed": 1.0,
+   "label": "Bilik Tidur 3",
+   "kind": "room",
+   "out": [
+    84.95,
+    89.95
+   ]
+  },
+  {
+   "src": [
+    117.0,
+    123.0
+   ],
+   "speed": 2.0,
+   "label": "Ke bilik tidur 4",
+   "kind": "walk",
+   "out": [
+    89.95,
+    93.35
+   ]
+  },
+  {
+   "src": [
+    123.0,
+    128.0
+   ],
+   "speed": 1.0,
+   "label": "Bilik Tidur 4",
+   "kind": "room",
+   "out": [
+    93.35,
+    98.35
+   ]
+  },
+  {
+   "src": [
+    128.0,
+    136.0
+   ],
+   "speed": 2.5,
+   "label": "Pusingan dinding → laluan ke dapur",
+   "kind": "walk",
+   "out": [
+    98.35,
+    101.9
+   ]
+  },
+  {
+   "src": [
+    136.0,
+    139.0
+   ],
+   "speed": 1.5,
+   "label": "Reveal ruang dapur",
+   "kind": "walk",
+   "out": [
+    101.9,
+    104.03
+   ]
+  },
+  {
+   "src": [
+    139.0,
+    145.0
+   ],
+   "speed": 1.0,
+   "label": "Ruang Dapur",
+   "kind": "room",
+   "out": [
+    104.03,
+    110.03
+   ]
+  },
+  {
+   "src": [
+    145.0,
+    149.0
+   ],
+   "speed": 2.0,
+   "label": "Presenter dekat kamera → kawasan basuh",
+   "kind": "walk",
+   "out": [
+    110.03,
+    112.44
+   ]
+  },
+  {
+   "src": [
+    149.0,
+    153.5
+   ],
+   "speed": 1.0,
+   "label": "Wash Tiles",
+   "kind": "room",
+   "out": [
+    112.44,
+    116.94
+   ]
+  },
+  {
+   "src": [
+    153.5,
+    154.8
+   ],
+   "speed": 1.5,
+   "label": "Pintu bilik air 3",
+   "kind": "walk",
+   "out": [
+    116.94,
+    118.07
+   ]
+  },
+  {
+   "src": [
+    154.8,
+    159.3
+   ],
+   "speed": 1.0,
+   "label": "Bilik Air 3",
+   "kind": "room",
+   "out": [
+    118.07,
+    122.57
+   ]
+  },
+  {
+   "src": [
+    159.3,
+    167.0
+   ],
+   "speed": 2.5,
+   "label": "Laluan kembali ke ruang depan",
+   "kind": "walk",
+   "out": [
+    122.57,
+    126.12
+   ]
+  },
+  {
+   "src": [
+    167.0,
+    174.75
+   ],
+   "speed": 1.0,
+   "label": "Penutup: ruang depan + thumbs up",
+   "kind": "room",
+   "out": [
+    126.12,
+    133.84
+   ]
+  }
+ ],
+ "removed": [
+  {
+   "src": [
+    0.0,
+    0.32
+   ],
+   "why": "Perkataan \"Bawah\" (bercanggah dengan harga rasmi \"bermula\")"
+  },
+  {
+   "src": [
+    3.64,
+    7.971
+   ],
+   "why": "\"berkonsepkan moden tradisional yang macam ni\" (bercanggah dengan \"moden klasik\") + 1.8 s senyap"
+  }
+ ],
+ "check": {
+  "frames": 4016,
+  "monotonic": true,
+  "repeats": 0,
+  "max_speed": 2.5,
+  "eased_s": 0.8
+ },
+ "graphics": [
+  {
+   "kind": "hook",
+   "t1": "BANGLO MODEN KLASIK",
+   "t2": "BERMULA",
+   "t3": "RM280,000!",
+   "src": [
+    0.32,
+    3.6
+   ],
+   "out": [
+    0.0,
+    3.28
+   ]
+  },
+  {
+   "kind": "sub",
+   "t1": "RM280,000, anda boleh bina",
+   "hl": [
+    "RM280,000,"
+   ],
+   "src": [
+    0.32,
+    2.48
+   ],
+   "out": [
+    0.0,
+    2.16
+   ]
+  },
+  {
+   "kind": "sub",
+   "t1": "sebuah banglo.",
+   "hl": [],
+   "src": [
+    2.48,
+    3.64
+   ],
+   "out": [
+    2.16,
+    3.32
+   ]
+  },
+  {
+   "kind": "sub",
+   "t1": "Dari Kampung Cherang Lali,",
+   "hl": [],
+   "src": [
+    7.971,
+    9.12
+   ],
+   "out": [
+    3.32,
+    4.469
+   ]
+  },
+  {
+   "kind": "sub",
+   "t1": "Tanah Merah.",
+   "hl": [],
+   "src": [
+    9.12,
+    9.64
+   ],
+   "out": [
+    4.469,
+    4.989
+   ]
+  },
+  {
+   "kind": "sub",
+   "t1": "Abang MI nak persembahkan",
+   "hl": [],
+   "src": [
+    9.64,
+    10.58
+   ],
+   "out": [
+    4.989,
+    5.929
+   ]
+  },
+  {
+   "kind": "sub",
+   "t1": "sebuah banglo berkonsepkan",
+   "hl": [],
+   "src": [
+    10.58,
+    12.8
+   ],
+   "out": [
+    5.929,
+    8.149
+   ]
+  },
+  {
+   "kind": "sub",
+   "t1": "moden klasik untuk anda semua.",
+   "hl": [
+    "moden",
+    "klasik"
+   ],
+   "src": [
+    12.8,
+    14.72
+   ],
+   "out": [
+    8.149,
+    10.069
+   ]
+  },
+  {
+   "kind": "sub",
+   "t1": "Tengok hasil binaan Mahligai Idaman.",
+   "hl": [
+    "Mahligai",
+    "Idaman."
+   ],
+   "src": [
+    14.72,
+    17.4
+   ],
+   "out": [
+    10.069,
+    12.749
+   ]
+  },
+  {
+   "kind": "sub",
+   "t1": "Jom kita masuk tour",
+   "hl": [],
+   "src": [
+    17.56,
+    18.72
+   ],
+   "out": [
+    12.909,
+    14.069
+   ]
+  },
+  {
+   "kind": "sub",
+   "t1": "dalam rumah banglo ni.",
+   "hl": [],
+   "src": [
+    18.72,
+    19.8
+   ],
+   "out": [
+    14.069,
+    15.149
+   ]
+  },
+  {
+   "kind": "sub",
+   "t1": "Jom!",
+   "hl": [
+    "Jom!"
+   ],
+   "src": [
+    19.8,
+    20.25
+   ],
+   "out": [
+    15.149,
+    15.598
+   ]
+  },
+  {
+   "kind": "info",
+   "t1": "En. Hanif",
+   "t2": "Tanah Merah, Kelantan",
+   "src": [
+    8.05,
+    12.6
+   ],
+   "out": [
+    3.399,
+    7.949
+   ]
+  },
+  {
+   "kind": "spec",
+   "t1": "1,520 KPS",
+   "t2": "4 Bilik Tidur",
+   "t3": "3 Bilik Air",
+   "src": [
+    20.9,
+    27.6
+   ],
+   "out": [
+    16.051,
+    19.41
+   ]
+  },
+  {
+   "kind": "room",
+   "t1": "Entrance",
+   "t2": "15’ × 6’",
+   "src": [
+    31.3,
+    35.6
+   ],
+   "out": [
+    22.429,
+    26.729
+   ]
+  },
+  {
+   "kind": "room",
+   "t1": "Ruang Tamu",
+   "t2": "15’ × 16’",
+   "src": [
+    37.6,
+    42.6
+   ],
+   "out": [
+    28.729,
+    33.729
+   ]
+  },
+  {
+   "kind": "room",
+   "t1": "Ruang Keluarga",
+   "t2": "12’ × 19’",
+   "src": [
+    47.4,
+    51.6
+   ],
+   "out": [
+    37.521,
+    41.721
+   ]
+  },
+  {
+   "kind": "room",
+   "t1": "Bilik Tidur Utama",
+   "t2": "15’ × 18’",
+   "src": [
+    59.0,
+    63.6
+   ],
+   "out": [
+    46.525,
+    51.125
+   ]
+  },
+  {
+   "kind": "room",
+   "t1": "Bilik Air 1",
+   "t2": "5’ × 7’",
+   "src": [
+    71.4,
+    75.2
+   ],
+   "out": [
+    56.08,
+    59.88
+   ]
+  },
+  {
+   "kind": "room",
+   "t1": "Bilik Tidur 2",
+   "t2": "11’ × 12’",
+   "src": [
+    89.2,
+    94.0
+   ],
+   "out": [
+    66.859,
+    71.659
+   ]
+  },
+  {
+   "kind": "room",
+   "t1": "Bilik Air 2",
+   "t2": "5’ × 7’",
+   "src": [
+    101.3,
+    106.4
+   ],
+   "out": [
+    76.356,
+    81.456
+   ]
+  },
+  {
+   "kind": "room",
+   "t1": "Bilik Tidur 3",
+   "t2": "11’ × 11’",
+   "src": [
+    112.8,
+    116.6
+   ],
+   "out": [
+    85.753,
+    89.553
+   ]
+  },
+  {
+   "kind": "room",
+   "t1": "Bilik Tidur 4",
+   "t2": "12’ × 11’",
+   "src": [
+    123.8,
+    127.6
+   ],
+   "out": [
+    94.149,
+    97.949
+   ]
+  },
+  {
+   "kind": "room",
+   "t1": "Ruang Dapur",
+   "t2": "13’ × 11’",
+   "src": [
+    139.6,
+    144.6
+   ],
+   "out": [
+    104.631,
+    109.631
+   ]
+  },
+  {
+   "kind": "room",
+   "t1": "Wash Tiles",
+   "t2": "6’ × 5’",
+   "src": [
+    149.6,
+    153.2
+   ],
+   "out": [
+    113.038,
+    116.638
+   ]
+  },
+  {
+   "kind": "room",
+   "t1": "Bilik Air 3",
+   "t2": "7’ × 5’",
+   "src": [
+    155.4,
+    159.0
+   ],
+   "out": [
+    118.671,
+    122.271
+   ]
+  },
+  {
+   "kind": "feat",
+   "t1": "Dibina oleh",
+   "t2": "MAHLIGAI IDAMAN",
+   "src": [
+    168.2,
+    174.4
+   ],
+   "out": [
+    127.325,
+    133.525
+   ]
+  }
+ ]
+}

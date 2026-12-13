@@ -1,0 +1,96 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Abe MI | En. Hanif – proposal graphics. Fonts: Montserrat (hook) + Poppins (everything else). Icons: Lucide v0.460.0 (ISC) only. -->
+<style>
+  @font-face{font-family:'Montserrat';font-weight:100 900;src:url(assets/fonts/Montserrat-VF.ttf)}
+  @font-face{font-family:'Poppins';font-weight:600;src:url(assets/fonts/Poppins-SemiBold.ttf)}
+  @font-face{font-family:'Poppins';font-weight:700;src:url(assets/fonts/Poppins-Bold.ttf)}
+  @font-face{font-family:'Poppins';font-weight:800;src:url(assets/fonts/Poppins-ExtraBold.ttf)}
+  :root{--yellow:#FFD23F;--gold:#EEC55B;--shadow:0 2px 6px rgba(0,0,0,.55),0 4px 22px rgba(0,0,0,.45)}
+  html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:'Poppins',sans-serif;color:#fff}
+  .g{position:absolute;left:0;width:1080px;text-align:center;opacity:0;text-shadow:var(--shadow)}
+  .ln{display:block;white-space:nowrap}
+  .num{font-variant-numeric:tabular-nums}
+  svg.ic{overflow:visible;filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))}
+  svg.ic *{fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+  /* hook */
+  #shade{position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(180deg,rgba(0,0,0,.34),rgba(0,0,0,.16) 50%,rgba(0,0,0,0));opacity:0}
+  #hook{position:absolute;left:0;right:0;top:440px;opacity:0;font-family:'Montserrat',sans-serif}
+  #hook .hd{display:block;width:max-content;margin:0 auto;font-weight:800;line-height:1;text-transform:uppercase;white-space:nowrap;
+    text-shadow:0 6px 22px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.35);transform-origin:50% 60%;opacity:0}
+  #h1{font-weight:700!important;color:#fff}
+  #h2 .w{color:#fff} #h2 .p{color:var(--gold)}
+  /* subtitles */
+  #sub{position:absolute;left:160px;width:760px;top:1300px;text-align:center;opacity:0;font-weight:600;font-size:48px;line-height:1.22;
+    text-shadow:0 2px 4px rgba(0,0,0,.75),0 3px 16px rgba(0,0,0,.55);transform-origin:50% 100%}
+  #sub .hl{color:var(--yellow)}
+  /* info cards (top band) */
+  #info,#spec{top:265px}
+  #info .box,#spec .box{display:inline-flex;flex-direction:column;align-items:flex-start;margin:0 auto}
+  #info .row{display:flex;align-items:center;gap:18px;height:74px}
+  #info svg{width:52px;height:52px}
+  #info .tx{font-weight:600;font-size:50px;white-space:nowrap}
+  #spec .row{display:flex;align-items:center;gap:22px;height:96px}
+  #spec svg{width:70px;height:70px}
+  #spec .tx{font-weight:700;font-size:64px;color:var(--yellow);white-space:nowrap}
+  /* room pop-up */
+  #room{top:1150px}
+  #rmN{font-weight:600;font-size:62px;letter-spacing:1px;line-height:1.1}
+  #rmD{font-weight:700;font-size:104px;line-height:1.05;color:var(--yellow);margin-top:2px}
+  .rule{width:90px;height:4px;border-radius:2px;background:var(--yellow);margin:14px auto 12px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+  #feat{top:1150px}
+  #ftA{font-weight:600;font-size:62px;letter-spacing:2px;line-height:1.1}
+  #ftB{font-weight:700;font-size:92px;line-height:1.05;color:var(--yellow)}
+</style></head>
+<body>
+<div id="shade"></div>
+<div id="hook"><div id="h1" class="hd">BANGLO MODEN KLASIK</div><div id="h2" class="hd"><span class="w">BERMULA </span><span class="p">RM280,000!</span></div></div>
+<div id="sub"></div>
+<div id="info" class="g"><div class="box">
+  <div class="row"><svg class="ic" viewBox="0 0 24 24"><g stroke="#FFD23F"><circle pathLength="1" cx="12" cy="8" r="5"/><path pathLength="1" d="M20 21a8 8 0 0 0-16 0"/></g></svg><span id="inA" class="tx"></span></div>
+  <div class="row"><svg class="ic" viewBox="0 0 24 24"><g stroke="#FFD23F"><path pathLength="1" d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle pathLength="1" cx="12" cy="10" r="3"/></g></svg><span id="inB" class="tx"></span></div>
+</div></div>
+<div id="spec" class="g"><div class="box">
+  <div class="row"><svg class="ic" viewBox="0 0 24 24"><g stroke="#fff"><path pathLength="1" d="M3 7V5a2 2 0 0 1 2-2h2"/><path pathLength="1" d="M17 3h2a2 2 0 0 1 2 2v2"/><path pathLength="1" d="M21 17v2a2 2 0 0 1-2 2h-2"/><path pathLength="1" d="M7 21H5a2 2 0 0 1-2-2v-2"/></g></svg><span id="spA" class="tx num"></span></div>
+  <div class="row"><svg class="ic" viewBox="0 0 24 24"><g stroke="#fff"><path pathLength="1" d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path pathLength="1" d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path pathLength="1" d="M12 4v6"/><path pathLength="1" d="M2 18h20"/></g></svg><span id="spB" class="tx"></span></div>
+  <div class="row"><svg class="ic" viewBox="0 0 24 24"><g stroke="#fff"><path pathLength="1" d="M10 4 8 6"/><path pathLength="1" d="M17 19v2"/><path pathLength="1" d="M2 12h20"/><path pathLength="1" d="M7 19v2"/><path pathLength="1" d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></g></svg><span id="spC" class="tx"></span></div>
+</div></div>
+<div id="room" class="g"><span id="rmN" class="ln"></span><span id="rmD" class="ln"></span></div>
+<div id="feat" class="g"><span id="ftA" class="ln"></span><div id="ftR" class="rule"></div><span id="ftB" class="ln"></span></div>
+<script>
+window.GFX=window.GFX||[];
+const $=id=>document.getElementById(id), clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+function bez(x1,y1,x2,y2){const A=(a,b)=>1-3*b+3*a,B=(a,b)=>3*b-6*a,C=a=>3*a,cv=(t,a,b)=>((A(a,b)*t+B(a,b))*t+C(a))*t,sl=(t,a,b)=>3*A(a,b)*t*t+2*B(a,b)*t+C(a);
+  return x=>{x=clamp(x);let t=x;for(let i=0;i<8;i++){const s=sl(t,x1,x2);if(Math.abs(s)<1e-6)break;t-=(cv(t,x1,x2)-x)/s;}return cv(clamp(t),y1,y2);};}
+const EOUT=bez(.22,1,.36,1), EIN=bez(.55,0,1,.45), EIO=bez(.65,0,.35,1);
+function anim(el,L,D,{delay=0,dur=.35,dy=16,s0=.95,out=.30}={}){const p=clamp((L-delay)/dur),e=EOUT(p),x=EIN(clamp((L-(D-out))/out));
+  const o=clamp(p/.6)*(1-x); el.style.opacity=o; el.style.transform=`translateY(${dy*(1-e)-6*x}px) scale(${(s0+(1-s0)*e)*(1-.02*x)})`; return o;}
+function fitW(el,fs,W){el.style.fontSize=fs+'px';const r=document.createRange();r.selectNodeContents(el);const w=r.getBoundingClientRect().width;if(w>W)el.style.fontSize=(fs*W/w).toFixed(1)+'px';}
+function fitHook(){for(const id of ['h1','h2']){const el=$(id);el.style.fontSize='100px';const w=el.getBoundingClientRect().width;el.style.fontSize=(100*(id==='h1'?600:640)/w).toFixed(2)+'px';} $('h2').style.marginTop='14px';}
+function rows(sel,L,D,col){document.querySelectorAll(sel+' .row').forEach((r,i)=>{const p=clamp((L-0.05-i*0.12)/0.55),xo=1-EIN(clamp((L-(D-0.3))/0.3));
+  const s=r.querySelector('svg'); s.style.opacity=clamp(p/.25)*xo; s.querySelectorAll('[pathLength]').forEach(e=>{e.style.strokeDasharray='1 1';e.style.strokeDashoffset=1-EIO(p);});
+  const tx=r.querySelector('.tx'); anim(tx,L,D,{delay:.15+i*.12,dy:0,s0:1}); tx.style.transform=`translateX(${-16*(1-EOUT(clamp((L-0.15-i*0.12)/0.35)))}px)`;});}
+window.render=function(t){
+  let vis=false;
+  for(const id of ['hook','shade','sub','info','spec','room','feat']) $(id).style.opacity=0;
+  for(const g of GFX){const [a,b]=g.out; if(t<a||t>=b) continue; const L=t-a, D=b-a;
+    if(g.kind==='hook'){ // staggered scale reveal; price line slightly later with a 1.5 % settle (no bounce)
+      const xe=EIN(clamp((L-(D-0.3))/0.3)); $('hook').style.opacity=1-xe; $('hook').style.transform=`translateY(${-12*xe}px)`;
+      $('shade').style.opacity=EOUT(clamp(L/0.3))*(1-xe);
+      const p1=clamp((L-0.05)/0.4),e1=EOUT(p1); $('h1').style.opacity=clamp(p1/.6); $('h1').style.transform=`translateY(${20*(1-e1)}px) scale(${0.94+0.06*e1})`;
+      const p2=clamp((L-0.18)/0.42),e2=EOUT(p2),st=clamp((L-0.6)/0.18); $('h2').style.opacity=clamp(p2/.6);
+      $('h2').style.transform=`translateY(${24*(1-e2)}px) scale(${(0.9+0.1*e2)*(1+0.015*Math.sin(Math.PI*st))})`; vis=true;
+    } else if(g.kind==='sub'){ // phrase subtitles: 160 ms fade + 8 px rise, keywords in yellow
+      const hl=new Set(g.hl||[]); $('sub').innerHTML=g.t1.split(' ').map(w=>hl.has(w)?`<span class="hl">${w}</span>`:w).join(' '); const S=$('sub'); S.style.whiteSpace='nowrap'; S.style.fontSize='48px'; const r=document.createRange(); r.selectNodeContents(S); const w=r.getBoundingClientRect().width; if(w>690){const f=48*690/w; if(f>=40) S.style.fontSize=f.toFixed(1)+'px'; else {S.style.fontSize='48px'; S.style.whiteSpace='normal';}}
+      const p=EOUT(clamp(L/0.16)),x=clamp((L-(D-0.08))/0.08); $('sub').style.opacity=p*(1-x); $('sub').style.transform=`translateY(${8*(1-p)}px) scale(${0.97+0.03*p})`; vis=true;
+    } else if(g.kind==='info'){ $('inA').textContent=g.t1; $('inB').textContent=g.t2; $('info').style.opacity=1; rows('#info',L,D); vis=true;
+    } else if(g.kind==='spec'){ const m=/^(\d[\d,]*)(.*)$/.exec(g.t1), to=+m[1].replace(/,/g,''), fr=Math.round(to*0.85/10)*10;
+      $('spA').textContent=Math.round(fr+(to-fr)*EOUT(clamp((L-0.2)/0.6))).toLocaleString('en-US')+m[2]; $('spB').textContent=g.t2; $('spC').textContent=g.t3;
+      $('spec').style.opacity=1; rows('#spec',L,D); vis=true;
+    } else if(g.kind==='room'){ $('rmN').textContent=g.t1; $('rmD').textContent=g.t2; fitW($('rmN'),62,760); $('room').style.opacity=1;
+      const o=anim($('rmN'),L,D); anim($('rmD'),L,D,{delay:.1,dy:20}); vis=vis||o>0;
+    } else if(g.kind==='feat'){ $('ftA').textContent=g.t1; $('ftB').textContent=g.t2; fitW($('ftB'),92,700); $('feat').style.opacity=1;
+      const o=anim($('ftA'),L,D,{dur:.45,s0:.97}); anim($('ftB'),L,D,{delay:.3,dur:.5,s0:.96,dy:18});
+      $('ftR').style.transform=`scaleX(${EIO(clamp((L-0.15)/0.45))})`; $('ftR').style.opacity=1-EIN(clamp((L-(D-0.3))/0.3)); vis=vis||o>0; }
+  } return vis;};
+</script></body></html>
