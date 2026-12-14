@@ -73,10 +73,10 @@
       #pip { position: absolute; left: 60px; top: 1016px; width: 216px; height: 262px; overflow: hidden; border-radius: 22px; border: 3px solid rgba(255,255,255,.7); box-shadow: 0 16px 40px rgba(0,0,0,.35); }
       #pipv { position: absolute; left: -116px; top: -318px; width: 486px; height: 864px; object-fit: cover; }
       /* sari kata */
-      #subShade { position: absolute; left: 0; top: 1160px; width: 1080px; height: 420px; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.30) 45%, rgba(0,0,0,.36) 100%); }
       .sub { position: absolute; left: 100px; width: 880px; top: 1290px; height: 150px; display: flex; align-items: flex-end; justify-content: center; z-index: 60; }
       .st { max-width: 880px; text-align: center; font-family: "MontserratL"; font-weight: 600; font-size: 50px; line-height: 1.24; color: #fff; text-wrap: balance;
-             text-shadow: 0 2px 4px rgba(0,0,0,.85), 0 0 16px rgba(0,0,0,.55); }
+             -webkit-text-stroke: 1.2px rgba(0,0,0,.55); paint-order: stroke fill;
+             text-shadow: 0 2px 3px rgba(0,0,0,.80), 0 0 10px rgba(0,0,0,.45); }
       .st em { font-style: normal; color: #FFC83D; }
     </style>
   </head>
@@ -136,15 +136,6 @@
         <div id="pip"><video id="pipv" class="clip" src="assets/video/master.mp4" data-start="29.55" data-duration="10.60" data-media-start="29.55" data-track-index="23" muted playsinline></video></div>
       </div></div>
 
-      <!-- 7. kad semak tips 46.00-49.70 -->
-      <div id="ck" class="clip" data-start="46.00" data-duration="3.70" data-track-index="26" style="position:absolute;inset:0">
-        <div class="card" id="ckc" style="top:300px">
-          <div class="tag">TIPS BINA RUMAH</div>
-          <div class="row" id="ck1"><span class="tick">&#10003;</span>Pasang Aluminium Bubble Foil</div>
-          <div class="row" id="ck2"><span class="tick">&#10003;</span>Jangan tinggal semasa bina rumah</div>
-        </div>
-      </div>
-
       <!-- label AR tersurih (IMG_6992 & demo) -->
       <div id="a1" class="clip arw d" data-start="20.15" data-duration="3.05" data-track-index="30"><div class="pin"><span class="ring"></span><span class="core"></span></div><div class="lead"></div><div class="arc">ATAP GENTING</div></div>
       <div id="a2" class="clip arw u" data-start="21.05" data-duration="4.25" data-track-index="30"><div class="pin"><span class="ring"></span><span class="core"></span></div><div class="lead"></div><div class="arc">KEKUDA KELULI</div></div>
@@ -153,7 +144,6 @@
       <div id="d2" class="clip arw u" data-start="52.50" data-duration="3.70" data-track-index="30"><div class="pin"><span class="ring"></span><span class="core"></span></div><div class="lead"></div><div class="arc">ATAP GENTING</div></div>
 
       <!-- SARI KATA -->
-      <div id="subShade" class="clip" data-start="0" data-duration="57.44" data-track-index="49"></div>
       <div id="s0" class="clip sub" data-start="0.07" data-duration="2.32" data-track-index="50"><div class="st">Dinding rumah kita boleh pasang bata merah,</div></div>
       <div id="s1" class="clip sub" data-start="2.39" data-duration="2.85" data-track-index="50"><div class="st">tapi ramai tak tahu, panas juga masuk melalui <em>atap</em>.</div></div>
       <div id="s2" class="clip sub" data-start="5.60" data-duration="1.95" data-track-index="50"><div class="st">Haa, tengok ni. Apa benda ni?</div></div>
@@ -707,11 +697,6 @@
       tl.fromTo("#v93", { scale: 1.02 }, { scale: 1.07, duration: 3.00, ease: "none" }, 39.70);
       tl.fromTo("#rm", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 40.64);
       tl.fromTo("#r93O", { "--q": "0%" }, { "--q": "118%", duration: 0.45, ease: "power2.inOut" }, 42.25);
-      // semak tips
-      tl.fromTo("#ckc", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 46.03);
-      tl.fromTo("#ck1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 46.35);
-      tl.fromTo("#ck2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 48.26);
-      tl.to("#ck", { opacity: 0, duration: 0.25 }, 49.45);
       // sari kata
       tl.fromTo("#s0 .st", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.07);
       tl.fromTo("#s1 .st", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 2.39);

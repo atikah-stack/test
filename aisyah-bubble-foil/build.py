@@ -266,10 +266,10 @@ page = f'''<!doctype html>
       #pip {{ position: absolute; left: 60px; top: 1016px; width: 216px; height: 262px; overflow: hidden; border-radius: 22px; border: 3px solid rgba(255,255,255,.7); box-shadow: 0 16px 40px rgba(0,0,0,.35); }}
       #pipv {{ position: absolute; left: -116px; top: -318px; width: 486px; height: 864px; object-fit: cover; }}
       /* sari kata */
-      #subShade {{ position: absolute; left: 0; top: 1160px; width: 1080px; height: 420px; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.30) 45%, rgba(0,0,0,.36) 100%); }}
       .sub {{ position: absolute; left: 100px; width: 880px; top: 1290px; height: 150px; display: flex; align-items: flex-end; justify-content: center; z-index: 60; }}
       .st {{ max-width: 880px; text-align: center; font-family: "MontserratL"; font-weight: 600; font-size: 50px; line-height: 1.24; color: #fff; text-wrap: balance;
-             text-shadow: 0 2px 4px rgba(0,0,0,.85), 0 0 16px rgba(0,0,0,.55); }}
+             -webkit-text-stroke: 1.2px rgba(0,0,0,.55); paint-order: stroke fill;
+             text-shadow: 0 2px 3px rgba(0,0,0,.80), 0 0 10px rgba(0,0,0,.45); }}
       .st em {{ font-style: normal; color: #FFC83D; }}
     </style>
   </head>
@@ -329,20 +329,10 @@ page = f'''<!doctype html>
         <div id="pip"><video id="pipv" class="clip" src="assets/video/master.mp4" data-start="{HERO_IN:.2f}" data-duration="{HERO_OUT+0.45-HERO_IN:.2f}" data-media-start="{HERO_IN:.2f}" data-track-index="23" muted playsinline></video></div>
       </div></div>
 
-      <!-- 7. kad semak tips 46.00-49.70 -->
-      <div id="ck" class="clip" data-start="46.00" data-duration="3.70" data-track-index="26" style="position:absolute;inset:0">
-        <div class="card" id="ckc" style="top:300px">
-          <div class="tag">TIPS BINA RUMAH</div>
-          <div class="row" id="ck1"><span class="tick">&#10003;</span>Pasang Aluminium Bubble Foil</div>
-          <div class="row" id="ck2"><span class="tick">&#10003;</span>Jangan tinggal semasa bina rumah</div>
-        </div>
-      </div>
-
       <!-- label AR tersurih (IMG_6992 & demo) -->
 {ar_html()}
 
       <!-- SARI KATA -->
-      <div id="subShade" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="49"></div>
 {sub_html()}
     </div>
     <script>
@@ -419,11 +409,6 @@ page = f'''<!doctype html>
       tl.fromTo("#v93", {{ scale: 1.02 }}, {{ scale: 1.07, duration: {B93_OUT-B93_IN:.2f}, ease: "none" }}, {B93_IN:.2f});
       tl.fromTo("#rm", {{ opacity: 0, y: 24 }}, {{ opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }}, 40.64);
       tl.fromTo("#r93O", {{ "--q": "0%" }}, {{ "--q": "118%", duration: {WIPE}, ease: "power2.inOut" }}, {B93_OUT-WIPE:.2f});
-      // semak tips
-      tl.fromTo("#ckc", {{ opacity: 0, y: 24 }}, {{ opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }}, 46.03);
-      tl.fromTo("#ck1", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, 46.35);
-      tl.fromTo("#ck2", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, 48.26);
-      tl.to("#ck", {{ opacity: 0, duration: 0.25 }}, 49.45);
       // sari kata
 {sub_js()}
       window.__timelines["main"] = tl;
