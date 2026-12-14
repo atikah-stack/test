@@ -1,40 +1,41 @@
 # Abe MI | En. Hanif – proposed edit (phase 1, for approval). Source: Drive raw (CapCut export, 59.94 fps, 174.75 s).
 # Clip A = src 0.32–3.64 (drops "Bawah"; ends on "...sebuah banglo"), Clip B = src 7.971–end (one continuous take).
 # Removed: 0.00–0.32 ("Bawah") and 3.64–7.971 ("berkonsepkan moden tradisional yang macam ni" + 1.8 s silence).
-import json, sys, numpy as np
-VAR=sys.argv[1] if len(sys.argv)>1 else 'A'
+import json, sys, os, numpy as np
+VAR=sys.argv[1] if len(sys.argv)>1 else 'A'; TAG=os.environ.get('TAG','')
 A0,A1=(0.03,6.55) if VAR=='A' else (None,None)
 B0=7.965; TALK_END=20.60
 pts=np.loadtxt('../pts.txt'); FPS=30
 SEG=([(A0,A1,1.0,'Presenter ayat 1 penuh: "Bawah RM280,000 ... yang macam ni."','talk')] if VAR=='A' else [])+[
 (B0,TALK_END,1.0,'Presenter: lokasi, konsep, Mahligai Idaman, "Jom!"','talk'),
-(TALK_END,28.0,2.3,'Berjalan ke rumah (fasad depan)','walk'),
-(28.0,30.0,1.75,'Menghampiri porch','walk'),
-(30.0,36.5,1.0,'Entrance + pintu utama dibuka','room'),
-(36.5,43.0,1.0,'Ruang Tamu','room'),
-(43.0,46.5,1.9,'Pusingan siling → ruang keluarga','walk'),
-(46.5,52.0,1.0,'Ruang Keluarga','room'),
-(52.0,58.0,2.3,'Ke bilik tidur utama','walk'),
-(58.0,64.0,1.0,'Bilik Tidur Utama','room'),
-(64.0,70.5,2.4,'Pusingan → pintu bilik air 1','walk'),
-(70.5,75.5,1.0,'Bilik Air 1','room'),
-(75.5,88.0,2.9,'Laluan ke bilik tidur 2','walk'),
-(88.0,94.5,1.0,'Bilik Tidur 2','room'),
-(94.5,100.5,2.3,'Keluar → pintu bilik air 2','walk'),
-(100.5,107.0,1.0,'Bilik Air 2','room'),
-(107.0,112.0,2.3,'Ke bilik tidur 3','walk'),
-(112.0,117.0,1.0,'Bilik Tidur 3','room'),
-(117.0,123.0,2.3,'Ke bilik tidur 4','walk'),
-(123.0,128.0,1.0,'Bilik Tidur 4','room'),
+(TALK_END,28.0,2.65,'Berjalan ke rumah (fasad depan)','walk'),
+(28.0,30.0,2.0,'Menghampiri porch','walk'),
+(30.0,34.2,1.2,'Entrance','room'),
+(34.2,37.2,1.8,'Buka pintu → masuk ke Ruang Tamu','walk'),
+(37.2,43.0,1.2,'Ruang Tamu','room'),
+(43.0,46.5,2.15,'Pusingan siling → ruang keluarga','walk'),
+(46.5,52.0,1.2,'Ruang Keluarga','room'),
+(52.0,58.0,2.6,'Ke bilik tidur utama','walk'),
+(58.0,64.0,1.2,'Bilik Tidur Utama','room'),
+(64.0,70.5,2.7,'Pusingan → pintu bilik air 1','walk'),
+(70.5,75.5,1.2,'Bilik Air 1','room'),
+(75.5,88.0,3.0,'Laluan ke bilik tidur 2','walk'),
+(88.0,94.5,1.2,'Bilik Tidur 2','room'),
+(94.5,100.5,2.6,'Keluar → pintu bilik air 2','walk'),
+(100.5,107.0,1.2,'Bilik Air 2','room'),
+(107.0,112.0,2.6,'Ke bilik tidur 3','walk'),
+(112.0,117.0,1.2,'Bilik Tidur 3','room'),
+(117.0,123.0,2.6,'Ke bilik tidur 4','walk'),
+(123.0,128.0,1.2,'Bilik Tidur 4','room'),
 (128.0,136.0,3.0,'Pusingan dinding → laluan ke dapur','walk'),
-(136.0,139.0,1.75,'Reveal ruang dapur','walk'),
-(139.0,145.0,1.0,'Ruang Dapur','room'),
-(145.0,149.0,2.3,'Presenter dekat kamera → kawasan basuh','walk'),
-(149.0,153.5,1.0,'Wash Tiles','room'),
-(153.5,154.8,1.75,'Pintu bilik air 3','walk'),
-(154.8,159.3,1.0,'Bilik Air 3','room'),
-(159.3,167.0,2.9,'Laluan kembali ke ruang depan','walk'),
-(167.0,174.75,1.0,'Penutup: ruang depan + thumbs up','room')]
+(136.0,139.0,2.0,'Reveal ruang dapur','walk'),
+(139.0,145.0,1.2,'Ruang Dapur','room'),
+(145.0,149.0,2.6,'Presenter dekat kamera → kawasan basuh','walk'),
+(149.0,153.5,1.2,'Wash Tiles','room'),
+(153.5,154.8,2.0,'Pintu bilik air 3','walk'),
+(154.8,159.3,1.2,'Bilik Air 3','room'),
+(159.3,167.0,3.0,'Laluan kembali ke ruang depan','walk'),
+(167.0,174.75,1.0,'Penutup: ruang depan + thumbs up (outro kekal 1.0x)','outro')]
 # Clip A: constant 1x. Clip B: speed per source frame; slow sections are "dilated" by T/2 before Hann smoothing so every
 # ease (0.8 s of source time) happens inside the faster section and talk/room sections keep their exact speed.
 fA=np.where((pts>=(A0 or 0))&(pts<(A1 or 0)))[0]
@@ -70,7 +71,7 @@ durA=(A1-A0) if VAR=='A' else 0.0
 nA=int(round(durA*FPS)); selA=[int(fA[np.argmin(abs(pts[fA]-(A0+n/FPS)))]) for n in range(nA)]
 nB=int(np.floor(outB[-1]*FPS))+1; tsel=np.interp(np.arange(nB)/FPS,outB,tB)
 selB=[int(fB[np.argmin(abs(tB-t))]) for t in tsel]
-sel=np.array(selA+selB); np.save(f'sel_h{VAR}.npy',sel)
+sel=np.array(selA+selB); np.save(f'sel_h{VAR}{TAG}.npy',sel)
 def o(t):  # source time -> output time
     if VAR=='A' and t<A1: return t-A0
     return durA+float(np.interp(t,tB,outB))
@@ -90,19 +91,19 @@ G+=[dict(kind='sub',t1=w,hl=hl,src=[a,b]) for w,a,b,hl in WORDS]
 # Opening B order (no overlap): hook 0-4 s -> 3D perspective ~4 s -> En. Hanif / location -> specs (after talk)
 G+=([dict(kind='img3d',t1='Perspektif 3D',src=[B0+4.0,B0+7.7])] if VAR=='B' else [])
 G+=[dict(kind='info',t1='En. Hanif',t2='Tanah Merah, Kelantan',src=[8.05,12.6] if VAR=='A' else [B0+8.25,TALK_END-0.15]),
-    dict(kind='spec',t1='1,520 KPS',t2='4 Bilik Tidur',t3='3 Bilik Air',src=[20.9,28.6])]
-ROOMS=[('Entrance',"15’ × 6’",31.3,35.6),('Ruang Tamu',"15’ × 16’",37.6,42.6),('Ruang Keluarga',"12’ × 19’",47.4,51.6),
- ('Bilik Tidur Utama',"15’ × 18’",59.0,63.6),('Bilik Air 1',"5’ × 7’",71.4,75.2),('Bilik Tidur 2',"11’ × 12’",89.2,94.0),
- ('Bilik Air 2',"5’ × 7’",101.3,106.4),('Bilik Tidur 3',"11’ × 11’",112.8,116.6),('Bilik Tidur 4',"12’ × 11’",123.8,127.6),
- ('Ruang Dapur',"13’ × 11’",139.6,144.6),('Wash Tiles',"6’ × 5’",149.6,153.2),('Bilik Air 3',"7’ × 5’",155.4,159.0)]
+    dict(kind='spec',t1='1,520 KPS',t2='4 Bilik Tidur',t3='3 Bilik Air',src=[20.9,29.7])]
+ROOMS=[('Entrance',"15’ × 6’",30.45,34.65),('Ruang Tamu',"15’ × 16’",37.55,42.75),('Ruang Keluarga',"12’ × 19’",47.4,51.6),
+ ('Bilik Tidur Utama',"15’ × 18’",59.0,63.6),('Bilik Air 1',"5’ × 7’",70.95,75.35),('Bilik Tidur 2',"11’ × 12’",89.2,94.0),
+ ('Bilik Air 2',"5’ × 7’",101.3,106.4),('Bilik Tidur 3',"11’ × 11’",112.45,116.85),('Bilik Tidur 4',"12’ × 11’",123.45,127.85),
+ ('Ruang Dapur',"13’ × 11’",139.6,144.6),('Wash Tiles',"6’ × 5’",149.3,153.4),('Bilik Air 3',"7’ × 5’",155.05,159.2)]
 G+=[dict(kind='room',t1=n,t2=d_,src=[a,b]) for n,d_,a,b in ROOMS]
 G+=[dict(kind='feat',t1='Dibina oleh',t2='MAHLIGAI IDAMAN',src=[168.2,174.4])]
 for g in G: g['out']=[round(o(g['src'][0]),3),round(o(g['src'][1]),3)]
 P['graphics']=G
-json.dump(P,open(f'plan_h{VAR}.json','w'),ensure_ascii=False,indent=1)
+json.dump(P,open(f'plan_h{VAR}{TAG}.json','w'),ensure_ascii=False,indent=1)
 print('TOTAL',P['total_out'],P['check'])
 for s in P['segments']: print(f"{s['src'][0]:7.2f}-{s['src'][1]:7.2f} {s['speed']:.1f}x -> {s['out'][0]:6.2f}-{s['out'][1]:6.2f}  {s['label']}")
 for g in G: print(g['kind'],g.get('t1'),g['out'])
 if len(sys.argv)>2:   # diagnostics: continuous speed curve in output time
-    vv=np.interp(np.arange(0,tau[-1],1/30),tau,v[:len(tau)]); np.save('../speed_curve.npy',vv)
+    vv=np.interp(np.arange(0,tau[-1],1/30),tau,v[:len(tau)]); np.save(f'../speed_curve{TAG}.npy',vv)
     print('max dv/frame',np.abs(np.diff(vv)).max().round(4),'max',vv.max().round(3))
