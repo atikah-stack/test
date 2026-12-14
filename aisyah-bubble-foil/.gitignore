@@ -3,3 +3,5 @@ renders/
 work/
 __pycache__/
 .hyperframes/
+assets/video/
+assets/audio/
