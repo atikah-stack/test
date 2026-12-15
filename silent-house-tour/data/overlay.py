@@ -35,7 +35,7 @@ ROOMS = [
 # Bilik Air 1 - kamera melalui pintu kaca sehingga ~92 s asal (64.0 s output); ruang jelas selepasnya.
 MIN_START = {'BILIK AIR 1': 92.2}
 # Fasa 2C (plan3): porch 12-14 s asal dirizab untuk maklumat hartanah akan datang (hook/harga/lokasi) - label porch mula 14 s.
-if PLAN == 'plan3': MIN_START['PORCH'] = 14.0
+if PLAN in ('plan3', 'plan4'): MIN_START['PORCH'] = 14.0
 
 def main():
     uo, To, so = plan2.frame_map()
