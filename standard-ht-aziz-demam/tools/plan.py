@@ -62,23 +62,31 @@ def presenter_section():
 
 # ---------------- house tour (raw file, source seconds) ----------------
 # (name or None, R_start, R_end) of each showcase hold at 1.2x; travel between holds is ramped (2.0-3.0x)
+# Preview 3: (label or None, R_start, R_end[, speed]) — labels verified against the camera journey in the raw file
 ROOMS = [
-    ("ANJUNG",        34.0, 38.0),
-    ("PINTU UTAMA",   41.4, 45.4),
-    ("RUANG TAMU",    47.4, 54.4),
-    ("BILIK TIDUR 1", 68.0, 74.0),
-    ("BILIK AIR 1",   81.0, 86.6),
-    ("BILIK TIDUR 2", 101.0, 106.0),
-    ("BILIK AIR 2",   114.0, 119.0),
-    ("BILIK TIDUR 3", 128.0, 133.0),
-    ("BILIK TIDUR 4", 150.4, 155.4),
-    ("BILIK TIDUR 5", 162.0, 166.6),
-    ("BILIK AIR 3",   175.4, 180.6),
-    (None,            190.0, 194.6),   # open dining / kitchen area (no label until confirmed)
-    ("DAPUR",         200.0, 206.0),
-    ("RUANG STOR",    217.0, 221.0),   # confirmed by client (Preview 1 feedback)
-    (None,            232.4, 236.0),   # second kitchen counter (no label until confirmed)
+    ("PORCH",             34.0, 38.0),    # under the porch roof, facing the main door (was ANJUNG)
+    (None,                41.4, 45.4),    # main door opening — footage kept, PINTU UTAMA label removed
+    ("RUANG TAMU",        47.4, 54.2),    # cove-lit ceiling zone
+    ("RUANG MAKAN",       55.2, 59.0),    # open area past the cove ceiling, Aziz gestures (new hold, was travel)
+    ("BILIK TIDUR UTAMA", 68.0, 74.0),    # was BILIK TIDUR 1
+    ("BILIK AIR 1",       81.0, 86.6),
+    ("BILIK TIDUR 2",    101.0, 106.0),
+    ("BILIK AIR 2",      114.0, 119.0),
+    ("BILIK TIDUR 3",    128.0, 133.0),
+    ("BILIK TIDUR 4",    150.4, 155.4),
+    ("BILIK TIDUR 5",    162.0, 166.6),
+    ("BILIK AIR 3",      175.4, 180.6),
+    ("RUANG KELUARGA",   190.0, 194.6),   # open family area beside the kitchen
+    ("RUANG DAPUR",      198.4, 203.6),   # counter + double sink under the window (starts earlier so the window stays clear of the label)
+    ("RUANG DOBI",       215.9, 218.7, 1.0),   # herringbone-tiled room behind the brown door: tap point + floor trap (1.0x for reading time)
+    ("RUANG STOR",       220.4, 224.7),   # paint-container room entered from the dobi; includes Aziz wiping his nose
 ]
+# wrong-room detour after BILIK AIR 3 (Aziz leaves the bathroom, goes into the bedroom/side door and comes back out, src 182.44-188.0)
+import os
+WRONG = os.environ.get("AZ_WRONG", "B")
+WRONG_CUT = {"A": (182.44, 189.56),   # cut on motion: into the whip as Aziz turns towards the family area
+             "B": (182.44, 188.00),   # direction-matched match cut: Aziz walking towards camera -> Aziz walking towards camera through the doorway
+             "P2": None}[WRONG]
 END = (238.6, 244.3)   # ending: Aziz "pengsan" on the living-room floor (Preview 2: 5.7 s, from first clear view of him lying down)
 
 # ---- Preview 2: adaptive travel ramps where the camera whips (flagged at output 75.8 / 83.5 / 85.6 / 130.4-132.4 s in Preview 1) ----
@@ -86,7 +94,7 @@ END = (238.6, 244.3)   # ending: Aziz "pengsan" on the living-room floor (Previe
 # with an acceleration limit (same as the standard 0.5 s 1.2->3.0 ramp) so speed changes stay smooth. No frames removed.
 import numpy as np
 _MOT = np.load("/tmp/claude-0/s/472480194831/scratchpad/engA/motion.npy")       # (src_t, disp, mean abs diff) at 25 fps
-ADAPT = {119.0: [], 133.0: [], 221.0: [(221.0, 224.7, HOLD)]}   # travel start -> forced slow spans; 221-224.7: Aziz wipes his nose (demam humour) kept at 1.2x
+ADAPT = {119.0: [], 133.0: [], 224.7: []}   # travel start -> forced slow spans (Preview 3: nose wipe now inside the RUANG STOR hold)
 DREF, VLO, ACC, BIN = 8.0, 2.0, (VMAX - HOLD) / RAMP, 0.2
 def adaptive(a, b, vin, vout, slow=()):
     n = max(2, int(round((b - a) / BIN))); e = np.linspace(a, b, n + 1); L = (b - a) / n
@@ -104,15 +112,21 @@ def adaptive(a, b, vin, vout, slow=()):
 
 def tour():
     segs = []; R = KEEP[-1][1]
-    # walk to the house: continues the last presenter shot, eases up from 1.0x
-    for k, (name, a, b) in enumerate(ROOMS):
-        vin = 1.0 if k == 0 else HOLD
-        pc = adaptive(R, a, vin, HOLD, ADAPT[R]) if R in ADAPT else travel(a - R, vin, HOLD, hi=2.2 if k < 3 else VMAX)
-        segs.append(dict(src="M", R0=R, pieces=pc, tag=f"Laluan → {name or 'ruang'}" + (" [ramp adaptif]" if R in ADAPT else ""), kind="travel"))
-        segs.append(dict(src="M", R0=a, pieces=[(b - a, HOLD, HOLD)], tag=f"REVEAL {name or 'ruang (tanpa label)'}", kind="hold", room=name, blur=False))
+    for k, room in enumerate(ROOMS):
+        name, a, b = room[:3]; vh = room[3] if len(room) > 3 else HOLD
+        vin = 1.0 if k == 0 else segs[-1]["pieces"][-1][2]
+        if WRONG_CUT and R == 180.6:               # Preview 3: remove the detour with a cut, keep ramps on both sides
+            c0, c1 = WRONG_CUT
+            segs.append(dict(src="M", R0=R, pieces=travel(c0 - R, vin, 2.0, hi=2.0), tag=f"Keluar BILIK AIR 3 (OUT {c0})", kind="travel"))
+            segs.append(dict(src="M", R0=c1, pieces=travel(a - c1, 2.0, vh, hi=2.0), tag=f"Potong {WRONG} (IN {c1}) → {name}", kind="travel"))
+        else:
+            pc = adaptive(R, a, vin, vh, ADAPT[R]) if R in ADAPT else travel(a - R, vin, vh, hi=2.2 if k < 4 else VMAX)
+            if a - R > 0.05: segs.append(dict(src="M", R0=R, pieces=pc, tag=f"Laluan → {name or 'ruang'}" + (" [ramp adaptif]" if R in ADAPT else ""), kind="travel"))
+        segs.append(dict(src="M", R0=a, pieces=[(b - a, vh, vh)], tag=f"REVEAL {name or 'pintu utama (tanpa label)'}", kind="hold", room=name, blur=False))
         R = b
     a, b = END
-    if a - R > 0.05: segs.append(dict(src="M", R0=R, pieces=travel(a - R, HOLD, 1.0, hi=2.2), tag="Laluan → penutup", kind="travel"))
+    pc = adaptive(R, a, HOLD, 1.0, ADAPT[R]) if R in ADAPT else travel(a - R, HOLD, 1.0, hi=2.2)
+    segs.append(dict(src="M", R0=R, pieces=pc, tag="Laluan → penutup (lalu semula dapur, tanpa label)" + (" [ramp adaptif]" if R in ADAPT else ""), kind="travel"))
     segs.append(dict(src="M", R0=a, pieces=[(b - a, 1.0, 1.0)], zoom=[(0, (1.0, .5, .55)), (b - a, (1.03, .5, .56))], tag="Penutup: Aziz “pengsan” di ruang tamu", kind="end", fade_out=1.0, blur=False))
     return segs
 

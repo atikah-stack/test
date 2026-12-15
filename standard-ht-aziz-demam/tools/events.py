@@ -24,8 +24,10 @@ def subtitles():
 
 def hook(t1=4.10):
     # Preview 2: line 1 secondary (Medium 500, ~48 px, white), line 2 dominant (Black 900, ~86 px, yellow); auto-fit to x 120-960, gap ~10 px
-    return [dict(type="hook", t0=0.15, t1=t1, y=HOOK_Y, cy=HOOK_CY, fo=0.45, maxw=840, gap=-29,   # gap = CSS margin; measured ink gap ~10 px
-                 lines=[dict(t="DEMAM PON GAGAH", size=48, w=500), dict(t="NAK HOUSE TOUR!", size=86, w=900, y=1)])]
+    # Preview 3: line 1 Medium 64 px, line 2 Black target 96 px (brief 94-100); hook-specific safe width x 70-1010 (top band has no platform side UI)
+    return [dict(type="hook", t0=0.15, t1=t1, y=HOOK_Y, cy=HOOK_CY, fo=0.45, maxw=940, gap=HOOK_GAP,
+                 lines=[dict(t="DEMAM PON GAGAH", size=64, w=500), dict(t="NAK HOUSE TOUR!", size=96, w=900, y=1)])]
+HOOK_GAP = -32   # CSS margin of line 2 (tuned so the measured ink gap is ~10 px)
 
 def specs():
     x2 = [b for b in BROLL if b["src"] == "X2"][0]; ba = [b for b in BROLL if b["src"] == "BA"][0]; bt = [b for b in BROLL if b["src"] == "BT"][0]
@@ -41,12 +43,21 @@ def specs():
              items=[dict(icon="bath", value="3", label="BILIK AIR")]),
     ]
 
-LABEL_Y = 640
+LABEL_Y = 520
+# Confirmed room dimensions (client, Preview 3). Overlay shows ONLY name + dimensions in feet (no per-room KPS, no totals).
+ROOM_DIMS = {
+    "PORCH": "15’ × 11’", "RUANG TAMU": "16’ × 15’", "RUANG MAKAN": "15’ × 11’", "BILIK TIDUR UTAMA": "17’ × 14’",
+    "BILIK AIR 1": "9’ × 6’", "BILIK TIDUR 2": "12’ × 12’", "BILIK AIR 2": "8’ × 5’", "BILIK TIDUR 3": "12’ × 12’",
+    "BILIK TIDUR 4": "12’ × 11’", "BILIK TIDUR 5": "12’ × 11’", "BILIK AIR 3": "7’ × 5’", "RUANG KELUARGA": "13’ × 12’",
+    "RUANG DAPUR": "13’ × 12’", "RUANG DOBI": "8’ × 5’", "RUANG STOR": "9’ × 6’",
+}
+ROOM_Y = {"BILIK AIR 3": 740,     # below the high window, above Aziz (window would sit behind the default position)
+          "RUANG DAPUR": 330}     # above the window over the sinks
 def room_labels(track):
     ev = []
     for a, b, s in track:
         if s.get("kind") == "hold" and s.get("room"):
-            ev.append(dict(type="room", t0=round(a + 0.15, 3), t1=round(b - 0.05, 3), y=LABEL_Y, name=s["room"], fo=0.35))
+            ev.append(dict(type="room", t0=round(a + 0.15, 3), t1=round(b - 0.10, 3), y=ROOM_Y.get(s["room"], LABEL_Y), name=s["room"], dims=ROOM_DIMS[s["room"]], fo=0.35))
     return ev
 
 END_Y = 470

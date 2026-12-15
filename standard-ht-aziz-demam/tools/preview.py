@@ -5,7 +5,7 @@ from core import *
 from events import all_events
 from plan import KEEP
 
-OUT = "/home/user/test/standard-ht-aziz-demam/preview2"
+OUT = "/home/user/test/standard-ht-aziz-demam/preview3"
 SR = 48000
 
 def dialogue(path, dur):
