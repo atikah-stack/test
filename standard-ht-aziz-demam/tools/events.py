@@ -29,11 +29,11 @@ def hook(t1=4.10):
     x0, y0, x1, y1 = HOOK_BOX
     return [dict(type="hook", t0=0.15, t1=t1, y=y0, cy=(y0 + y1) // 2, fo=0.45, box=list(HOOK_BOX), gap=HOOK_GAP,
                  maxw=(x1 - x0) - 2 * HOOK_PAD,
-                 lines=[dict(t="DEMAM PON GAGAH", size=HOOK_L1, w=800, maxw=round(((x1 - x0) - 2 * HOOK_PAD) * HOOK_L1W)),
-                        dict(t="NAK HOUSE TOUR!", size=80, w=900, y=1)])]
+                 lines=[dict(t="DEMAM PON GAGAH", size=round(58 * HOOK_SCALE), w=800),
+                        dict(t="NAK HOUSE TOUR!", size=round(69 * HOOK_SCALE), w=900, y=1)])]
 HOOK_BOX = (150, 280, 930, 480)   # gable face under the roof (frame px); see PREVIEW-4 note
-HOOK_PAD = 45
-HOOK_L1, HOOK_L1W = 62, 0.93
+HOOK_PAD = 12      # +10% scale: line 2 is ~752 px wide in the 780 px box
+HOOK_SCALE = 1.10   # approved design (58/69 px) scaled +10% as one group: 64/76 px
 HOOK_GAP = -29   # CSS margin of line 2 (tuned so the measured ink gap is ~10 px)
 
 def specs():

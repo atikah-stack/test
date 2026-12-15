@@ -5,16 +5,17 @@ Hanya hook pembukaan berubah. Animasi, timing (0.15–4.10 s), footage dan semua
 ## Tipografi
 | Baris | Teks | Font | Saiz (auto-fit) | Warna |
 |---|---|---|---|---|
-| 1 | DEMAM PON GAGAH | Montserrat ExtraBold 800 | 58 px | Putih |
-| 2 | NAK HOUSE TOUR! | Montserrat Black 900 | 69 px | Kuning keemasan #FFD54A (sedia ada) |
+| 1 | DEMAM PON GAGAH | Montserrat ExtraBold 800 | 64 px (58 × 1.10) | Putih |
+| 2 | NAK HOUSE TOUR! | Montserrat Black 900 | 76 px (69 × 1.10) | Kuning keemasan #FFD54A (sedia ada) |
 
-- Kedua-dua baris di tengah; jarak antara baris 10 px (diukur pada piksel teks).
+- Reka bentuk 58/69 px diluluskan, kemudian diskala +10% sebagai satu kumpulan.
+- Kedua-dua baris di tengah; jarak antara baris 11 px (10 px × 1.10, diukur pada piksel teks).
 - Saiz dikira automatik ikut lebar kotak; tiada stretch/compress.
 - Bayang lembut sedia ada dikekalkan.
 
 ## Kedudukan — kotak gable
 - Kotak (anggaran, piksel bingkai 1080×1920): x 150–930, y 280–480, iaitu muka putih gable di bawah bumbung, di atas jalur gelap.
-- Margin dalam 45 px. Teks sebenar: x 198–882, y 329–429; pusat blok y 379, pusat kotak y 380.
+- Selepas skala +10%: teks sebenar x 167–915, y 324–435 (margin 15–17 px kiri/kanan, ≥ 44 px atas/bawah); pusat blok y 379–380, sama seperti sebelum (anchor kekal).
 - Tangkapan skrin rujukan (kotak dan rujukan tipografi) tidak diterima dalam sesi; kotak ini anggaran daripada footage. Jika kotak tuan berbeza, beri koordinat/tangkapan semula dan saiz akan dikira semula automatik.
 
 ## Fail (`preview3_hook_revisi/`)
