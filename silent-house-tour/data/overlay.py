@@ -3,7 +3,10 @@
 Output: work/overlay.json + jadual markdown ke stdout."""
 import sys, os, json, numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-import plan2
+import importlib
+PLAN = os.environ.get('PLAN', 'plan2')
+plan2 = importlib.import_module(PLAN)   # nama 'plan2' dikekalkan untuk keserasian
+OUTJ = 'overlay.json' if PLAN == 'plan2' else f'overlay_{PLAN}.json'
 from scipy.ndimage import uniform_filter1d as uf
 
 # Ruang: nama tepat & dimensi pelanggan; masa masuk/keluar ruang dalam rakaman ASAL (s),
@@ -31,6 +34,8 @@ ROOMS = [
 # Mula label paling awal (masa ASAL) bagi ruang yang pendedahannya terlindung bingkai pintu:
 # Bilik Air 1 - kamera melalui pintu kaca sehingga ~92 s asal (64.0 s output); ruang jelas selepasnya.
 MIN_START = {'BILIK AIR 1': 92.2}
+# Fasa 2C (plan3): porch 12-14 s asal dirizab untuk maklumat hartanah akan datang (hook/harga/lokasi) - label porch mula 14 s.
+if PLAN == 'plan3': MIN_START['PORCH'] = 14.0
 
 def main():
     uo, To, so = plan2.frame_map()
@@ -42,7 +47,7 @@ def main():
     starts = [x[0] for x in plan2.SEGS]
     rows = []
     for name, dim, tin, tout, conf, why, seg in ROOMS:
-        k = starts.index(seg)
+        seg = next(x[0] for x in plan2.SEGS if x[4] == name)   # segmen 1x berlabel ruang ini dalam pelan aktif
         # label muncul: 0.35 s selepas segmen 1x bermula, ditunda sehingga putaran kamera < 30 deg/s (maks +1.2 s)
         a = max(U(seg) + 0.35, U(MIN_START.get(name, 0)))
         for d in np.arange(0, 1.21, 0.04):
@@ -61,7 +66,7 @@ def main():
         rows.append(dict(name=name, dim=dim, src_in=tin, src_out=tout, out_in=round(U(tin), 2), out_out=round(U(tout), 2),
                          label_in=round(a, 2), label_out=round(b, 2), dur=round(b - a, 2), conf=conf, why=why, note=note,
                          speed_at_out=round(float(np.interp(b, uo, so)), 2)))
-    json.dump(rows, open(os.path.join(os.path.dirname(__file__), '..', 'work', 'overlay.json'), 'w'), ensure_ascii=False, indent=1)
+    json.dump(rows, open(os.path.join(os.path.dirname(__file__), '..', 'work', OUTJ), 'w'), ensure_ascii=False, indent=1)
     print('| No. | Ruang | Dimensi | Masuk asal | Keluar asal | Masuk output | Keluar output | Label muncul | Label hilang | Tempoh | Penentu tamat | Keyakinan |')
     print('|---|---|---|---|---|---|---|---|---|---|---|---|')
     for i, r in enumerate(rows, 1):
