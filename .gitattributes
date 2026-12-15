@@ -6,3 +6,4 @@ standard-ht-aziz-demam/preview2/*.mp4 filter=lfs diff=lfs merge=lfs -text
 standard-ht-aziz-demam/preview2/*/*.mp4 filter=lfs diff=lfs merge=lfs -text
 standard-ht-aziz-demam/preview3/*.mp4 filter=lfs diff=lfs merge=lfs -text
 standard-ht-aziz-demam/preview3_hook_revisi/*.mp4 filter=lfs diff=lfs merge=lfs -text
+standard-ht-aziz-demam/final/*.mp4 filter=lfs diff=lfs merge=lfs -text
