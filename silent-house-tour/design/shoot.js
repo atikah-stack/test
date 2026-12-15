@@ -13,7 +13,7 @@ const fs = require('fs'), path = require('path');
     await page.goto(base + '?' + qs.toString());
     await page.evaluate(() => document.fonts.ready);
     if (j.bg !== 'none') await page.waitForFunction(() => document.getElementById('bg').complete);
-    await page.screenshot({ path: j.out, type: j.out.endsWith('.jpg') ? 'jpeg' : 'png', omitBackground: j.bg === 'none', quality: j.out.endsWith('.jpg') ? 92 : undefined });
+    await page.screenshot({ path: j.out, type: j.out.endsWith('.jpg') ? 'jpeg' : 'png', omitBackground: j.bg === 'none', clip: j.clip, quality: j.out.endsWith('.jpg') ? 92 : undefined });
   }
   await browser.close();
 })();
