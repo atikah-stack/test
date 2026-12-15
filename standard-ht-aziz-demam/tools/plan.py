@@ -76,22 +76,44 @@ ROOMS = [
     ("BILIK AIR 3",   175.4, 180.6),
     (None,            190.0, 194.6),   # open dining / kitchen area (no label until confirmed)
     ("DAPUR",         200.0, 206.0),
-    (None,            217.0, 221.0),   # tiled utility area (no label until confirmed)
+    ("RUANG STOR",    217.0, 221.0),   # confirmed by client (Preview 1 feedback)
     (None,            232.4, 236.0),   # second kitchen counter (no label until confirmed)
 ]
-END = (237.0, 245.4)   # ending: Aziz "pengsan" on the living-room floor
+END = (238.6, 244.3)   # ending: Aziz "pengsan" on the living-room floor (Preview 2: 5.7 s, from first clear view of him lying down)
+
+# ---- Preview 2: adaptive travel ramps where the camera whips (flagged at output 75.8 / 83.5 / 85.6 / 130.4-132.4 s in Preview 1) ----
+# speed follows measured frame-to-frame change of the raw footage: calm walking stays 3.0x, whips ease down to 2.0x,
+# with an acceleration limit (same as the standard 0.5 s 1.2->3.0 ramp) so speed changes stay smooth. No frames removed.
+import numpy as np
+_MOT = np.load("/tmp/claude-0/s/472480194831/scratchpad/engA/motion.npy")       # (src_t, disp, mean abs diff) at 25 fps
+ADAPT = {119.0: [], 133.0: [], 221.0: [(221.0, 224.7, HOLD)]}   # travel start -> forced slow spans; 221-224.7: Aziz wipes his nose (demam humour) kept at 1.2x
+DREF, VLO, ACC, BIN = 8.0, 2.0, (VMAX - HOLD) / RAMP, 0.2
+def adaptive(a, b, vin, vout, slow=()):
+    n = max(2, int(round((b - a) / BIN))); e = np.linspace(a, b, n + 1); L = (b - a) / n
+    t, d = _MOT[:, 0], _MOT[:, 2]
+    v = np.empty(n + 1)
+    for i, x in enumerate(e):
+        m = (t >= x - 0.3) & (t <= x + 0.3); diff = d[m].max() if m.any() else 0
+        v[i] = np.clip(VMAX * DREF / max(diff, 1e-3), VLO, VMAX)
+    for s0, s1, vs in slow: v[(e >= s0 - 1e-6) & (e <= s1 + 1e-6)] = vs
+    v[0], v[-1] = vin, vout
+    for _ in range(3):                                     # acceleration limit, forward + backward (only ever lowers speed)
+        for i in range(1, n + 1): v[i] = min(v[i], v[i - 1] + ACC * 2 * L / (v[i] + v[i - 1]))
+        for i in range(n - 1, -1, -1): v[i] = min(v[i], v[i + 1] + ACC * 2 * L / (v[i] + v[i + 1]))
+    return [(L, float(v[i]), float(v[i + 1])) for i in range(n)]
 
 def tour():
     segs = []; R = KEEP[-1][1]
     # walk to the house: continues the last presenter shot, eases up from 1.0x
     for k, (name, a, b) in enumerate(ROOMS):
         vin = 1.0 if k == 0 else HOLD
-        segs.append(dict(src="M", R0=R, pieces=travel(a - R, vin, HOLD, hi=2.2 if k < 3 else VMAX), tag=f"Laluan → {name or 'ruang'}", kind="travel"))
+        pc = adaptive(R, a, vin, HOLD, ADAPT[R]) if R in ADAPT else travel(a - R, vin, HOLD, hi=2.2 if k < 3 else VMAX)
+        segs.append(dict(src="M", R0=R, pieces=pc, tag=f"Laluan → {name or 'ruang'}" + (" [ramp adaptif]" if R in ADAPT else ""), kind="travel"))
         segs.append(dict(src="M", R0=a, pieces=[(b - a, HOLD, HOLD)], tag=f"REVEAL {name or 'ruang (tanpa label)'}", kind="hold", room=name, blur=False))
         R = b
     a, b = END
     if a - R > 0.05: segs.append(dict(src="M", R0=R, pieces=travel(a - R, HOLD, 1.0, hi=2.2), tag="Laluan → penutup", kind="travel"))
-    segs.append(dict(src="M", R0=a, pieces=[(b - a, 1.0, 1.0)], zoom=[(0, (1.0, .5, .55)), (b - a, (1.06, .5, .58))], tag="Penutup: Aziz “pengsan” di ruang tamu", kind="end", fade_out=1.0, blur=False))
+    segs.append(dict(src="M", R0=a, pieces=[(b - a, 1.0, 1.0)], zoom=[(0, (1.0, .5, .55)), (b - a, (1.03, .5, .56))], tag="Penutup: Aziz “pengsan” di ruang tamu", kind="end", fade_out=1.0, blur=False))
     return segs
 
 def full():

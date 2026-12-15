@@ -5,7 +5,7 @@ from core import *
 from events import all_events
 from plan import KEEP
 
-OUT = "/home/user/test/standard-ht-aziz-demam/preview"
+OUT = "/home/user/test/standard-ht-aziz-demam/preview2"
 SR = 48000
 
 def dialogue(path, dur):
@@ -70,7 +70,7 @@ def render_range(a, b, name, out_dir=OUT, ev_filter=None, extra_ev=None, safe=Fa
     if video_only: return tmpv
     os.makedirs(out_dir, exist_ok=True); op = f"{out_dir}/{name}.mp4"
     if audio:
-        mix = dialogue(f"{S}/azizA_dialog_v2.wav", dur)
+        mix = dialogue(f"{S}/azizA_dialog_v2_{dur:.2f}.wav", dur)   # same clean-cut audio as Preview 1, padded to the new duration
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmpv, "-ss", f"{a:.4f}", "-t", f"{b - a:.4f}", "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
                         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", op], check=True)
     else:
