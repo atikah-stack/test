@@ -34,7 +34,6 @@ a1.legend(handles=[Patch(color='white', ec=GRID, label='Segmen 1.0x (ruang, deta
                    Patch(color=shade['GER'], label='Segmen 2.0-3.0x (pan, laluan, keluar bilik)'),
                    Patch(color=shade['MATI'], label='Segmen 4.0-5.0x (koridor, dinding kosong, jalan berulang)')],
           loc='lower left', bbox_to_anchor=(0, -0.30), ncol=3, frameon=False, fontsize=9)
-fig.text(0.82, 0.355, '* label perlu pengesahan klien', color=T2, fontsize=8.5)
 
 names = ['Rakaman asal', 'Fasa 1 (maks 3.0x)', 'v2 adaptif (maks 5.0x)']
 vals = [d0, d1, d2]

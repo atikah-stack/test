@@ -1,7 +1,7 @@
 # SILENT HOUSE TOUR – PN. SITI MADIEHA
 ## Fasa 1B: Speed Ramp Dinamik Adaptif & Pemetaan Ruang Arkitektur
 
-**Status:** pratonton untuk kelulusan. Belum ada render produksi akhir, dan label belum dipasang secara kekal.
+**Status:** pratonton untuk kelulusan. *Kemas kini: pemetaan ruang disahkan dengan pelan lantai klien (salinan lokal sahaja, tidak di-commit).* Belum ada render produksi akhir, dan label belum dipasang secara kekal.
 **Sumber:** `assets/src/raw-original.mov` (baca sahaja, SHA-256 `2bf3d78f…02b1d3`). Semua fail Fasa 1 (`renders/fasa1/`, `data/plan.py`, `LAPORAN-FASA1.md`) tidak diubah.
 
 ---
@@ -38,7 +38,7 @@ Setiap ramp mengambil masa 0.55 + 0.30 × |Δkelajuan| s pada output, dengan kel
 | 36.5–46.0 | 1x | 21.14–30.64 | Detail pintu kaligrafi laser-cut, pintu dibuka dengan tangan |
 | 46.0–51.0 | 1x | 30.64–35.64 | **RUANG TAMU**: pendedahan siling cove LED |
 | 51.0–55.5 | 2x | 35.64–38.44 | Pan perlahan ruang tamu |
-| 55.5–58.5 | 1x | 38.44–41.44 | **RUANG MAKAN** (perlu pengesahan) |
+| 55.5–58.5 | 1x | 38.44–41.44 | **RUANG MAKAN** |
 | 58.5–70.5 | 2x → 3x → 2x | 41.44–47.14 | Laluan ke bilik utama |
 | 70.5–74.2 | 1x | 47.14–50.84 | Laluan pintu rapat (kekal 1x) |
 | 74.2–79.0 | 1x | 50.84–55.64 | **BILIK TIDUR UTAMA** |
@@ -55,7 +55,7 @@ Setiap ramp mengambil masa 0.55 + 0.30 × |Δkelajuan| s pada output, dengan kel
 | 151.0–156.8 | 2x | 101.31–104.75 | Pan & keluar |
 | 156.8–160.5 | 1x | 104.75–108.45 | **BILIK TIDUR 3** |
 | 160.5–179.6 | 2x | 108.45–118.55 | Pan, pusingan −111°, pandangan ke ruang tamu, pusingan +97° (dihadkan 2x) |
-| 179.6–182.6 | 1x | 118.55–121.55 | **RUANG KELUARGA** (perlu pengesahan) |
+| 179.6–182.6 | 1x | 118.55–121.55 | **RUANG KELUARGA** |
 | 182.6–189.0 | **4x** | 121.55–124.48 | Koridor ke bilik 4 |
 | 189.0–192.6 | 2x | 124.48–126.55 | Nyahpecut; pintu bilik 4 dibuka |
 | 192.6–196.0 | 1x | 126.55–129.95 | **BILIK TIDUR 4** |
@@ -75,7 +75,7 @@ Setiap ramp mengambil masa 0.55 + 0.30 × |Δkelajuan| s pada output, dengan kel
 | 278.5–284.5 | 2x → 3x | 186.22–189.49 | Kembali ke ruang tamu |
 | 284.5–295.5 | 1x | 189.49–200.44 | Penutup: ruang tamu, siling cove, pintu utama |
 
-Jadual penuh dengan semua 57 segmen ada dalam `work/plan2.txt` / `data/plan2.py`.
+Jadual penuh semua segmen ada dalam `work/plan2.txt` / `data/plan2.py`.
 
 **Penyimpangan daripada garis panduan (sengaja):**
 - Bilik tidur menggunakan **2x** untuk pan dalam bilik, bukan 1.5x. Kelajuan pecahan menghasilkan judder yang ketara (indeks 0.14 berbanding 0.055 untuk integer), jadi integer terdekat dipilih. Pendedahan setiap bilik tetap pada 1.0x.
@@ -87,33 +87,51 @@ Jadual penuh dengan semua 57 segmen ada dalam `work/plan2.txt` / `data/plan2.py`
 
 | No. | Ruang | Dimensi | Masuk asal | Keluar asal | Masuk output | Keluar output | Label muncul | Label hilang | Keyakinan |
 |---|---|---|---|---|---|---|---|---|---|
-| 01 | PORCH | 15′ × 11′ | 19.5* | 45.5 | 14.8 | 30.1 | 7.86 | 12.86 | Tinggi |
-| 02 | RUANG TAMU | 16′ × 15′ | 45.5 | 55.5 | 30.1 | 38.4 | 30.99 | 35.68 | Tinggi |
-| 03 | RUANG MAKAN | 15′ × 11′ | 55.5 | 61.5 | 38.4 | 43.2 | 38.79 | 41.48 | **Rendah – PERLU PENGESAHAN** |
-| 04 | BILIK TIDUR UTAMA | 17′ × 14′ | 72.6 | 112.5 | 49.2 | 79.0 | 51.19 | 55.68 | Tinggi |
-| 05 | BILIK AIR 1 | 9′ × 6′ | 89.5 | 103.5 | 61.7 | 75.0 | 61.53 | 66.53 | Tinggi |
-| 06 | BILIK TIDUR 2 | 12′ × 12′ | 128.0 | 140.6 | 85.5 | 93.8 | 86.23 | 89.08 | Sederhana |
-| 07 | BILIK AIR 2 | 8′ × 5′ | 145.5 | 155.5 | 96.3 | 103.8 | 97.66 | 101.36 | Sederhana |
-| 08 | BILIK TIDUR 3 | 12′ × 12′ | 156.8 | 172.0 | 104.8 | 114.5 | 105.10 | 108.52 | Sederhana |
-| 09 | RUANG KELUARGA | 13′ × 12′ | 177.5 | 183.0 | 117.2 | 121.9 | 118.90 | 121.96 | **Rendah – PERLU PENGESAHAN** |
-| 10 | BILIK TIDUR 4 | 12′ × 11′ | 192.8 | 203.5 | 126.8 | 134.0 | 126.90 | 130.00 | Sederhana |
-| 11 | BILIK TIDUR 5 | 12′ × 11′ | 209.0 | 216.5 | 137.2 | 143.0 | 138.02 | 140.84 | Sederhana |
-| 12 | BILIK AIR 3 | 7′ × 5′ | 222.5 | 238.0 | 146.0 | 156.5 | 147.30 | 151.00 | Sederhana |
-| 13 | RUANG DAPUR | 13′ × 12′ | 239.5 | 255.0 | 157.4 | 168.1 | 158.37 | 162.92 | Tinggi |
-| 14 | RUANG DOBI | 8′ × 5′ | 259.5 | 268.5 | 170.0 | 177.1 | 170.68 | 174.60 | Sederhana |
-| 15 | RUANG STOR | 9′ × 6′ | 268.8 | 274.5 | 177.3 | 182.3 | 178.07 | 180.96 | Tinggi |
+| 01 | PORCH | 15′ × 11′ | 19.5* | 45.5 | 14.8 | 30.1 | 7.86 | 12.86 | Tinggi – disahkan pelan |
+| 02 | RUANG TAMU | 16′ × 15′ | 45.5 | 55.5 | 30.1 | 38.4 | 30.99 | 35.68 | Tinggi – disahkan pelan |
+| 03 | RUANG MAKAN | 15′ × 11′ | 55.5 | 61.5 | 38.4 | 43.2 | 38.79 | 41.48 | Tinggi – disahkan pelan |
+| 04 | BILIK TIDUR UTAMA | 17′ × 14′ | 72.6 | 112.5 | 49.2 | 79.0 | 51.19 | 55.68 | Tinggi – disahkan pelan |
+| 05 | BILIK AIR 1 | 9′ × 6′ | 89.5 | 103.5 | 61.7 | 75.0 | 61.53 | 66.53 | Tinggi – disahkan pelan |
+| 06 | BILIK TIDUR 2 | 12′ × 12′ | 128.0 | 140.6 | 85.5 | 93.8 | 86.23 | 89.08 | Tinggi – disahkan pelan |
+| 07 | BILIK AIR 2 | 8′ × 5′ | 145.5 | 155.5 | 96.3 | 103.8 | 97.66 | 101.36 | Tinggi – disahkan pelan |
+| 08 | BILIK TIDUR 3 | 12′ × 12′ | 156.8 | 172.0 | 104.8 | 114.5 | 105.10 | 108.52 | Tinggi – disahkan pelan |
+| 09 | RUANG KELUARGA | 13′ × 12′ | 177.5 | 183.0 | 117.2 | 121.9 | 118.90 | 121.96 | Tinggi – disahkan pelan |
+| 10 | BILIK TIDUR 4 | 12′ × 11′ | 192.8 | 203.5 | 126.8 | 134.0 | 126.90 | 130.00 | Tinggi – disahkan pelan |
+| 11 | BILIK TIDUR 5 | 12′ × 11′ | 209.0 | 216.5 | 137.2 | 143.0 | 138.02 | 140.84 | Tinggi – disahkan pelan |
+| 12 | BILIK AIR 3 | 7′ × 5′ | 222.5 | 238.0 | 146.0 | 156.5 | 147.30 | 151.00 | Tinggi – disahkan pelan |
+| 13 | RUANG DAPUR | 13′ × 12′ | 239.5 | 255.0 | 157.4 | 168.1 | 158.37 | 162.92 | Tinggi – disahkan pelan |
+| 14 | RUANG DOBI | 8′ × 5′ | 259.5 | 268.5 | 170.0 | 177.1 | 170.68 | 174.60 | Tinggi – disahkan pelan |
+| 15 | RUANG STOR | 9′ × 6′ | 268.8 | 274.5 | 177.3 | 182.3 | 178.07 | 180.96 | Tinggi – disahkan pelan |
 
 Masa dalam saat. \* Porch kelihatan penuh dari 12 s sumber (bingkai paling stabil), dan kamera melangkah masuk pada 19.5 s. Label dipaparkan semasa pandangan stabil 12–18 s.
 
-**Bukti & catatan:**
-- **Bilik Tidur Utama:** bilik terbesar, ada bilik air en-suite (pintu kaca bercorak daun) dan dua tingkap. Keyakinan tinggi.
-- **Bilik Tidur 2–5 dan Bilik Air 2/3** dinomborkan **mengikut urutan kamera**. Pelan lantai tidak dibekalkan, jadi penomboran ini perlu disahkan klien. Bilik 3 disahkan sebagai bilik berasingan daripada Bilik 2 berdasarkan arah kamera (dimasuki pada kira-kira 150–165° berbanding Bilik 2 pada kira-kira 300°).
-- **Bilik Air 3** ialah bilik air bersama di sebelah Bilik 5 (dimasuki dari koridor).
-- **Ruang Makan:** ruang bersebelahan ruang tamu dengan zon kipas berasingan (55.5–61.5 s). Tiada meja makan atau titik lampu makan yang jelas. **Calon alternatif:** kawasan kaunter bersebelahan dapur (277–283 s sumber).
-- **Ruang Keluarga:** ruang tengah berkipas di simpang koridor (179.6–182.6 s), dan hanya dilihat sekejap. **Perlu pengesahan.**
-- **Ruang Dobi:** ruang basah dengan jubin separas pinggang, paip air dan perangkap lantai. **Ruang Stor** dimasuki dari dobi (ada tin cat).
-- 172–177 s ialah pandangan ke ruang tamu dari pintu Bilik 3 (bukan ruang baharu). Penutup 284.5–295.5 s ialah ruang tamu semula, jadi tiada label kedua.
-- Keluasan kaki persegi tidak dikira dan tidak dipaparkan. Lokasi, keluasan binaan dan gaya rumah tidak dimasukkan (masih menunggu maklumat).
+**Pengesahan dengan pelan lantai (Ground Floor Plan, skala 1/8″ = 1′):** laluan kamera dipadankan dengan susun atur pelan menggunakan bingkai sebenar dan arah pusingan kamera (pusingan positif = ke kanan, disahkan pada 186→190 s).
+
+| Ruang (label) | Nama dalam pelan | Bukti padanan |
+|---|---|---|
+| PORCH | Porch | Di hadapan pintu utama D1 |
+| RUANG TAMU | Living Area | Ruang pertama selepas D1. Penutup video kembali ke sini |
+| RUANG MAKAN | Dining Area | Terus di belakang Living Area dalam ruang terbuka yang sama. Kamera bergerak ke utara (zon kipas kedua), kemudian belok kanan ke bukaan 6′ menuju bilik utama |
+| BILIK TIDUR UTAMA | Master Bedroom | Dimasuki dari Dining melalui laluan sisi. 2 tingkap W1. Satu-satunya bilik dengan en-suite |
+| BILIK AIR 1 | Bath 1 | En-suite bilik utama (pintu D4) |
+| BILIK TIDUR 2 | Bedroom 2 | Dari bilik utama, koridor menghala ke utara dengan pintu kaca Bath 3 di hujungnya (116 s). Kamera belok **kanan** ke pintu pertama, kemudian belok **kiri** (dinding utara) ke bilik air. Hanya Bedroom 2 mempunyai pintu bilik air di sebelah utara |
+| BILIK AIR 2 | Bath 2 | Bilik air **berkongsi** (dua pintu D5) antara Bedroom 2 & 3. Kamera masuk dari Bilik 2 dan keluar terus ke Bilik 3 (145–157 s) |
+| BILIK TIDUR 3 | Bedroom 3 | Dimasuki dari Bath 2. Keluar melalui D3 ke Family Area dengan pandangan ke Dining/Living (172–177 s) |
+| RUANG KELUARGA | Family Area | Ruang tengah antara Bilik 3, Dapur dan koridor pendek ke Bilik 4/5 & Bath 3 |
+| BILIK TIDUR 4 | Bedroom 4 | Pada 186 s koridor pendek menghadap pintu kaca Bath 3 dengan pintu kiri & kanan. Kamera masuk pintu **kanan** (timur) = Bedroom 4 |
+| BILIK TIDUR 5 | Bedroom 5 | Pintu bertentangan (kiri/barat). Semasa keluar dari Bilik 4 (205 s), dapur kelihatan di sebelah kiri dan Bath 3 di kanan, sepadan dengan pelan |
+| BILIK AIR 3 | Bath 3 | Hujung koridor antara Bedroom 5 & 4, pintu kaca D4 |
+| RUANG DAPUR | Kitchen | Barat Family Area |
+| RUANG DOBI | Wash | Utara dapur, melalui pintu D2 |
+| RUANG STOR | Store | Dimasuki dari Wash melalui pintu D3 |
+
+Catatan:
+- Penomboran bilik dalam video **sama** dengan penomboran pelan. Tiada label perlu ditukar.
+- Ruang Makan **bukan** kawasan kaunter dapur (calon alternatif sebelum ini telah ditolak).
+- Veranda (dalam pelan) tidak dimasuki kamera dan tidak tersenarai dalam senarai klien, jadi tiada label.
+- Dimensi label kekal **tepat seperti senarai klien**. Pelan menunjukkan porch dengan ukuran 13′-9″ (kedalaman, mungkin termasuk tangga) berbanding 15′ × 11′ dalam senarai. Ini dicatat sahaja dan tidak diubah.
+- Pelan ada jadual keluasan (ft²/m²). Angka ini **tidak** digunakan atau dipaparkan, mengikut arahan (tiada kaki persegi). Lokasi dan gaya rumah masih menunggu maklumat.
+- Keluasan kaki persegi tidak dikira dan tidak dipaparkan.
 
 ---
 
@@ -171,20 +189,19 @@ Fail:
 | Kabur berlebihan | Tiada kabur ditambah. Kabur gerakan sama dengan rakaman asal | Lulus |
 | Crop / herotan | Tiada. cropdetect = 1080:1920:0:0 pada 5010/5012 bingkai (2 bingkai pertama ialah tetingkap pemanasan penapis). Tiada skala, tiada stabilisasi | Lulus |
 | Ketepatan nama & dimensi | Nama dan dimensi disalin tepat daripada senarai klien. Tiada kaki persegi | Lulus |
-| Pengenalpastian ruang | 2 ruang (Ruang Makan, Ruang Keluarga) dan penomboran Bilik 2–5 / Bilik Air 2–3 **perlu disahkan** | Menunggu klien |
+| Pengenalpastian ruang | Semua 15 ruang dipadankan dengan pelan lantai klien (§3), termasuk penomboran Bilik 2–5 dan Bilik Air 1–3 | Lulus |
 
 Nota analisis: 1.4% bingkai output (dinding putih kosong tanpa tekstur) gagal dijejak aliran optik. Bingkai ini dikecualikan daripada statistik putaran (satu puncak palsu 357°/s pada 75.5 s ialah kegagalan penjejakan pada dinding kosong, bukan putaran sebenar).
 
 ---
 
-### 8. Perlu pengesahan sebelum produksi akhir
+### 8. Perlu keputusan sebelum produksi akhir
 
 1. **Arah suntingan v2** (maks 5x, 3:20.5) diluluskan?
-2. **Opsyen label** pilihan: A, B atau C (atau gabungan).
-3. **Ruang Makan:** ruang bersebelahan ruang tamu (38.4 s output) atau kawasan kaunter dekat dapur?
-4. **Ruang Keluarga:** ruang tengah di simpang koridor (118.6 s output) betul?
-5. **Penomboran Bilik Tidur 2–5 & Bilik Air 2–3** mengikut urutan lawatan kamera boleh diterima, atau ada pelan lantai rujukan?
-6. Maklumat hartanah (lokasi, keluasan binaan, gaya): masih kosong dan tidak akan dipaparkan sehingga dibekalkan.
+2. **Opsyen label** pilihan: A, B atau C.
+3. (Pilihan) Maklumat hartanah: lokasi dan gaya. Tidak akan dipaparkan sehingga dibekalkan.
+
+Pemetaan ruang tidak lagi memerlukan pengesahan; semuanya sepadan dengan pelan lantai.
 
 ---
 

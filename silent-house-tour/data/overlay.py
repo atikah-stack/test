@@ -7,24 +7,25 @@ import plan2
 from scipy.ndimage import uniform_filter1d as uf
 
 # Ruang: nama tepat & dimensi pelanggan; masa masuk/keluar ruang dalam rakaman ASAL (s),
-# ditentukan daripada semakan bingkai 1 fps + arah kamera (yaw kumulatif).
+# ditentukan daripada semakan bingkai 1 fps + arah kamera (yaw kumulatif), disahkan dengan pelan lantai klien
+# (pelan lantai klien, salinan lokal sahaja, tidak di-commit).
 ROOMS = [
     # nama, dimensi, masuk, keluar, keyakinan, bukti, label_seg_start (segmen plan2 tempat label dipaparkan)
-    ('PORCH', "15′ × 11′", 19.5, 45.5, 'Tinggi', 'Bumbung porch bertiang hitam di hadapan pintu utama; label dipapar semasa porch dibingkai penuh dari luar (12–18 s)', 12.0),
-    ('RUANG TAMU', "16′ × 15′", 45.5, 55.5, 'Tinggi', 'Ruang pertama selepas pintu utama; siling cove LED; dilihat semula pada penutup 284–295 s', 46.0),
-    ('RUANG MAKAN', "15′ × 11′", 55.5, 61.5, 'Rendah – PERLU PENGESAHAN', 'Zon terbuka bersebelahan ruang tamu, siling rata tanpa cove, kipas berasingan. Calon lain: ruang berkaunter rendah di sebelah dapur (277–283 s)', 55.5),
-    ('BILIK TIDUR UTAMA', "17′ × 14′", 72.6, 112.5, 'Tinggi', 'Bilik pertama, paling luas (2 tingkap), satu-satunya bilik dengan bilik air en-suite', 74.2),
-    ('BILIK AIR 1', "9′ × 6′", 89.5, 103.5, 'Tinggi', 'Bilik air en-suite dalam bilik utama; jubin herringbone beige (unik); paling besar daripada tiga', 89.0),
-    ('BILIK TIDUR 2', "12′ × 12′", 128.0, 140.6, 'Sederhana', 'Bilik tidur ke-2 dalam urutan kamera; penomboran 2–5 mengikut urutan lawatan, bukan pelan', 127.8),
-    ('BILIK AIR 2', "8′ × 5′", 145.5, 155.5, 'Sederhana', 'Bilik air bersama di koridor (pintu kaca); nombor 2 vs 3 (8′×5′ vs 7′×5′) tidak dapat disahkan dari rakaman', 147.0),
-    ('BILIK TIDUR 3', "12′ × 12′", 156.8, 172.0, 'Sederhana', 'Bilik berbeza daripada Bilik 2: dimasuki pada arah ~150–165° (Bilik 2 pada ~300°), bertentangan bilik air 2', 156.8),
-    ('RUANG KELUARGA', "13′ × 12′", 177.5, 183.0, 'Rendah – PERLU PENGESAHAN', 'Ruang tengah berkipas di simpang koridor bilik, bersebelahan ruang tamu. Ruang ini dilalui sekejap sahaja', 179.6),
-    ('BILIK TIDUR 4', "12′ × 11′", 192.8, 203.5, 'Sederhana', 'Bilik tidur ke-4 dalam urutan kamera', 192.6),
-    ('BILIK TIDUR 5', "12′ × 11′", 209.0, 216.5, 'Sederhana', 'Bilik tidur ke-5; bersebelahan pintu kaca bilik air 3', 208.6),
-    ('BILIK AIR 3', "7′ × 5′", 222.5, 238.0, 'Sederhana', 'Bilik air bersama (shower hujan, jubin kelabu); nombor bergantung pada pengesahan Bilik Air 2', 223.2),
-    ('RUANG DAPUR', "13′ × 12′", 239.5, 255.0, 'Tinggi', 'Kaunter konkrit dengan 2 sinki, kipas ekzos, tingkap', 239.7),
-    ('RUANG DOBI', "8′ × 5′", 259.5, 268.5, 'Sederhana', 'Ruang basah selepas pintu belakang: jubin separas pinggang, paip & perangkap lantai (tiada mesin basuh)', 259.8),
-    ('RUANG STOR', "9′ × 6′", 268.8, 274.5, 'Tinggi', 'Bilik kecil berisi tin cat, dimasuki dari ruang dobi', 269.3),
+    ('PORCH', "15′ × 11′", 19.5, 45.5, 'Tinggi – disahkan pelan', 'Porch di hadapan Living Area (pelan); bumbung bertiang hitam di hadapan pintu utama D1; label dipapar semasa porch dibingkai penuh dari luar (12–18 s)', 12.0),
+    ('RUANG TAMU', "16′ × 15′", 45.5, 55.5, 'Tinggi – disahkan pelan', 'Living Area (pelan): ruang pertama selepas pintu utama D1; siling cove LED; dilihat semula pada penutup 284–295 s', 46.0),
+    ('RUANG MAKAN', "15′ × 11′", 55.5, 61.5, 'Tinggi – disahkan pelan', 'Dining Area (pelan) terletak terus di belakang Living Area dalam ruang terbuka yang sama; kamera bergerak ke utara dari ruang tamu (zon kipas kedua), kemudian belok kanan ke bukaan 6′ menuju bilik utama', 55.5),
+    ('BILIK TIDUR UTAMA', "17′ × 14′", 72.6, 112.5, 'Tinggi – disahkan pelan', 'Master Bedroom (pelan): dimasuki dari Dining melalui laluan sisi; 2 tingkap W1 di dinding hadapan; bilik air en-suite (Bath 1)', 74.2),
+    ('BILIK AIR 1', "9′ × 6′", 89.5, 103.5, 'Tinggi – disahkan pelan', 'Bath 1 (pelan): en-suite bilik utama, pintu D4; jubin herringbone beige', 89.0),
+    ('BILIK TIDUR 2', "12′ × 12′", 128.0, 140.6, 'Tinggi – disahkan pelan', 'Bedroom 2 (pelan): pintu kanan pertama di koridor dari bilik utama; kamera belok kanan masuk, kemudian belok kiri (dinding utara) ke Bath 2 — sepadan pelan', 127.8),
+    ('BILIK AIR 2', "8′ × 5′", 145.5, 155.5, 'Tinggi – disahkan pelan', 'Bath 2 (pelan): bilik air berkongsi antara Bedroom 2 & 3 (dua pintu D5) — kamera masuk dari Bilik 2 dan keluar terus ke Bilik 3', 147.0),
+    ('BILIK TIDUR 3', "12′ × 12′", 156.8, 172.0, 'Tinggi – disahkan pelan', 'Bedroom 3 (pelan): dimasuki terus dari Bath 2; keluar melalui pintu D3 ke Family Area dengan pandangan ke Dining/Living', 156.8),
+    ('RUANG KELUARGA', "13′ × 12′", 177.5, 183.0, 'Tinggi – disahkan pelan', 'Family Area (pelan): ruang tengah antara Bilik 3, Dapur dan koridor pendek ke Bilik 4/5 & Bath 3 — sepadan dengan simpang berkipas dalam rakaman', 179.6),
+    ('BILIK TIDUR 4', "12′ × 11′", 192.8, 203.5, 'Tinggi – disahkan pelan', 'Bedroom 4 (pelan): koridor pendek menghadap pintu kaca Bath 3 dengan pintu kiri & kanan (186 s); kamera masuk pintu KANAN (timur) = Bedroom 4', 192.6),
+    ('BILIK TIDUR 5', "12′ × 11′", 209.0, 216.5, 'Tinggi – disahkan pelan', 'Bedroom 5 (pelan): pintu bertentangan Bilik 4 (kiri/barat), bersebelahan Bath 3', 208.6),
+    ('BILIK AIR 3', "7′ × 5′", 222.5, 238.0, 'Tinggi – disahkan pelan', 'Bath 3 (pelan): di hujung koridor antara Bedroom 5 & 4, pintu kaca D4 dari Family Area', 223.2),
+    ('RUANG DAPUR', "13′ × 12′", 239.5, 255.0, 'Tinggi – disahkan pelan', 'Kitchen (pelan): sebelah barat Family Area; kaunter dengan sinki & tingkap', 239.7),
+    ('RUANG DOBI', "8′ × 5′", 259.5, 268.5, 'Tinggi – disahkan pelan', 'Wash (pelan): di utara dapur melalui pintu D2; jubin separas pinggang, paip & perangkap lantai', 259.8),
+    ('RUANG STOR', "9′ × 6′", 268.8, 274.5, 'Tinggi – disahkan pelan', 'Store (pelan): dimasuki dari Wash melalui pintu D3; berisi tin cat', 269.3),
 ]
 
 def main():
