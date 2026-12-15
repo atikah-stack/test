@@ -239,7 +239,7 @@ Lembaran: `LEMBARAN-PENGESAHAN-ZON-SELAMAT-15-RUANG-2C.jpg`.
 | Nama, dimensi & padanan ruang | 15 tangkapan disemak: setiap label pada ruang yang betul. Nama dan dimensi tepat. Tiada kaki persegi, tiada Veranda | Lulus |
 | Elemen terlarang | Tiada hook, placeholder, harga, lokasi, keluasan, logo, outro, muzik, SFX atau audio | Lulus |
 
-**Cadangan semakan visual:** tonton bahagian 56–70 s (koridor dan pintu bilik air 1) serta 140–150 s (bilik air 3 berundur pada 4x). Bahagian ini paling banyak dipercepat berbanding 2B.
+**Cadangan semakan visual:** tonton bahagian 52–56 s (pintu kaca bilik air 1), 66–73 s (keluar bilik air 1 dan koridor 5x), 139–144 s (bilik air 3 berundur 4x), 148–154 s (kaunter dapur 3x dan laluan belakang 4x) serta 172–175 s (kembali ke ruang tamu sebelum penutup). Bahagian ini paling banyak dipercepat berbanding 2B.
 
 ---
 
