@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Render speed ramp dengan PEMILIHAN BINGKAI ASAL (tiada interpolasi, tiada frame blending,
 tiada ghosting). Setiap bingkai output = bingkai sumber terdekat dengan masa asal T(u).
-Guna: python3 data/render.py OUT.mp4 [u0 u1] [--hud] [--crf N]
+Guna: python3 data/render.py OUT.mp4 [u0 u1] [--hud] [--crf N] [--plan plan|plan2]
   u0/u1 = julat masa OUTPUT (s). --hud = tindanan pratonton (kelajuan + masa asal)."""
 import sys, os, subprocess, numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-from plan import frame_map, FPS
+import importlib
+PLAN = sys.argv[sys.argv.index('--plan') + 1] if '--plan' in sys.argv else 'plan'
+_pm = importlib.import_module(PLAN); frame_map, FPS = _pm.frame_map, _pm.FPS
 
 SRC = os.path.join(os.path.dirname(__file__), '..', 'assets', 'src', 'raw-original.mov')
 W, H = 1080, 1920; FB = W * H * 3 // 2
-args = [a for a in sys.argv[1:] if not a.startswith('--')]
+args = [a for a in sys.argv[1:] if not a.startswith('--') and a != PLAN]
 out = args[0]
 hud = '--hud' in sys.argv
 crf = sys.argv[sys.argv.index('--crf') + 1] if '--crf' in sys.argv else '16'
@@ -18,7 +20,11 @@ uo, To, so = frame_map()
 pts = np.load(os.path.join(os.path.dirname(__file__), '..', 'work', 'motion.npz'))['t']
 if len(args) >= 3:
     m = (uo >= float(args[1])) & (uo < float(args[2])); uo, To, so = uo[m], To[m], so[m]
-idx = np.clip(np.searchsorted(pts, To - 0.02), 0, len(pts) - 1)    # bingkai sumber terdekat
+f = np.interp(To, pts, np.arange(len(pts)))                         # indeks sumber (ikut pts sebenar, VFR)
+idx = np.empty(len(f), int); prev = -1
+for k, x in enumerate(f):                                           # sentiasa meningkat: tiada bingkai berulang
+    prev = max(prev + 1, int(round(x))) if k else int(round(x)); idx[k] = prev
+keep = idx <= len(pts) - 1; idx, uo, To, so = idx[keep], uo[keep], To[keep], so[keep]
 i0 = int(idx[0])
 seek = max(0, i0 - 1)
 # nyahkod dari bingkai 'seek' (carian tepat), bingkai asal tanpa penukaran kadar

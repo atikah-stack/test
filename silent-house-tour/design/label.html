@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Room label</title>
+<style>
+  @font-face { font-family: "Mont"; font-weight: 500; src: url("../assets/fonts/montserrat-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Mont"; font-weight: 600; src: url("../assets/fonts/montserrat-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Mont"; font-weight: 700; src: url("../assets/fonts/montserrat-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Pop"; font-weight: 400; src: url("../assets/fonts/poppins-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Pop"; font-weight: 500; src: url("../assets/fonts/poppins-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Pop"; font-weight: 600; src: url("../assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .lab { position: absolute; color: #fff; will-change: transform, opacity; }
+  .shadow { text-shadow: 0 1px 2px rgba(0,0,0,.42), 0 3px 16px rgba(0,0,0,.38); }
+
+  /* A - Garis Arkitek: kiri bawah, garis menegak emas lembut */
+  #A { left: 72px; top: 1196px; padding-left: 26px; }
+  #A .rule { position: absolute; left: 0; top: 4px; width: 4px; height: 118px; background: #E3C995; border-radius: 2px;
+             transform-origin: 50% 100%; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+  #A .n { font-family: "Mont"; font-weight: 700; font-size: 52px; letter-spacing: .05em; line-height: 1.08; }
+  #A .d { font-family: "Pop"; font-weight: 500; font-size: 38px; letter-spacing: .03em; color: #F1E3C4; margin-top: 10px; }
+
+  /* B - Kad Kaca: tengah atas (dalam potongan 1:1), panel kaca berkabut */
+  #B { left: 50%; top: 452px; transform: translateX(-50%); text-align: center; padding: 22px 40px 24px;
+       background: rgba(18,22,28,.34); backdrop-filter: blur(16px) saturate(1.1); -webkit-backdrop-filter: blur(16px);
+       border: 1.5px solid rgba(255,255,255,.30); border-radius: 22px; box-shadow: 0 12px 36px rgba(0,0,0,.20); white-space: nowrap; }
+  #B .n { font-family: "Mont"; font-weight: 600; font-size: 44px; letter-spacing: .08em; line-height: 1.1; }
+  #B .hr { height: 1.5px; margin: 14px auto 12px; width: 64%; background: rgba(255,255,255,.55); transform-origin: 50% 50%; }
+  #B .d { font-family: "Pop"; font-weight: 500; font-size: 34px; letter-spacing: .04em; color: rgba(255,255,255,.92); }
+
+  /* C - Garis Dimensi: kiri bawah, garis ukuran gaya lukisan arkitek di bawah nama */
+  #C { left: 72px; top: 1190px; }
+  #C .n { font-family: "Mont"; font-weight: 700; font-size: 50px; letter-spacing: .05em; line-height: 1.08; white-space: nowrap; }
+  #C .dl { position: relative; display: flex; align-items: center; gap: 18px; margin-top: 14px; }
+  #C .seg { height: 2px; background: rgba(255,255,255,.85); flex: 1; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+  #C .seg.l { transform-origin: 100% 50%; } #C .seg.r { transform-origin: 0 50%; }
+  #C .tick { width: 2px; height: 22px; background: rgba(255,255,255,.85); box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+  #C .d { font-family: "Pop"; font-weight: 500; font-size: 36px; letter-spacing: .03em; white-space: nowrap; }
+
+  /* panduan zon selamat (pilihan) */
+  #safe { position: absolute; inset: 0; display: none; }
+  #safe .z { position: absolute; background: rgba(255,60,60,.20); border: 2px dashed rgba(255,80,80,.85); }
+  #safe .c { position: absolute; border: 3px solid rgba(80,200,255,.9); }
+  #safe .t { position: absolute; font: 600 22px/1 "Pop"; color: #fff; background: rgba(0,0,0,.6); padding: 6px 10px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<img id="bg" alt="">
+<div id="A" class="lab shadow" hidden><div class="rule"></div><div class="n"></div><div class="d"></div></div>
+<div id="B" class="lab" hidden><div class="n"></div><div class="hr"></div><div class="d"></div></div>
+<div id="C" class="lab shadow" hidden><div class="n"></div>
+  <div class="dl"><div class="tick"></div><div class="seg l"></div><div class="d"></div><div class="seg r"></div><div class="tick"></div></div></div>
+<div id="safe">
+  <div class="z" style="left:0;top:0;width:1080px;height:150px"></div>
+  <div class="z" style="left:0;top:1440px;width:1080px;height:480px"></div>
+  <div class="z" style="left:930px;top:150px;width:150px;height:1290px"></div>
+  <div class="c" style="left:0;top:420px;width:1074px;height:1074px"></div>
+  <div class="c" style="left:0;top:285px;width:1074px;height:1344px;border-style:dashed"></div>
+  <div class="t" style="left:16px;top:96px">UI atas TikTok/Reels</div>
+  <div class="t" style="left:16px;top:1452px">Kapsyen & nama akaun (TikTok/Reels/FB)</div>
+  <div class="t" style="left:820px;top:160px">Butang</div>
+  <div class="t" style="left:16px;top:430px">Potongan cover 1:1</div>
+  <div class="t" style="left:640px;top:296px">Potongan cover 4:5</div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const opt = q.get('opt') || 'A', t = parseFloat(q.get('t') ?? '9'), dur = parseFloat(q.get('dur') ?? '4');
+  if (q.get('bg') === 'none') { document.getElementById('bg').style.display='none'; document.documentElement.style.background=document.body.style.background='transparent'; } else document.getElementById('bg').src = q.get('bg');
+  if (q.get('safe') === '1') document.getElementById('safe').style.display = 'block';
+  const el = document.getElementById(opt); el.hidden = false;
+  if (q.get('mask') === '1') { // topeng untuk kabur video di belakang kad B (putih legap, tiada teks)
+    Object.assign(el.style, { background: '#fff', border: '1.5px solid #fff', boxShadow: 'none', backdropFilter: 'none', webkitBackdropFilter: 'none', color: 'transparent' });
+    el.querySelector('.hr').style.background = 'transparent'; }
+  el.querySelector('.n').textContent = q.get('name');
+  el.querySelector('.d').textContent = q.get('dim');
+  // keluk: ease-out cubic (tiada lantunan / overshoot)
+  const c = x => Math.min(1, Math.max(0, x)), eo = x => 1 - Math.pow(1 - c(x), 3), ei = x => c(x) * c(x);
+  const out = c((t - (dur - 0.35)) / 0.35);              // fade-out 0.35 s sebelum tamat
+  const fadeOut = 1 - ei(out), lift = -8 * ei(out);
+  const set = (node, p, dy) => { node.style.opacity = (p * fadeOut).toFixed(3); node.style.transform = `translateY(${((1 - p) * dy + lift).toFixed(2)}px)`; };
+  if (opt === 'A') {
+    el.querySelector('.rule').style.transform = `scaleY(${eo(t / 0.45).toFixed(3)})`;
+    el.querySelector('.rule').style.opacity = fadeOut;
+    set(el.querySelector('.n'), eo((t - 0.10) / 0.55), 22);
+    set(el.querySelector('.d'), eo((t - 0.24) / 0.55), 18);
+  } else if (opt === 'B') {
+    const p = eo(t / 0.60);
+    el.style.opacity = (p * fadeOut).toFixed(3);
+    el.style.transform = `translateX(-50%) translateY(${((1 - p) * 22 + lift).toFixed(2)}px)`;
+    el.querySelector('.hr').style.transform = `scaleX(${eo((t - 0.2) / 0.5).toFixed(3)})`;
+    el.querySelector('.d').style.opacity = eo((t - 0.25) / 0.45).toFixed(3);
+  } else {
+    set(el.querySelector('.n'), eo(t / 0.55), 22);
+    const w = eo((t - 0.22) / 0.6);
+    el.querySelectorAll('.seg').forEach(s => s.style.transform = `scaleX(${w.toFixed(3)})`);
+    el.querySelectorAll('.tick').forEach(s => s.style.opacity = (w * fadeOut).toFixed(3));
+    const dl = el.querySelector('.dl'); dl.style.opacity = fadeOut; dl.style.transform = `translateY(${lift}px)`;
+    el.querySelector('.d').style.opacity = eo((t - 0.30) / 0.45).toFixed(3);
+    // padankan lebar garis dimensi dengan lebar nama
+    dl.style.width = el.querySelector('.n').getBoundingClientRect().width + 'px';
+  }
+</script>
+</body>
+</html>
