@@ -63,7 +63,7 @@ const fmt=n=>n.toLocaleString("en-US");
 function mk(cls,html,st){const d=document.createElement("div");d.className="el "+cls;d.innerHTML=html;Object.assign(d.style,st||{});document.body.appendChild(d);return d}
 function reveal(sp,p){const k=1-eq(p);sp.style.transform=`translateY(calc(${k*110}% + ${k*24}px))`}
 const items=E.map(e=>{
-  if(e.type=="hook"||e.type=="end"){e.d=mk(e.type+" shade",e.lines.map((l,i)=>`<span class="l"${i?` style="margin-top:${e.gap||0}px"`:""}><span class="${(l.w||900)<700?'m':''}" style="font-size:${l.size}px;font-weight:${l.w||900};${l.y?'color:var(--y)':''}">${l.t.replace(/(\p{Extended_Pictographic})/gu,'<span class="emo">$1</span>')}</span></span>`).join(""),{top:e.y+"px"});e.d.style.opacity=1}
+  if(e.type=="hook"||e.type=="end"){e.d=mk(e.type+" shade",e.lines.map((l,i)=>`<span class="l"${i?` style="margin-top:${e.gap||0}px"`:""}><span class="${(l.w||900)<800?'m':''}" style="font-size:${l.size}px;font-weight:${l.w||900};${l.y?'color:var(--y)':''}">${l.t.replace(/(\p{Extended_Pictographic})/gu,'<span class="emo">$1</span>')}</span></span>`).join(""),{top:e.y+"px"});e.d.style.opacity=1;if(e.box){e.d.style.left=e.box[0]+"px";e.d.style.width=(e.box[2]-e.box[0])+"px"}}
   if(e.type=="sub"){e.d=mk("sub",e.text.replace(/&/g,"&amp;").replace(/</g,"&lt;").split(" ").map(w=>`<span style="white-space:nowrap">${w}</span>`).join(" "),{bottom:(1920-e.yb)+"px"})}
   if(e.type=="area"){e.d=mk("area sh shade",`<span class="mk"><span class="row">${svg("ruler")}<span class="lab">${e.label}</span></span></span><div class="num"><span class="v">0</span><span class="u">${e.unit}</span></div><span class="ln"></span>`,{top:e.y+"px"});
     e.d.style.opacity=1;e.v=e.d.querySelector(".v");e.nm=e.d.querySelector(".num")}
@@ -121,7 +121,7 @@ window.render=function(t){
 }
 window.fitHooks=function(){
   items.filter(e=>e.type=="hook"||e.type=="end").forEach(e=>{e.d.querySelectorAll(".l>span").forEach((sp,i)=>{let s=e.lines[i].size;sp.style.transform="none";
-    while(sp.getBoundingClientRect().width>(e.maxw||820)&&s>30){s-=1;sp.style.fontSize=s+"px"};e.lines[i].fit=s});
+    while(sp.getBoundingClientRect().width>(e.lines[i].maxw||e.maxw||820)&&s>30){s-=1;sp.style.fontSize=s+"px"};e.lines[i].fit=s});
     if(e.cy){const r=e.d.getBoundingClientRect();e.d.style.top=Math.round(e.cy-r.height/2)+"px"}});
   items.filter(e=>e.type=="room").forEach(e=>{const n=e.d.querySelector(".n");let s=58;while(n.getBoundingClientRect().width>800&&s>30){s-=1;n.style.fontSize=s+"px"}});
 }
@@ -130,8 +130,9 @@ window.lint=function(){const out=[];
   for(const e of items){ if(e.type=="safe")continue;
     if(e.type=="sub"){const lh=parseFloat(getComputedStyle(e.d).lineHeight),r=e.d.getBoundingClientRect(),n=Math.round(r.height/lh);
       if(n>2)out.push("SUB>2 lines: "+e.text); if(r.bottom>1536)out.push("sub below 1536")}
-    e.d.querySelectorAll(".l>span,.n,.row,.num,.it,.dm").forEach(x=>{const r=x.getBoundingClientRect();const L=e.type=="hook"?60:120,R=e.type=="hook"?1020:960;if(r.width>0&&(r.left<L||r.right>R))out.push(e.type+` outside x${L}-${R}: `+Math.round(r.left)+"-"+Math.round(r.right))});
+    e.d.querySelectorAll(".l>span,.n,.row,.num,.it,.dm").forEach(x=>{const r=x.getBoundingClientRect();const L=e.box?e.box[0]+20:(e.type=="hook"?60:120),R=e.box?e.box[2]-20:(e.type=="hook"?1020:960);if(r.width>0&&(r.left<L||r.right>R))out.push(e.type+` outside x${L}-${R}: `+Math.round(r.left)+"-"+Math.round(r.right))});
     if(e.type=="room"){const r=e.d.querySelector(".dm").getBoundingClientRect();out.push(`INFO room ${e.name} | ${e.dims} | y ${Math.round(e.d.getBoundingClientRect().top)}-${Math.round(r.bottom)}`)}
+    if(e.box)e.d.querySelectorAll(".l>span").forEach(x=>{const r=x.getBoundingClientRect();if(r.top<e.box[1]+10||r.bottom>e.box[3]-10)out.push("hook outside box y: "+Math.round(r.top)+"-"+Math.round(r.bottom))});
     {const r=e.d.getBoundingClientRect();if(e.type!="sub"&&(r.top<288||r.bottom>1536))out.push(e.type+" outside y288-1536: "+Math.round(r.top)+"-"+Math.round(r.bottom))}
     if(e.type=="hook"||e.type=="end")e.d.querySelectorAll(".l>span").forEach((x,i)=>{const r=x.getBoundingClientRect();out.push(`INFO ${e.type} line ${i+1} ${e.lines[i].fit}px x ${Math.round(r.left)}-${Math.round(r.right)} y ${Math.round(r.top)}-${Math.round(r.bottom)}`)})}
   return out}

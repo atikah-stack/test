@@ -23,11 +23,18 @@ def subtitles():
     return [dict(type="sub", t0=round(o(a) + (0.04 if a else 0.05), 3), t1=round(o(b), 3), yb=SUB_YB, text=t) for a, b, t in SUBS]
 
 def hook(t1=4.10):
-    # Preview 2: line 1 secondary (Medium 500, ~48 px, white), line 2 dominant (Black 900, ~86 px, yellow); auto-fit to x 120-960, gap ~10 px
-    # Preview 3: line 1 Medium 64 px, line 2 Black target 96 px (brief 94-100); hook-specific safe width x 70-1010 (top band has no platform side UI)
-    return [dict(type="hook", t0=0.15, t1=t1, y=HOOK_Y, cy=HOOK_CY, fo=0.45, maxw=940, gap=HOOK_GAP,
-                 lines=[dict(t="DEMAM PON GAGAH", size=64, w=500), dict(t="NAK HOUSE TOUR!", size=96, w=900, y=1)])]
-HOOK_GAP = -32   # CSS margin of line 2 (tuned so the measured ink gap is ~10 px)
+    # Preview 4: the whole hook block sits inside the white gable box HOOK_BOX (x0, y0, x1, y1), centred in it with a
+    # 45 px inner margin. Revision: line 1 ExtraBold 800 white (slightly smaller), line 2 Black 900 yellow, dominant;
+    # both auto-fit to the box width (no stretch).
+    x0, y0, x1, y1 = HOOK_BOX
+    return [dict(type="hook", t0=0.15, t1=t1, y=y0, cy=(y0 + y1) // 2, fo=0.45, box=list(HOOK_BOX), gap=HOOK_GAP,
+                 maxw=(x1 - x0) - 2 * HOOK_PAD,
+                 lines=[dict(t="DEMAM PON GAGAH", size=HOOK_L1, w=800, maxw=round(((x1 - x0) - 2 * HOOK_PAD) * HOOK_L1W)),
+                        dict(t="NAK HOUSE TOUR!", size=80, w=900, y=1)])]
+HOOK_BOX = (150, 280, 930, 480)   # gable face under the roof (frame px); see PREVIEW-4 note
+HOOK_PAD = 45
+HOOK_L1, HOOK_L1W = 62, 0.93
+HOOK_GAP = -29   # CSS margin of line 2 (tuned so the measured ink gap is ~10 px)
 
 def specs():
     x2 = [b for b in BROLL if b["src"] == "X2"][0]; ba = [b for b in BROLL if b["src"] == "BA"][0]; bt = [b for b in BROLL if b["src"] == "BT"][0]
