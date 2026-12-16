@@ -10,11 +10,11 @@ CL={'144':(S+'copy_144FC4FD-CCD7-435D-8D95-6DE12BD0F3E5.MOV',62.5),'1836':(S+'co
     'JU':(S+'jalan-utama-ke-tanah.mov',50),'4E71':(S+'copy_4E71482E-3622-4163-88B6-096183437ACF.MOV',50)}
 # (jenis, mula_out, tamat_out, parameter)
 SHOTS=[('d',0.00,2.60,dict(c='144',s0=0.0,push=(1.0,1.05))),('p',2.60,6.60,dict(sc=1.0,kf=[(2.60,1.0),(4.70,1.015),(5.05,1.04),(5.80,1.04),(6.15,1.08)])),('d',6.60,8.28,dict(c='1836',s0=0.0)),
- ('p',8.28,11.48,dict(sc=1.0)),('p',11.48,14.48,dict(sc=1.06)),('p',14.48,19.36,dict(sc=1.0,panel='drone')),('p',19.36,23.08,dict(sc=1.06)),
- ('p',23.08,24.92,dict(sc=1.0)),('d',24.92,29.08,dict(c='4B3E',s0=3.60,lot=True)),('d',29.08,34.60,dict(c='DJI',s0=0.0,grade=True)),
- ('p',34.60,36.72,dict(sc=1.0)),('p',36.72,42.44,dict(sc=1.06,panel='ref',pend=39.54)),('d',42.44,45.00,dict(c='JU',s0=5.0,lm='pantai')),('d',45.00,50.00,dict(c='JU',s0=0.0,speed=0.75,lm='jalan')),
- ('d',50.00,57.36,dict(c='4E71',s0=0.05)),('d',57.36,59.84,dict(c='DJI',s0=5.60,grade=True)),
- ('p',59.84,61.48,dict(sc=1.0)),('p',61.48,62.64,dict(sc=1.06)),('p',62.64,64.08,dict(sc=1.0))]
+ ('p',8.28,11.48,dict(sc=1.0)),('p',11.48,14.28,dict(sc=1.06,kf=[(11.48,1.06),(13.599,1.06),(13.60,1.03)])),('p',14.28,19.16,dict(sc=1.0,panel='drone')),('p',19.16,22.88,dict(sc=1.06)),
+ ('p',22.88,24.72,dict(sc=1.0)),('d',24.72,28.88,dict(c='4B3E',s0=3.60,lot=True)),('d',28.88,34.40,dict(c='DJI',s0=0.0,grade=True)),
+ ('p',34.40,36.52,dict(sc=1.0)),('p',36.52,41.56,dict(sc=1.06,panel='ref',pend=38.66,kf=[(36.52,1.06),(37.439,1.06),(37.44,1.0)])),('d',41.56,44.12,dict(c='JU',s0=5.0,lm='pantai')),('d',44.12,49.12,dict(c='JU',s0=0.0,speed=0.75,lm='jalan')),
+ ('d',49.12,56.04,dict(c='4E71',s0=0.05)),('d',56.04,58.00,dict(c='DJI',s0=5.60,grade=True)),
+ ('p',58.00,59.64,dict(sc=1.0)),('p',59.64,60.80,dict(sc=1.06)),('p',60.80,62.24,dict(sc=1.0))]
 TL,N=timeline()
 LMT=json.load(open('work/f2l/track_landmark.json')); LMOFF={'pantai':(0,-12),'jalan':(0,0)}   # f2l_track.py
 def src_frame(prm,lt,fps): return int(round((prm['s0']+lt*prm.get('speed',1.0))*fps))
@@ -130,9 +130,9 @@ if __name__=='__main__':
             if 'push' in prm: p0,p1=prm['push']; f=scale_about(f,p0+(p1-p0)*eo(lt/(s[2]-s[1])),540,960)
             if prm.get('lot'):
                 j2=min(int(round((prm['s0']+lt)*50)),388); q=VF[j2].astype(np.float64); f=draw_boundary(f,q,eo((lt-0.15)/1.2),eo((lt-1.0)/0.6))
-                if t>=26.29:
+                if t>=26.09:
                     cc=q.mean(0); m=np.zeros(f.shape[:2],np.float32); cv2.ellipse(m,(int(cc[0]),int(cc[1]+8)),(215,135),0,0,360,1,-1)
-                    m=cv2.GaussianBlur(m,(0,0),32)[:,:,None]*0.42*eo((t-26.29)/0.5)*(1-ei((t-(s[2]-0.3))/0.3)); f=(f*(1-m)).astype(np.uint8)
+                    m=cv2.GaussianBlur(m,(0,0),32)[:,:,None]*0.42*eo((t-26.09)/0.5)*(1-ei((t-(s[2]-0.3))/0.3)); f=(f*(1-m)).astype(np.uint8)
             out=over(f.astype(np.float32),OV[('f',k)]); log.append((k,'d',prm['c'],j))
         else:
             isrc=out2src(k); fr=RP.get(isrc); al=RA.get(isrc)[:,:,0]
