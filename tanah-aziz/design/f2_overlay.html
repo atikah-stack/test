@@ -76,6 +76,15 @@
   #lot .b { font-weight: 800; font-size: 50px; line-height: 1; margin-top: 12px; font-variant-numeric: tabular-nums; }
   #lot .c { font-weight: 700; font-size: 32px; line-height: 1; margin-top: 12px; letter-spacing: .04em; }
 
+  /* LABEL LANDMARK (dijejak; titik dari f2l_track.py) */
+  #lm { left: 0; top: 0; width: 1080px; height: 1920px; }
+  #lm svg.ln { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  #lm .box { position: absolute; top: 330px; transform: translateX(-50%); padding: 22px 34px 24px; border-radius: 26px; background: rgba(14,16,20,.62);
+             box-shadow: 0 12px 32px rgba(0,0,0,.25); text-align: center; white-space: nowrap; }
+  #lm .r1 { display: flex; justify-content: center; align-items: center; gap: 16px; }
+  #lm .r1 svg { width: 50px; height: 50px; }
+  #lm .d { font-weight: 900; font-size: 76px; line-height: 1; color: var(--y); }
+  #lm .nm { font-weight: 600; font-size: 38px; line-height: 1.1; margin-top: 10px; letter-spacing: .01em; }
   /* SARI KATA */
   #sub { left: 90px; width: 900px; bottom: 420px; text-align: center; }
   #sub .tx { display: inline-block; font-weight: 700; font-size: 48px; line-height: 1.22; max-width: 900px; text-wrap: balance;
@@ -114,6 +123,8 @@
 
 <div id="lot" class="el"><div class="tag shh"><div class="a">PT 9324</div><div class="b"><span class="n">6,081</span> KPS</div><div class="c">565 m²</div></div></div>
 
+<div id="lm" class="el"><svg class="ln" viewBox="0 0 1080 1920"><line id="lmL" x1="0" y1="0" x2="0" y2="0" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".92"/><circle id="lmH" r="20" fill="rgba(255,200,61,.30)"/><circle id="lmD" r="9" fill="#FFC83D" stroke="#FFFFFF" stroke-width="3"/></svg>
+  <div class="box sh"><div class="r1"><span class="ic"></span><span class="d"></span></div><div class="nm"></div></div></div>
 <div id="sub" class="el"><span class="tx"></span></div>
 
 <script src="f2_cues.js"></script>
@@ -130,7 +141,8 @@
     price: [20.60, 24.48],  rmAt: 23.20,
     lot:   [24.48, 28.64],  lotAt: 25.95, kpsAt: 26.75,
     house: [31.40, 36.24],  cuAt: 34.40,
-    amen:  [43.05, 56.90],  rows: [43.18, 46.85, 53.00, 55.60],
+    amen:  [49.62, 56.90],  rows: [49.80, 50.05, 52.95, 55.40],
+    lmP:   [42.70, 44.56],  lmJ: [45.05, 48.10],   // label landmark: pantai (dron JU akhir), jalan utama (dron JU awal)
     cta:   [61.10, 63.64],  cta2: 62.20,
   };
   const BACK_IN_P = ['hook', 'loc', 'price', 'house', 'amen', 'cta'];   // di belakang presenter bila syot presenter
@@ -191,12 +203,31 @@
     n2.style.opacity = eo(r2 / 0.25).toFixed(3); n2.style.transform = `scale(${(0.82 + 0.18 * ob(c(r2 / 0.42))).toFixed(4)})`;
     $('#cta .scrim').style.opacity = eo(L / 0.4).toFixed(3);
   }
+  // LABEL LANDMARK: ?lmk=pantai|jalan &px &py (titik dijejak, piksel output) &lo (pudar tepi bingkai 0..1)
+  const LM = { pantai: { tl: TL.lmP, d: '600 m', nm: 'Pantai Bisikan Bayu', ic: $('#amen .row:nth-child(2) svg') },
+               jalan:  { tl: TL.lmJ, d: '500 m', nm: 'Jalan Utama Tok Bali', ic: $('#amen .row:nth-child(3) svg') } };
+  const lk = q.get('lmk');
+  if (lk && LM[lk] && (L = stage('lm', LM[lk].tl, 0.35)) !== null) {
+    const m = LM[lk], px = +q.get('px'), py = +q.get('py'), lo = +(q.get('lo') ?? 1);
+    const box = $('#lm .box'); $('#lm .d').textContent = m.d; $('#lm .nm').textContent = m.nm;
+    if (!$('#lm .ic svg')) $('#lm .ic').appendChild(m.ic.cloneNode(true));
+    const bw = box.offsetWidth, bx = Math.min(984 - bw / 2, Math.max(96 + bw / 2, px)), by = 330;
+    box.style.left = bx + 'px';
+    const pd = eo(L / 0.30), pl = eo((L - 0.15) / 0.40), pb = eo((L - 0.38) / 0.45);
+    const lx = Math.min(bx + bw / 2 - 36, Math.max(bx - bw / 2 + 36, px));
+    $('#lmD').setAttribute('cx', px); $('#lmD').setAttribute('cy', py); $('#lmD').setAttribute('r', (9 * pd).toFixed(2));
+    $('#lmH').setAttribute('cx', px); $('#lmH').setAttribute('cy', py); $('#lmH').setAttribute('r', (8 + 16 * pd).toFixed(2)); $('#lmH').setAttribute('opacity', (pd * 0.9).toFixed(3));
+    const L2 = $('#lmL'); L2.setAttribute('x1', px); L2.setAttribute('y1', py + 10);
+    L2.setAttribute('x2', (px + (lx - px) * pl).toFixed(2)); L2.setAttribute('y2', (py + 10 + (by - py - 10) * pl).toFixed(2)); L2.setAttribute('opacity', pl > 0 ? .92 : 0);
+    box.style.opacity = pb.toFixed(3); box.style.transform = `translateX(-50%) translateY(${((1 - pb) * 16).toFixed(2)}px)`;
+    $('#lm').style.opacity = (parseFloat($('#lm').style.opacity) * lo).toFixed(3);
+  }
   // sari kata — sentiasa lapisan hadapan
   if (layer !== 'back' && q.get('subs') !== '0') {
     const cu = (window.CUES || []).find(k => t >= k.s && t < k.e);
     if (cu) {
       let h = cu.t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-      cu.k.forEach(k => { const re = new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); h = h.replace(re, m => `<span class="y">${m}</span>`); });
+      [...cu.k].sort((a, b) => b.length - a.length).filter((k, i, a) => !a.slice(0, i).some(o => o.toLowerCase().includes(k.toLowerCase()))).forEach(k => { const re = new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); h = h.replace(re, m => `<span class="y">${m}</span>`); });
       $('#sub .tx').innerHTML = h; const el = $('#sub'); el.style.display = 'block';
       el.style.opacity = Math.min(eo((t - cu.s) / 0.12), 1).toFixed(3);
     }

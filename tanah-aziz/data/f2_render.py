@@ -12,10 +12,18 @@ CL={'144':(S+'copy_144FC4FD-CCD7-435D-8D95-6DE12BD0F3E5.MOV',62.5),'1836':(S+'co
 SHOTS=[('d',0.00,2.60,dict(c='144',s0=0.0,push=(1.0,1.05))),('p',2.60,5.92,dict(sc=(1.0,1.035))),('d',5.92,7.60,dict(c='1836',s0=0.0)),
  ('p',7.60,11.04,dict(sc=1.0)),('p',11.04,14.04,dict(sc=1.06)),('p',14.04,18.92,dict(sc=1.0,panel='drone')),('p',18.92,22.64,dict(sc=1.06)),
  ('p',22.64,24.48,dict(sc=1.0)),('d',24.48,28.64,dict(c='4B3E',s0=3.60,lot=True)),('d',28.64,34.16,dict(c='DJI',s0=0.0,grade=True)),
- ('p',34.16,36.28,dict(sc=1.0)),('p',36.28,42.00,dict(sc=1.06,panel='ref',pend=39.10)),('d',42.00,49.56,dict(c='JU',s0=0.0)),
+ ('p',34.16,36.28,dict(sc=1.0)),('p',36.28,42.00,dict(sc=1.06,panel='ref',pend=39.10)),('d',42.00,44.56,dict(c='JU',s0=5.0,lm='pantai')),('d',44.56,49.56,dict(c='JU',s0=0.0,speed=0.75,lm='jalan')),
  ('d',49.56,56.92,dict(c='4E71',s0=0.05)),('d',56.92,59.40,dict(c='DJI',s0=5.60,grade=True)),
  ('p',59.40,61.04,dict(sc=1.0)),('p',61.04,62.20,dict(sc=1.06)),('p',62.20,63.64,dict(sc=1.0))]
 TL,N=timeline()
+LMT=json.load(open('work/f2l/track_landmark.json')); LMOFF={'pantai':(0,-12),'jalan':(0,0)}   # f2l_track.py
+def src_frame(prm,lt,fps): return int(round((prm['s0']+lt*prm.get('speed',1.0))*fps))
+def lm_point(prm,j):
+    d=LMT[prm['lm']].get(str(j))
+    if d is None: return None
+    x,y=d['x']+LMOFF[prm['lm']][0],d['y']+LMOFF[prm['lm']][1]
+    lo=min(1,max(0,(x-70)/130))*min(1,max(0,(1010-x)/130)); return x,y,lo
+
 def out2src(k):
     for d in TL:
         if d['out'][0]<=k<d['out'][1]: return d['src'][0]+k-d['out'][0]
@@ -85,24 +93,36 @@ def over(dst,png):
 if __name__=='__main__':
     a=float(sys.argv[1]) if len(sys.argv)>2 else 0; b=float(sys.argv[2]) if len(sys.argv)>2 else N/25
     k0,k1=int(round(a*25)),min(N,int(round(b*25))); name=sys.argv[3] if len(sys.argv)>3 else 'TA-FASA2-PRATONTON-PENUH'
-    jobs=[]; meta={}
+    PREV='--preview' in sys.argv          # pratonton pantas: 720x1280, x264 'fast'; 1080x1920 penuh hanya untuk kelulusan akhir
+    OW,OH=(720,1280) if PREV else (1080,1920)
+    # cache overlay: nama fail = hash(kandungan reka bentuk + parameter bingkai) -> grafik tidak berubah tidak dirender semula
+    import hashlib
+    DH=hashlib.md5(open('design/f2_overlay.html','rb').read()+open('design/f2_cues.js','rb').read()).hexdigest()[:10]
+    C='work/f2/ovc'; os.makedirs(C,exist_ok=True)
+    def cpath(q): return f"{C}/{hashlib.md5((DH+json.dumps(q,sort_keys=True)).encode()).hexdigest()}.png"
+    jobs=[]; OV={}
     for k in range(k0,k1):
         t=k/25; s=shot_at(t); lot=None
         if s[0]=='d' and s[3].get('lot'):
             j=min(int(round((s[3]['s0']+t-s[1])*50)),388); lot=VF[j].mean(0)
         q=dict(t=f'{t:.3f}',shot=s[0],layer='front')
         if lot is not None: q.update(lx=f'{lot[0]:.1f}',ly=f'{lot[1]+8:.1f}')
-        jobs.append(dict(out=f'{W}/f_{k:05d}.png',q=q))
-        if s[0]=='p': jobs.append(dict(out=f'{W}/b_{k:05d}.png',q=dict(t=f'{t:.3f}',shot='p',layer='back')))
+        if s[0]=='d' and s[3].get('lm'):
+            pt=lm_point(s[3],src_frame(s[3],t-s[1],CL[s[3]['c']][1]))
+            if pt: q.update(lmk=s[3]['lm'],px=f'{pt[0]:.1f}',py=f'{pt[1]:.1f}',lo=f'{pt[2]:.3f}')
+        OV[('f',k)]=cpath(q); jobs.append(dict(out=OV[('f',k)],q=q))
+        if s[0]=='p':
+            qb=dict(t=f'{t:.3f}',shot='p',layer='back'); OV[('b',k)]=cpath(qb); jobs.append(dict(out=OV[('b',k)],q=qb))
+    jobs=[j for j in jobs if not os.path.exists(j['out'])]; print('overlay baharu',len(jobs),'/ cache',len(OV)-len(jobs),flush=True)
     json.dump(jobs,open(W+'/jobs.json','w'))
-    subprocess.run(['node','design/shoot.js',W+'/jobs.json'],check=True,env=dict(os.environ,PAGE='f2_overlay.html',NODE_PATH=subprocess.check_output(['npm','root','-g'],text=True).strip()))
+    if jobs: subprocess.run(['node','design/shoot.js',W+'/jobs.json'],check=True,env=dict(os.environ,PAGE='f2_overlay.html',NODE_PATH=subprocess.check_output(['npm','root','-g'],text=True).strip()))
     vid=f'work/f2/{name}_v.mp4'
-    ff=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','25','-i','-','-c:v','libx264','-preset','slow','-crf','14','-profile:v','high','-pix_fmt','yuv420p',vid],stdin=subprocess.PIPE)
+    ff=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{OW}x{OH}','-r','25','-i','-','-c:v','libx264','-preset','fast' if PREV else 'slow','-crf','18' if PREV else '14','-profile:v','high','-pix_fmt','yuv420p',vid],stdin=subprocess.PIPE)
     log=[]
     for k in range(k0,k1):
         t=k/25; s=shot_at(t); lt=t-s[1]; prm=s[3]
         if s[0]=='d':
-            path,fps=CL[prm['c']]; j=int(round((prm['s0']+lt)*fps)); f=fit_drone(R[prm['c']].get(j))
+            path,fps=CL[prm['c']]; j=src_frame(prm,lt,fps); f=fit_drone(R[prm['c']].get(j))
             if prm.get('grade'): f=grade(f)
             if 'push' in prm: p0,p1=prm['push']; f=scale_about(f,p0+(p1-p0)*eo(lt/(s[2]-s[1])),540,960)
             if prm.get('lot'):
@@ -110,7 +130,7 @@ if __name__=='__main__':
                 if t>=25.85:
                     cc=q.mean(0); m=np.zeros(f.shape[:2],np.float32); cv2.ellipse(m,(int(cc[0]),int(cc[1]+8)),(215,135),0,0,360,1,-1)
                     m=cv2.GaussianBlur(m,(0,0),32)[:,:,None]*0.42*eo((t-25.85)/0.5)*(1-ei((t-(s[2]-0.3))/0.3)); f=(f*(1-m)).astype(np.uint8)
-            out=over(f.astype(np.float32),f'{W}/f_{k:05d}.png'); log.append((k,'d',prm['c'],j))
+            out=over(f.astype(np.float32),OV[('f',k)]); log.append((k,'d',prm['c'],j))
         else:
             isrc=out2src(k); fr=RP.get(isrc); al=RA.get(isrc)[:,:,0]
             sc=prm['sc'] if not isinstance(prm['sc'],tuple) else prm['sc'][0]+(prm['sc'][1]-prm['sc'][0])*(lt/(s[2]-s[1]))
@@ -119,10 +139,13 @@ if __name__=='__main__':
             if prm.get('panel'):
                 pend=prm.get('pend',s[2]); 
                 if t<pend: B=add_panel(B,prm['panel'],lt,pend-s[1],out2src(int(round(s[1]*25))),isrc)
-            B=over(B,f'{W}/b_{k:05d}.png'); out=F*al+B*(1-al); out=over(out,f'{W}/f_{k:05d}.png'); log.append((k,'p',isrc,round(sc,4)))
-        ff.stdin.write(np.clip(out,0,255).astype(np.uint8).tobytes())
+            B=over(B,OV[('b',k)]); out=F*al+B*(1-al); out=over(out,OV[('f',k)]); log.append((k,'p',isrc,round(sc,4)))
+        o8=np.clip(out,0,255).astype(np.uint8)
+        if PREV: o8=cv2.resize(o8,(OW,OH),interpolation=cv2.INTER_AREA)
+        ff.stdin.write(o8.tobytes())
+        if k%100==0: print(f'komposit {k-k0}/{k1-k0}',flush=True)
     ff.stdin.close(); ff.wait()
     json.dump(log,open(f'work/f2/{name}_log.json','w'))
-    fin=f'renders/fasa2/{name}-1080x1920-25fps.mp4'
+    fin=f'renders/fasa2/{name}-{OW}x{OH}-25fps.mp4'
     subprocess.run(['ffmpeg','-y','-v','error','-i',vid,'-ss',f'{k0/25}','-t',f'{(k1-k0)/25}','-i','work/f2/audio_v2.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','256k','-ar','48000','-movflags','+faststart','-shortest',fin],check=True)
     print(fin,k1-k0,'bingkai')
