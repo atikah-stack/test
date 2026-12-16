@@ -91,12 +91,7 @@ def shot_at(t):
 def over(dst,png):
     o=cv2.imread(png,cv2.IMREAD_UNCHANGED); a=o[:,:,3:].astype(np.float32)/255
     return o[:,:,:3]*a+dst*(1-a)
-if __name__=='__main__':
-    a=float(sys.argv[1]) if len(sys.argv)>2 else 0; b=float(sys.argv[2]) if len(sys.argv)>2 else N/25
-    k0,k1=int(round(a*25)),min(N,int(round(b*25))); name=sys.argv[3] if len(sys.argv)>3 else 'TA-FASA2-PRATONTON-PENUH'
-    PREV='--preview' in sys.argv          # pratonton pantas: 720x1280, x264 'fast'; 1080x1920 penuh hanya untuk kelulusan akhir
-    OW,OH=(720,1280) if PREV else (1080,1920)
-    # cache overlay: nama fail = hash(kandungan reka bentuk + parameter bingkai) -> grafik tidak berubah tidak dirender semula
+def overlay_map(k0,k1):
     import hashlib
     DH=hashlib.md5(open('design/f2_overlay.html','rb').read()+open('design/f2_cues.js','rb').read()).hexdigest()[:10]
     C='work/f2/ovc'; os.makedirs(C,exist_ok=True)
@@ -114,6 +109,13 @@ if __name__=='__main__':
         OV[('f',k)]=cpath(q); jobs.append(dict(out=OV[('f',k)],q=q))
         if s[0]=='p':
             qb=dict(t=f'{t:.3f}',shot='p',layer='back'); OV[('b',k)]=cpath(qb); jobs.append(dict(out=OV[('b',k)],q=qb))
+    return OV,jobs
+if __name__=='__main__':
+    a=float(sys.argv[1]) if len(sys.argv)>2 else 0; b=float(sys.argv[2]) if len(sys.argv)>2 else N/25
+    k0,k1=int(round(a*25)),min(N,int(round(b*25))); name=sys.argv[3] if len(sys.argv)>3 else 'TA-FASA2-PRATONTON-PENUH'
+    PREV='--preview' in sys.argv          # pratonton pantas: 720x1280, x264 'fast'; 1080x1920 penuh hanya untuk kelulusan akhir
+    OW,OH=(720,1280) if PREV else (1080,1920)
+    OV,jobs=overlay_map(k0,k1)
     jobs=[j for j in jobs if not os.path.exists(j['out'])]; print('overlay baharu',len(jobs),'/ cache',len(OV)-len(jobs),flush=True)
     json.dump(jobs,open(W+'/jobs.json','w'))
     if jobs: subprocess.run(['node','design/shoot.js',W+'/jobs.json'],check=True,env=dict(os.environ,PAGE='f2_overlay.html',NODE_PATH=subprocess.check_output(['npm','root','-g'],text=True).strip()))

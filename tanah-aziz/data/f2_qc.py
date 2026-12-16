@@ -1,7 +1,8 @@
 # Fasa 2 QC: lembaran semakan daripada render pratonton penuh. Guna: python3 f2_qc.py <video.mp4>
 import cv2, numpy as np, json, subprocess, sys, os
-sys.path.insert(0,'data'); from f2_render import SHOTS, CL, VF, R
-V=sys.argv[1]; O='renders/fasa2/qc'; os.makedirs(O,exist_ok=True)
+sys.path.insert(0,'data'); from f2_render import SHOTS, CL, VF, R, overlay_map
+OVM,_=overlay_map(0,int(sys.argv[2]) if len(sys.argv)>2 else 1602)
+V=sys.argv[1]; O=sys.argv[3] if len(sys.argv)>3 else 'renders/fasa2/qc'; os.makedirs(O,exist_ok=True)
 cap=cv2.VideoCapture(V)
 def fr(t):
     cap.set(cv2.CAP_PROP_POS_FRAMES,int(round(t*25))); ok,f=cap.read(); return f
@@ -27,18 +28,19 @@ cov=fr(3.0); cv2.imwrite(f'{O}/TA-F2-COVER-THUMBNAIL.jpg',cov,[cv2.IMWRITE_JPEG_
 cv2.imwrite(f'{O}/TA-F2-COVER-ZON-SELAMAT.jpg',np.hstack([cv2.resize(guides(cov),(540,960)),cv2.resize(guides(fr(1.5)),(540,960)),
             cv2.resize(cv2.copyMakeBorder(cov[240:1680],0,0,0,0,cv2.BORDER_CONSTANT),(540,720)).__array__() if False else np.vstack([cv2.resize(cov[240:1680],(540,720)),np.zeros((240,540,3),np.uint8)])]))
 # 3 topeng (masking): presenter di hadapan kad/panel
-sheet([14.6,15.6,17.0,18.3,21.0,23.6,34.8,35.9,37.0,38.5,61.6,62.9],'TA-F2-MASKING.jpg')
-crops=[cv2.resize(fr(t)[150:1000,60:1020],(480,425)) for t in (15.6,23.6,35.9,62.9)]
+sheet([15.04,16.04,17.44,18.74,21.44,24.04,35.24,36.34,37.44,38.94,62.04,63.34],'TA-F2-MASKING.jpg')
+crops=[cv2.resize(fr(t)[150:1000,60:1020],(480,425)) for t in (16.04,24.04,36.34,63.34)]
 cv2.imwrite(f'{O}/TA-F2-MASKING-ZOOM.jpg',np.hstack(crops))
 # 5 grafik harga/hartanah, 6 kemudahan
-sheet([21.2,23.9,26.3,27.6,31.6,33.0,34.9,35.9],'TA-F2-GRAFIK-HARGA-HARTANAH.jpg',cols=4)
-sheet([43.4,46.2,47.4,50.0,53.4,56.0],'TA-F2-GRAFIK-KEMUDAHAN.jpg',cols=6)
-sheet([61.3,61.8,62.5,63.4],'TA-F2-CTA.jpg',cols=4)
+sheet([21.64,24.34,26.74,28.04,32.04,33.44,35.44,36.34],'TA-F2-GRAFIK-HARGA-HARTANAH.jpg',cols=4)
+sheet([43.84,46.64,47.84,50.44,53.84,56.44],'TA-F2-GRAFIK-KEMUDAHAN.jpg',cols=6)
+sheet([61.74,62.24,62.94,63.84],'TA-F2-CTA.jpg',cols=4)
+sheet([4.9,5.4,5.95,6.5,6.9,7.25],'TA-F2-KINETIK.jpg',cols=6)
 # 7 subtitle: setiap cue, ukur kotak teks putih/kuning
 cues=json.load(open('work/f2/cues.json')); rows=[]; tl=[]
 for c in cues:
     t=(c['s']+c['e'])/2; f=fr(t); k=int(round(t*25))
-    al=cv2.imread(f'work/f2/ov/f_{k:05d}.png',cv2.IMREAD_UNCHANGED)[:,:,3]; m=al[1000:1700]>128   # lapisan hadapan = subtitle sahaja di zon ini
+    al=cv2.imread(OVM[('f',k)],cv2.IMREAD_UNCHANGED)[:,:,3]; m=al[1000:1700]>128   # lapisan hadapan = subtitle sahaja di zon ini
     rs=np.where(m.sum(1)>0)[0]; xs=np.where(m.sum(0)>0)[0]; lines=0
     if len(rs): lines=1+int((np.diff(rs)>8).sum())
     rows.append(dict(t=c['t'],mula=c['s'],tamat=c['e'],tengah=round(t,2),baris=lines,x0=int(xs.min()),x1=int(xs.max()),y0=int(1000+rs.min()),y1=int(1000+rs.max())))
