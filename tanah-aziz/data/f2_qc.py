@@ -4,18 +4,21 @@ sys.path.insert(0,'data'); from f2_render import SHOTS, CL, VF, R, overlay_map
 OVM,_=overlay_map(0,int(sys.argv[2]) if len(sys.argv)>2 else 1602)
 V=sys.argv[1]; O=sys.argv[3] if len(sys.argv)>3 else 'renders/fasa2/qc'; os.makedirs(O,exist_ok=True)
 cap=cv2.VideoCapture(V)
-def fr(t):
+_MP=os.environ.get('PETA')   # V4.1: titik sampel QC (masa V4) dipetakan ke garis masa baharu
+_P=np.array(json.load(open(_MP))['pts']) if _MP else None
+def fr(t,mp=True):
+    if mp and _P is not None: t=float(np.interp(t,_P[:,0],_P[:,1]))
     cap.set(cv2.CAP_PROP_POS_FRAMES,int(round(t*25))); ok,f=cap.read(); return f
 def lab(img,txt):
     img=img.copy(); cv2.rectangle(img,(0,0),(img.shape[1],34),(0,0,0),-1)
     cv2.putText(img,txt,(8,24),cv2.FONT_HERSHEY_SIMPLEX,0.62,(255,255,255),1,cv2.LINE_AA); return img
-def sheet(ts,name,w=360,cols=6,cap_fn=lambda t:f'{t:.2f}s'):
-    tiles=[lab(cv2.resize(fr(t),(w,int(w*16/9)),interpolation=cv2.INTER_AREA),cap_fn(t)) for t in ts]
+def sheet(ts,name,w=360,cols=6,cap_fn=lambda t:f'{t:.2f}s',mp=True):
+    tiles=[lab(cv2.resize(fr(t,mp),(w,int(w*16/9)),interpolation=cv2.INTER_AREA),cap_fn(t)) for t in ts]
     while len(tiles)%cols: tiles.append(np.zeros_like(tiles[0]))
     rows=[np.hstack(tiles[i:i+cols]) for i in range(0,len(tiles),cols)]; cv2.imwrite(f'{O}/{name}',np.vstack(rows),[cv2.IMWRITE_JPEG_QUALITY,90])
 # 1 papan cerita dikemas kini: satu jubin setiap syot (titik tengah)
 nm={'p':'Presenter','d':'Dron'}
-sheet([ (s[1]+s[2])/2 for s in SHOTS],'TA-F2-PAPAN-CERITA.jpg',cap_fn=lambda t:next(f"{i+1}. {s[1]:.2f}-{s[2]:.2f} {s[3].get('c','P')}" for i,s in enumerate(SHOTS) if s[1]<=t<s[2]))
+sheet([ (s[1]+s[2])/2 for s in SHOTS],'TA-F2-PAPAN-CERITA.jpg',cap_fn=lambda t:next(f"{i+1}. {s[1]:.2f}-{s[2]:.2f} {s[3].get('c','P')}" for i,s in enumerate(SHOTS) if s[1]<=t<s[2]),mp=False)
 # 2 hook + zon selamat thumbnail
 def guides(f):
     g=f.copy(); cv2.rectangle(g,(96,260),(984,1500),(0,255,0),3); cv2.rectangle(g,(0,240),(1080,1680),(255,0,255),3)
@@ -39,7 +42,7 @@ sheet([4.9,5.4,5.95,6.5,6.9,7.25],'TA-F2-KINETIK.jpg',cols=6)
 # 7 subtitle: setiap cue, ukur kotak teks putih/kuning
 cues=json.load(open('work/f2/cues.json')); rows=[]; tl=[]
 for c in cues:
-    t=(c['s']+c['e'])/2; f=fr(t); k=int(round(t*25))
+    t=(c['s']+c['e'])/2; f=fr(t,False); k=int(round(t*25))
     al=cv2.imread(OVM[('f',k)],cv2.IMREAD_UNCHANGED)[:,:,3]; m=al[1000:1700]>128   # lapisan hadapan = subtitle sahaja di zon ini
     rs=np.where(m.sum(1)>0)[0]; xs=np.where(m.sum(0)>0)[0]; lines=0
     if len(rs): lines=1+int((np.diff(rs)>8).sum())
