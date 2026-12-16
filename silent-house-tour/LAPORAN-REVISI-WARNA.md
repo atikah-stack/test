@@ -96,3 +96,21 @@ Bahagian bawah dakwat RM378K (y567) kekal di atas puncak bumbung (minimum y588 p
 | `SHT-REV-ZON-SELAMAT.jpg` | Helaian zon selamat |
 
 Semua tangkapan skrin diambil dari klip H.264 CRF 14 yang dirender melalui pipeline sebenar, dalam resolusi penuh 1080×1920.
+
+## 8. Render penuh revisi (selepas kelulusan)
+
+**Fail:** `renders/revisi-warna/SHT-FINAL-REVISI-WARNA-PN-SITI-MADIEHA-1080x1920-25fps.mp4`. Ini fail berasingan; render akhir sebelum ini dalam `renders/final/` dikekalkan tanpa perubahan.
+
+| Item | Nilai |
+|---|---|
+| Codec | H.264 High, CRF 14 |
+| Resolusi | 1080×1920 |
+| Kadar bingkai | 25 fps CFR |
+| Format warna | yuv420p, BT.709 |
+| Durasi | **182.56 s (3:02.56)**, 4564 bingkai |
+| Kadar bit | ~16.7 Mbps |
+| Audio | **Tiada trek audio** |
+| Bingkai berulang | 0 |
+
+- Fail asal tidak berubah (SHA-256 `2bf3d78f…`).
+- Helaian kenalan `SHT-FINAL-REVISI-HELAIAN-KENALAN.jpg` menunjukkan hook, harga, maklumat hartanah dan 15 label bilik dengan warna dan tipografi baharu.
