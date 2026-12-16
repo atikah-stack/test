@@ -1,15 +1,15 @@
 # Fasa 2: clean cut diperhalusi pada bentuk gelombang (lembah tenaga + semakan whisper). Masa asal (s), dibundar ke bingkai 25 fps.
 # Dibuang berbanding v1: "sejauh 900 meter sahaja" (54.30-56.55) - TERTAKLUK pengesahan 600 m; jeda >=0.5 s di 23.72-24.24, 65.10-65.45, 77.18-77.62.
 KEEP_RAW = [
- (0.00, 6.60, 'Ramai orang tanya Abe. | Abe, Mahligai ni tak ada kot | tanah nak bina rumah | kat area Semerak kot, Tok Bali kot?'),
- (6.70, 11.17,'Ni banyak orang tunjuk, | alah kot KB, alah kot bandar. | Ada tuan puan, ada.'),
+ (0.00, 6.60, 'Ramai orang tanya Abe. | Abe, Mahligai ni tak ada kot | tanah nak bina rumah | kat area Semerak ko, Tok Bali ko?'),
+ (6.70, 11.61,'Ni banyak orang tunjuk, | alah kot KB, alah kot bandar. | Ada tuan puan, ada ni.'),   # V4: 'ada ni' lengkap (asal 11.17 memotong 'ada')
  (11.80,14.78,'Sekarang ni Abe berada | di Semerak, Tok Bali.'),
  (14.96,19.83,'Daripada sini, kita ada | satu lot banglo untuk dijual | berserta dengan pakej bina rumah.'),
  (20.00,23.72,'Bukan jual tanah sahaja. | Sekaligus pakej bina rumah tuan puan,'),
  (24.24,26.10,'yang bermula RM388,000.'),
  (29.75,33.90,'Di mana tanah ni berkeluasan | 6,081 kaki persegi.'),
  (34.05,36.86,'Di mana tuan puan boleh | bina rumah dengan kami, bermula'),
- (37.10,41.92,'keluasan 1,400 kaki persegi dan ke atas. | Desain boleh custom, | jangan risau tuan puan.'),
+ (37.10,41.92,'keluasan 1,400 kaki persegi dan ke atas. | Design boleh custom, | jangan risau tuan puan.'),
  (42.13,49.00,'Di mana kat sini memang | banyak kemudahan tuan puan. | Kalau tuan puan minat area pantai, | tuan puan boleh ambil kawasan tanah ni.'),
  (51.39,53.33,'Pantai Bisikan Bayu tuan puan.'),
  (57.30,65.10,'Dan ke jalan besar hanyalah | dalam 500 meter sahaja tuan puan. | Bila tuan puan ke sebelah kanan, akan jumpa'),

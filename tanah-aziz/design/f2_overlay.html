@@ -28,6 +28,12 @@
   #hook .l1 { font-size: 61px; }
   #hook .l2 { font-size: 72px; color: var(--y); margin-top: 6px; }
 
+  /* V4 TIPOGRAFI KINETIK (atas kepala presenter) */
+  #kin { left: 0; width: 1080px; top: 330px; text-align: center; }
+  #kin .scrim { position: absolute; left: 140px; right: 140px; top: -40px; height: 300px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.26), rgba(0,0,0,0)); }
+  #kin .l { position: relative; display: block; height: 100px; }
+  #kin .w { display: inline-block; font-weight: 900; font-size: 84px; line-height: 1.04; white-space: nowrap; transform-origin: 50% 70%; }
+  #kin .k { color: var(--y); margin-left: .22em; }
   /* CIP LOKASI */
   #loc { left: 0; width: 1080px; top: 420px; text-align: center; }
   #loc .chip { display: inline-flex; align-items: center; gap: 14px; padding: 16px 30px 16px 22px; border-radius: 999px; font-weight: 700; font-size: 34px; letter-spacing: .06em; white-space: nowrap; }
@@ -95,6 +101,7 @@
 <body>
 <div id="hook" class="el shh"><div class="scrim"></div><div class="l l1">CARI TANAH DI TOK BALI?</div><br><div class="l l2">CUBA TENGOK LOT NI!</div></div>
 
+<div id="kin" class="el shh"><div class="scrim"></div><div class="l"><span class="w a1">SEMERAK</span><span class="w k k1">KO?</span></div><div class="l"><span class="w a2">TOK BALI</span><span class="w k k2">KO?</span></div></div>
 <div id="loc" class="el"><div class="chip card sh"><svg class="i" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>KUALA SEMERAK, TOK BALI</div></div>
 
 <div id="price" class="el card sh">
@@ -108,7 +115,7 @@
   <div class="hd"><svg class="i" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>KELUASAN RUMAH</div>
   <div class="bm">BERMULA</div>
   <div class="big"><b class="n">1,400</b><span>KPS</span></div>
-  <div class="cu"><div class="rule"></div><div class="row"><svg class="i" viewBox="0 0 24 24"><path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13"/><path d="m8 6 2-2"/><path d="m18 16 2-2"/><path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>DESAIN BOLEH CUSTOM</div></div>
+  <div class="cu"><div class="rule"></div><div class="row"><svg class="i" viewBox="0 0 24 24"><path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13"/><path d="m8 6 2-2"/><path d="m18 16 2-2"/><path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>DESIGN BOLEH CUSTOM</div></div>
 </div></div>
 
 <div id="amen" class="el sh">
@@ -137,15 +144,16 @@
   // GARIS MASA (saat output) — disegerakkan dengan ucapan (lihat LAPORAN-FASA2.md)
   const TL = {
     hook:  [0.00, 4.00],
-    loc:   [12.30, 14.00],
-    price: [20.60, 24.48],  rmAt: 23.20,
-    lot:   [24.48, 28.64],  lotAt: 25.95, kpsAt: 26.75,
-    house: [31.40, 36.24],  cuAt: 34.40,
-    amen:  [49.62, 56.90],  rows: [49.80, 50.05, 52.95, 55.40],
-    lmP:   [42.70, 44.56],  lmJ: [45.05, 48.10],   // label landmark: pantai (dron JU akhir), jalan utama (dron JU awal)
-    cta:   [61.10, 63.64],  cta2: 62.20,
+    kin:   [4.70, 7.30],   kw: [4.76, 5.28, 5.84, 6.36],   // V4: SEMERAK / KO? / TOK BALI / KO? (onset suara dari bentuk gelombang)
+    loc:   [12.74, 14.44],
+    price: [21.04, 24.92],  rmAt: 23.64,
+    lot:   [24.92, 29.08],  lotAt: 26.39, kpsAt: 27.19,
+    house: [31.84, 36.68],  cuAt: 34.84,
+    amen:  [50.06, 57.34],  rows: [50.24, 50.49, 53.39, 55.84],
+    lmP:   [43.14, 45.00],  lmJ: [45.49, 48.54],   // label landmark: pantai (dron JU akhir), jalan utama (dron JU awal)
+    cta:   [61.54, 64.08],  cta2: 62.64,
   };
-  const BACK_IN_P = ['hook', 'loc', 'price', 'house', 'amen', 'cta'];   // di belakang presenter bila syot presenter
+  const BACK_IN_P = ['hook', 'kin', 'loc', 'price', 'house', 'amen', 'cta'];   // di belakang presenter bila syot presenter
   function want(id) {
     if (layer === 'all') return true;
     const back = shot === 'p' && BACK_IN_P.includes(id);
@@ -169,6 +177,12 @@
     n1.style.opacity = eo(L / 0.25).toFixed(3); n1.style.transform = `scale(${(0.82 + 0.18 * ob(p1)).toFixed(4)})`;
     n2.style.opacity = eo((L - 0.14) / 0.25).toFixed(3); n2.style.transform = `scale(${(0.82 + 0.18 * ob(p2)).toFixed(4)})`;
     $('#hook .scrim').style.opacity = eo(L / 0.4).toFixed(3);
+  }
+  if ((L = stage('kin', TL.kin, 0.35)) !== null) {   // kekal merentasi potongan ke dron 1836, pudar keluar
+    const ob = x => { x = c(x); return 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2); };
+    ['.a1', '.k1', '.a2', '.k2'].forEach((sel, i) => { const n = $('#kin ' + sel), r = t - TL.kw[i];
+      n.style.opacity = eo(r / 0.18).toFixed(3); n.style.transform = `scale(${(0.78 + 0.22 * ob(c(r / 0.36))).toFixed(4)})`; });
+    $('#kin .scrim').style.opacity = eo((t - TL.kw[0]) / 0.3).toFixed(3);
   }
   if ((L = stage('loc', TL.loc, 0.3)) !== null) { up($('#loc .chip'), eo(L / 0.45), 16); }
   if ((L = stage('price', TL.price, 0.3, 0.45)) !== null) {

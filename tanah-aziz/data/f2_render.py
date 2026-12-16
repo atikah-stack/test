@@ -9,12 +9,12 @@ CL={'144':(S+'copy_144FC4FD-CCD7-435D-8D95-6DE12BD0F3E5.MOV',62.5),'1836':(S+'co
     '4B3E':(S+'copy_4B3ECF52-57B4-4209-9601-82608FB106D4.MOV',50),'DJI':(S+'dji_fly_20261210_124150_0335_1796890071545_video_d_logm.mov',25),
     'JU':(S+'jalan-utama-ke-tanah.mov',50),'4E71':(S+'copy_4E71482E-3622-4163-88B6-096183437ACF.MOV',50)}
 # (jenis, mula_out, tamat_out, parameter)
-SHOTS=[('d',0.00,2.60,dict(c='144',s0=0.0,push=(1.0,1.05))),('p',2.60,5.92,dict(sc=(1.0,1.035))),('d',5.92,7.60,dict(c='1836',s0=0.0)),
- ('p',7.60,11.04,dict(sc=1.0)),('p',11.04,14.04,dict(sc=1.06)),('p',14.04,18.92,dict(sc=1.0,panel='drone')),('p',18.92,22.64,dict(sc=1.06)),
- ('p',22.64,24.48,dict(sc=1.0)),('d',24.48,28.64,dict(c='4B3E',s0=3.60,lot=True)),('d',28.64,34.16,dict(c='DJI',s0=0.0,grade=True)),
- ('p',34.16,36.28,dict(sc=1.0)),('p',36.28,42.00,dict(sc=1.06,panel='ref',pend=39.10)),('d',42.00,44.56,dict(c='JU',s0=5.0,lm='pantai')),('d',44.56,49.56,dict(c='JU',s0=0.0,speed=0.75,lm='jalan')),
- ('d',49.56,56.92,dict(c='4E71',s0=0.05)),('d',56.92,59.40,dict(c='DJI',s0=5.60,grade=True)),
- ('p',59.40,61.04,dict(sc=1.0)),('p',61.04,62.20,dict(sc=1.06)),('p',62.20,63.64,dict(sc=1.0))]
+SHOTS=[('d',0.00,2.60,dict(c='144',s0=0.0,push=(1.0,1.05))),('p',2.60,6.60,dict(sc=1.0,kf=[(2.60,1.0),(4.70,1.015),(5.05,1.04),(5.80,1.04),(6.15,1.08)])),('d',6.60,8.28,dict(c='1836',s0=0.0)),
+ ('p',8.28,11.48,dict(sc=1.0)),('p',11.48,14.48,dict(sc=1.06)),('p',14.48,19.36,dict(sc=1.0,panel='drone')),('p',19.36,23.08,dict(sc=1.06)),
+ ('p',23.08,24.92,dict(sc=1.0)),('d',24.92,29.08,dict(c='4B3E',s0=3.60,lot=True)),('d',29.08,34.60,dict(c='DJI',s0=0.0,grade=True)),
+ ('p',34.60,36.72,dict(sc=1.0)),('p',36.72,42.44,dict(sc=1.06,panel='ref',pend=39.54)),('d',42.44,45.00,dict(c='JU',s0=5.0,lm='pantai')),('d',45.00,50.00,dict(c='JU',s0=0.0,speed=0.75,lm='jalan')),
+ ('d',50.00,57.36,dict(c='4E71',s0=0.05)),('d',57.36,59.84,dict(c='DJI',s0=5.60,grade=True)),
+ ('p',59.84,61.48,dict(sc=1.0)),('p',61.48,62.64,dict(sc=1.06)),('p',62.64,64.08,dict(sc=1.0))]
 TL,N=timeline()
 LMT=json.load(open('work/f2l/track_landmark.json')); LMOFF={'pantai':(0,-12),'jalan':(0,0)}   # f2l_track.py
 def src_frame(prm,lt,fps): return int(round((prm['s0']+lt*prm.get('speed',1.0))*fps))
@@ -79,6 +79,7 @@ def add_panel(B,kind,lt,dur,i0src,isrc):
     p=eo(lt/0.5); out=1-ei((lt-(dur-0.35))/0.35); op=p*out
     if op<=0.001: return B
     cum=np.sum([[AN[i].get('dx',0),AN[i].get('dy',0)] for i in range(i0src+1,isrc+1)],axis=0)*0.6 if isrc>i0src else np.zeros(2)
+    if kind=='drone': cum=np.array([0.0,float(np.clip(cum[1],-10,10))])   # V4: pusat mendatar tetap
     sc=0.95+0.05*p; w,h=int(PW*sc),int(PH*sc); X=int(PX+cum[0]+(PW-w)/2); Yy=int(PY+cum[1]+(PH-h)/2+(1-p)*20)
     cr=cv2.resize(panel_content(kind,lt,dur),(w,h),interpolation=cv2.INTER_AREA).astype(np.float32); m=cv2.resize(PM,(w,h))[:,:,None]*op
     sh=np.zeros(B.shape[:2],np.float32); sh[Yy+12:Yy+12+h,X:X+w]=m[:,:,0]; sh=cv2.GaussianBlur(sh,(0,0),18)[:,:,None]*0.28
@@ -127,13 +128,17 @@ if __name__=='__main__':
             if 'push' in prm: p0,p1=prm['push']; f=scale_about(f,p0+(p1-p0)*eo(lt/(s[2]-s[1])),540,960)
             if prm.get('lot'):
                 j2=min(int(round((prm['s0']+lt)*50)),388); q=VF[j2].astype(np.float64); f=draw_boundary(f,q,eo((lt-0.15)/1.2),eo((lt-1.0)/0.6))
-                if t>=25.85:
+                if t>=26.29:
                     cc=q.mean(0); m=np.zeros(f.shape[:2],np.float32); cv2.ellipse(m,(int(cc[0]),int(cc[1]+8)),(215,135),0,0,360,1,-1)
-                    m=cv2.GaussianBlur(m,(0,0),32)[:,:,None]*0.42*eo((t-25.85)/0.5)*(1-ei((t-(s[2]-0.3))/0.3)); f=(f*(1-m)).astype(np.uint8)
+                    m=cv2.GaussianBlur(m,(0,0),32)[:,:,None]*0.42*eo((t-26.29)/0.5)*(1-ei((t-(s[2]-0.3))/0.3)); f=(f*(1-m)).astype(np.uint8)
             out=over(f.astype(np.float32),OV[('f',k)]); log.append((k,'d',prm['c'],j))
         else:
             isrc=out2src(k); fr=RP.get(isrc); al=RA.get(isrc)[:,:,0]
             sc=prm['sc'] if not isinstance(prm['sc'],tuple) else prm['sc'][0]+(prm['sc'][1]-prm['sc'][0])*(lt/(s[2]-s[1]))
+            if 'kf' in prm:
+                K=prm['kf']; sc=K[-1][1]
+                for (ta,va),(tb,vb) in zip(K[:-1],K[1:]):
+                    if ta<=t<tb: u=(t-ta)/(tb-ta); sc=va+(vb-va)*(u*u*(3-2*u)); break
             fr=scale_about(fr,sc); al=scale_about(al,sc).astype(np.float32)[:,:,None]/255
             F=fr.astype(np.float32); B=F.copy()
             if prm.get('panel'):
