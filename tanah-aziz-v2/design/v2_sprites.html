@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><title>Sprite V2</title>
+<!-- Tanah Aziz V2 — sprite tipografi. Setiap ?id= dirender sendirian (latar lutsinar) dan dianimasikan dalam Python.
+     Fon: Montserrat (OFL) 600/800/900. Warna: #FFFFFF, #FFC83D; merah jenama #D81E3C untuk CTA sahaja. -->
+<style>
+@font-face{font-family:M;font-weight:600;src:url(../assets/fonts/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(../assets/fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:M;font-weight:900;src:url(../assets/fonts/montserrat-latin-900-normal.woff2)}
+html,body{margin:0;background:transparent;font-family:M;color:#fff}
+#s{position:absolute;left:40px;top:40px;display:inline-block;white-space:nowrap;line-height:1}
+.y{color:#FFC83D}.r{color:#D81E3C}
+.sh{text-shadow:0 3px 4px rgba(0,0,0,.45),0 8px 26px rgba(0,0,0,.35)}
+.sh2{text-shadow:0 2px 2px rgba(0,0,0,.6),0 0 3px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.45)}
+.b9{font-weight:900}.b8{font-weight:800}.b6{font-weight:600}
+.sub{font-weight:800;font-size:46px;text-align:center;line-height:1.16;white-space:normal;width:880px}
+.tag{font-weight:600;letter-spacing:.16em;font-size:30px;display:flex;align-items:center;gap:16px}
+.tag i{display:block;width:56px;height:5px;background:#FFC83D;border-radius:3px}
+.cta{background:#D81E3C;border-radius:22px;padding:22px 38px 24px;font-weight:900;font-size:62px;box-shadow:0 12px 34px rgba(0,0,0,.35)}
+.bill{background:rgba(14,16,20,.62);border-left:12px solid #FFC83D;padding:22px 34px 24px 30px;border-radius:6px}
+</style></head><body><div id="s"></div>
+<script>
+const S={
+ // HOOK (perkataan berasingan untuk kinetik)
+ h_tanah:'<span class="b9 sh" style="font-size:66px">TANAH</span>', h_sebelah:'<span class="b9 sh" style="font-size:66px">SEBELAH</span>',
+ h_padang:'<span class="b9 sh" style="font-size:66px">PADANG</span>', h_bola:'<span class="b9 sh" style="font-size:66px">BOLA</span>',
+ h_pantai:'<span class="b9 sh y" style="font-size:98px">PANTAI</span>', h_pun:'<span class="b9 sh y" style="font-size:98px">PUN</span>',
+ h_dekat:'<span class="b9 sh y" style="font-size:98px">DEKAT!</span>',
+ loc:'<div class="tag sh2"><i></i>KUALA SEMERAK · TOK BALI</div>',
+ lot1:'<span class="b9 sh" style="font-size:150px">LOT</span>', lot2:'<span class="b9 sh y" style="font-size:150px">BANGLO</span>',
+ pk1:'<span class="b6 sh2" style="font-size:34px;letter-spacing:.2em">PAKEJ</span>',
+ pk2:'<span class="b9 sh" style="font-size:84px">TANAH <span class="y">+</span> RUMAH</span>',
+ pk3:'<span class="b8 sh2" style="font-size:34px;letter-spacing:.06em">BERSAMA MAHLIGAI IDAMAN</span>',
+ kps_big:'<span class="b9 y" style="font-size:150px;letter-spacing:-.01em">6,081</span>',
+ kps_unit:'<span class="b9" style="font-size:86px">KPS</span>',
+ m2:'<span class="b8 sh2" style="font-size:40px">565 m²</span>', pt:'<span class="b8 sh2" style="font-size:40px;letter-spacing:.08em">PT 9324</span>',
+ r1:'<span class="b6 sh2" style="font-size:38px;letter-spacing:.2em">RUMAH BERMULA</span>',
+ r2:'<span class="b9 sh y" style="font-size:230px;letter-spacing:-.02em">1,400</span>',
+ r3:'<span class="b9 sh" style="font-size:96px">KPS</span>', r4:'<span class="b6 sh2" style="font-size:38px;letter-spacing:.2em">KE ATAS</span>',
+ d1:'<span class="b9 sh" style="font-size:74px">DESIGN</span>', d2:'<span class="b9 sh" style="font-size:74px">BOLEH</span>', d3:'<span class="b9 sh y" style="font-size:74px">CUSTOM</span>',
+ p1:'<span class="b6" style="font-size:40px;letter-spacing:.22em">HARGA PAKEJ BERMULA</span>',
+ p2:'<span class="b9" style="font-size:96px">RM</span>', p3:'<span class="b9 y" style="font-size:200px;letter-spacing:-.02em">388,000</span>',
+ c1:'<span class="b9 sh" style="font-size:108px">SEBELAH</span>', c2:'<span class="b9 sh y" style="font-size:108px">PADANG BOLA</span>',
+ a1:'<span class="b9 sh" style="font-size:88px">ANAK-ANAK</span>', a2:'<span class="b9 sh y" style="font-size:88px">MAIN BOLA</span>',
+ j1:'<span class="b6 sh2" style="font-size:34px;letter-spacing:.2em">DAH ADA</span>', j2:'<span class="b9 sh" style="font-size:80px">AKSES <span class="y">JALAN TAR</span></span>',
+ best:'<span class="b9 sh" style="font-size:96px">PALING <span class="y">BEST</span></span>',
+ pb1:'<span class="b8 sh" style="font-size:58px;letter-spacing:.04em">PANTAI BISIKAN BAYU</span>',
+ pb2:'<span class="b9 sh y" style="font-size:250px;letter-spacing:-.02em">600</span>', pb3:'<span class="b9 sh" style="font-size:120px">M</span>',
+ g500:'<span class="b9 y" style="font-size:300px;letter-spacing:-.02em">500 M</span>',
+ gju:'<span class="b8" style="font-size:96px;letter-spacing:.04em">JALAN UTAMA TOK BALI</span>',
+ bm:'<div class="bill sh2"><div class="b6" style="font-size:30px;letter-spacing:.18em">MASJID</div><div class="b9" style="font-size:58px;margin-top:6px">KUALA SEMERAK</div><div class="b9 y" style="font-size:96px;margin-top:6px">1 KM</div></div>',
+ bp:'<div class="bill sh2"><div class="b6" style="font-size:30px;letter-spacing:.18em">PETRON</div><div class="b9" style="font-size:58px;margin-top:6px">SEMERAK</div><div class="b9 y" style="font-size:96px;margin-top:6px">1.5 KM</div></div>',
+ com1:'<span class="b9 sh" style="font-size:118px">TANAH NI</span>', com2:'<span class="b9 sh y" style="font-size:160px">COMEL!</span>',
+ q1:'<span class="b9" style="font-size:118px">APA TUNGGU</span>', q2:'<span class="b9 y" style="font-size:150px">LAGI?</span>',
+ cta:'<div class="cta">JOM, PM ABE SEKARANG!</div>',
+};
+const id=new URLSearchParams(location.search).get('id'), sub=new URLSearchParams(location.search).get('sub');
+document.getElementById('s').innerHTML = sub!==null ? '<div class="sub sh2">'+sub+'</div>' : S[id];
+window.IDS=Object.keys(S);
+</script></body></html>
