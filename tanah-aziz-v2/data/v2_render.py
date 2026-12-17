@@ -265,17 +265,17 @@ def compose(k):
         F = scrim_top(F.astype(np.float32), 1.0); BG = F.copy()
         L1 = ['h_tanah', 'h_sebelah', 'h_padang', 'h_bola']; L2 = ['h_pantai', 'h_pun', 'h_dekat']
         def row(ids, gap): ws = [sz(i)[0] for i in ids]; tot = sum(ws) + gap * (len(ids) - 1); return ws, tot
-        w1, t1 = row(L1, 22); w2, t2 = row(L2, 28); f1 = 900 / t1; f2 = min(1.0, 900 / t2)
+        w1, t1 = row(L1, 22); w2, t2 = row(L2, 28); f1 = 800 / t1; f2 = min(1.0, 800 / t2)
         grow = 1 + 0.045 * ss(lt / 3.6); ex = ei((lt - 3.55) / 0.45)
-        x = 540 - t1 * f1 / 2
+        x = 510 - t1 * f1 / 2
         for i, (idn, w) in enumerate(zip(L1, w1)):
             p = (lt - 0.05 - 0.11 * i) / 0.34
-            place(BG, idn, 540 + (x + w * f1 / 2 - 540) * grow, 382 - 34 * ex + 26 * (1 - eo(p)), f1 * grow * (1.45 - 0.45 * bo(p)), c01(p * 2) * (1 - ex))
+            place(BG, idn, 510 + (x + w * f1 / 2 - 510) * grow, 382 - 34 * ex + 26 * (1 - eo(p)), f1 * grow * (1.45 - 0.45 * bo(p)), c01(p * 2) * (1 - ex))
             x += (w + 22) * f1
-        x = 540 - t2 * f2 / 2
+        x = 510 - t2 * f2 / 2
         for i, (idn, w) in enumerate(zip(L2, w2)):
             p = (lt - 0.62 - 0.13 * i) / 0.36
-            place(BG, idn, 540 + (x + w * f2 / 2 - 540) * grow, 486 - 34 * ex + 30 * (1 - eo(p)), f2 * grow * (1.7 - 0.7 * bo(p)), c01(p * 2) * (1 - ex), rot=-3 * (1 - eo(p)))
+            place(BG, idn, 510 + (x + w * f2 / 2 - 510) * grow, 486 - 34 * ex + 30 * (1 - eo(p)), f2 * grow * (1.7 - 0.7 * bo(p)), c01(p * 2) * (1 - ex), rot=-3 * (1 - eo(p)))
             x += (w + 28) * f2
     elif name == 'd1A84':
         s = kf(lt, [(0, 1.12), (0.5, 1.03), (dur, 1.10)], eo); F = look(xf(drone('1A84', lt), s), 1.04).astype(np.float32); F = scrim_top(F, 1.0, 900)
@@ -330,7 +330,7 @@ def compose(k):
         dx = 70 * ss(lt / 0.6); F, _ = presenter(isrc, s, 540, 900, dx); F = scrim_top(F.astype(np.float32), 0.8)
         ex = ei((lt - (dur - 0.3)) / 0.3); o = 1 - ex; X = 96 - 120 * ex
         place(F, 'r1', X, 300, 1.0, c01((lt - 0.25) / 0.2) * o, ax=0, ay=0, rev=eo((lt - 0.25) / 0.5))
-        p = (lt - t14) / 0.38; w2, h2 = sz('r2'); w3, h3 = sz('r3'); f2 = min(1.0, (888 - w3 - 26) / w2); Y2 = 362
+        p = (lt - t14) / 0.38; w2, h2 = sz('r2'); w3, h3 = sz('r3'); f2 = min(1.0, (840 - w3 - 26) / w2); Y2 = 362
         place(F, 'r2', X + w2 * f2 / 2, Y2 + h2 * f2 / 2, f2 * (1.5 - 0.5 * bo(p)), c01(p * 2.5) * o)
         place(F, 'r3', X + w2 * f2 + 26, Y2 + h2 * f2, 1.0, c01((lt - t14 - 0.22) / 0.2) * o, ax=0, ay=1, rev=eo((lt - t14 - 0.22) / 0.4))
         place(F, 'r4', X, Y2 + h2 * f2 + 26, 1.0, c01((lt - t14 - 0.4) / 0.2) * o, ax=0, ay=0, rev=eo((lt - t14 - 0.4) / 0.4))
@@ -345,8 +345,8 @@ def compose(k):
             place(BG, idn, 540, 330 + 92 * i, (1.5 - 0.5 * bo(p)) * (1 + 0.25 * ex), c01(p * 2.5) * (1 - ex), rot=(-4 if i == 2 else 0) * (1 - eo(p)))
         tP = TO(27.35) - a; oP = c01((lt - tP) / 0.25)
         place(BG, 'p1', 540, 485, 1.0, oP, rev=eo((lt - tP) / 0.5))
-        p = (lt - t388) / 0.40; w3, h3 = sz('p3'); w2_, h2_ = sz('p2'); f3 = min(1.0, (880 - w2_ - 14) / w3)
-        x0 = 540 - (w2_ + 14 + w3 * f3) / 2; Y3 = 540
+        p = (lt - t388) / 0.40; w3, h3 = sz('p3'); w2_, h2_ = sz('p2'); f3 = min(1.0, (830 - w2_ - 14) / w3)
+        x0 = 510 - (w2_ + 14 + w3 * f3) / 2; Y3 = 540
         place(BG, 'p2', x0, Y3, 1.0, c01((lt - t388 + 0.05) / 0.2), ax=0, ay=0, rev=eo((lt - t388 + 0.05) / 0.3))
         place(BG, 'p3', x0 + w2_ + 14 + w3 * f3 / 2, Y3 + h3 * f3 / 2, f3 * (1.35 - 0.35 * bo(p)), c01(p * 2.5))
     elif name == 'comel':
@@ -355,7 +355,7 @@ def compose(k):
         s = kf(lt, [(0, 1.0), (dur, 1.05)]); F, _ = presenter(isrc, s, 540, 960, 40 * ss(lt / 1.0)); F = scrim_top(F.astype(np.float32), 0.7)
         tp = TO(36.95) - a; ex = ei((lt - (dur - 0.3)) / 0.3)
         place(F, 'c1', 96 - 90 * (1 - eo((lt - tp + 0.45) / 0.4)), 330, 1.0, c01((lt - tp + 0.45) / 0.2) * (1 - ex), ax=0, ay=0)
-        p = (lt - tp) / 0.36; w, h = sz('c2'); f2 = min(1.0, 888 / w)
+        p = (lt - tp) / 0.36; w, h = sz('c2'); f2 = min(1.0, 840 / w)
         place(F, 'c2', 96 + w * f2 / 2, 450 + h * f2 / 2, f2 * (1.4 - 0.4 * bo(p)), c01(p * 2.5) * (1 - ex), rot=-2 * (1 - eo(p)))
         FR = F
     elif name == 'anak':
@@ -363,7 +363,7 @@ def compose(k):
         F, _ = presenter(isrc, kf(lt, [(0, 1.06), (tJ, 1.1), (dur, 1.16)]), 540, 900); F = scrim_top(F.astype(np.float32), 0.7)
         ex = ei((lt - tJ + 0.1) / 0.3)
         for i, idn in enumerate(['a1', 'a2']):
-            p = (lt - 0.05 - 0.45 * i) / 0.34; w, h = sz(idn); f_ = min(1.0, 888 / w)
+            p = (lt - 0.05 - 0.45 * i) / 0.34; w, h = sz(idn); f_ = min(1.0, 840 / w)
             place(F, idn, 540, 360 + 112 * i, f_ * (1.5 - 0.5 * bo(p)) * (1 + 0.2 * ex), c01(p * 2.5) * (1 - ex))
         d = eo((lt - tJ) / 0.5)
         if d > 0:                                           # skrin pisah pepenjuru: 4B3E 4.0–6.3 s (jalan tar bersempadan lot, kelajuan asal)
@@ -383,7 +383,7 @@ def compose(k):
     elif name == 'best':
         s = kf(lt, [(0, 1.0), (dur, 1.30)], lambda u: u * u * (3 - 2 * u)); F, _ = presenter(isrc, s, 540, 820)
         F = scrim_top(F.astype(np.float32), 0.7); tb = TO(43.96) - a; p = (lt - tb) / 0.34; w, h = sz('best')
-        place(F, 'best', 540, 380, min(1, 888 / w) * (1.5 - 0.5 * bo(p)), c01(p * 2.5) * (1 - ei((lt - (dur - 0.35)) / 0.25)))
+        place(F, 'best', 540, 380, min(1, 840 / w) * (1.5 - 0.5 * bo(p)), c01(p * 2.5) * (1 - ei((lt - (dur - 0.35)) / 0.25)))
         wv = ei((lt - (dur - 0.30)) / 0.30)
         if wv > 0 and not _NOWHIP[0]: F = mblur(push(F, wv * 620, int(round(b * 25))), 6 + wv * 140)
         FR = F
@@ -412,7 +412,7 @@ def compose(k):
             ex = ei((lt - (dur - 0.3)) / 0.3)
             if si == 1:                                     # 500 M: satah tegak menghadap kamera, berdiri atas jalan (dijejak), bangkit dari tanah
                 t5 = TO(53.68) + 0.05; r = c01(bo(c01((t - t5) / 0.75))); o = c01((t - t5) / 0.2) * (1 - ei((t - TO(55.75)) / 0.3))   # keluar sebelum presenter melangkah ke kiri
-                if o > 0: standee(BG, 'g500', 310, 1220, 1.02, r, o, gtrack)
+                if o > 0: standee(BG, 'g500', 340, 1220, 0.90, r, o, gtrack)
             o = c01((lt - 0.35) / 0.25) * (1 - ex); rv = eo((lt - 0.35) / 0.5)   # tajuk 2D kekal merentas dua segmen (lapisan hadapan)
             FRONT.append(lambda X: place(X, 'gju', 96, 330, 0.62, o, ax=0, ay=0, rev=rv))
         else:
@@ -425,10 +425,11 @@ def compose(k):
                 e = eo((t - tin) / 0.55); bob = 3.0 * np.sin((t - tin) * 2.2 + ph)
                 x = cx + 0.5 * d0[0]; y = cy + 0.5 * d0[1] + 46 * (1 - e) + bob
                 x, y = (x - ax_) * s + ax_, (y - ay_) * s + ay_
-                hw = sz(idn)[0] * s / 2; x = min(max(x, 48 + hw), 1032 - hw); y = max(y, ymin)   # kekal dalam zon selamat
-                place(BG, idn, x, y, (0.90 + 0.10 * e) * s, o, blur=5 * (1 - e))
-            way('wm', 96 + wm_w / 2, 200 + wm_h / 2, tm, b, 0.0, 180 + wm_h / 2)
-            way('wp', 984 - wp_w / 2, 200 + wm_h + 22 + wp_h / 2, tpn, b, 1.7, 180 + wm_h + 22 + wp_h / 2)
+                hw = sz(idn)[0] * s / 2; x = min(max(x, 64 + hw), 956 - hw); y = max(y, ymin)   # kekal dalam zon selamat
+                place(BG, idn, x, y, 0.92 * (0.90 + 0.10 * e) * s, o, blur=5 * (1 - e))
+            wm_w, wm_h, wp_w, wp_h = 0.92 * wm_w, 0.92 * wm_h, 0.92 * wp_w, 0.92 * wp_h
+            way('wm', 96 + wm_w / 2, 236 + wm_h / 2, tm, b, 0.0, 232 + wm_h / 2)
+            way('wp', 950 - wp_w / 2, 236 + wm_h + 20 + wp_h / 2, tpn, b, 1.7, 232 + wm_h + 20 + wp_h / 2)
     elif name == 'dji':
         F = look(xf(drone('DJI', 7.56 + lt * 0.9), kf(lt, [(0, 1.0), (dur, 1.08)])), 1.05).astype(np.float32); F = scrim_top(F, 1.0, 900)
         tc = TO(66.30) - a; ex = 0
@@ -442,11 +443,11 @@ def compose(k):
         F, A = presenter(isrc, s, 540, 1260); F = scrim_top(F.astype(np.float32), 0.8); BG = F.copy()
         up = eo((t - tj) / 0.45)
         for i, idn in enumerate(['q1', 'q2']):
-            p = (t - tq - 0.12 * i) / 0.34; w, h = sz(idn); f_ = min(1, 900 / w)
-            place(BG, idn, 540, 340 + 130 * i - up * (60 + 40 * i), f_ * (1.5 - 0.5 * bo(p)) * (1 - 0.32 * up), c01(p * 2.5))
+            p = (t - tq - 0.12 * i) / 0.34; w, h = sz(idn); f_ = min(1, 820 / w)
+            place(BG, idn, 510, 340 + 130 * i - up * (60 + 40 * i), f_ * (1.5 - 0.5 * bo(p)) * (1 - 0.32 * up), c01(p * 2.5))
         p = (t - tj - 0.15) / 0.45
         pul = 1 + 0.025 * np.sin(max(0, t - tj - 0.6) * 2 * np.pi / 0.9) * c01((t - tj - 0.6) / 0.3)
-        FRONT.append(lambda X: place(X, 'cta', 540, 560, (0.6 + 0.4 * bo(p)) * pul, c01(p * 3)))
+        FRONT.append(lambda X: place(X, 'cta', 510, 560, 0.84 * (0.6 + 0.4 * bo(p)) * pul, c01(p * 3)))
     # --- komposit: teks belakang (BG) di bawah matte presenter, kemudian lapisan hadapan ---
     if FR is None:
         if BG is not None and A is not None:
@@ -458,7 +459,7 @@ def compose(k):
 def subtitles(F, t, CU):
     for j, c in enumerate(CU):
         if c['t0'] <= t < c['t1']:
-            p = eo((t - c['t0']) / 0.14); place(F, ('sub', j), 540, 1445 + 10 * (1 - p), 1.0, p)
+            p = eo((t - c['t0']) / 0.14); place(F, ('sub', j), 510, 1392 + 10 * (1 - p), 1.0, p)   # zon selamat: x 60–960, y 220–1470
     return F
 
 IDS = ['h_tanah', 'h_sebelah', 'h_padang', 'h_bola', 'h_pantai', 'h_pun', 'h_dekat', 'loc', 'lot1', 'lot2', 'pk1', 'pk2', 'pk3', 'kps_big', 'kps_unit', 'm2', 'pt',
@@ -485,6 +486,6 @@ if __name__ == '__main__':
         if k % 100 == 0: print(f'komposit {k - k0}/{k1 - k0}', flush=True)
     ff.stdin.close(); ff.wait(); json.dump(log, open(f'work/{name}_log.json', 'w'))
     os.makedirs('renders', exist_ok=True); fin = f'renders/{name}-{OW}x{OH}-25fps.mp4'
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', vid, '-ss', f'{k0 / 25}', '-t', f'{(k1 - k0) / 25}', '-i', 'work/audio_v2.wav', '-map', '0:v', '-map', '1:a',
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', vid, '-ss', f'{k0 / 25}', '-t', f'{(k1 - k0) / 25}', '-i', 'work/audio_v2_sfx.wav' if '--sfx' in sys.argv else 'work/audio_v2.wav', '-map', '0:v', '-map', '1:a',
                     '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-movflags', '+faststart', '-shortest', fin], check=True)
     print(fin, k1 - k0, 'bingkai')
