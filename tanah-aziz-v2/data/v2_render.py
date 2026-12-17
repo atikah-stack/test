@@ -115,9 +115,9 @@ def place(dst, k, x, y, s=1.0, a=1.0, ax=0.5, ay=0.5, rot=0.0, rev=None, revdir=
     if rev is not None:
         sp = sp.copy(); h, w = sp.shape[:2]
         if revdir == 'x':
-            e = int(w * c01(rev)); m = np.clip((e - np.arange(w)) / 18.0, 0, 1)[None, :, None]; sp *= m
+            e = int((w + 18) * c01(rev)); m = np.clip((e - np.arange(w)) / 18.0, 0, 1)[None, :, None]; sp *= m
         else:
-            e = int(h * (1 - c01(rev))); m = np.clip((np.arange(h) - e) / 18.0, 0, 1)[:, None, None]; sp *= m
+            e = int((h + 18) * (1 - c01(rev))) - 18; m = np.clip((np.arange(h) - e) / 18.0, 0, 1)[:, None, None]; sp *= m
     if blur > 0: sp = cv2.GaussianBlur(sp, (0, 0), blur)
     h, w = sp.shape[:2]; sc = s / 2.0; ix0, iy0, ix1, iy1 = INK[k]; oxk, oyk = ix0 + ax * (ix1 - ix0), iy0 + ay * (iy1 - iy0)
     if sc < 0.75:                                           # pra-kecil untuk elak alias
@@ -141,7 +141,7 @@ def placeH(dst, k, Hm, a=1.0, rev=None):
     if a <= 0.003: return dst
     sp = SP[k]
     if rev is not None:
-        sp = sp.copy(); h, w = sp.shape[:2]; e = int(h * (1 - c01(rev))); sp *= np.clip((np.arange(h) - e) / 18.0, 0, 1)[:, None, None]
+        sp = sp.copy(); h, w = sp.shape[:2]; e = int((h + 18) * (1 - c01(rev))) - 18; sp *= np.clip((np.arange(h) - e) / 18.0, 0, 1)[:, None, None]
     h, w = sp.shape[:2]
     cor = cv2.perspectiveTransform(np.float32([[[0, 0]], [[w, 0]], [[0, h]], [[w, h]]]), Hm)[:, 0]
     x0, y0 = int(max(0, cor[:, 0].min() - 2)), int(max(0, cor[:, 1].min() - 2)); x1, y1 = int(min(1080, cor[:, 0].max() + 2)), int(min(1920, cor[:, 1].max() + 2))
@@ -187,6 +187,36 @@ def track(isrc, quad):
     G = TH.get(isrc)
     if G is None: G = TH[min(TH, key=lambda q: abs(q - isrc))]
     return cv2.perspectiveTransform(quad[:, None, :], G)[:, 0].astype(np.float32)
+
+def standee(dst, k, cx_img, cy_img, wid, r, a, gtrack, tilt=8.0, lift=0.03):
+    """Tipografi 2.5D tegak menghadap kamera berdiri pada titik tanah imej (cx,cy) (rujukan jejak). r: 0 = rebah ke belakang atas tanah,
+    1 = tegak (condong ke belakang `tilt` darjah). Ekstrusi halus (lapisan gelap ke belakang) + bayang sentuhan kabur di tanah."""
+    gw = gtrack(np.float32([[cx_img, cy_img]]))[0]          # jejak HANYA titik sentuhan tanah; geometri tegak dibina semula dalam bingkai
+    Z0 = FPX / max(gw[1] - YH, 40.0); X0 = (gw[0] - CX) * Z0 / FPX; gtrack = lambda q: q
+    x0, y0, x1, y1 = INK[k]; hs, ws = SP[k].shape[:2]
+    wsp = wid * ws / (x1 - x0); h = wsp * hs / ws           # lebar dunia ikut dakwat
+    vr = np.array([X0, Z0]) / np.hypot(X0, Z0); u = np.array([vr[1], -vr[0]])   # merentas (tegak lurus sinar pandangan) -> tiada herotan sisi
+    ph = np.deg2rad((1 - r) * 90 + tilt)                  # sudut dari menegak
+    xo = (ws / 2 - (x0 + x1) / 2) / ws * wsp               # pusat dakwat pada titik tanah
+    def quad(off):
+        X, Z = X0 + vr[0] * off, Z0 + vr[1] * off
+        def P(sx, v):                                      # sx: -0.5..0.5 lebar sprite; v: baris sprite (px)
+            d = (y1 - v) / hs * h                          # jarak sepanjang satah dari garis dasar dakwat (ke atas +)
+            return proj(X + u[0] * (sx * wsp + xo), Z + u[1] * (sx * wsp + xo) + d * np.sin(ph), lift + d * np.cos(ph))
+        return np.float32([P(-0.5, 0), P(0.5, 0), P(-0.5, hs), P(0.5, hs)])
+    # bayang sentuhan
+    m = np.zeros(dst.shape[:2], np.float32); th = np.linspace(0, 2 * np.pi, 48)
+    pts = np.float32([proj(X0 + u[0] * 0.56 * wid * np.cos(q) + vr[0] * (0.10 * wid + 0.08 * wid * np.sin(q)),
+                           Z0 + u[1] * 0.56 * wid * np.cos(q) + vr[1] * (0.10 * wid + 0.08 * wid * np.sin(q))) for q in th])
+    cv2.fillPoly(m, [np.round(gtrack(pts) * 8).astype(np.int32)], 1.0, cv2.LINE_AA, shift=3)
+    m = cv2.GaussianBlur(m, (0, 0), 7)[:, :, None] * 0.55 * a * (0.4 + 0.6 * r); dst *= (1 - m)
+    kd = k + '_x'
+    if kd not in SP: SP[kd] = SP[k] * np.float32([0.16, 0.42, 0.62, 1.0]); INK[kd] = INK[k]   # kuning gelap (BGR premul)
+    n = 7
+    for j in range(n, 0, -1):                              # ekstrusi: ~0.10 lebar ke belakang
+        placeH(dst, kd, H_of(kd, gtrack(quad(0.012 * wid * j))), a * (0.9 if j > 1 else 1.0))
+    placeH(dst, k, H_of(k, gtrack(quad(0.0))), a)
+    return dst
 
 # ---------- dinding cahaya sempadan (4B3E) ----------
 def light_wall(F, q, grow, draw, nadir=(540, 960)):
@@ -323,12 +353,12 @@ def compose(k):
             p = (lt - 0.05 - 0.45 * i) / 0.34; w, h = sz(idn); f_ = min(1.0, 888 / w)
             place(F, idn, 540, 360 + 112 * i, f_ * (1.5 - 0.5 * bo(p)) * (1 + 0.2 * ex), c01(p * 2.5) * (1 - ex))
         d = eo((lt - tJ) / 0.5)
-        if d > 0:                                           # skrin pisah pepenjuru: JU (julat 3.75–5.0 s, perlahan 0.54x)
-            J = look(drone('JU', 3.75 + max(0, lt - tJ) * 0.54), 1.04).astype(np.float32)
+        if d > 0:                                           # skrin pisah pepenjuru: 4B3E 4.0–6.3 s (jalan tar bersempadan lot, kelajuan asal)
+            J = look(drone('4B3E', 4.0 + max(0, lt - tJ)), 1.04).astype(np.float32)
             yl, yr = 1920 + (1240 - 1920) * d, 1920 + (960 - 1920) * d
             yy = yl + (yr - yl) * (np.arange(1080) / 1079.0)
             m = (np.arange(1920)[:, None] >= yy[None, :]).astype(np.float32); m = cv2.GaussianBlur(m, (0, 0), 1.2)[:, :, None]
-            J = xf(J, 1.08, 540, 1400, 0, 140 * (1 - d))
+            J = xf(J, 1.06, 640, 1500, 0, 140 * (1 - d))
             F = F * (1 - m) + J * m
             g = np.zeros_like(F); pts = np.int32([[0, round(yl)], [1080, round(yr)]]); cv2.line(g, tuple(pts[0]), tuple(pts[1]), YEL.tolist(), 10); F += cv2.GaussianBlur(g, (0, 0), 9) * 0.8
             cv2.line(F, tuple(pts[0]), tuple(pts[1]), YEL.tolist(), 5, cv2.LINE_AA)
@@ -348,11 +378,11 @@ def compose(k):
         F = look(xf(drone('144', 2.60 + lt), kf(lt, [(0, 1.0), (dur, 1.06)])), 1.04).astype(np.float32); F = scrim_top(F, 1.0, 900)
         wv = 1 - eo(lt / 0.32)
         if wv > 0: F = mblur(xf(F, 1.0, dx=-wv * 620), 6 + wv * 140)
-        tp = TO(46.55) - a; ex = ei((lt - (dur - 0.3)) / 0.3)
-        place(F, 'pb1', 96, 318, 1.0, c01((lt - tp) / 0.2) * (1 - ex), ax=0, ay=0, rev=eo((lt - tp) / 0.5))
-        p = (lt - tp - 0.18) / 0.4; w, h = sz('pb2')
+        tp = max(0.45, TO(46.08) - a); ex = ei((lt - (dur - 0.18)) / 0.18)   # teks lengkap dari tp+0.62 hingga dur-0.18
+        place(F, 'pb1', 96, 318, 1.0, c01((lt - tp) / 0.15) * (1 - ex), ax=0, ay=0, rev=eo((lt - tp) / 0.36))
+        p = (lt - tp - 0.12) / 0.34; w, h = sz('pb2')
         place(F, 'pb2', 96 + w / 2, 400 + h / 2, 1.4 - 0.4 * bo(p), c01(p * 2.5) * (1 - ex))
-        place(F, 'pb3', 96 + w + 18, 400 + h - 6, 1.0, c01((lt - tp - 0.45) / 0.2) * (1 - ex), ax=0, ay=1, rev=eo((lt - tp - 0.45) / 0.35))
+        place(F, 'pb3', 96 + w + 18, 400 + h - 6, 1.0, c01((lt - tp - 0.30) / 0.15) * (1 - ex), ax=0, ay=1, rev=eo((lt - tp - 0.30) / 0.28))
         FR = F
     elif name in ('road', 'masjid'):
         segs = [(TO(50.72), TO(53.32) if TO(53.32) else TO(53.68)), (TO(53.68), b)] if name == 'road' else [(TO(57.28), TO(58.08)), (TO(58.08), TO(61.08)), (TO(61.08), b)]
@@ -363,29 +393,25 @@ def compose(k):
         def gtrack(quad): q = track(isrc, quad); return (q - [ax_, ay_]) * s + [ax_, ay_]
         if name == 'road':
             ex = ei((lt - (dur - 0.3)) / 0.3)
-            if si == 0:
-                o = c01((t - (TO(51.3))) / 0.25)
-                pass
-            else:
-                t5 = TO(53.68) + 0.05; p = eo((t - t5) / 0.6)
-                q = gtrack(ground_quad(540, 1238, 2.1, 'g500')); placeH(BG, 'g500', H_of('g500', q), p * 0.96 * (1 - ex), rev=p)
-                q2 = gtrack(ground_quad(540, 1318, 1.8, 'gju')); placeH(BG, 'gju', H_of('gju', q2), eo((t - t5 - 0.35) / 0.5) * 0.95 * (1 - ex), rev=eo((t - t5 - 0.35) / 0.5))
+            if si == 1:                                     # 500 M: satah tegak menghadap kamera, berdiri atas jalan (dijejak), bangkit dari tanah
+                t5 = TO(53.68) + 0.05; r = c01(bo(c01((t - t5) / 0.75))); o = c01((t - t5) / 0.2) * (1 - ei((t - TO(55.75)) / 0.3))   # keluar sebelum presenter melangkah ke kiri
+                if o > 0: standee(BG, 'g500', 310, 1220, 1.02, r, o, gtrack)
+            o = c01((lt - 0.35) / 0.25) * (1 - ex); rv = eo((lt - 0.35) / 0.5)   # tajuk 2D kekal merentas dua segmen (lapisan hadapan)
+            FRONT.append(lambda X: place(X, 'gju', 96, 330, 0.62, o, ax=0, ay=0, rev=rv))
         else:
-            tm = TO(59.25); tpn = TO(62.95)
-            def sign(idn, gx, gy, wid, yaw, lift, tin, tout):
-                r = eo((t - tin) / 0.5); o = c01((t - tin) / 0.2) * (1 - ei((t - (tout - 0.25)) / 0.25))
+            tm = TO(59.25); tpn = TO(63.20)
+            d0 = track(isrc, np.float32([[540, 1000]]))[0] - [540, 1000]      # ikut gerak kamera (paralaks langit 0.5)
+            wm_w, wm_h = sz('wm'); wp_w, wp_h = sz('wp')
+            def way(idn, cx, cy, tin, tout, ph, ymin):
+                o = c01((t - tin) / 0.35) * (1 - ei((t - (tout - 0.25)) / 0.25))
                 if o <= 0: return
-                quad, pole = billboard(gx, gy, wid, idn, yaw, 1.0, lift * r)
-                q = gtrack(quad); pl = gtrack(pole)
-                cv2.line(BG, tuple(np.round(pl[0]).astype(int)), tuple(np.round(pl[1]).astype(int)), (40, 40, 44), 7, cv2.LINE_AA)
-                cv2.line(BG, tuple(np.round(pl[0]).astype(int)), tuple(np.round(pl[1]).astype(int)), (200, 205, 210), 3, cv2.LINE_AA)
-                placeH(BG, idn, H_of(idn, q), o)
-            sign('bm', 330, 1130, 2.0, np.deg2rad(28), 0.9, tm, segs[2][0])
-            sign('bp', 900, 1080, 2.6, np.deg2rad(-30), 0.9, tpn, b)
-        if name == 'road' and si == 0:
-            o = c01((lt - 0.35) / 0.25) * (1 - ei((lt - (segs[0][1] - a - 0.3)) / 0.3))
-            place(F, 'gju', 96, 330, 0.62, o, ax=0, ay=0, rev=eo((lt - 0.35) / 0.5))
-            FR = F
+                e = eo((t - tin) / 0.55); bob = 3.0 * np.sin((t - tin) * 2.2 + ph)
+                x = cx + 0.5 * d0[0]; y = cy + 0.5 * d0[1] + 46 * (1 - e) + bob
+                x, y = (x - ax_) * s + ax_, (y - ay_) * s + ay_
+                hw = sz(idn)[0] * s / 2; x = min(max(x, 48 + hw), 1032 - hw); y = max(y, ymin)   # kekal dalam zon selamat
+                place(BG, idn, x, y, (0.90 + 0.10 * e) * s, o, blur=5 * (1 - e))
+            way('wm', 96 + wm_w / 2, 200 + wm_h / 2, tm, b, 0.0, 180 + wm_h / 2)
+            way('wp', 984 - wp_w / 2, 200 + wm_h + 22 + wp_h / 2, tpn, b, 1.7, 180 + wm_h + 22 + wp_h / 2)
     elif name == 'dji':
         F = look(xf(drone('DJI', 7.56 + lt * 0.9), kf(lt, [(0, 1.0), (dur, 1.08)])), 1.05).astype(np.float32); F = scrim_top(F, 1.0, 900)
         tc = TO(66.30) - a; ex = 0
@@ -419,7 +445,7 @@ def subtitles(F, t, CU):
     return F
 
 IDS = ['h_tanah', 'h_sebelah', 'h_padang', 'h_bola', 'h_pantai', 'h_pun', 'h_dekat', 'loc', 'lot1', 'lot2', 'pk1', 'pk2', 'pk3', 'kps_big', 'kps_unit', 'm2', 'pt',
-           'r1', 'r2', 'r3', 'r4', 'd1', 'd2', 'd3', 'p1', 'p2', 'p3', 'c1', 'c2', 'a1', 'a2', 'j1', 'j2', 'best', 'pb1', 'pb2', 'pb3', 'g500', 'gju', 'bm', 'bp',
+           'r1', 'r2', 'r3', 'r4', 'd1', 'd2', 'd3', 'p1', 'p2', 'p3', 'c1', 'c2', 'a1', 'a2', 'j1', 'j2', 'best', 'pb1', 'pb2', 'pb3', 'g500', 'gju', 'wm', 'wp',
            'com1', 'com2', 'q1', 'q2', 'cta']
 
 if __name__ == '__main__':
