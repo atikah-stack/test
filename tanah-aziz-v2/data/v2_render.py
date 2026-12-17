@@ -244,6 +244,19 @@ def light_wall(F, q, grow, draw, nadir=(540, 960)):
     return F
 
 # ---------- penyusun syot ----------
+_NOWHIP = [False]
+def push(F, dx, kother):
+    """Whip-pan dua bingkai sebenar: kawasan yang dikosongkan oleh anjakan diisi syot bersebelahan (bukan pantulan cermin)."""
+    F = F.astype(np.float32)
+    if _NOWHIP[0]: return xf(F, 1.0, dx=dx)
+    _NOWHIP[0] = True
+    try: G, _ = compose(kother)
+    finally: _NOWHIP[0] = False
+    G = G.astype(np.float32); out = xf(F, 1.0, dx=dx); oth = xf(G, 1.0, dx=dx - np.sign(dx) * 1080)
+    n = int(np.ceil(abs(dx)))
+    if dx > 0: out[:, :n] = oth[:, :n]
+    else: out[:, 1080 - n:] = oth[:, 1080 - n:]
+    return out
 def compose(k):
     t = k / 25; name, a, b = next(s for s in SHOT if s[1] - 1e-6 <= t < s[2] - 1e-6) if t < N / 25 else SHOT[-1]
     lt, dur = t - a, b - a; isrc = o2s(k); BG = None; A = None; FR = None; FRONT = []   # BG: latar (teks belakang); FR: hasil
@@ -288,7 +301,7 @@ def compose(k):
     elif name == 'whipA':
         s = kf(lt, [(0, 1.04), (dur, 1.12)]); F, _ = presenter(isrc, s, 540, 820)
         w = ei((lt - (dur - 0.28)) / 0.28)
-        if w > 0: F = mblur(xf(F, 1.0, dx=w * 760), 4 + w * 150)
+        if w > 0 and not _NOWHIP[0]: F = mblur(push(F, w * 760, int(round(b * 25))), 4 + w * 150)
         FR = F.astype(np.float32)
     elif name == 'lot':
         j = min(int(round(lt * 50)), 388); f = look(drone('4B3E', lt), 1.03); q = VF[j]
@@ -309,7 +322,7 @@ def compose(k):
         place(F, 'pt', tl[0] - 6, tl[1] - 150, 1.0, tp, ax=0, ay=0, rev=eo((lt - 1.4) / 0.4))
         place(F, 'm2', tl[0] - 6, tl[1] - 100, 1.0, tp, ax=0, ay=0, rev=eo((lt - 1.55) / 0.4))
         w = 1 - eo(lt / 0.28)
-        if w > 0: F = mblur(xf(F, 1.0, dx=-w * 760), 4 + w * 150)
+        if w > 0 and not _NOWHIP[0]: F = mblur(push(F, -w * 760, int(round(a * 25)) - 1), 4 + w * 150)
         FR = F
     elif name == 'kps':
         t14 = TO(22.15) - a
@@ -372,12 +385,12 @@ def compose(k):
         F = scrim_top(F.astype(np.float32), 0.7); tb = TO(43.96) - a; p = (lt - tb) / 0.34; w, h = sz('best')
         place(F, 'best', 540, 380, min(1, 888 / w) * (1.5 - 0.5 * bo(p)), c01(p * 2.5) * (1 - ei((lt - (dur - 0.35)) / 0.25)))
         wv = ei((lt - (dur - 0.30)) / 0.30)
-        if wv > 0: F = mblur(xf(F, 1.0, dx=wv * 620), 6 + wv * 140)
+        if wv > 0 and not _NOWHIP[0]: F = mblur(push(F, wv * 620, int(round(b * 25))), 6 + wv * 140)
         FR = F
     elif name == 'pantai':
         F = look(xf(drone('144', 2.60 + lt * 0.56), kf(lt, [(0, 1.0), (dur, 1.08)])), 1.04).astype(np.float32); F = scrim_top(F, 1.0, 900)
         wv = 1 - eo(lt / 0.32)
-        if wv > 0: F = mblur(xf(F, 1.0, dx=-wv * 620), 6 + wv * 140)
+        if wv > 0 and not _NOWHIP[0]: F = mblur(push(F, -wv * 620, int(round(a * 25)) - 1), 6 + wv * 140)
         # "Pantai Bisikan Bayu dalam 600 meter je." — tajuk pada "Pantai", 600 pada "enam ratus", M pada "meter"
         tp = max(0.45, TO(46.45) - a); t6 = TO(48.38) - a; tm_ = TO(49.44) - a; ex = ei((lt - (dur - 0.25)) / 0.25)
         G = kf(lt, [(tp, 1.0), (dur, 1.045)], ss)               # skala kumpulan perlahan (sauh kiri-atas 96,318)
