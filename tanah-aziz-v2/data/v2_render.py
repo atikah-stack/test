@@ -157,7 +157,7 @@ YEL = np.array([61, 200, 255], np.float32); WHT = np.array([255, 255, 255], np.f
 
 # ---------- syot (sauh dalam masa SUMBER; sempadan output = s2o) ----------
 SH = [('hook', 6.68), ('d1A84', 10.68), ('split1', 13.44), ('whipA', 15.60), ('lot', 17.30), ('kps', 20.60), ('price', 25.55),
-      ('comel', 32.76), ('padang', 35.04), ('anak', 38.40), ('best', 43.00), ('pantai', 45.60), ('road', 50.72), ('masjid', 57.28),
+      ('comel', 32.76), ('padang', 35.04), ('anak', 38.40), ('best', 43.00), ('pantai', 45.60), ('road', 50.74), ('masjid', 57.28),
       ('dji', 65.84), ('cta', 68.40)]
 SB = [(n, s2o(t)) for n, t in SH] + [('end', N / 25)]
 SHOT = [(SB[i][0], SB[i][1], SB[i + 1][1]) for i in range(len(SH))]
@@ -375,17 +375,21 @@ def compose(k):
         if wv > 0: F = mblur(xf(F, 1.0, dx=wv * 620), 6 + wv * 140)
         FR = F
     elif name == 'pantai':
-        F = look(xf(drone('144', 2.60 + lt), kf(lt, [(0, 1.0), (dur, 1.06)])), 1.04).astype(np.float32); F = scrim_top(F, 1.0, 900)
+        F = look(xf(drone('144', 2.60 + lt * 0.56), kf(lt, [(0, 1.0), (dur, 1.08)])), 1.04).astype(np.float32); F = scrim_top(F, 1.0, 900)
         wv = 1 - eo(lt / 0.32)
         if wv > 0: F = mblur(xf(F, 1.0, dx=-wv * 620), 6 + wv * 140)
-        tp = max(0.45, TO(46.08) - a); ex = ei((lt - (dur - 0.18)) / 0.18)   # teks lengkap dari tp+0.62 hingga dur-0.18
-        place(F, 'pb1', 96, 318, 1.0, c01((lt - tp) / 0.15) * (1 - ex), ax=0, ay=0, rev=eo((lt - tp) / 0.36))
-        p = (lt - tp - 0.12) / 0.34; w, h = sz('pb2')
-        place(F, 'pb2', 96 + w / 2, 400 + h / 2, 1.4 - 0.4 * bo(p), c01(p * 2.5) * (1 - ex))
-        place(F, 'pb3', 96 + w + 18, 400 + h - 6, 1.0, c01((lt - tp - 0.30) / 0.15) * (1 - ex), ax=0, ay=1, rev=eo((lt - tp - 0.30) / 0.28))
+        # "Pantai Bisikan Bayu dalam 600 meter je." — tajuk pada "Pantai", 600 pada "enam ratus", M pada "meter"
+        tp = max(0.45, TO(46.45) - a); t6 = TO(48.38) - a; tm_ = TO(49.44) - a; ex = ei((lt - (dur - 0.25)) / 0.25)
+        G = kf(lt, [(tp, 1.0), (dur, 1.045)], ss)               # skala kumpulan perlahan (sauh kiri-atas 96,318)
+        gp = lambda x, y: (96 + (x - 96) * G, 318 + (y - 318) * G)
+        place(F, 'pb1', *gp(96, 318), G * (1.06 - 0.06 * eo((lt - tp) / 0.5)), c01((lt - tp) / 0.15) * (1 - ex), ax=0, ay=0, rev=eo((lt - tp) / 0.45))
+        p = (lt - t6) / 0.42; w, h = sz('pb2')
+        place(F, 'pb2', *gp(96 + w / 2, 400 + h / 2), G * (1.45 - 0.45 * bo(p)), c01(p * 2.5) * (1 - ex))
+        q = (lt - tm_) / 0.32
+        place(F, 'pb3', *gp(96 + w + 18, 400 + h - 6), G * (1.3 - 0.3 * eo(q)), c01(q * 2.5) * (1 - ex), ax=0, ay=1)
         FR = F
     elif name in ('road', 'masjid'):
-        segs = [(TO(50.72), TO(53.32) if TO(53.32) else TO(53.68)), (TO(53.68), b)] if name == 'road' else [(TO(57.28), TO(58.08)), (TO(58.08), TO(61.08)), (TO(61.08), b)]
+        segs = [(TO(50.74), TO(53.32) if TO(53.32) else TO(53.68)), (TO(53.68), b)] if name == 'road' else [(TO(57.28), TO(58.08)), (TO(58.08), TO(61.08)), (TO(61.08), b)]
         si = [i for i, (u, v) in enumerate(segs) if u - 1e-6 <= t < v] or [len(segs) - 1]; si = si[0]
         if name == 'road': s, ax_, ay_ = ([1.24, 1.0][si], 600, 1200)
         else: s, ax_, ay_ = ([1.14, 1.0, kf(t - segs[2][0], [(0, 1.0), (segs[2][1] - segs[2][0], 1.06)])][si], 800, 1300)

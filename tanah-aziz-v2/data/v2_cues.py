@@ -10,8 +10,8 @@ C=[(6.68,'Hari ni Abe nak tunjuk tanah kat tuan puan,',[]),(8.38,'tanah di Semer
  (30.41,'dan ke atas tuan puan.',[]),(32.76,'Kawasan ni comel tuan puan,',['comel']),(33.74,'tuan puan boleh tengok,',[]),
  (35.04,'tanah ni bersebelahan',[]),(36.62,'dengan padang bola tuan puan,',['padang','bola']),(38.40,'anak-anak boleh main bola,',['main','bola,']),
  (40.40,'dan dah ada akses jalan tar tuan puan.',['jalan','tar']),(43.00,'Dan satu lagi paling best ialah,',['paling','best']),
- (45.60,'tanah ni berdekatan dengan',[]),(46.63,'Pantai Bisikan Bayu,',['Pantai','Bisikan','Bayu,']),
- (50.72,'',[]),(53.68,'dan dalam 500 meter sahaja.',['500','meter']),(55.62,'Besar tuan puan,',[]),(57.28,'kalau tuan puan sebelah kanan,',['kanan,']),
+ (45.60,'tanah ni berdekatan dengan',[]),(46.63,'Pantai Bisikan Bayu',['Pantai','Bisikan','Bayu']),(47.86,'dalam 600 meter je.',['600','meter']),
+ (50.74,'',[]),(53.68,'dan dalam 500 meter sahaja.',['500','meter']),(55.62,'Besar tuan puan,',[]),(57.28,'kalau tuan puan sebelah kanan,',['kanan,']),
  (59.21,'akan jumpa Masjid Kuala Semerak,',['Masjid','Kuala','Semerak,']),(61.38,'di mana kalau ke kiri,',['kiri,']),
  (62.83,'akan jumpa PETRON Semerak tuan puan.',['PETRON','Semerak']),(65.84,'Haa, memang tanah ni comel tuan puan,',['comel']),
  (68.40,'so, apa tunggu lagi?',[]),(70.04,'Cepat sebelum habis, sekarang tuan puan,',[]),(71.60,'jom!',['jom!'])]

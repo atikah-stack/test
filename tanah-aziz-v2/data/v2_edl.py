@@ -2,7 +2,7 @@
 # Titik potong dipadankan pada tenaga audio 10 ms (work/db10.npy), bukan cap masa Whisper.
 SPAN=(6.68,72.16)
 CUTS=[(13.30,13.45,'jeda'),(32.10,32.76,'Haa'),(34.75,35.05,'jeda'),(42.70,43.00,'Haa'),(45.40,45.62,'jeda'),
-      (47.60,50.74,'jarak pantai salah sebut (termasuk suku kata "da") + haa tu'),(53.32,53.69,'jeda'),(56.42,57.29,'haa'),(57.95,58.10,'jeda'),
+      (50.18,50.74,'haa tu (jarak pantai 600 m dikekalkan)'),(53.32,53.69,'jeda'),(56.42,57.29,'haa'),(57.95,58.10,'jeda'),
       (60.88,61.08,'jeda'),(65.70,65.85,'jeda'),(67.80,68.38,'haa'),(68.75,68.98,'jeda'),(69.90,70.05,'jeda')]
 def keep():
     f=lambda t:int(round(t*25)); out=[]; a=f(SPAN[0])
