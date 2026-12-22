@@ -1,0 +1,228 @@
+# Tanah Aziz V3 — Transkrip, Potongan Bersih, Hook & Papan Cerita
+
+**Status:** fasa perancangan sahaja. Belum ada suntingan penuh, masking atau render.
+
+**Proses yang telah dibuat:**
+- Satu laluan Whisper large-v3 dengan cap masa setiap perkataan (`data/prep.sh`, `work/words_v3.json`).
+- Tiada analisis Whisper berulang. Pengesahan angka dibuat secara akustik dengan analisis spektrum, bukan Whisper semula.
+- Tiada muzik atau SFX.
+
+---
+
+## A. Rujukan tambahan (fail Drive `1CDn_sEu…`)
+
+### Dapatan
+Fail ini **bukan video**. Ia imej PNG 941×1672 yang **sama bait demi bait** dengan `rujukan-kedudukan-tanah.png` dalam aset V1, iaitu peta rujukan kedudukan tanah. Fail ini dimuat turun ke folder sementara berasingan dan **tidak dimasukkan ke dalam projek, garis masa atau sebagai overlay**.
+
+### Elemen yang sesuai diadaptasi
+Semua elemen ini dicipta semula sebagai grafik vektor. Tiada piksel daripada imej ini digunakan.
+
+| Elemen dalam rujukan | Adaptasi V3 |
+|---|---|
+| Pandangan ortografik atas-bawah dengan anotasi | Asas untuk **Interactive Land Map**. Dipaparkan di atas dron 4B3E sebenar, dijajarkan melalui homografi GCP V1. |
+| Garis sempadan lot dengan nod bucu bulat | Sempadan PT 9324 dilukis beranimasi, dengan nod bucu "berdenyut". Warna kuning #FFC83D. Merah dikhaskan untuk CTA. |
+| Garis putih simpanan jalan | Garis putih nipis yang dilukis beransur-ansur sebagai konteks akses jalan. |
+| Label "pil" berputar mengikut arah jalan | Pil label gelap lut sinar dengan teks Montserrat putih/kuning, dijajar mengikut arah jalan sebenar. |
+| Nombor lot jiran (13270, 13272, 13273) | *Hotspot* "kejiranan" sewaktu presenter berkata "dah dikelilingi kejiranan". |
+| Label "Kawasan Padang Bola" | *Hotspot* PADANG BOLA, yang lokasinya disahkan dalam peta rujukan. |
+
+### Tidak diadaptasi
+- Gaya label kelabu muda atas putih, kerana kurang kontras dan tidak sejajar dengan identiti jenama.
+- Peta tidak menunjukkan pantai, masjid atau PETRON, jadi **tiada pin peta** untuk lokasi-lokasi ini.
+
+### ❓ Pengesahan diperlukan
+Arahan Map-to-Reality meminta *"Use the original property reference image"*, tetapi arahan rujukan pula menyebut *"Do not extract screenshots or frames for use as overlays"*. Kedua-duanya merujuk fail yang sama.
+
+**Cadangan saya:** guna imej ini sebagai **sumber data geometri sahaja**, iaitu koordinat sempadan dan label yang sudah disahkan melalui GCP V1. Peta dilukis semula sepenuhnya secara vektor, dan imej asal tidak ditindih ke dalam video. Mohon sahkan cadangan ini.
+
+---
+
+## B. Penjajaran peta ↔ dron (Map-to-Reality)
+
+- `anchor_gcp_4B3E_0.json` (V1) memetakan peta rujukan ke bingkai 0 dron 4B3E.
+- Sisa 8 titik kawalan: 0.2–6.8 px.
+- Bucu PT 9324 yang dipetakan sepadan dengan sempadan dijejak V1 (`VF[0]`) dalam ±4 px.
+- Dron 4B3E diputar **180°** berbanding peta rujukan. Peralihan akan memutar dan mengezum peta secara berterusan (interpolasi homografi) sehingga ia bertindih tepat dengan dron sebenar. Geografi kekal tepat sepanjang peralihan.
+
+---
+
+## C. Transkrip mentah (Whisper, mengikut frasa)
+
+| Masa sumber | Ucapan (seperti didengar Whisper) |
+|---|---|
+| 0.38–7.57 | Kalau takut di lambung ombak, jangan berumah di pantai, tapi kalau takut hadap jam, baiklah bina rumah di pantai pula tuan puan. |
+| 8.34–22.3 | Haa, hari ni Abe ada di tanah dekat dengan pantai bisikan bayu tuan puan, di mana kita ada di Semerak, Tok Bali sekarang ni, di mana Abe ada satu lot banglo untuk dibina rumah bersama pakej bina rumah bersama binikai daman. |
+| 22.3–33.5 | Haa, tanahnya kat sini tuan puan, berkeluasan **1981** kaki persegi tuan puan, di mana tuan puan boleh bina rumah berkeluasan berbola **1100** kaki persegi dan ke atas. |
+| 33.9–47.6 | Desain boleh custom. Haa, yang best ni tuan puan, tanah ni bersebelahan dengan padang bola. Haa, ni anak-anak boleh main bola tuan puan lepas ni. Haa, dan hot base ni juga dah ada, dah akses jalan tan tuan puan, tuan puan boleh tengok. |
+| 48.4–61.1 | Haa, dan kalau tuan puan nak pergi ke patah bisikan bayu tu, dekat sangat tuan puan. **900** meter sahaja tuan puan. Sini tuan puan. Haa, tu. Patah bisikan bayu kat sini tuan puan. Haa, kat tuan puan boleh tengok, nanti kita tunjuk kat drone nanti. |
+| 61.5–75.1 | Dan kalau ke jalan besar tuan puan, hanya **500** meter sahaja tuan puan. Haa, kat sini tu. Dan kalau tuan puan ke kaneh, akan jumpa masjid Kuala Semerak tuan puan. Haa, kalau kau kiri pulak, mahala ke besuk tu, akan jumpalah Petron Semerak tuan puan. |
+| 75.8–87.3 | Haa, tanah ni memang comel tuan puan. Dah dikelilingi kejirannya. Kalau tuan puan boleh tengok, dah ada kejirannya dah. Haa, di sebelah-sebelah rumah ni, dah ada belakang dah. Depan ni pun dah ada rumah-rumah. |
+| 88.1–94.3 | Banyak kemudahan yang ada kat sini tuan puan. So, tuan puan tunggu apa lagi? Cepat-cepat pergi NAB, sekarang! |
+
+### Pembetulan ejaan dalam sari kata
+Pembetulan ini hanya membetulkan ejaan perkataan yang disebut. Makna tidak diubah.
+
+| Whisper | Sari kata |
+|---|---|
+| binikai daman | Mahligai Idaman |
+| patah bisikan bayu | Pantai Bisikan Bayu |
+| berbola | bermula |
+| jalan tan | jalan tar |
+| kaneh | kanan |
+| kejirannya | kejiranan |
+| pergi NAB | PM Abe |
+
+---
+
+## D. ⚠️ Semakan angka (akustik, tanpa Whisper semula)
+
+| Ucapan | Whisper | Bukti akustik (frikatif /s/) | Status |
+|---|---|---|---|
+| Keluasan tanah | "1981" | Tiada /s/ selepas "berkeluasan"; bunyi bersuara ~0.86 s, kemudian satu /s/ di hujung. Corak ini sepadan dengan **"enam ribu lapan puluh satu"**. "Seribu sembilan ratus…" akan mempunyai /s/ di awal. | ✅ **6,081 KPS**, sepadan maklumat disahkan |
+| Saiz rumah | "1100" | Satu /s/ ("seribu"), kemudian bunyi bersuara ~0.64 s tanpa /s/ kedua. Corak ini sepadan dengan **"seribu empat ratus"**. "Seribu seratus" akan ada /s/ kedua. | ✅ **1,400 KPS** |
+| Jarak pantai | "900" | Tiada /s/ awal dikesan, jadi lebih cenderung "enam". Namun pengesan juga terlepas /s/ dalam "bisikan" di kawasan ini, maka bukti ini **tidak muktamad**. | ❓ **Perlu didengar oleh klien** |
+| Jalan besar | "500" | Selaras dengan maklumat disahkan | ✅ 500 M |
+
+**Klip semakan:** `renders/semak-audio/V3-SEMAK-*.m4a` (pepatah pembuka, keluasan, saiz rumah, jarak pantai, arah PETRON).
+
+**Peraturan yang diluluskan sebelum ini:** jika presenter tersalah sebut, sebutan itu dibuang dan angka betul dipaparkan dalam grafik. Jika jarak pantai yang disebut ialah "sembilan ratus", baris *"[…] meter sahaja tuan puan"* akan dibuang. Grafik akan memaparkan **600 M**, dan "dekat sangat tuan puan" menjadi penutup ayat.
+
+**Harga RM388,000 tidak disebut dalam V3.** Mengikut arahan ("use relevant information according to the actual V3 dialogue"), harga **tidak dipaparkan** melainkan diluluskan secara khusus, contohnya sebagai kad CTA.
+
+---
+
+## E. Potongan bersih yang dicadangkan (`data/v3_edl.py`)
+
+**Dibuang:**
+- Semua "Haa" (12 kali).
+- Pengulangan "tuan puan" berganda.
+- "hot base ni juga dah ada" (frasa tidak jelas).
+- Ulangan "Sini tuan puan. Haa, tu. Pantai Bisikan Bayu kat sini tuan puan".
+- "Haa, kat sini tu".
+- Ulangan "kalau tuan puan boleh tengok, dah ada kejiranan dah… sebelah-sebelah rumah ni, dah ada belakang dah".
+- Jeda janggal.
+
+| # | Sumber | Ucapan disimpan |
+|---|---|---|
+| 1 | 0.34–7.74 | Kalau takut dilambung ombak, jangan berumah di tepi pantai, tapi kalau [tak] takut …, baiklah bina rumah di pantai pula tuan puan. |
+| 2 | 8.68–13.56 | Hari ni Abe ada di tanah dekat dengan Pantai Bisikan Bayu tuan puan, |
+| 3 | 14.10–16.11 | di mana kita ada di Semerak, Tok Bali sekarang ni, |
+| 4 | 16.64–22.37 | Abe ada satu lot banglo untuk dibina rumah bersama pakej bina rumah bersama Mahligai Idaman. |
+| 5 | 22.62–23.76 | Tanahnya kat sini, |
+| 6 | 24.51–26.97 | berkeluasan 6,081 kaki persegi, |
+| 7 | 27.59–33.32 | di mana tuan puan boleh bina rumah berkeluasan bermula 1,400 kaki persegi dan ke atas. |
+| 8 | 33.79–34.63 | Design boleh custom. |
+| 9 | 35.08–38.98 | Yang best ni tuan puan, tanah ni bersebelahan dengan padang bola. |
+| 10 | 39.57–42.57 | Ni anak-anak boleh main bola tuan puan lepas ni. |
+| 11 | 44.64–45.99 | Dah akses jalan tar, |
+| 12 | 46.62–47.88 | tuan puan boleh tengok. |
+| 13 | 48.50–52.08 | Dan kalau tuan puan nak pergi ke Pantai Bisikan Bayu tu, dekat sangat tuan puan. |
+| 14 | 52.76–53.85 | [600/900?] meter sahaja tuan puan. *(bergantung pada semakan D)* |
+| 15* | 59.94–60.99 | Nanti kita tunjuk kat drone. *(pilihan: isyarat semula jadi untuk beralih ke dron)* |
+| 16 | 61.37–65.20 | Dan kalau ke jalan besar tuan puan, hanya 500 meter sahaja tuan puan. |
+| 17 | 66.59–70.45 | Dan kalau tuan puan ke kanan, akan jumpa Masjid Kuala Semerak tuan puan. |
+| 18 | 71.36–75.58 | Kalau ke kiri pulak, [arah ke Besut] tu, akan jumpalah PETRON Semerak tuan puan. |
+| 19 | 76.20–78.06 | Tanah ni memang comel tuan puan. |
+| 20 | 78.52–79.44 | Dah dikelilingi kejiranan. |
+| 21* | 85.64–87.39 | Depan ni pun dah ada rumah-rumah. *(pilihan)* |
+| 22 | 88.03–89.61 | Banyak kemudahan yang ada kat sini tuan puan. |
+| 23 | 89.89–94.44 | So, tuan puan tunggu apa lagi? Cepat-cepat PM Abe sekarang! |
+
+**Anggaran tempoh:**
+- **~68.0 s** dengan baris pilihan.
+- **~65.2 s** tanpa baris pilihan.
+- Tanpa baris 14 (jika jarak disebut salah): ~64.1 s.
+
+Semuanya dalam sasaran 60–65 s, atau di bawah had 75 s. Beberapa sempadan potongan masih jatuh di tengah suku kata (−18 hingga −36 dB). Sempadan ini akan dihaluskan pada tahap bentuk gelombang semasa suntingan.
+
+---
+
+## F. Sudut pemasaran terkuat
+
+**"Rumah impian dekat pantai — tanpa tinggal di tepi ombak."**
+
+Pepatah pembuka presenter sendiri memberi pembukaan yang kuat dari segi budaya. Tanah ini dekat pantai (Pantai Bisikan Bayu), tetapi berada dalam kejiranan yang sudah ada, bersebelahan padang bola, dengan akses jalan tar dan pakej tanah + rumah bersama Mahligai Idaman.
+
+*Nota:* tiada tuntutan keselamatan seperti "bebas banjir" atau "selamat dari hakisan". Mesej hanya merujuk kepada fakta jarak dan persekitaran.
+
+---
+
+## G. Lima cadangan hook (dua baris, Montserrat Black, putih + #FFC83D)
+
+1. **TAKUT DILAMBUNG OMBAK?** / **INI TANAH DEKAT PANTAI.** — Selari dengan pepatah. ⭐ *Disyorkan*
+2. **NAK RUMAH DEKAT PANTAI?** / **LOT BANGLO DI SEMERAK!**
+3. **PANTAI DEKAT, PADANG BOLA** / **SEBELAH TANAH!**
+4. **LOT BANGLO 6,081 KPS** / **DEKAT PANTAI BISIKAN BAYU**
+5. **TANAH + RUMAH** / **BERSAMA MAHLIGAI IDAMAN**
+
+---
+
+## H. Papan cerita berasaskan cap masa
+
+Masa output ialah anggaran (versi ~68 s dengan baris pilihan).
+
+| Output | Sumber | Ucapan | Visual & teknik |
+|---|---|---|---|
+| 0.0–3.6 | 0.34–3.9 | Kalau takut dilambung ombak, jangan berumah di tepi pantai, | **Hook.** Presenter di jalan dengan *punch-in* 1.12→1.06 (ease-out). Hook dua baris muncul huruf demi huruf (kinetik) dalam zon selamat, dengan baris kuning di belakang presenter (matte). |
+| 3.6–7.4 | 3.9–7.74 | tapi kalau…, baiklah bina rumah di pantai pula | **Map-to-Reality.** Zum lancar keluar dari presenter ke peta vektor PT 9324 (gaya garis putih, kertas gelap). Sempadan kuning dilukis bucu demi bucu, dan label pil "PT 9324" muncul. Peta kemudian berputar 180° dan berskala melalui homografi GCP sehingga bertindih tepat dengan dron 4B3E sebenar. Sempadan bersambung sebagai garis yang dijejak V1. |
+| 7.4–12.3 | 8.68–13.56 | Hari ni Abe ada di tanah dekat dengan Pantai Bisikan Bayu | Kembali ke presenter melalui zum lancar dari pusat lot. Tag lokasi "KUALA SEMERAK · TOK BALI" ditaip kinetik. |
+| 12.3–20.0 | 14.10–22.37 | Semerak, Tok Bali … lot banglo … pakej … Mahligai Idaman | **Editorial Multi-Panel.** Grid 3 panel beranimasi: presenter (kiri, tinggi penuh), dron 1A84 2.6–7.2 s (belum digunakan di V1/V2), dan panel tipografi "LOT BANGLO / PAKEJ TANAH + RUMAH / MAHLIGAI IDAMAN". Panel berubah saiz mengikut keyframe. |
+| 20.0–23.6 | 22.62–26.97 | Tanahnya kat sini, berkeluasan 6,081 kaki persegi | **Interactive Land Map.** Dron 4B3E atas-bawah dengan sempadan dijejak. *Hotspot* "ketukan" (gelang berdenyut) pada lot memaparkan kad 6,081 KPS / 565 m² / PT 9324. |
+| 23.6–29.4 | 27.59–33.32 | bina rumah … bermula 1,400 kaki persegi dan ke atas | **Blueprint Reveal (konsep).** Wireframe generik jejak ~130 m² (≈1,400 kps) dilukis di atas lot yang dijejak, kemudian "naik" sebagai wireframe 2.5D. Label kekal: **ILUSTRASI KONSEP SAHAJA — BUKAN PELAN BINAAN YANG DILULUSKAN**. Kad "RUMAH BERMULA 1,400 KPS". |
+| 29.4–30.2 | 33.79–34.63 | Design boleh custom. | Garis wireframe "menyusun semula" dengan bentuk bumbung generik bertukar dua kali. Teks "DESIGN BOLEH CUSTOM". Tiada pelan bilik. |
+| 30.2–34.1 | 35.08–38.98 | … bersebelahan dengan padang bola. | **Gerak isyarat 1** (sumber ~36.4–38.4, tangan terbuka menyapu ke kiri skrin): panel "SEBELAH / PADANG BOLA" mengembang dari tapak tangan mengikut keyframe kedudukan tangan. **Editorial Freeze Frame** ≤0.6 s pada hujung sapuan: presenter dipotong dengan garis tepi putih dan latar nyahtepu. |
+| 34.1–37.1 | 39.57–42.57 | anak-anak boleh main bola | B-roll kontekstual dari rakaman V3 sendiri (sumber ~39–40.5, kamera berpusing ke padang). Kemudian *hotspot* PADANG BOLA pada peta interaktif, mengikut lokasi yang disahkan dalam peta rujukan. |
+| 37.1–39.7 | 44.64–47.88 | Dah akses jalan tar, tuan puan boleh tengok. | **Gerak isyarat 2** (sumber ~45.0–45.6, lengan menunjuk ke jalan): teks "AKSES JALAN TAR" "terbentang" dari hujung jari di sepanjang permukaan jalan (2.5D, diikat pada jalan). |
+| 39.7–44.4 | 48.50–53.85 (+59.94–60.99) | Pantai Bisikan Bayu … dekat sangat … [meter] … tunjuk kat drone | Peralihan *seamless zoom* ke dron 144 (pantai). Kad "PANTAI BISIKAN BAYU / 600 M". Tiada pin arah. |
+| 44.4–49.3 | 61.37–65.20 | jalan besar … 500 meter | Dron JU (jalan utama) dengan bingkai baharu (pangkas berbeza, ken-burns perlahan). Kad "JALAN UTAMA TOK BALI / 500 M". |
+| 49.3–53.1 | 66.59–70.45 | ke kanan … Masjid Kuala Semerak | **Gerak isyarat 3** (sumber ~67.4–70.2, lengan diangkat tinggi): kad "MASJID KUALA SEMERAK / 1 KM" muncul dari tangan dan naik ke langit. Tiada anak panah arah. |
+| 53.1–57.3 | 71.36–75.58 | ke kiri … PETRON Semerak | **Gerak isyarat 4** (sumber ~71.4–75.0, lengan lurus): kad "PETRON SEMERAK / 1.5 KM" muncul dari tangan. Kad Masjid berkumpul ke multi-panel kecil di atas. |
+| 57.3–61.9 | 76.20–79.44 (+85.64–87.39) | Tanah ni memang comel … dikelilingi kejiranan | Rakaman V3 sebenar (deretan rumah di latar). **Editorial Freeze Frame** dengan label "KEJIRANAN SEDIA ADA". Kemudian peta interaktif: *hotspot* lot jiran 13270 / 13272 / 13273 menyala satu demi satu. |
+| 61.9–68.0 | 88.03–94.44 | Banyak kemudahan … tunggu apa lagi? … PM Abe sekarang! | **Multi-panel ringkasan** (grid 2×2: 6,081 KPS · 1,400 KPS · PANTAI 600 M · JALAN UTAMA 500 M), kemudian presenter *punch-in* 1.18 dan pil CTA merah "JOM, PM ABE SEKARANG!". |
+
+---
+
+## I. Pemilihan dron (V1/V2 boleh guna semula)
+
+| Klip | Julat V3 | Kegunaan | Nota guna semula |
+|---|---|---|---|
+| 4B3E (50 fps) | 0–7.8 s | Map-to-Reality, peta interaktif, blueprint | Satu-satunya klip dengan penjejakan sempadan disahkan (V1) dan GCP. Rawatan grafik V3 berbeza sepenuhnya. |
+| 1A84 (62.5 fps) | 2.6–7.2 s | Panel konteks lot banglo | **Belum digunakan** dalam V1/V2 |
+| 144 (62.5 fps) | 2.6–6.1 s | Pantai | Julat ini digunakan dalam V2. Dibezakan dengan bingkai, kelajuan dan tipografi baharu. |
+| JU (50 fps) | 5.0–7.6 s | Jalan utama | Sebahagian digunakan dalam V1 dengan rawatan lain |
+| Rakaman V3 sendiri | ~39–40.5 s, 76–87 s | Padang, kejiranan | B-roll kontekstual asli |
+
+Dron tidak akan diterbalikkan dan geografi tidak diubah.
+
+---
+
+## J. Pelan keyframe & motion graphics
+
+- **Punch-in presenter:** 1.05–1.20× sahaja (sumber 1080p). Ada penstabilan ringan untuk rakaman sambil berjalan. Ease-out pada perubahan skala dan smoothstep pada hanyutan.
+- **Gerak isyarat (4 momen):** penjejakan separa manual. Keyframe tangan dibuat setiap 3–5 bingkai pada titik utama, diisi dengan aliran optik KLT, kemudian dilicinkan (One-Euro / Savitzky-Golay).
+  - Grafik dilekatkan pada kedudukan tangan dengan lag 2–3 bingkai, skala 0.6→1.0 (back-out) dan kelegapan 0→1. Ia kemudian "dilepaskan" ke kedudukan tetap dalam zon selamat.
+  - Matte RVM memastikan tangan tidak menutup teks penting. Teks diletakkan di luar laluan lengan.
+- **Map-to-Reality:**
+  - Peta vektor dibina daripada koordinat yang disahkan.
+  - Garis dilukis dengan pelarasan *stroke-dash* (ease-in-out).
+  - Peralihan ke dron menggunakan interpolasi homografi I → H dalam 1.2 s, dengan putaran 180° yang lancar dan silang-lembut ke dron.
+- **Interactive Map:** gelang *tap* berdenyut (skala 0.4→1.4, kelegapan 1→0, 0.6 s), kemudian kad muncul dari titik *hotspot* (back-out).
+- **Blueprint:** garis wireframe dilukis mengikut panjang laluan, kemudian diekstrusi 2.5D setinggi ~1 tingkat dengan homografi lot V1. Penafian dipaparkan sepanjang ia kelihatan.
+- **Freeze Frame (2 kali):** pada jeda semula jadi, setiap satu ≤0.6 s. Presenter dipotong, diberi garis tepi putih 6 px, latar dinyahtepukan 70%, dan kad editorial ditambah. Audio diteruskan tanpa jurang.
+- **Multi-panel:** grid dengan pinggir 12 px dan bingkai nipis putih/kuning. Panel bertukar saiz dengan smoothstep.
+- **Tipografi:**
+  - Montserrat Black untuk angka dan tajuk.
+  - ExtraBold untuk label.
+  - SemiBold untuk tag kecil.
+  - Sari kata tanpa latar hitam padu, dengan bayang lembut.
+- **Zon selamat:** audit automatik V2 diguna semula (x 60–960, y 220–1470), bersama zon kulit muka (*cover*) pada bingkai pertama.
+
+---
+
+## K. Keputusan yang diperlukan
+1. Pilihan hook (1–5).
+2. Jarak pantai dalam klip `V3-SEMAK-4`: "enam ratus" atau "sembilan ratus"?
+3. Peta rujukan: setuju digunakan sebagai **data geometri sahaja**, dengan peta dilukis semula secara vektor?
+4. Baris pilihan 15 ("Nanti kita tunjuk kat drone") dan 21 ("Depan ni pun dah ada rumah-rumah"): simpan atau buang?
+5. Harga RM388,000: tidak dipaparkan (kerana tidak disebut), atau dipaparkan sebagai kad CTA?
+6. Kelulusan papan cerita untuk memulakan suntingan, masking (RVM untuk julat terpilih sahaja) dan pratonton gerakan.
