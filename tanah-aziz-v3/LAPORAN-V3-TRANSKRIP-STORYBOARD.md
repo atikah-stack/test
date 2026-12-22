@@ -442,3 +442,11 @@ Sempadan potongan V3 di-"snap" ke titik tenaga terendah dalam ±0.15 s di sekita
 - Segmen akhir dilanjutkan ke 94.75 s, jadi Aziz menghabiskan ayat dan CTA lengkap ditahan ~1.4 s.
 
 **Tempoh baharu: 73.54 s** (+0.52 s untuk "kejiranan", +0.20 s untuk tahan CTA).
+
+## Q. Render akhir V3.1D (diluluskan)
+- **Fail:** `renders/TA-V3.1D-AKHIR-1080x1920-25fps.mp4` (tidak di-commit).
+- **Video:** 1080×1920, 25 fps, H.264 (x264 slow, CRF 14, ~24.8 Mbps), BT.709.
+- **Audio:** AAC 256 kbps.
+- **Tempoh:** 73.54 s.
+- **Kenyaringan:** −16.5 LUFS, puncak −0.4 dBFS. Tiada muzik dan tiada SFX.
+- **Zon selamat:** 0 pelanggaran.
