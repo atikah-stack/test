@@ -303,3 +303,45 @@ Isyarat "jalan tar" tidak digunakan kerana tangan kurang jelas. Tiga isyarat mas
 - Kesemuanya 720×1280 pada 25 fps.
 - Audit zon selamat: **0 pelanggaran** untuk keempat-empat pratonton.
 - Audio pratonton 1: −17.1 LUFS, puncak −0.6 dBFS (audio asal tanpa pemprosesan).
+
+---
+
+## N. V3.1: Penghalusan kecil & potongan bersih akhir
+
+### Punca dialog terpotong dalam V3
+Sempadan potongan V3 di-"snap" ke titik tenaga terendah dalam ±0.15 s di sekitar cap masa Whisper. Cap masa Whisper hanyut ~0.1–0.6 s, jadi beberapa potongan jatuh di tengah suku kata. V3.1 membina semula **setiap** sempadan daripada peta pulau ucapan (senyap <−45 dB ≥40 ms) dan peta frikatif /s/, tanpa Whisper semula.
+
+| Ayat | V3 | V3.1 |
+|---|---|---|
+| "…baiklah bina rumah di pantai **pula tuan puan**." | tamat 7.74 s | tamat **8.18 s** (ucapan tamat 8.10 s) |
+| "**ber**keluasan 6,081 kaki **persegi**" | 24.51–26.97 s ("ber-" & "-gi" terpotong) | **24.76 s**–… ("ber-" bermula 24.81 s; /s/ "persegi" pada 27.16 s) |
+| "…kaki persegi dan ke **atas**." | tamat 33.32 s | tamat **33.68 s** (/s/ akhir "atas" berakhir ~33.6 s) |
+| "Design boleh **custom**." | tamat 34.63 s | tamat **34.90 s** |
+| "…dengan **padang bola**." | tamat 38.98 s | tamat **39.42 s** ("padang bola" pada 38.84–39.36 s) |
+| "Dah akses jalan **tar**," | tamat 45.99 s | tamat **46.33 s** |
+| "600 meter je tuan **puan**." | tamat 53.85 s | tamat **54.14 s** |
+| "…Masjid Kuala Semerak tuan **puan**." | tamat 70.45 s | tamat **70.92 s** |
+| "…PETRON Semerak tuan **puan**." | tamat 75.58 s | tamat **75.84 s** |
+
+### Pembersihan
+- **Dibuang:** "tuan puan" berganda selepas "kat sini" dan "jalan tar"; "hot base ni juga dah ada"; ulangan lokasi pantai; ulangan kejiranan; "Haa, kat sini tu".
+- **Jeda janggal dipendekkan:** sebelum "Design" (0.37 s), sebelum "tunggu apa lagi" (0.49 s) dan sebelum "Cepat-cepat" (0.81 s).
+- **Dikekalkan (tidak boleh dipotong tanpa memotong suku kata):**
+  - "Haa," yang bercantum terus dengan "hari ni…", "dan kalau…" dan "ni anak-anak…".
+  - "…persegi tuan puan, di mana tuan puan…": tiada jeda selamat.
+- Semua 19 sambungan diukur senyap (−55 hingga −75 dB RMS ±10 ms), dengan fade 12 ms.
+- **Tempoh akhir: 72.8 s, 20 segmen** (dalam had 75 s). Audio presenter asal: −16.5 LUFS, tanpa pemprosesan.
+- **Sari kata:** cap masa Whisper yang jatuh dalam senyap (hanyut awal) dijajarkan ke onset ucapan sebenar seterusnya.
+- **Grafik:** semua grafik diselaraskan semula dengan onset sebenar: pakej (19.78/20.02/20.60/21.47 s), "kat sini" (23.41 s), "berkeluasan" (24.81 s), "seribu…" (30.96 s), "dan ke atas" (~33.0 s), masjid (69.05 s), PETRON (74.20 s).
+
+### Hook
+- Hook kini berada **di atas kepala**, tanpa pertindihan (kesan teks di belakang presenter dibuang). Kepala tertinggi sepanjang 4 s ialah y≈672, jadi dasar kumpulan hook diletakkan pada y≈628. Bahagian atas ≥ y 480 berada dalam zon kulit muka 4:5.
+- Kedua-dua baris dimuatkan ke lebar maksimum zon selamat, 843 px dakwat (x 60–960, pusat 510), termasuk overshoot pop (≤1.5%) dan zum keyframe (≤2%).
+- **Had fizikal:** baris 1 ("TAKUT DILAMBUNG OMBAK?", 22 aksara Montserrat Black) sudah hampir memenuhi lebar zon selamat dalam V3, jadi ia hanya boleh membesar ~4% tanpa memecah baris atau memampatkan fon. Baris 2 membesar **~37%**. Hierarki kini lebih kuat (baris 2 kuning ≈1.5× tinggi baris 1).
+
+### Padang bola (rakaman produksi baharu)
+- **Fail:** `padang-bola-v3.mov`: 1080×1920, HEVC SDR BT.709, ~89.9 fps, 12 s, tiada audio. Pan ke kanan merentasi padang bola sebenar: tiang gol pada 0–4 s; jalan dan rumah berdekatan lot pada 6–11 s, selaras dengan "Kawasan Padang Bola" dalam peta rujukan.
+- **Segmen dipilih:** 0.30–2.66 s (tiang gol jelas), gerak perlahan 0.85x, zum keyframe 1.10→1.02.
+- **Peralihan sepadan gerak isyarat:** freeze frame editorial pada "padang bola" (38.84–39.42 s, tangan kanan menunjuk ke kanan), kemudian **tolakan mendatar ke kiri** dengan kabur gerakan (0.4 s), searah dengan pan kamera ke kanan.
+- **Kesinambungan:** kad gerak isyarat "PADANG BOLA" terbang dari kedudukan rehatnya dan **mendarat sebagai label dijejak** di atas palang tiang gol sebenar. Penjejakan dibuat dengan korelasi fasa pan per bingkai, dengan garis penunjuk dan titik pada palang.
+- Sari kata "anak-anak boleh **main bola**" dipaparkan di atas B-roll. Tiada overlay tambahan.

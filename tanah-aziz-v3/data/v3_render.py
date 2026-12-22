@@ -234,18 +234,25 @@ def sim(theta, s, c):
 
 # ---------------- sari kata ----------------
 CUES = [(0.38, 'Kalau takut dilambung ombak,'), (2.12, 'jangan berumah di pantai,'), (3.56, 'tapi kalau takut hadap jem,'),
-        (5.74, 'baiklah bina rumah di pantai pula tuan puan.'), (8.70, 'Hari ni Abe ada di tanah'),
+        (5.74, 'baiklah bina rumah di pantai pula tuan puan.'), (8.34, 'Haa, hari ni Abe ada di tanah'),
         (10.45, 'dekat dengan <span class="y">Pantai Bisikan Bayu</span> tuan puan,'),
         (14.30, 'di mana kita ada di <span class="y">Semerak, Tok Bali</span> sekarang ni,'),
         (16.69, 'Abe ada satu <span class="y">lot banglo</span>'), (18.01, 'untuk dibina rumah bersama'),
         (19.66, '<span class="y">pakej bina rumah</span>'), (20.60, 'bersama <span class="y">Mahligai Idaman.</span>'),
-        (22.69, 'Tanahnya kat sini,'), (24.41, 'berkeluasan <span class="y">6,081 kaki persegi,</span>'),
+        (22.69, 'Tanahnya kat sini,'), (24.78, 'berkeluasan <span class="y">6,081 kaki persegi</span> tuan puan,'),
         (27.62, 'di mana tuan puan boleh bina rumah'), (29.66, 'berkeluasan bermula <span class="y">1,400</span>'),
         (31.89, '<span class="y">kaki persegi</span> dan ke atas.'), (33.88, 'Design boleh custom.'),
         (35.07, 'Yang best ni tuan puan,'), (36.47, 'tanah ni bersebelahan dengan <span class="y">padang bola.</span>'),
-        (39.57, 'Ni anak-anak boleh main bola tuan puan lepas ni.'),
+        (39.86, 'Haa, ni anak-anak boleh <span class="y">main bola</span>'), (41.40, 'tuan puan lepas ni.'),
         (66.68, 'Dan kalau tuan puan ke kanan,'), (68.28, 'akan jumpa <span class="y">Masjid Kuala Semerak</span> tuan puan.'),
         (71.43, 'Kalau ke kiri pulak,'), (72.30, 'menghala ke Besut tu,'), (73.37, 'akan jumpalah <span class="y">PETRON Semerak</span> tuan puan.')]
+_sil = np.load('work/db10.npy') < -45
+ONS = [i / 100 for i in range(4, len(_sil)) if not _sil[i] and _sil[i - 4:i].all()]      # onset ucapan selepas >=40 ms senyap
+def snap_cue(w):
+    """Masa Whisper dalam ucapan -> kekal; jatuh dalam senyap (hanyut awal) -> onset ucapan seterusnya (<=0.7 s)."""
+    if not _sil[int(round(w * 100))]: return w
+    c = [o for o in ONS if w <= o <= w + 0.70]; return c[0] if c else w
+CUES = [(snap_cue(w), x) for w, x in CUES]
 CO = [(s2o(ts), j) for j, (ts, _) in enumerate(CUES)]
 def subs(F, t):
     cur = None
@@ -270,13 +277,15 @@ def comp_matte(F, P, a, k=1.0):
 def sc_hook(ts, t):
     s = kf(ts, [(0.34, 1.12), (4.30, 1.06)], eo); P, a = presenter(int(round(ts * 25)), s, 540, 1150)
     F = P.copy()
-    # tipografi DI BELAKANG presenter (matte dikomposit semula atas teks)
-    T = F.copy(); z = 1.0 + 0.035 * c01(t / 4.0)
-    w1 = sz('hk1')[0]; s1 = min(1.0, 830 / w1) * z; s2 = s1                    # skala sama -> baris 2 kekal 85/72 = 1.18x baris 1
-    u1 = (t - 0.0) / 0.42; u2 = (t - s2o(2.05)) / 0.42; ex = ss((t - 3.72) / 0.28)
-    place(T, 'hk1', 510, 572 - 10 * ex, s1 * (0.55 + 0.45 * bo(u1)) * (1 + 0.04 * ex), ss(u1 * 1.6) * (1 - ex), ay=0.5)
-    place(T, 'hk2', 510, 668 - 10 * ex, s2 * (0.55 + 0.45 * bo(u2)) * (1 + 0.04 * ex), ss(u2 * 1.6) * (1 - ex), ay=0.5)
-    return comp_matte(T, P, a)
+    # V3.1: hook DI ATAS kepala (kepala tertinggi y~672 sepanjang 4 s -> dasar kumpulan y<=630), tiada pertindihan dengan presenter.
+    # Lebar dakwat maksimum 860 px (zon selamat x 60-960, pusat 510) termasuk overshoot pop (<=1.5%) dan zum keyframe (<=2%).
+    z = 1.0 + 0.02 * eo(t / 4.0); W0 = 860 / (1.015 * 1.02)
+    s1 = W0 / sz('hk1')[0] * z; s2 = W0 / sz('hk2')[0] * z
+    u1 = t / 0.40; u2 = (t - s2o(2.05)) / 0.40; ex = ss((t - 3.70) / 0.30)
+    h1, h2 = sz('hk1', s1)[1], sz('hk2', s2)[1]; yb = 628; y2 = yb - h2 / 2; y1 = y2 - h2 / 2 - 24 - h1 / 2
+    place(F, 'hk1', 510, y1 - 14 * ex + 18 * (1 - eo(u1)), s1 * (0.62 + 0.38 * bo(u1, 0.9)), ss(u1 * 1.6) * (1 - ex))
+    place(F, 'hk2', 510, y2 - 14 * ex + 18 * (1 - eo(u2)), s2 * (0.62 + 0.38 * bo(u2, 0.9)), ss(u2 * 1.6) * (1 - ex))
+    return F
 
 def map_frame(tau):
     """Peta vektor -> realiti (tau = masa sejak mula peralihan, 0..~3.5 s)."""
@@ -330,13 +339,13 @@ def sc_map(ts, t):
         P = cv2.GaussianBlur(P, (0, 0), 0.1 + 14 * ss(tau / 0.5))
         Mf = map_frame(tau); k = ss((tau - 0.15) / 0.35); F = P * (1 - k) + Mf * k
     else: F = map_frame(tau)
-    if tau > 3.20:                                                     # keluar: zum ke lot -> potong ke presenter
-        z = 1 + 0.18 * ei2((tau - 3.20) / 0.25); cl = pt([LOT_C], Gd(max(0, (tau - 2.9) * .5)) @ H)[0]; F = xf(F, z, cl[0], cl[1])
+    if tau > 3.63:                                                     # keluar: zum ke lot -> potong ke presenter (seg tamat 8.18)
+        z = 1 + 0.18 * ei2((tau - 3.63) / 0.25); cl = pt([LOT_C], Gd(max(0, (tau - 2.9) * .5)) @ H)[0]; F = xf(F, z, cl[0], cl[1])
     return F
 ei2 = lambda x: c01(x) ** 2
 
 def sc_pres(ts, t):
-    o = s2o(8.68); s = kf(t, [(o, 1.20), (o + 0.40, 1.08), (s2o(13.5), 1.12)], eo)
+    o = s2o(8.32); s = kf(t, [(o, 1.20), (o + 0.40, 1.08), (s2o(13.5), 1.12)], eo)
     F, _ = presenter(int(round(ts * 25)), s, 540, 1050)
     if 14.40 <= ts <= 16.2: u = (ts - 14.45) / 0.4; place(F, 'loc', 510, 300, 0.95, ss(u) * ss((16.1 - ts) / 0.2), rev=eo(u))
     return F
@@ -413,14 +422,14 @@ def sc_pakej(ts, t):
     # tipografi kinetik berurutan
     def kin(k, t0, y, smax, dy=34):
         uu = (ts - t0) / 0.42; s_ = min(smax, 800 / sz(k)[0]) * (0.7 + 0.3 * bo(uu)); place(F, k, 510, y + dy * (1 - eo(uu)), s_, ss(uu * 1.8))
-    kin('pk_a', 19.62, 1012, 1.0, 20); kin('pk_b', 19.94, 1098, 1.0); kin('pk_c', 20.42, 1210, 1.0); kin('pk_d', 21.32, 1300, 1.0, 16)
+    kin('pk_a', 19.74, 1012, 1.0, 20); kin('pk_b', 20.02, 1098, 1.0); kin('pk_c', 20.56, 1210, 1.0); kin('pk_d', 21.45, 1300, 1.0, 16)
     return F
 
 # --- PETA INTERAKTIF + BLUEPRINT pada 4B3E (sempadan dijejak V1) ---
 PXM0 = np.sqrt(cv2.contourArea(LOT_D0.astype(np.float32)) / 565.0)    # px/m pada bingkai-0 dron
 FP0 = (lambda c: [(c[0] - 5.0 * PXM0, c[1] - 6.5 * PXM0), (c[0] + 5.0 * PXM0, c[1] - 6.5 * PXM0), (c[0] + 5.0 * PXM0, c[1] + 6.5 * PXM0), (c[0] - 5.0 * PXM0, c[1] + 6.5 * PXM0)])(LOT_D0.mean(0) + np.array([8, 6]))
 def sc_land(ts, t):
-    td = 1.0 + (ts - 22.62) * 0.56; D = look(drone('4B3E', td)).astype(np.float32); Gm = Gd(td)
+    td = 1.0 + (t - s2o(22.62)) * 0.60; D = look(drone('4B3E', td)).astype(np.float32); Gm = Gd(td)
     L = pt(LOT_D0, Gm); cl = L.mean(0); kpx = PXM0 * np.sqrt(abs(np.linalg.det(Gm[:2, :2])))
     PH = 48; phi = np.radians(PH * eio((ts - 28.35) / 0.95)); zin = 1.0 + 0.22 * (1 - eo((ts - 22.62) / 0.6))
     Fd = D; F0 = None
@@ -444,16 +453,16 @@ def sc_land(ts, t):
     fill(F, Ls, YEL, 0.16 * ss((ts - 23.0) / 0.4) * (1 - 0.6 * ss((ts - 28.4) / 0.5)))
     line(F, Ls, YEL, 6, 1.0, prog=eo((ts - 22.65) / 0.65), closed=True)
     for j, q in enumerate(Ls): uu = (ts - 22.65 - 0.1 * j) / 0.3; dot(F, q, 8 * bo(uu), WHT, ss(uu * 2), ring=YEL, ring_th=4)
-    F = pulse(F, cs, ts, 23.22, YEL, 2, 110)
+    F = pulse(F, cs, ts, 23.41, YEL, 2, 110)
     # kad keluasan (dari hotspot)
-    ua = (ts - 24.40) / 0.45; ka = ss(ua * 1.6) * (1 - ss((ts - 27.45) / 0.3))
+    ua = (ts - 24.80) / 0.45; ka = ss(ua * 1.6) * (1 - ss((ts - 27.75) / 0.3))
     if ka > 0:
         cy = 360; line(F, [cs, (cs[0] * 0.3 + 510 * 0.7, cy + 120)], WHT, 3, 0.8 * ka, prog=eo(ua)); dot(F, cs, 9, WHT, ka, ring=YEL)
         place(F, 'kc', 510, cy, 0.95 * (0.6 + 0.4 * bo(ua)), ka)
     # BLUEPRINT KONSEP: grid tinjauan -> tapak -> dinding -> bumbung
     bp = ts - 27.62
     if bp > 0:
-        grow = 1 + 0.12 * eio((ts - 32.62) / 0.6); fpc = np.mean(FP0, 0); FP = [tuple(fpc + (np.array(q) - fpc) * grow) for q in FP0]
+        grow = 1 + 0.12 * eio((ts - 32.95) / 0.6); fpc = np.mean(FP0, 0); FP = [tuple(fpc + (np.array(q) - fpc) * grow) for q in FP0]
         FPd = pt(FP, Gm)
         # grid tinjauan dalam lot
         ga = ss((bp - 0.1) / 0.5) * (1 - 0.5 * ss((bp - 2.0) / 0.6)); gm = _mask()
@@ -480,7 +489,7 @@ def sc_land(ts, t):
             blend(F, mw, WHT, 0.95); blend(F, myl, WHT, 1.0)
             place(F, 'disc', 510, 1262, 0.92, ss(hp * 3))
         # kad 1,400 KPS & KE ATAS
-        ur = (ts - 30.80) / 0.45; ra = ss(ur * 1.6) * (1 - ss((ts - 33.55) / 0.3))
+        ur = (ts - 30.92) / 0.45; ra = ss(ur * 1.6) * (1 - ss((ts - 33.74) / 0.12))
         if ra > 0: place(F, 'rc', 510, 360, 0.95 * (0.6 + 0.4 * bo(ur)), ra)
         ws_ = [sz(k, 0.8)[0] for k in ('d1', 'd2', 'd3')]; x = 510 - (sum(ws_) + 48) / 2
         for (k, t0), wk in zip([('d1', 33.88), ('d2', 34.12), ('d3', 34.26)], ws_):
@@ -500,45 +509,76 @@ def outline_freeze(P, a, k):
     ring = cv2.GaussianBlur(ring.astype(np.float32), (0, 0), 1.2)[:, :, None] * k
     F = bg * (1 - ring) + WHT * ring; aa = a[:, :, None]; return F * (1 - aa) + P * aa
 def sc_padang(ts, t):
-    FR = 38.36; frz = ts >= FR; tsv = FR if frz else ts
+    FR = 38.84; frz = ts >= FR; tsv = FR if frz else ts
     s = kf(ts, [(35.08, 1.06), (36.4, 1.10)], eo); P, a = presenter(int(round(tsv * 25)), s, 540, 1100)
     F = P.copy(); k = ss((ts - FR) / 0.12) if frz else 0
     if frz:
         F = outline_freeze(P, a, k); F = xf(F, 1 + 0.03 * eo((ts - FR) / 0.6), 330, 700)
     hk = lambda q: np.array([540 + (q[0] - 540) * s, 1100 + (q[1] - 1100) * s])
     # "SEBELAH" lekat pada tangan kiri yang menyapu, kemudian kad PADANG BOLA lahir dari tangan
-    p, r = follow('padang_kiri', ts, 36.9, (300, 480), 37.86, 0.08, (150, -70)); p = hk(p) if r < 1 else p
+    p, r = follow('padang_kiri', ts, 36.9, (300, 450), 37.86, 0.08, (150, -70)); p = hk(p) if r < 1 else p
     u = (ts - 36.95) / 0.35; sk = 0.85 * (0.6 + 0.4 * bo(u)); p = clampc('g_seb', p, 0.85); place(F, 'g_seb', p[0], p[1], sk, ss(u * 1.8))
     q, r2 = follow('padang_kiri', ts, 37.8, (300, 600), 38.05, 0.05, (140, 20)); q = hk(q) if r2 < 1 else q
-    u2 = (ts - 37.80) / 0.35; q = clampc('g_pb', q, 1.1); place(F, 'g_pb', q[0], q[1], 1.1 * (0.35 + 0.65 * bo(u2)), ss(u2 * 2))
+    u2 = (ts - 37.80) / 0.35; q = clampc('g_pb', q, 1.1)
+    if not frz: place(F, 'g_pb', q[0], q[1], 1.1 * (0.35 + 0.65 * bo(u2)), ss(u2 * 2))
     return F
 def sc_masjid(ts, t):
     s = kf(ts, [(66.6, 1.05), (68.0, 1.10)], eo); P, a = presenter(int(round(ts * 25)), s, 540, 1000)
     F = P.copy(); hk = lambda q: np.array([540 + (q[0] - 540) * s, 1000 + (q[1] - 1000) * s])
     rest = (560, 330)
-    if ts < 69.65: p = hk(hand('masjid', ts, 0.08)) + np.array([-120, 40]); p = np.clip(p, [60, 240], [1000, 1460])
+    if ts < 69.85: p = hk(hand('masjid', ts, 0.08)) + np.array([-120, 40]); p = np.clip(p, [60, 240], [1000, 1460])
     else: p = None
-    hp = hk(hand('masjid', min(ts, 69.65), 0.08)) + np.array([-120, 40]); hp = np.clip(hp, [60, 240], [1000, 1460])
-    r = eio((ts - 69.65) / 0.55); pos = hp * (1 - r) + np.array(rest) * r
-    u = (ts - 68.85) / 0.40; pos = clampc('g_mq', pos, 0.88); place(F, 'g_mq', pos[0], pos[1], 0.88 * (0.3 + 0.7 * bo(u)), ss(u * 2))
+    hp = hk(hand('masjid', min(ts, 69.85), 0.08)) + np.array([-120, 40]); hp = np.clip(hp, [60, 240], [1000, 1460])
+    r = eio((ts - 69.85) / 0.55); pos = hp * (1 - r) + np.array(rest) * r
+    u = (ts - 69.05) / 0.40; pos = clampc('g_mq', pos, 0.88); place(F, 'g_mq', pos[0], pos[1], 0.88 * (0.3 + 0.7 * bo(u)), ss(u * 2))
     return F
 def sc_petron(ts, t):
     s = kf(ts, [(71.36, 1.08), (72.6, 1.12)], eo); P, a = presenter(int(round(ts * 25)), s, 540, 1000)
     F = P.copy(); hk = lambda q: np.array([540 + (q[0] - 540) * s, 1000 + (q[1] - 1000) * s])
     # kad masjid berkumpul ke atas (kecil) sebagai panel rujukan
     um = eio((ts - 71.40) / 0.6); place(F, 'g_mq', 560 - 210 * um, 330 - 30 * um, 0.88 - 0.22 * um, 1.0 - 0.10 * um)
-    hp = hk(hand('petron', min(ts, 74.45), 0.08)) + np.array([-150, -40]); hp = np.clip(hp, [60, 240], [1000, 1460])
-    r = eio((ts - 74.45) / 0.55); pos = hp * (1 - r) + np.array((640, 470)) * r
-    u = (ts - 73.95) / 0.40; pos = clampc('g_pt', pos, 0.88); place(F, 'g_pt', pos[0], pos[1], 0.88 * (0.3 + 0.7 * bo(u)), ss(u * 2))
+    hp = hk(hand('petron', min(ts, 74.70), 0.08)) + np.array([-150, -40]); hp = np.clip(hp, [60, 240], [1000, 1460])
+    r = eio((ts - 74.70) / 0.55); pos = hp * (1 - r) + np.array((640, 470)) * r
+    u = (ts - 74.20) / 0.40; pos = clampc('g_pt', pos, 0.88); place(F, 'g_pt', pos[0], pos[1], 0.88 * (0.3 + 0.7 * bo(u)), ss(u * 2))
     return F
+
+# --- B-ROLL PADANG BOLA (rakaman produksi baharu, pan ke kanan, 89.87 fps) + peralihan tolak sepadan gerak isyarat ---
+PB = Reader('assets/src/padang-bola-v3.mov'); PB_FPS = 89.86791506437051; PB_X = np.load('work/padang_pan.npy')
+GOAL0 = (955.0, 960.0, 27)                                            # palang atas tiang gol pada bingkai 27 (diukur)
+TB = s2o(39.84); PW = 0.20                                            # sempadan presenter -> B-roll, separuh tetingkap tolak
+def broll_t(t): return 0.30 + max(0.0, t - TB) * 0.85                 # gerak perlahan 0.85x (sumber 90 fps)
+def broll_z(t): return kf(t - TB, [(0, 1.10), (2.78, 1.02)], eo)
+def goal_pt(t):
+    fb = broll_t(t); i = int(round(fb * PB_FPS)); x = GOAL0[0] + PB_X[min(i, len(PB_X) - 1)] - PB_X[GOAL0[2]]; z = broll_z(t)
+    return np.array([540 + (x - 540) * z, 1100 + (GOAL0[1] - 1100) * z])
+def sc_broll(ts, t):
+    f = PB.get(int(round(broll_t(t) * PB_FPS))); return look(xf(f, broll_z(t), 540, 1100)).astype(np.float32)
+def card_bridge(F, t):
+    """Kad PADANG BOLA: dari kedudukan rehat semasa beku -> terbang & mendarat sebagai label dijejak pada tiang gol sebenar."""
+    t0 = s2o(38.84); t1 = TB + 2.78
+    if not (t0 <= t < t1): return F
+    rest = np.array(clampc('g_pb', (300, 600), 1.1)); g = goal_pt(t); land = np.array(clampc('g_pb', (g[0], g[1] - 190), 1.0))
+    k = eio((t - (TB - PW)) / (2 * PW + 0.25)); p = rest * (1 - k) + land * k; sc = 1.1 - 0.1 * k
+    a = 1 - ss((t - (t1 - 0.30)) / 0.30)
+    if k > 0.6:                                                       # garis penunjuk ke palang tiang gol
+        la = a * ss((k - 0.6) / 0.4); line(F, [(p[0], p[1] + sz('g_pb', sc)[1]), (g[0], g[1] - 6)], WHT, 3, 0.9 * la); dot(F, g, 8, WHT, la, ring=YEL)
+    return place(F, 'g_pb', p[0], p[1], sc, a)
+def push(A, B, k):
+    """Tolak mendatar ke kiri (ikut tangan kanan yang menunjuk ke kanan) dengan kabur gerakan."""
+    off = int(round(1080 * k)); F = np.empty_like(A); F[:, :1080 - off] = A[:, off:]; F[:, 1080 - off:] = B[:, :off]
+    L = int(70 * np.sin(np.pi * k)); return cv2.blur(F, (L, 1)) if L >= 3 else F
 
 def frame(t):
     ts = o2s(t)
+    if TB - PW <= t < TB + PW:
+        k = eio((t - (TB - PW)) / (2 * PW)); A = sc_padang(o2s(min(t, TB - 0.04)), t); B = sc_broll(39.84, t)
+        F = card_bridge(push(A, B, k), t); return np.clip(subs(F, t), 0, 255).astype(np.uint8)
     if ts < 4.30: F = sc_hook(ts, t)
-    elif ts < 7.80: F = sc_map(ts, t)
+    elif ts < 8.25: F = sc_map(ts, t)
     elif 16.60 <= ts < 22.40: F = sc_pakej(ts, t)
     elif 22.60 <= ts < 34.70: F = sc_land(ts, t)
-    elif 35.00 <= ts < 39.00: F = sc_padang(ts, t)
+    elif 35.00 <= ts < 39.50: F = card_bridge(sc_padang(ts, t), t)
+    elif 39.80 <= ts < 42.70: F = card_bridge(sc_broll(ts, t), t)
     elif 66.50 <= ts < 70.50: F = sc_masjid(ts, t)
     elif 71.30 <= ts < 75.60: F = sc_petron(ts, t)
     else: F = sc_pres(ts, t)
