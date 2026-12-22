@@ -258,3 +258,48 @@ Kesimpulan: ucapan ialah **"enam ratus meter je"**. Whisper tersilap dengar seba
 - **Peta rujukan:** digunakan sebagai data geometri sahaja. Peta dilukis semula secara vektor daripada koordinat yang disahkan (GCP V1 dan `VF_copy_4B3E`). Imej asal tidak dimasukkan ke dalam garis masa atau sebagai overlay.
 - **Harga:** RM388,000 tidak dipaparkan.
 - **Seterusnya:** menunggu pilihan hook akhir sebelum pratonton gerakan.
+
+---
+
+## M. Pratonton gerakan (720×1280, 25 fps): kelulusan kreatif akhir
+
+**Hook diluluskan:** "TAKUT DILAMBUNG OMBAK?" (putih) / "TENGOK TANAH NI!" (kuning #FFC83D, ~18% lebih besar). Spesifikasi:
+- Montserrat Black, berpusat, 4 s.
+- Muncul dengan *scale pop* (back-out).
+- Zum keyframe halus 1.00→1.035 sepanjang tempoh hook.
+- **Teks di belakang presenter:** matte RVM dikomposit semula di atas teks. Pertindihan dihadkan supaya hanya rambut menyentuh baris 2, kerana pertindihan penuh menutup huruf "TA" dalam "TANAH". Baris 1 dimuatkan ke lebar ~830 px dalam zon selamat; baris 2 guna skala yang sama, jadi kekal 1.18×.
+- Baris 1 muncul seiring "Kalau takut dilambung ombak". Baris 2 muncul selepas "ombak".
+- Punch-in presenter 1.12→1.06.
+
+| Fail | Sumber | Kandungan |
+|---|---|---|
+| `TA-V3-PRATONTON-1-HOOK-PETA` | 0.30–13.60 | Hook → zum menembusi presenter → peta vektor dilukis (jalan, lot jiran, padang, PT 9324) → peta berputar 180° dan berskala mengikut homografi GCP V1 sehingga terkunci pada dron 4B3E → sempadan mengikut jejak V1 → kembali ke presenter |
+| `TA-V3-PRATONTON-2-PAKEJ` | 14.05–22.40 | Tag lokasi → multi-panel (presenter · dron 1A84 tanah sebenar · wireframe rumah konsep + penafian) → tipografi kinetik berurutan PAKEJ / **BINA RUMAH** / **BERSERTA TANAH** / BERSAMA MAHLIGAI IDAMAN |
+| `TA-V3-PRATONTON-3-GERAK-ISYARAT` | 35.05–39.00 + 66.55–75.60 | 3 gerak isyarat sebenar (lihat di bawah) |
+| `TA-V3-PRATONTON-4-BLUEPRINT` | 22.60–34.65 | Peta interaktif (sempadan dijejak, *hotspot* berdenyut, kad 6,081 KPS) → kad dron condong 48° → grid tinjauan → tapak → dinding → bumbung (rumah generik ~130 m² ≈ 1,400 kps, skala sebenar ikut px/m lot) → kad 1,400 KPS & KE ATAS → "Design boleh custom" (bumbung bertukar gable → hip → rata) |
+
+### Gerak isyarat
+Penjejakan separa manual: arah tunjuk ditetapkan secara manual, kemudian titik hujung siluet matte dikira dan dilicinkan dengan Savitzky-Golay. Grafik dikekang dalam zon selamat.
+
+1. **Padang bola:** sapuan tangan kiri. "SEBELAH" melekat pada tangan, kemudian kad PADANG BOLA lahir dari tangan dan dilepaskan ke kedudukan rehat. Diikuti **freeze frame editorial** (0.6 s): latar dinyahtepu dan presenter diberi garis tepi putih.
+2. **Masjid Kuala Semerak 1 KM:** lengan diangkat. Kad mengikut tangan, kemudian berehat di atas.
+3. **PETRON Semerak 1.5 KM:** lengan lurus. Kad masjid mengecil ke panel rujukan, dan kad PETRON lahir dari tangan.
+
+Isyarat "jalan tar" tidak digunakan kerana tangan kurang jelas. Tiga isyarat masih dalam had 3–4 yang diluluskan.
+
+### Kepatuhan
+- Tiada imej rujukan dalam garis masa: peta dilukis semula secara vektor daripada koordinat (`G['poly']` + H).
+- Tiada harga, muzik atau SFX. Audio presenter asal digunakan dengan fade 12 ms di setiap potongan.
+- Penafian "ILUSTRASI KONSEP SAHAJA — BUKAN PELAN BINAAN YANG DILULUSKAN" dipaparkan setiap kali wireframe kelihatan.
+- Tiada pin atau anak panah arah untuk masjid, PETRON atau pantai.
+- Audit zon selamat (x 60–960, y 220–1470) dibuat secara automatik semasa render.
+
+### Sari kata yang perlu disahkan
+- "tapi kalau takut **hadap jem**" (Whisper: "hadap jam"). Ditafsir sebagai *jem* = kesesakan lalu lintas.
+- "**menghala ke Besut** tu" (Whisper: "mahala ke besuk").
+
+### Keputusan semakan teknikal
+- Tempoh pratonton: 12.3 s, 7.8 s, 12.0 s dan 10.2 s.
+- Kesemuanya 720×1280 pada 25 fps.
+- Audit zon selamat: **0 pelanggaran** untuk keempat-empat pratonton.
+- Audio pratonton 1: −17.1 LUFS, puncak −0.6 dBFS (audio asal tanpa pemprosesan).

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><title>Sprite V3</title>
+<!-- Tanah Aziz V3 — sprite tipografi "Interactive Architectural Documentary". Setiap ?id= dirender sendirian (latar lutsinar, DPR 2).
+     Fon: Montserrat (OFL) 600/800/900. Warna: #FFFFFF, #FFC83D; merah jenama #D81E3C untuk CTA sahaja. -->
+<style>
+@font-face{font-family:M;font-weight:600;src:url(../assets/fonts/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(../assets/fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:M;font-weight:900;src:url(../assets/fonts/montserrat-latin-900-normal.woff2)}
+html,body{margin:0;background:transparent;font-family:M;color:#fff}
+#s{position:absolute;left:40px;top:40px;display:inline-block;white-space:nowrap;line-height:1}
+.y{color:#FFC83D}
+.sh{text-shadow:0 3px 4px rgba(0,0,0,.45),0 8px 26px rgba(0,0,0,.35)}
+.sh2{text-shadow:0 2px 2px rgba(0,0,0,.6),0 0 3px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.45)}
+.b9{font-weight:900}.b8{font-weight:800}.b6{font-weight:600}
+.sub{font-weight:800;font-size:46px;text-align:center;line-height:1.16;white-space:normal;width:820px}
+.tag{font-weight:600;letter-spacing:.16em;font-size:30px;display:flex;align-items:center;gap:16px}
+.tag i{display:block;width:56px;height:5px;background:#FFC83D;border-radius:3px}
+.pill{display:inline-block;padding:9px 20px 10px;border-radius:999px;background:rgba(14,17,22,.78);border:2px solid rgba(255,255,255,.22);font-weight:800;font-size:26px;letter-spacing:.08em}
+.pill.lot{background:#FFC83D;color:#14171c;border:none;font-weight:900;font-size:34px;letter-spacing:.04em}
+.pill.lot small{font-weight:800;font-size:24px;opacity:.85;margin-left:10px}
+.card{background:rgba(12,14,18,.66);border:2px solid rgba(255,255,255,.16);border-radius:26px;padding:22px 34px 26px;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.card .k{font-weight:600;font-size:28px;letter-spacing:.2em}
+.gc{display:flex;align-items:center;gap:24px;padding:18px 30px 20px 18px;background:rgba(12,14,18,.62);border:2px solid rgba(255,255,255,.16);border-top:6px solid #FFC83D;border-radius:24px;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.gc .ic{flex:none;width:88px;height:88px;border-radius:50%;background:#FFC83D;display:flex;align-items:center;justify-content:center}
+.gc .ic svg{width:54px;height:54px;fill:none;stroke:#14171c;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.gc .nm{font-weight:800;font-size:30px;letter-spacing:.06em;line-height:1.15}
+.gc .ds{font-weight:900;font-size:76px;color:#FFC83D;line-height:1;margin-top:6px}
+.disc{font-weight:800;font-size:22px;letter-spacing:.1em;text-align:center;line-height:1.35;padding:10px 22px 12px;border:2px solid rgba(255,200,61,.9);border-radius:12px;background:rgba(12,14,18,.6)}
+.disc b{color:#FFC83D;font-weight:900}
+</style></head><body><div id="s"></div>
+<script>
+const ic={
+ ball:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m12 7 4.2 3-1.6 5h-5.2l-1.6-5z"/><path d="M12 2v5M21.5 9.5l-5.3.5M18 20l-3.4-5M6 20l3.4-5M2.5 9.5l5.3.5"/></svg>',
+ road:'<svg viewBox="0 0 24 24"><path d="M4 21 9 3M20 21 15 3M12 4v3M12 10v3M12 16v4"/></svg>',
+ mosque:'<svg viewBox="0 0 24 24"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>',
+ fuel:'<svg viewBox="0 0 24 24"><line x1="3" x2="15" y1="22" y2="22"/><line x1="4" x2="14" y1="9" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>'};
+const gc=(i,a,b,d)=>`<div class="gc sh2"><div class="ic">${ic[i]}</div><div><div class="nm">${a}${b?'<br>'+b:''}</div>${d?'<div class="ds">'+d+'</div>':''}</div></div>`;
+const S={
+ // HOOK (diluluskan): baris 2 ~18% lebih besar
+ hk1:'<span class="b9 sh" style="font-size:72px;letter-spacing:-.01em">TAKUT DILAMBUNG OMBAK?</span>',
+ hk2:'<span class="b9 sh y" style="font-size:85px;letter-spacing:-.01em">TENGOK TANAH NI!</span>',
+ loc:'<div class="tag sh2"><i></i>KUALA SEMERAK · TOK BALI</div>',
+ // PETA VEKTOR (label dicipta semula; geometri dari data rujukan disahkan)
+ m_sj:'<span class="pill">SIMPANAN JALAN</span>', m_pb:'<span class="pill">KAWASAN PADANG BOLA</span>',
+ m_73:'<span class="pill">13273</span>', m_72:'<span class="pill">13272</span>', m_70:'<span class="pill">13270</span>',
+ m_lot:'<span class="pill lot">PT 9324<small>565 m²</small></span>',
+ // PAKEJ (tarikan utama)
+ pk_a:'<span class="b6 sh2" style="font-size:40px;letter-spacing:.34em">PAKEJ</span>',
+ pk_b:'<span class="b9 sh" style="font-size:118px;letter-spacing:-.01em">BINA RUMAH</span>',
+ pk_c:'<span class="b9 sh y" style="font-size:118px;letter-spacing:-.01em">BERSERTA TANAH</span>',
+ pk_d:'<span class="b8 sh2" style="font-size:32px;letter-spacing:.12em">BERSAMA MAHLIGAI IDAMAN</span>',
+ pn_p:'<span class="pill">PRESENTER</span>', pn_t:'<span class="pill">TANAH</span>', pn_r:'<span class="pill">RUMAH · KONSEP</span>',
+ disc:'<div class="disc sh2"><b>ILUSTRASI KONSEP SAHAJA</b><br>BUKAN PELAN BINAAN YANG DILULUSKAN</div>',
+ disc_s:'<div class="disc sh2" style="font-size:17px;padding:7px 14px 9px"><b>ILUSTRASI KONSEP SAHAJA</b><br>BUKAN PELAN BINAAN<br>YANG DILULUSKAN</div>',
+ // PETA INTERAKTIF / BLUEPRINT
+ kc:'<div class="card sh2" style="text-align:center"><div class="k">PT 9324 · KELUASAN TANAH</div><div style="margin-top:10px"><span class="b9 y" style="font-size:120px;letter-spacing:-.02em">6,081</span> <span class="b9" style="font-size:66px">KPS</span></div><div class="b8" style="font-size:34px;margin-top:6px;opacity:.9">565 m²</div></div>',
+ rc:'<div class="card sh2" style="text-align:center"><div class="k">RUMAH BERMULA</div><div style="margin-top:10px"><span class="b9 y" style="font-size:120px;letter-spacing:-.02em">1,400</span> <span class="b9" style="font-size:66px">KPS</span></div><div class="k" style="margin-top:8px">& KE ATAS</div></div>',
+ d1:'<span class="b9 sh" style="font-size:80px">DESIGN</span>', d2:'<span class="b9 sh" style="font-size:80px">BOLEH</span>', d3:'<span class="b9 sh y" style="font-size:80px">CUSTOM</span>',
+ // GERAK ISYARAT
+ g_seb:'<span class="b9 sh" style="font-size:64px">SEBELAH</span>',
+ g_pb:gc('ball','PADANG','BOLA',''),
+ g_jt:gc('road','DAH ADA','AKSES JALAN TAR',''),
+ g_mq:gc('mosque','MASJID','KUALA SEMERAK','1 KM'),
+ g_pt:gc('fuel','PETRON','SEMERAK','1.5 KM'),
+};
+const id=new URLSearchParams(location.search).get('id'), sub=new URLSearchParams(location.search).get('sub');
+document.getElementById('s').innerHTML = sub!==null ? '<div class="sub sh2">'+sub+'</div>' : S[id];
+window.IDS=Object.keys(S);
+</script></body></html>
