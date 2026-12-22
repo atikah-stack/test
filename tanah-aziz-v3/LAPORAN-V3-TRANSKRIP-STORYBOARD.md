@@ -450,3 +450,31 @@ Sempadan potongan V3 di-"snap" ke titik tenaga terendah dalam ±0.15 s di sekita
 - **Tempoh:** 73.54 s.
 - **Kenyaringan:** −16.5 LUFS, puncak −0.4 dBFS. Tiada muzik dan tiada SFX.
 - **Zon selamat:** 0 pelanggaran.
+
+## R. V3.1E: Reka bunyi sinematik halus
+
+- **Sumber bunyi:** **45 kesan bunyi asal disintesis** dalam `data/v3_sfx.py` (numpy/scipy). Tiada sampel pihak ketiga, jadi tiada isu lesen. Tiada muzik.
+- **Penyegerakan:** setiap acara diletakkan pada masa sebenar animasi dalam timeline yang diluluskan, menggunakan masa sumber yang sama seperti `v3_render.py` dan ditukar dengan `s2o()`.
+
+| Bahagian | Kesan |
+|---|---|
+| Hook | whoosh pendek + hentaman halus (baris 1); whoosh + bass lembut (baris 2) |
+| Map-to-Reality | zum tembus; imbasan digital (jalan/lot); surihan sempadan; klik sah lot lengkap; udara semasa jajaran ke dron; zum keluar |
+| Pantai | peralihan udara; ambien ombak sangat rendah (11.1–16.6 s) |
+| PAKEJ | pendedahan premium (shimmer); hentaman lembut pada BINA RUMAH dan BERSERTA TANAH |
+| Keluasan & blueprint | klik titik; pembilang digital 6,081 dan 1,400; bunyi sah; lukisan garis (grid, rumah); whoosh kamera condong; bunyi binaan mekanikal halus; sah DESIGN BOLEH CUSTOM |
+| Beku & padang | shutter; whoosh tolak ke kiri (pan stereo kanan → kiri) |
+| Gerak isyarat | whoosh berarah mengikut tangan (SEBELAH, masjid, PETRON) + pop UI lembut |
+| Jarak | klik + sah 600 M; klik JALAN UTAMA; hentaman lembut + sah 500 M |
+| Kejiranan | sapuan sinematik |
+| CTA | pop halus APA TUNGGU LAGI?; whoosh naik → hentaman terkawal pada PM ABE SEKARANG! |
+
+**Campuran**
+- **Tahap SFX:** setiap acara diukur dan dilaraskan ke sasaran kategori: hentaman ~19 dB, peralihan ~22 dB, UI ~24 dB, tekstur ~25 dB dan ambien ~29 dB di bawah dialog (RMS 400 ms). Keputusan: **19.0–28.5 dB di bawah dialog** (median 23 dB). Trim disimpan dalam `data/v3_sfx_trim.json`.
+- **Ducking:** SFX turun sehingga 6 dB apabila dialog aktif (serangan 15 ms, lepas 250 ms).
+- **Kawalan frekuensi:** semua hentaman dihadkan dengan lulus-rendah (≤ 900 Hz badan) supaya bass tidak berlebihan; tekstur frekuensi tinggi dihadkan ≤ 7 kHz.
+- **Kenyaringan:** loudnorm dua laluan (linear): **−14.0 LUFS, −1.0 dBTP**, LRA 3.3 LU.
+- **Audio sahaja:** aliran video 1080×1920 V3.1D disalin tanpa dikod semula (`-c:v copy`) dan audio baharu (AAC 256 kbps) di-remux. Tiada bingkai dirender semula, tiada Whisper, matte atau penjejakan.
+- **Fail:**
+  - `TA-V3.1E-SFX-1080x1920-25fps.mp4` (sedia sebagai versi akhir);
+  - `TA-V3.1E-PRATONTON-SFX-720x1280-25fps.mp4` (pratonton).
