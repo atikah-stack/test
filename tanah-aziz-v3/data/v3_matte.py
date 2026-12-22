@@ -1,7 +1,7 @@
 # Matte presenter V3 (RVM resnet50, ONNX CPU) untuk julat sumber terpilih sahaja. Output FFV1 kelabu 1080x1920 (cache).
 # Guna: python3 data/v3_matte.py
 import onnxruntime as ort, numpy as np, cv2, subprocess, os, time
-RANGES = [(0.00, 4.40), (34.90, 39.20), (44.50, 48.00), (66.40, 75.80)]
+RANGES = [(0.00, 4.40), (34.90, 39.20), (44.50, 48.00), (66.40, 75.80), (61.40, 65.40), (88.00, 94.80)]
 so = ort.SessionOptions(); so.intra_op_num_threads = 4
 S = ort.InferenceSession('../tanah-aziz/work/models/rvm_resnet50_fp32.onnx', so, providers=['CPUExecutionProvider'])
 for t0, t1 in RANGES:

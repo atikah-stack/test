@@ -46,7 +46,7 @@ class Reader:
             if ok: s.f = f
         return s.f
 PR = Reader('assets/src/raw-presenter-v3.mov')
-MR = [(0.00, 4.40), (34.90, 39.20), (44.50, 48.00), (66.40, 75.80)]
+MR = [(0.00, 4.40), (34.90, 39.20), (44.50, 48.00), (66.40, 75.80), (61.40, 65.40), (88.00, 94.80)]
 MAT = {r: Reader(f'work/matte/m_{r[0]:.2f}_{r[1]:.2f}.mkv') for r in MR}
 def matte(isrc):
     for (a, b), R in MAT.items():
@@ -252,8 +252,7 @@ CUES = [(0.38, 'Kalau takut dilambung ombak,'), (2.12, 'jangan berumah di pantai
         (66.68, 'Dan kalau tuan puan ke kanan,'), (68.28, 'akan jumpa <span class="y">Masjid Kuala Semerak</span> tuan puan.'),
         (71.43, 'Kalau ke kiri pulak,'), (72.30, 'menghala ke Besut tu,'), (73.37, 'akan jumpalah <span class="y">PETRON Semerak</span> tuan puan.'),
         (76.22, 'Tanah ni memang comel tuan puan.'), (78.76, 'Dah dikelilingi kejiranan.'), (85.67, 'Depan ni pun dah ada rumah-rumah.'),
-        (88.08, 'Banyak kemudahan yang ada kat sini tuan puan.'), (90.13, 'So, tuan puan'), (91.00, 'tunggu apa lagi?'),
-        (92.72, 'Cepat-cepat <span class="y">PM Abe</span> sekarang!')]
+        (88.08, 'Banyak kemudahan yang ada kat sini tuan puan.'), (90.13, 'So, tuan puan'), (91.00, None)]   # CTA: tiada sari kata berganda
 _sil = np.load('work/db10.npy') < -45
 ONS = [i / 100 for i in range(4, len(_sil)) if not _sil[i] and _sil[i - 4:i].all()]      # onset ucapan selepas >=40 ms senyap
 def snap_cue(w):
@@ -268,6 +267,7 @@ def subs(F, t):
         if o <= t + 1e-6: cur = (j, o)
     if cur is None: return F
     j, o = cur; end = CO[j + 1][0] if j + 1 < len(CO) else DUR
+    if CUES[j][1] is None: return F
     ts = CUES[j][0]; seg_end = next((s2o(b) for a, b, _ in K if a <= ts <= b), DUR)
     if j + 1 < len(CO) and CUES[j + 1][0] - ts > 4.5: end = min(end, seg_end + 0.02)
     if t >= end: return F
@@ -564,24 +564,68 @@ def sc_padang(ts, t):
     u2 = (ts - 37.80) / 0.35; q = clampc('g_pb', q, 1.1)
     if not frz: place(F, 'g_pb', q[0], q[1], 1.1 * (0.35 + 0.65 * bo(u2)), ss(u2 * 2))
     return F
+def gtag(F, k, c, s, ts, t0, a=1.0):
+    """Tag gerak isyarat tanpa kotak: ikon Lucide (pop + denyut cincin) -> nama & jarak (sapuan dari kiri). c = pusat kumpulan."""
+    wi, hi = sz('ic_' + k, s); wt, ht = sz('tx_' + k, s); g = 22 * s; W = wi + g + wt; H = max(hi, ht)
+    cx = float(np.clip(c[0], 60 + W / 2, 960 - W / 2)); cy = float(np.clip(c[1], 222 + H / 2, 1468 - H / 2))
+    xi = cx - W / 2 + wi / 2; xt = xi + wi / 2 + g; u = (ts - t0) / 0.38; v = (ts - t0 - 0.14) / 0.45
+    if u > 0: F = pulse(F, (xi, cy), ts, t0 + 0.05, YEL, 1, 70 * s) if ts - t0 < 1.0 else F; place(F, 'ic_' + k, xi, cy, s * (0.2 + 0.8 * bo(u)), ss(u * 2) * a)
+    if v > 0: place(F, 'tx_' + k, xt, cy, s, ss(v * 2) * a, ax=0.0, rev=eo(v))
+    return F
+# --- V3.1D: bahagian akhir ---
+def hook_scales():
+    W0 = 860 / (1.015 * 1.02); return W0 / sz('hk1')[0], W0 / sz('hk2')[0], W0
+def stack2(F, k1, k2, yb, t1, t2, s1, s2, a=1.0, gap=22, ex=0.0):
+    """Dua baris berpusat (CX) bersusun dengan dasar baris 2 pada yb; pop skala + naik halus, seperti hook."""
+    h1, h2 = sz(k1, s1)[1] / 2, sz(k2, s2)[1] / 2; y2 = yb - h2; y1 = y2 - h2 - gap - h1          # sz() = saiz penuh -> separuh
+    u1, u2 = (t1) / 0.40, (t2) / 0.40
+    if u1 > 0: place(F, k1, CX, y1 - 12 * ex + 18 * (1 - eo(u1)), s1 * (0.62 + 0.38 * bo(u1, 0.9)), ss(u1 * 1.6) * a * (1 - ex))
+    if u2 > 0: place(F, k2, CX, y2 - 12 * ex + 18 * (1 - eo(u2)), s2 * (0.62 + 0.38 * bo(u2, 0.9)), ss(u2 * 1.6) * a * (1 - ex))
+    return F
+R_T1, R_T2 = 61.84, 63.47                                              # "jalan besar" / "500 meter" (pulau ucapan)
+def sc_road(ts, t):
+    s = 1.12 + 0.08 * eo((ts - 63.40) / 0.6); F, _ = presenter(int(round(ts * 25)), s, 540, 1050)   # tolak digital halus pada "500"
+    W0 = 860 / 1.03; s1 = min(1.0, W0 / sz('jl1')[0]); s2 = min(1.0, W0 / sz('jl2')[0])
+    ex = ss((ts - 65.18) / 0.20)
+    return stack2(F, 'jl1', 'jl2', 590, ts - R_T1, ts - R_T2, s1, s2, ex=ex)
+# kejiranan: foto udara DJI (2026-12-10, ~292 m) skrin penuh, tolak 100 -> 112 % ke arah rumah-rumah sedia ada
+_kj = cv2.imread('assets/src/kejiranan-v3.jpg'); KJ = cv2.resize(_kj, (1620, 2880), interpolation=cv2.INTER_AREA).astype(np.float32); del _kj
+K_IN, K_OUT = 78.74, 87.40
+def sc_kej(ts, t):
+    t0, t1 = s2o(K_IN), s2o(K_OUT); k = (t - t0) / (t1 - t0); z = 1.00 + 0.12 * eio(k)
+    S = 1080 / 1620 * z; hh = 960 / S; hw = 540 / S
+    ay = float(np.clip(1440 + 400 * eio(k), hh, 2880 - hh)); axx = float(np.clip(810 + 60 * eio(k), hw, 1620 - hw))   # hanyut ke kelompok rumah (bawah)
+    M = np.float32([[S, 0, 540 - S * axx], [0, S, 960 - S * ay]])
+    D = look(np.clip(cv2.warpAffine(KJ, M, (1080, 1920), flags=cv2.INTER_CUBIC), 0, 255).astype(np.uint8)).astype(np.float32)
+    if t < t0 + 0.28: P = sc_pres(o2s(t), t); a = ss((t - t0) / 0.28); D = P * (1 - a) + D * a
+    g = np.exp(-((np.arange(1920, dtype=np.float32) - 420) / 210) ** 2)[:, None, None] * 0.30 * ss((ts - 79.40) / 0.4); D = D * (1 - g)
+    s1, s2 = 1.0, 1.0                                                  # 96/112 px -> baris 2 dominan
+    return stack2(D, 'kj1', 'kj2', 560, t - s2o(79.50), t - s2o(79.50) - 0.28, s1, s2)
+C_T1, C_T2 = 91.00, 93.30                                              # "tunggu apa lagi?" / "PM Abe sekarang!"
+def sc_cta(ts, t):
+    s = 1.12 + 0.112 * eo((ts - 90.98) / 3.4)                          # tolak digital 100 % -> 110 %
+    F, _ = presenter(int(round(ts * 25)), s, 540, 1050)
+    s1, s2, W0 = hook_scales(); s2 = min(s2, W0 / sz('ct2')[0])
+    return stack2(F, 'ct1', 'ct2', 482, t - s2o(C_T1), t - s2o(C_T2), s1, s2, gap=24)
+
 def sc_masjid(ts, t):
     s = kf(ts, [(66.6, 1.05), (68.0, 1.10)], eo); P, a = presenter(int(round(ts * 25)), s, 540, 1000)
     F = P.copy(); hk = lambda q: np.array([540 + (q[0] - 540) * s, 1000 + (q[1] - 1000) * s])
     rest = (560, 330)
-    if ts < 69.85: p = hk(hand('masjid', ts, 0.08)) + np.array([-120, 40]); p = np.clip(p, [60, 240], [1000, 1460])
+    if ts < 69.85: p = hk(hand('masjid', ts, 0.08)) + np.array([-230, -170]); p = np.clip(p, [60, 240], [1000, 1460])
     else: p = None
-    hp = hk(hand('masjid', min(ts, 69.85), 0.08)) + np.array([-120, 40]); hp = np.clip(hp, [60, 240], [1000, 1460])
+    hp = hk(hand('masjid', min(ts, 69.85), 0.08)) + np.array([-230, -170]); hp = np.clip(hp, [60, 240], [1000, 1460])
     r = eio((ts - 69.85) / 0.55); pos = hp * (1 - r) + np.array(rest) * r
-    u = (ts - 69.05) / 0.40; pos = clampc('g_mq', pos, 0.88); place(F, 'g_mq', pos[0], pos[1], 0.88 * (0.3 + 0.7 * bo(u)), ss(u * 2))
+    F = gtag(F, 'mq', pos, 1.0, ts, 69.05)
     return F
 def sc_petron(ts, t):
     s = kf(ts, [(71.36, 1.08), (72.6, 1.12)], eo); P, a = presenter(int(round(ts * 25)), s, 540, 1000)
     F = P.copy(); hk = lambda q: np.array([540 + (q[0] - 540) * s, 1000 + (q[1] - 1000) * s])
     # kad masjid berkumpul ke atas (kecil) sebagai panel rujukan
-    um = eio((ts - 71.40) / 0.6); place(F, 'g_mq', 560 - 210 * um, 330 - 30 * um, 0.88 - 0.22 * um, 1.0 - 0.10 * um)
-    hp = hk(hand('petron', min(ts, 74.70), 0.08)) + np.array([-150, -40]); hp = np.clip(hp, [60, 240], [1000, 1460])
+    um = eio((ts - 71.40) / 0.6); F = gtag(F, 'mq', (560 - 200 * um, 330 - 40 * um), 1.0 - 0.32 * um, ts, 0.0, 1.0 - 0.12 * um)
+    hp = hk(hand('petron', min(ts, 74.70), 0.08)) + np.array([-200, -170]); hp = np.clip(hp, [60, 240], [1000, 1460])
     r = eio((ts - 74.70) / 0.55); pos = hp * (1 - r) + np.array((640, 470)) * r
-    u = (ts - 74.20) / 0.40; pos = clampc('g_pt', pos, 0.88); place(F, 'g_pt', pos[0], pos[1], 0.88 * (0.3 + 0.7 * bo(u)), ss(u * 2))
+    F = gtag(F, 'pt', pos, 1.0, ts, 74.20)
     return F
 
 # --- B-ROLL PADANG BOLA (rakaman produksi baharu, pan ke kanan, 89.87 fps) + peralihan tolak sepadan gerak isyarat ---
@@ -618,6 +662,9 @@ def frame(t):
     if ts < 4.30: F = sc_hook(ts, t)
     elif ts < 8.25: F = sc_map(ts, t)
     elif B_IN <= ts < B_OUT: F = sc_beach(ts, t)
+    elif 61.40 <= ts < 65.40: F = sc_road(ts, t)
+    elif K_IN <= ts < K_OUT + 0.05: F = sc_kej(ts, t)
+    elif 90.90 <= ts: F = sc_cta(ts, t)
     elif P_IN <= ts < P_OUT + 0.05: F = sc_600(ts, t)
     elif 16.60 <= ts < 22.40: F = sc_pakej(ts, t)
     elif 22.60 <= ts < 34.95: F = sc_land(ts, t)
@@ -630,13 +677,15 @@ def frame(t):
     return np.clip(F, 0, 255).astype(np.uint8)
 
 # ---------------- audio (asal, potongan bersih, fade 12 ms) ----------------
+GAIN = {78.74: 10 ** (2.5 / 20)}                                        # 'Dah dikelilingi kejiranan' +2.5 dB (tiada pemprosesan lain)
 def build_audio(path='work/audio_v3.wav'):
     if os.path.exists(path): return path
     a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'assets/src/raw-presenter-v3.mov', '-ac', '2', '-ar', '48000', '-f', 'f32le', '-'],
                                      capture_output=True).stdout, np.float32).reshape(-1, 2)
     out = []; n = int(0.012 * 48000); ramp = np.linspace(0, 1, n)[:, None]
     for x, y, _ in K:
-        seg = a[int(round(x * 48000)):int(round(y * 48000))].copy(); seg[:n] *= ramp; seg[-n:] *= ramp[::-1]; out.append(seg)
+        seg = a[int(round(x * 48000)):int(round(y * 48000))].copy(); seg[:n] *= ramp; seg[-n:] *= ramp[::-1]
+        seg *= GAIN.get(x, 1.0); out.append(seg)
     o = np.concatenate(out); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '48000', '-ac', '2', '-i', '-', '-c:a', 'pcm_s16le', path],
                                             input=o.tobytes(), check=True)
     return path
@@ -645,8 +694,8 @@ if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if not a.startswith('--')]; full = '--full' in sys.argv
     name = args[0]; R_ = [(float(args[i]), float(args[i + 1])) for i in range(1, len(args), 2)]
     ids = ['hk1', 'hk2', 'loc', 'm_sj', 'm_pb', 'm_73', 'm_72', 'm_70', 'm_lot', 'pk_a', 'pk_b', 'pk_c', 'pk_d', 'pn_t', 'pn_r', 'disc', 'disc_s',
-           'kc', 'rc', 'p600', 'd1', 'd2', 'd3', 'g_seb', 'g_pb', 'g_mq', 'g_pt']
-    build_sprites(ids, [c for _, c in CUES]); aud = build_audio()
+           'kc', 'rc', 'p600', 'jl1', 'jl2', 'kj1', 'kj2', 'ct1', 'ct2', 'ic_mq', 'ic_pt', 'tx_mq', 'tx_pt', 'd1', 'd2', 'd3', 'g_seb', 'g_pb', 'g_mq', 'g_pt']
+    build_sprites(ids, [c or '.' for _, c in CUES]); aud = build_audio()
     W_, H_ = (1080, 1920) if full else (720, 1280)
     parts = []
     for j, (a, b) in enumerate(R_):

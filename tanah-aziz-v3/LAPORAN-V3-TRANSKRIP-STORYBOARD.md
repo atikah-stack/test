@@ -404,3 +404,41 @@ Sempadan potongan V3 di-"snap" ke titik tenaga terendah dalam ±0.15 s di sekita
   - kad masjid kekal hingga 70.95 s;
   - kad PETRON kekal hingga 75.90 s ("tuan puan" penuh).
 - Elemen yang dikekalkan: Map-to-Reality, PAKEJ BINA RUMAH BERSERTA TANAH, blueprint dan penafian, B-roll padang bola dengan peralihan tolak, kad gerak isyarat, dron pantai (lokasi) dan foto udara 600 M.
+
+## P. V3.1D: Penghalusan 21 saat terakhir (00:50 → tamat)
+
+**Pembetulan audio "Dah dikelilingi kejiranan"**
+- **Punca:** segmen V3.1 tamat pada 79.46 s, iaitu selepas "Dah dikelilingi". Seluruh perkataan **"kejiranan" (79.51–79.97 s)** terpotong, sebab itulah sebutan kedengaran tidak jelas.
+- **Analisis gelombang:**
+  - "kejira-nan" berakhir dengan nasal /n/ pada 79.95–79.97 s (centroid ~200–330 Hz);
+  - letusan /k/ "Kalau" bermula pada 79.98 s.
+  - Sempadan baharu ialah **79.972 s**, dalam penutupan /k/, dengan fade 12 ms.
+- Ayat ini direkodkan ~3 dB lebih perlahan daripada ayat sebelumnya, jadi penguatan halus **+2.5 dB** dikenakan pada segmen ini sahaja. Tiada EQ dan tiada penjanaan suara.
+- **Alternatif dinilai:** "Kalau tuan puan boleh tengok, dah ada kejiranan dah" (79.98–81.95 s). Ia tidak diperlukan kerana ayat asal kini lengkap dan lebih ringkas. Menggabungkan kedua-duanya akan berulang.
+
+**500 M:** "JALAN UTAMA TOK BALI" (putih) muncul pada "jalan besar" (61.84 s), dan "500 M" (kuning, 250 px) pada "500 meter" (63.47 s). Kedua-dua baris berpusat di langit atas kepala; kedudukan dasar diukur daripada matte RVM baharu (61.40–65.40 s). Tolakan digital halus 1.12 → 1.20 berlaku pada "500". Tiada kotak latar.
+
+**Masjid / PETRON:** kad berkotak diganti dengan tag tanpa kotak:
+- ikon Lucide dalam bulatan kuning, dengan pop dan denyut cincin;
+- nama (putih) dan jarak (kuning) disapu masuk dari kiri.
+- Tag mengikut tangan, tetapi diletakkan di ruang langit di atas lengan, tidak menutup muka atau tangan. Kemudian ia berehat di ruang negatif. Tag masjid mengecil ke penjuru kiri atas semasa PETRON.
+
+**Kejiranan:**
+- **Pilihan:** foto dron DJI (2026-12-10, ~292 m) dijadikan **overlay skrin penuh tersendiri**, dari 78.74 hingga 87.40 s, merangkumi "Dah dikelilingi kejiranan" dan "Depan ni pun dah ada rumah-rumah".
+  - Tolakan 100 → 112 % dengan hanyutan kedudukan ke kelompok rumah sedia ada.
+  - Skala seragam: tiada regangan, tiada flip.
+- **Tidak digabungkan dengan dron 4B3E:** dron itu sudah digunakan untuk lot, jadi menggabungkannya akan berulang dan sesak. Foto ini menunjukkan konteks kejiranan yang lebih luas dengan kualiti tinggi.
+- Tipografi "KEJIRANAN" (putih) dan "SEDIA ADA" (kuning) muncul berurutan pada "kejiranan" (79.50 s).
+
+**Titik jualan akhir:**
+- Pendedahan kata kunci tambahan sebelum CTA **tidak ditambah**. "Banyak kemudahan" diikuti terus oleh CTA atas kepala, jadi dua tipografi langit berturut-turut akan melemahkan CTA.
+- Ringkasan jarak juga akan mengulang maklumat 600 M, 500 M, 1 KM dan 1.5 KM yang baru dipaparkan.
+
+**CTA akhir:**
+- "APA TUNGGU LAGI?" (putih) muncul pada "tunggu" (91.00 s); "PM ABE SEKARANG!" (kuning, dominan) muncul pada "PM Abe" (93.30 s).
+- Saiz fon sama seperti hook. Kedua-dua baris berpusat pada x=540, dengan dasar y 482 (kepala tertinggi ~521 pada hujung).
+- Tolakan presenter 100 → 110 %.
+- Sari kata "tunggu apa lagi?" dan "Cepat-cepat PM Abe sekarang!" dibuang supaya tidak berganda.
+- Segmen akhir dilanjutkan ke 94.75 s, jadi Aziz menghabiskan ayat dan CTA lengkap ditahan ~1.4 s.
+
+**Tempoh baharu: 73.54 s** (+0.52 s untuk "kejiranan", +0.20 s untuk tahan CTA).

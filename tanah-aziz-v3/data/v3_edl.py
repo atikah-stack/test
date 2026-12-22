@@ -19,11 +19,11 @@ KEEP = [  # (mula, tamat, teks)
  (66.59, 70.92, 'Dan kalau tuan puan ke kanan, akan jumpa Masjid Kuala Semerak tuan puan.'),
  (71.36, 75.84, 'Kalau ke kiri pulak, menghala ke Besut tu, akan jumpalah PETRON Semerak tuan puan.'),
  (76.20, 78.55, 'Tanah ni memang comel tuan puan.'),
- (78.74, 79.46, 'Dah dikelilingi kejiranan.'),                          # buang ulangan kejiranan (79.49-85.56)
+ (78.74, 79.972, 'Dah dikelilingi kejiranan.'),                          # buang ulangan kejiranan (79.49-85.56)
  (85.65, 87.40, 'Depan ni pun dah ada rumah-rumah.'),
  (88.06, 90.60, 'Banyak kemudahan yang ada kat sini tuan puan. So, tuan puan'),
  (90.98, 91.98, 'tunggu apa lagi?'),                                     # jeda 0.49 s dipendekkan
- (92.70, 94.55, 'Cepat-cepat PM Abe sekarang!')]                         # jeda 0.81 s dipendekkan
+ (92.70, 94.75, 'Cepat-cepat PM Abe sekarang!')]                         # jeda 0.81 s dipendekkan
 def keep(opt=True): return [(a, b, x) for a, b, x in KEEP]
 if __name__ == '__main__':
     import numpy as np; DB = np.load('work/db10.npy')
