@@ -354,3 +354,26 @@ Sempadan potongan V3 di-"snap" ke titik tenaga terendah dalam ±0.15 s di sekita
 - **Audit jidar (1080 px):** semua sari kata, hook, pakej, kad info, penafian dan DESIGN BOLEH CUSTOM berpusat pada **540.0** dengan jidar kiri = kanan (perbezaan < 1.5 px).
 - **Zon selamat:** hook kekal dalam saiz asal (dakwat 113–967 px). Had kanan 960 dikenakan hanya pada rel ikon UI (y > 700). Kawasan hook (y 496–631) mempunyai jidar simetri.
 - Saiz fon, warna dan animasi tidak diubah. Garis panduan merah hanya terdapat dalam imej semakan, bukan dalam output.
+
+### V3.1c: Pantai & lokasi (aset produksi baharu)
+
+**Analisis aset**
+
+| Aset | Butiran | Kesesuaian |
+|---|---|---|
+| 01 `pantai-video-v3.mov` | Video dron DJI, 1080×1920, H.264 SDR BT.709, 62.5 fps, 6.1 s, tiada audio. Pandangan serong ke arah laut: dron bergerak ke hadapan merentasi kampung, belukar dan hutan ru, menuju garisan pantai. | Sangat sesuai sebagai syot pengenalan lokasi. Pergerakan semula jadi ke arah laut sepadan dengan "dekat dengan Pantai Bisikan Bayu". |
+| 02 `pantai-udara-v3.jpg` | Foto dron DJI FC9113, 2427×4314 (9:16), 10 Dis 2026, altitud ~174 m. Kawasan dan pandangan yang sama seperti Aset 01. | Sesuai untuk penerangan jarak 600 M. Dibingkai rapat pada laut dan hutan ru supaya tidak mengulang komposisi video. |
+
+**Penilaian pendekatan**
+1. **B-roll pantai sinematik skrin penuh: DIPILIH (Aset 01, 11.1–16.6 s).**
+2. **Foto udara animasi: DIPILIH (Aset 02, 600 M).** Hanya zum keyframe perlahan dan seragam. Parallax tidak digunakan, kerana memisahkan lapisan foto memerlukan topeng rekaan yang boleh mengherotkan geografi.
+3. **Peralihan presenter → dron:** zum-tembus ringkas 0.32 s, dipotong dalam jeda sebenar "dekat | dengan Pantai…" (10.91–11.32 s).
+4. **Multi-panel: ditolak.** Pakej multi-panel bermula sejurus selepas (16.6 s), jadi dua multi-panel berturut-turut akan berulang dan sesak.
+5. **Kekal presenter sahaja: ditolak.** "Dekat dengan Pantai Bisikan Bayu" adalah tuntutan visual, dan kini ada bukti visual sebenar.
+
+**Pelaksanaan**
+- **10.91 → 16.60 s:** "…dengan Pantai Bisikan Bayu tuan puan, di mana kita ada di Semerak, Tok Bali sekarang ni,". Aset 01 dimainkan pada masa nyata (0.35–5.83 s), dengan tolakan keyframe 1.00 → 1.06 ke arah pantai. Tag **KUALA SEMERAK · TOK BALI** dikekalkan pada kedudukan dan masa asal, dengan bayang lembut di belakangnya supaya mudah dibaca. Seterusnya potong terus ke multi-panel PAKEJ.
+- **49.95 → 54.14 s:** "…Pantai Bisikan Bayu tu, dekat sangat tuan puan. 600 meter je tuan puan." Aset 02 dibingkai rapat pada laut dan hutan ru (zum 1.25 → 1.45, skala seragam), dengan larut silang 0.32 s. Kad info berpusat **KE PANTAI BISIKAN BAYU · 600 M** (gaya sama seperti kad 6,081) muncul pada "600". Tiada pin atau anak panah geografi.
+- Audio presenter berterusan tanpa sebarang pemotongan. Gred warna `look()` yang sama digunakan. Aset tidak diregangkan atau dibalikkan.
+
+**Sari kata ditambah:** semakan mendapati 44.9–65.4 s dan 76.2–94.5 s belum mempunyai sari kata. Sari kata ini kini dibina daripada teks EDL yang diluluskan dan cap masa Whisper sedia ada, tanpa transkripsi semula.

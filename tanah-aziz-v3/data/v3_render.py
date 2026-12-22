@@ -245,8 +245,15 @@ CUES = [(0.38, 'Kalau takut dilambung ombak,'), (2.12, 'jangan berumah di pantai
         (31.89, '<span class="y">kaki persegi</span> dan ke atas.'), (33.88, 'Design boleh custom.'),
         (35.07, 'Yang best ni tuan puan,'), (36.47, 'tanah ni bersebelahan dengan <span class="y">padang bola.</span>'),
         (39.86, 'Haa, ni anak-anak boleh <span class="y">main bola</span>'), (41.40, 'tuan puan lepas ni.'),
+        (44.97, 'Dah akses <span class="y">jalan tar,</span>'), (46.79, 'tuan puan boleh tengok.'),
+        (48.35, 'Haa, dan kalau tuan puan nak pergi ke'), (50.00, '<span class="y">Pantai Bisikan Bayu</span> tu, dekat sangat tuan puan.'),
+        (52.82, '<span class="y">600 meter</span> je tuan puan.'), (59.97, 'Nanti kita tunjuk kat drone nanti.'),
+        (61.47, 'Dan kalau ke <span class="y">jalan besar</span> tuan puan,'), (63.10, 'hanya <span class="y">500 meter</span> sahaja tuan puan.'),
         (66.68, 'Dan kalau tuan puan ke kanan,'), (68.28, 'akan jumpa <span class="y">Masjid Kuala Semerak</span> tuan puan.'),
-        (71.43, 'Kalau ke kiri pulak,'), (72.30, 'menghala ke Besut tu,'), (73.37, 'akan jumpalah <span class="y">PETRON Semerak</span> tuan puan.')]
+        (71.43, 'Kalau ke kiri pulak,'), (72.30, 'menghala ke Besut tu,'), (73.37, 'akan jumpalah <span class="y">PETRON Semerak</span> tuan puan.'),
+        (76.22, 'Tanah ni memang comel tuan puan.'), (78.76, 'Dah dikelilingi kejiranan.'), (85.67, 'Depan ni pun dah ada rumah-rumah.'),
+        (88.08, 'Banyak kemudahan yang ada kat sini tuan puan.'), (89.85, 'So, tuan puan'), (91.00, 'tunggu apa lagi?'),
+        (92.72, 'Cepat-cepat <span class="y">PM Abe</span> sekarang!')]
 _sil = np.load('work/db10.npy') < -45
 ONS = [i / 100 for i in range(4, len(_sil)) if not _sil[i] and _sil[i - 4:i].all()]      # onset ucapan selepas >=40 ms senyap
 def snap_cue(w):
@@ -345,11 +352,45 @@ def sc_map(ts, t):
     return F
 ei2 = lambda x: c01(x) ** 2
 
+def loc_tag(F, ts):
+    if 14.40 <= ts <= 16.2: u = (ts - 14.45) / 0.4; place(F, 'loc', CX, 300, 0.95, ss(u) * ss((16.1 - ts) / 0.2), rev=eo(u))
+    return F
 def sc_pres(ts, t):
     o = s2o(8.32); s = kf(t, [(o, 1.20), (o + 0.40, 1.08), (s2o(13.5), 1.12)], eo)
     F, _ = presenter(int(round(ts * 25)), s, 540, 1050)
-    if 14.40 <= ts <= 16.2: u = (ts - 14.45) / 0.4; place(F, 'loc', CX, 300, 0.95, ss(u) * ss((16.1 - ts) / 0.2), rev=eo(u))
-    return F
+    return loc_tag(F, ts)
+
+# --- PANTAI (aset produksi baharu, dron DJI 2026-12-10): video udara bergerak ke arah laut + foto udara (600 M) ---
+BV = Reader('assets/src/pantai-video-v3.mov'); BV_FPS = 62.5
+_ph = cv2.imread('assets/src/pantai-udara-v3.jpg')                     # 2427x4314 (9:16) -> skala seragam, tiada regangan
+PHOTO = cv2.resize(_ph, (1620, 2880), interpolation=cv2.INTER_AREA).astype(np.float32); del _ph
+B_IN = 11.12; B_OUT = 16.60; XD = 0.32                                 # potong dalam jeda "dekat | dengan Pantai..." (10.91-11.32)
+P_IN = 49.95; P_OUT = 54.14; CARD600 = 52.82                           # jeda sebelum "...Pantai Bisikan Bayu tu" -> hujung segmen
+def cross_zoom(A, B, k):
+    """Peralihan zum-tembus ringkas: presenter tolak masuk + dron mendap dari 1.10, larut silang."""
+    A2 = xf(A, 1 + 0.18 * eio(k), 540, 820); B2 = xf(B, 1.10 - 0.10 * eo(k), 540, 820); a = ss(k)
+    return A2 * (1 - a) + B2 * a
+def sc_beach(ts, t):
+    t0 = s2o(B_IN); fb = 0.35 + (t - t0)                               # masa nyata (tanpa gerak perlahan), 0.35-5.83 s
+    D = look(BV.get(int(round(fb * BV_FPS)))).astype(np.float32)
+    D = xf(D, kf(t - t0, [(0, 1.0), (s2o(B_OUT) - t0, 1.06)], eio), 540, 700)   # tolak perlahan ke arah pantai
+    if t < t0 + XD: P = sc_pres(o2s(t), t); D = cross_zoom(P, D, (t - t0) / XD)
+    if 14.40 <= ts <= 16.2:                                            # bayang lembut atas langit/laut cerah -> tag lokasi kekal mudah dibaca
+        a = ss((ts - 14.40) / 0.4) * ss((16.1 - ts) / 0.2) * 0.38; y = np.arange(1920, dtype=np.float32)
+        g = np.exp(-((y - 300) / 120) ** 2)[:, None, None] * a; D = D * (1 - g)
+    return loc_tag(D, ts)
+def sc_600(ts, t):
+    t0 = s2o(P_IN); t1 = s2o(P_OUT); k = (t - t0) / (t1 - t0)
+    z = 1.25 + 0.20 * eio(k)
+    # pembingkaian berbeza daripada video awal: rapat pada laut + hutan ru (bahagian atas foto), tolak perlahan ke garisan pantai
+    S = 1080 / 1620 * z; ay = 1300 - 320 * eio(k); hh = 960 / S; ay = float(np.clip(ay, hh, 2880 - hh))   # tiada tepi kosong
+    M = np.float32([[S, 0, 540 - S * 810], [0, S, 960 - S * ay]])
+    D = cv2.warpAffine(PHOTO, M, (1080, 1920), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    D = look(np.clip(D, 0, 255).astype(np.uint8)).astype(np.float32)
+    if t < t0 + XD: P = sc_pres(o2s(t), t); a = ss((t - t0) / XD); D = P * (1 - a) + D * a
+    u = (ts - CARD600) / 0.45
+    if u > 0: place(D, 'p600', CX, 360, 0.95 * (0.6 + 0.4 * bo(u)), ss(u * 1.6))
+    return D
 
 # --- PAKEJ BINA RUMAH BERSERTA TANAH: multi-panel (presenter | tanah sebenar | rumah konsep) ---
 RP = (44, 236, 524, 958); RL = (556, 236, 1036, 588); RH = (556, 606, 1036, 958)
@@ -576,6 +617,8 @@ def frame(t):
         F = card_bridge(push(A, B, k), t); return np.clip(subs(F, t), 0, 255).astype(np.uint8)
     if ts < 4.30: F = sc_hook(ts, t)
     elif ts < 8.25: F = sc_map(ts, t)
+    elif B_IN <= ts < B_OUT: F = sc_beach(ts, t)
+    elif P_IN <= ts < P_OUT + 0.05: F = sc_600(ts, t)
     elif 16.60 <= ts < 22.40: F = sc_pakej(ts, t)
     elif 22.60 <= ts < 34.70: F = sc_land(ts, t)
     elif 35.00 <= ts < 39.50: F = card_bridge(sc_padang(ts, t), t)
@@ -602,7 +645,7 @@ if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if not a.startswith('--')]; full = '--full' in sys.argv
     name = args[0]; R_ = [(float(args[i]), float(args[i + 1])) for i in range(1, len(args), 2)]
     ids = ['hk1', 'hk2', 'loc', 'm_sj', 'm_pb', 'm_73', 'm_72', 'm_70', 'm_lot', 'pk_a', 'pk_b', 'pk_c', 'pk_d', 'pn_t', 'pn_r', 'disc', 'disc_s',
-           'kc', 'rc', 'd1', 'd2', 'd3', 'g_seb', 'g_pb', 'g_mq', 'g_pt']
+           'kc', 'rc', 'p600', 'd1', 'd2', 'd3', 'g_seb', 'g_pb', 'g_mq', 'g_pt']
     build_sprites(ids, [c for _, c in CUES]); aud = build_audio()
     W_, H_ = (1080, 1920) if full else (720, 1280)
     parts = []
