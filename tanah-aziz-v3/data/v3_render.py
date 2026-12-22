@@ -121,6 +121,7 @@ def place(dst, k, x, y, s=1.0, a=1.0, ax=0.5, ay=0.5, rot=0.0, blur=0, rev=None)
         w_, h_ = (ix1 - ix0) * s / 2, (iy1 - iy0) * s / 2
         LOG.append((str(k), x - ax * w_, y - ay * h_, x + (1 - ax) * w_, y + (1 - ay) * h_))
     return dst
+CX = float(os.environ.get('V3_CX', 540))                      # pusat mendatar komposisi sebenar (1080 -> 540; 720 -> 360)
 YEL = np.array([61, 200, 255], np.float32); WHT = np.array([255, 255, 255], np.float32)
 INKC = np.array([24, 19, 15], np.float32)                     # kertas peta #0F1318
 
@@ -264,7 +265,7 @@ def subs(F, t):
     if j + 1 < len(CO) and CUES[j + 1][0] - ts > 4.5: end = min(end, seg_end + 0.02)
     if t >= end: return F
     u = (t - o) / 0.16; a = min(ss(u), ss((end - t) / 0.08))
-    return place(F, ('sub', j), 510, 1392, 0.96 + 0.04 * eo(u), a)
+    return place(F, ('sub', j), CX, 1392, 0.96 + 0.04 * eo(u), a)
 
 # ---------------- adegan ----------------
 HAND = {k: np.array(v) for k, v in json.load(open('work/hands.json')).items()}
@@ -278,13 +279,13 @@ def sc_hook(ts, t):
     s = kf(ts, [(0.34, 1.12), (4.30, 1.06)], eo); P, a = presenter(int(round(ts * 25)), s, 540, 1150)
     F = P.copy()
     # V3.1: hook DI ATAS kepala (kepala tertinggi y~672 sepanjang 4 s -> dasar kumpulan y<=630), tiada pertindihan dengan presenter.
-    # Lebar dakwat maksimum 860 px (zon selamat x 60-960, pusat 510) termasuk overshoot pop (<=1.5%) dan zum keyframe (<=2%).
+    # Lebar dakwat maksimum 860 px (pusat komposisi CX=540, jidar kiri/kanan sama) termasuk overshoot pop (<=1.5%) dan zum keyframe (<=2%).
     z = 1.0 + 0.02 * eo(t / 4.0); W0 = 860 / (1.015 * 1.02)
     s1 = W0 / sz('hk1')[0] * z; s2 = W0 / sz('hk2')[0] * z
     u1 = t / 0.40; u2 = (t - s2o(2.05)) / 0.40; ex = ss((t - 3.70) / 0.30)
     h1, h2 = sz('hk1', s1)[1], sz('hk2', s2)[1]; yb = 628; y2 = yb - h2 / 2; y1 = y2 - h2 / 2 - 24 - h1 / 2
-    place(F, 'hk1', 510, y1 - 14 * ex + 18 * (1 - eo(u1)), s1 * (0.62 + 0.38 * bo(u1, 0.9)), ss(u1 * 1.6) * (1 - ex))
-    place(F, 'hk2', 510, y2 - 14 * ex + 18 * (1 - eo(u2)), s2 * (0.62 + 0.38 * bo(u2, 0.9)), ss(u2 * 1.6) * (1 - ex))
+    place(F, 'hk1', CX, y1 - 14 * ex + 18 * (1 - eo(u1)), s1 * (0.62 + 0.38 * bo(u1, 0.9)), ss(u1 * 1.6) * (1 - ex))
+    place(F, 'hk2', CX, y2 - 14 * ex + 18 * (1 - eo(u2)), s2 * (0.62 + 0.38 * bo(u2, 0.9)), ss(u2 * 1.6) * (1 - ex))
     return F
 
 def map_frame(tau):
@@ -347,7 +348,7 @@ ei2 = lambda x: c01(x) ** 2
 def sc_pres(ts, t):
     o = s2o(8.32); s = kf(t, [(o, 1.20), (o + 0.40, 1.08), (s2o(13.5), 1.12)], eo)
     F, _ = presenter(int(round(ts * 25)), s, 540, 1050)
-    if 14.40 <= ts <= 16.2: u = (ts - 14.45) / 0.4; place(F, 'loc', 510, 300, 0.95, ss(u) * ss((16.1 - ts) / 0.2), rev=eo(u))
+    if 14.40 <= ts <= 16.2: u = (ts - 14.45) / 0.4; place(F, 'loc', CX, 300, 0.95, ss(u) * ss((16.1 - ts) / 0.2), rev=eo(u))
     return F
 
 # --- PAKEJ BINA RUMAH BERSERTA TANAH: multi-panel (presenter | tanah sebenar | rumah konsep) ---
@@ -421,7 +422,7 @@ def sc_pakej(ts, t):
         place(F, 'disc_s', (r[0] + r[2]) / 2, r[3] - 16, 0.92, uh * ss((ts - 19.95) / 0.3), ay=1.0)
     # tipografi kinetik berurutan
     def kin(k, t0, y, smax, dy=34):
-        uu = (ts - t0) / 0.42; s_ = min(smax, 800 / sz(k)[0]) * (0.7 + 0.3 * bo(uu)); place(F, k, 510, y + dy * (1 - eo(uu)), s_, ss(uu * 1.8))
+        uu = (ts - t0) / 0.42; s_ = min(smax, 800 / sz(k)[0]) * (0.7 + 0.3 * bo(uu)); place(F, k, CX, y + dy * (1 - eo(uu)), s_, ss(uu * 1.8))
     kin('pk_a', 19.74, 1012, 1.0, 20); kin('pk_b', 20.02, 1098, 1.0); kin('pk_c', 20.56, 1210, 1.0); kin('pk_d', 21.45, 1300, 1.0, 16)
     return F
 
@@ -457,8 +458,8 @@ def sc_land(ts, t):
     # kad keluasan (dari hotspot)
     ua = (ts - 24.80) / 0.45; ka = ss(ua * 1.6) * (1 - ss((ts - 27.75) / 0.3))
     if ka > 0:
-        cy = 360; line(F, [cs, (cs[0] * 0.3 + 510 * 0.7, cy + 120)], WHT, 3, 0.8 * ka, prog=eo(ua)); dot(F, cs, 9, WHT, ka, ring=YEL)
-        place(F, 'kc', 510, cy, 0.95 * (0.6 + 0.4 * bo(ua)), ka)
+        cy = 360; line(F, [cs, (cs[0] * 0.3 + CX * 0.7, cy + 120)], WHT, 3, 0.8 * ka, prog=eo(ua)); dot(F, cs, 9, WHT, ka, ring=YEL)
+        place(F, 'kc', CX, cy, 0.95 * (0.6 + 0.4 * bo(ua)), ka)
     # BLUEPRINT KONSEP: grid tinjauan -> tapak -> dinding -> bumbung
     bp = ts - 27.62
     if bp > 0:
@@ -487,11 +488,11 @@ def sc_land(ts, t):
                 Q = trunc(proj(Q), eo(uu)); cv2.polylines(myl if g in ('roof', 'ridge') else mw, [np.round(Q * 8).astype(np.int32)], False, 255, 4 if g != 'base' else 3, cv2.LINE_AA, 3)
             fill(F, proj([(*q, 0) for q in FPd]), WHT, 0.10 * c01(hp * 3))
             blend(F, mw, WHT, 0.95); blend(F, myl, WHT, 1.0)
-            place(F, 'disc', 510, 1262, 0.92, ss(hp * 3))
+            place(F, 'disc', CX, 1262, 0.92, ss(hp * 3))
         # kad 1,400 KPS & KE ATAS
         ur = (ts - 30.92) / 0.45; ra = ss(ur * 1.6) * (1 - ss((ts - 33.74) / 0.12))
-        if ra > 0: place(F, 'rc', 510, 360, 0.95 * (0.6 + 0.4 * bo(ur)), ra)
-        ws_ = [sz(k, 0.8)[0] for k in ('d1', 'd2', 'd3')]; x = 510 - (sum(ws_) + 48) / 2
+        if ra > 0: place(F, 'rc', CX, 360, 0.95 * (0.6 + 0.4 * bo(ur)), ra)
+        ws_ = [sz(k, 0.8)[0] for k in ('d1', 'd2', 'd3')]; x = CX - (sum(ws_) + 48) / 2
         for (k, t0), wk in zip([('d1', 33.88), ('d2', 34.12), ('d3', 34.26)], ws_):
             uu = (ts - t0) / 0.3; place(F, k, x + wk / 2, 360 + 30 * (1 - eo(uu)), 0.8 * (0.7 + 0.3 * bo(uu)), ss(uu * 1.8)); x += wk + 24
     return F
@@ -623,6 +624,6 @@ if __name__ == '__main__':
     else:
         open('work/concat.txt', 'w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in parts))
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', 'work/concat.txt', '-c', 'copy', out], check=True)
-    bad = [l for l in LOG if l[1] < 60 - 2 or l[3] > 960 + 2 or l[2] < 220 - 2 or l[4] > 1470 + 2]
+    bad = [l for l in LOG if l[1] < 60 - 2 or l[3] > 1020 + 2 or (l[3] > 960 + 2 and l[4] > 700) or l[2] < 220 - 2 or l[4] > 1470 + 2]   # rel ikon UI kanan hanya y>700
     json.dump(LOG[-2000:], open(f'work/{name}_log.json', 'w'))
     print('SIAP', out, '| luar zon selamat:', len(bad), sorted(set(b[0] for b in bad)))

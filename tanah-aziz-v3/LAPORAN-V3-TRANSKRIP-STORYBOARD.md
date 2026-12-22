@@ -345,3 +345,12 @@ Sempadan potongan V3 di-"snap" ke titik tenaga terendah dalam ±0.15 s di sekita
 - **Peralihan sepadan gerak isyarat:** freeze frame editorial pada "padang bola" (38.84–39.42 s, tangan kanan menunjuk ke kanan), kemudian **tolakan mendatar ke kiri** dengan kabur gerakan (0.4 s), searah dengan pan kamera ke kanan.
 - **Kesinambungan:** kad gerak isyarat "PADANG BOLA" terbang dari kedudukan rehatnya dan **mendarat sebagai label dijejak** di atas palang tiang gol sebenar. Penjejakan dibuat dengan korelasi fasa pan per bingkai, dengan garis penunjuk dan titik pada palang.
 - Sari kata "anak-anak boleh **main bola**" dipaparkan di atas B-roll. Tiada overlay tambahan.
+
+### V3.1b: Pembetulan penjajaran tipografi
+- **Punca:** semua tipografi berasaskan tengah berpusat pada x=510 (pusat zon selamat lama x 60–960), bukan pada pusat komposisi sebenar. Ini menyebabkan anjakan 30 px ke kiri.
+- **Pembetulan:** satu pemalar `CX = 540` (720p → 360) digunakan untuk hook (kedua-dua baris), sari kata, tag lokasi, tipografi pakej, kad 6,081 / 1,400, penafian blueprint, garis penunjuk kad dan kumpulan "DESIGN BOLEH CUSTOM".
+- **Grafik tidak diubah:** grafik dijejak pada tanah (label peta, sempadan lot) dan kad gerak isyarat kekal pada kedudukan sengaja masing-masing.
+- **Sauh:** setiap sprite berpusat pada kotak sempadan dakwat sebenarnya. Animasi skala/pop berpaksi pada pusat itu, jadi pusat mendatar terkunci. Tipografi berada dalam ruang skrin, tidak terikat pada gerakan kamera atau penjejakan presenter. Putaran dan skew adalah 0°.
+- **Audit jidar (1080 px):** semua sari kata, hook, pakej, kad info, penafian dan DESIGN BOLEH CUSTOM berpusat pada **540.0** dengan jidar kiri = kanan (perbezaan < 1.5 px).
+- **Zon selamat:** hook kekal dalam saiz asal (dakwat 113–967 px). Had kanan 960 dikenakan hanya pada rel ikon UI (y > 700). Kawasan hook (y 496–631) mempunyai jidar simetri.
+- Saiz fon, warna dan animasi tidak diubah. Garis panduan merah hanya terdapat dalam imej semakan, bukan dalam output.
