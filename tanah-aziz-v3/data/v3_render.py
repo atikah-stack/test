@@ -235,7 +235,7 @@ def sim(theta, s, c):
 
 # ---------------- sari kata ----------------
 CUES = [(0.38, 'Kalau takut dilambung ombak,'), (2.12, 'jangan berumah di pantai,'), (3.56, 'tapi kalau takut hadap jem,'),
-        (5.74, 'baiklah bina rumah di pantai pula tuan puan.'), (8.34, 'Haa, hari ni Abe ada di tanah'),
+        (6.12, 'baiklah bina rumah di pantai pula tuan puan.'), (8.34, 'Haa, hari ni Abe ada di tanah'),
         (10.45, 'dekat dengan <span class="y">Pantai Bisikan Bayu</span> tuan puan,'),
         (14.30, 'di mana kita ada di <span class="y">Semerak, Tok Bali</span> sekarang ni,'),
         (16.69, 'Abe ada satu <span class="y">lot banglo</span>'), (18.01, 'untuk dibina rumah bersama'),
@@ -252,7 +252,7 @@ CUES = [(0.38, 'Kalau takut dilambung ombak,'), (2.12, 'jangan berumah di pantai
         (66.68, 'Dan kalau tuan puan ke kanan,'), (68.28, 'akan jumpa <span class="y">Masjid Kuala Semerak</span> tuan puan.'),
         (71.43, 'Kalau ke kiri pulak,'), (72.30, 'menghala ke Besut tu,'), (73.37, 'akan jumpalah <span class="y">PETRON Semerak</span> tuan puan.'),
         (76.22, 'Tanah ni memang comel tuan puan.'), (78.76, 'Dah dikelilingi kejiranan.'), (85.67, 'Depan ni pun dah ada rumah-rumah.'),
-        (88.08, 'Banyak kemudahan yang ada kat sini tuan puan.'), (89.85, 'So, tuan puan'), (91.00, 'tunggu apa lagi?'),
+        (88.08, 'Banyak kemudahan yang ada kat sini tuan puan.'), (90.13, 'So, tuan puan'), (91.00, 'tunggu apa lagi?'),
         (92.72, 'Cepat-cepat <span class="y">PM Abe</span> sekarang!')]
 _sil = np.load('work/db10.npy') < -45
 ONS = [i / 100 for i in range(4, len(_sil)) if not _sil[i] and _sil[i - 4:i].all()]      # onset ucapan selepas >=40 ms senyap
@@ -620,11 +620,11 @@ def frame(t):
     elif B_IN <= ts < B_OUT: F = sc_beach(ts, t)
     elif P_IN <= ts < P_OUT + 0.05: F = sc_600(ts, t)
     elif 16.60 <= ts < 22.40: F = sc_pakej(ts, t)
-    elif 22.60 <= ts < 34.70: F = sc_land(ts, t)
+    elif 22.60 <= ts < 34.95: F = sc_land(ts, t)
     elif 35.00 <= ts < 39.50: F = card_bridge(sc_padang(ts, t), t)
     elif 39.80 <= ts < 42.70: F = card_bridge(sc_broll(ts, t), t)
-    elif 66.50 <= ts < 70.50: F = sc_masjid(ts, t)
-    elif 71.30 <= ts < 75.60: F = sc_petron(ts, t)
+    elif 66.50 <= ts < 70.95: F = sc_masjid(ts, t)
+    elif 71.30 <= ts < 75.90: F = sc_petron(ts, t)
     else: F = sc_pres(ts, t)
     F = subs(F, t)
     return np.clip(F, 0, 255).astype(np.uint8)

@@ -377,3 +377,30 @@ Sempadan potongan V3 di-"snap" ke titik tenaga terendah dalam ±0.15 s di sekita
 - Audio presenter berterusan tanpa sebarang pemotongan. Gred warna `look()` yang sama digunakan. Aset tidak diregangkan atau dibalikkan.
 
 **Sari kata ditambah:** semakan mendapati 44.9–65.4 s dan 76.2–94.5 s belum mempunyai sari kata. Sari kata ini kini dibina daripada teks EDL yang diluluskan dan cap masa Whisper sedia ada, tanpa transkripsi semula.
+
+## O. QC pratonton penuh V3.1c (720×1280, 25 fps, 72.8 s)
+
+**Audio & potongan bersih**
+- 20 segmen dan 19 sambungan, semuanya dalam senyap sebenar (−55 hingga −75 dB RMS ±10 ms), dengan fade 12 ms. Tiada suku kata terpotong.
+- Audio presenter asal tanpa pemprosesan: −16.5 LUFS. Tiada muzik dan tiada SFX.
+- Pengisi yang tinggal hanyalah tiga "Haa," yang bercantum terus dengan perkataan seterusnya tanpa jeda. Membuangnya akan memotong suku kata, jadi ia dikekalkan.
+
+**Sari kata**
+- Liputan penuh: semakan setiap 10 ms menunjukkan **0 ms** ucapan (> −35 dB) tanpa sari kata.
+- Sari kata yang sebelum ini tiada (44.9–65.4 s dan 76.2–94.5 s) kini lengkap dan disahkan.
+- Penyegerakan: setiap sari kata bermula pada onset ucapan sebenar. Dua sari kata dibetulkan:
+  - "baiklah…" dianjak dari 5.74 ke 6.12 s ("jem" tamat 5.78; "baiklah" bermula 6.14).
+  - "So, tuan puan" bermula 90.13 s (frikatif /s/ pada 90.15).
+- Gaya: Montserrat 800, 46 px, putih #FFFFFF dan kuning #FFC83D, berpusat x=540, dengan bayang teks lembut. **Tiada latar hitam pejal.**
+
+**Tipografi & penjajaran**
+- Semua tipografi berasaskan tengah berpusat pada CX=540, dengan jidar kiri = kanan (perbezaan < 1.5 px). Hook berada di atas kepala tanpa pertindihan.
+- Fon hanya Montserrat 600/800/900. Putaran dan skew 0°, dan tiada hanyutan mendatar semasa skala.
+- Audit zon selamat bagi setiap bingkai pratonton penuh: lihat keputusan render.
+
+**Kualiti visual & sempadan adegan**
+- Sempadan adegan dilaraskan mengikut EDL V3.1:
+  - blueprint dilanjutkan hingga 34.95 s ("custom" penuh, tiada kilatan presenter 0.2 s);
+  - kad masjid kekal hingga 70.95 s;
+  - kad PETRON kekal hingga 75.90 s ("tuan puan" penuh).
+- Elemen yang dikekalkan: Map-to-Reality, PAKEJ BINA RUMAH BERSERTA TANAH, blueprint dan penafian, B-roll padang bola dengan peralihan tolak, kad gerak isyarat, dron pantai (lokasi) dan foto udara 600 M.
