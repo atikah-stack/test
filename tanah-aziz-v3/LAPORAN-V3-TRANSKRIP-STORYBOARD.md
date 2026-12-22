@@ -226,3 +226,35 @@ Dron tidak akan diterbalikkan dan geografi tidak diubah.
 4. Baris pilihan 15 ("Nanti kita tunjuk kat drone") dan 21 ("Depan ni pun dah ada rumah-rumah"): simpan atau buang?
 5. Harga RM388,000: tidak dipaparkan (kerana tidak disebut), atau dipaparkan sebagai kad CTA?
 6. Kelulusan papan cerita untuk memulakan suntingan, masking (RVM untuk julat terpilih sahaja) dan pratonton gerakan.
+
+---
+
+## L. Keputusan klien (disahkan) & tindakan
+
+**Maklumat hartanah tetap, digunakan secara konsisten:**
+- PT 9324
+- 6,081 KPS / 565 m²
+- Kuala Semerak, Tok Bali
+- Pantai Bisikan Bayu 600 M
+- Jalan Utama Tok Bali 500 M
+- PETRON Semerak 1.5 KM
+- Masjid Kuala Semerak 1 KM
+- Rumah bermula 1,400 KPS
+
+### Jarak pantai: dialog dikekalkan ("600 meter je tuan puan")
+Analisis akustik tambahan dibuat tanpa Whisper:
+- Dalam ayat 51.4–54.4 s, pengesan frikatif **berjaya mengesan /s/ awal dalam "sangat" (51.46 s)**. Namun tiada langsung /s/ di awal nombor.
+- "Sembilan" bermula dengan /s/ yang kuat, manakala "enam" bermula dengan vokal.
+- "Sahaja" juga tidak menunjukkan /s/, iaitu sebutan Kelantan "je".
+
+Kesimpulan: ucapan ialah **"enam ratus meter je"**. Whisper tersilap dengar sebagai "900". Dialog penuh dikekalkan dan grafik memaparkan 600 M. Jika klien mendengar sebaliknya dalam klip `V3-SEMAK-4`, baris ini dibuang dan 600 M dipaparkan melalui grafik sahaja.
+
+### Dialog
+- **"Nanti kita tunjuk kat drone"** dikekalkan sebagai peralihan ke dron.
+- **"Depan ni pun dah ada rumah-rumah"** dikekalkan. Rakaman 85.6–87.3 s menunjukkan Aziz menunjuk ke deretan rumah di seberang padang, jadi ia menyokong nilai jualan kejiranan. Momen ini juga calon *freeze frame* "KEJIRANAN SEDIA ADA".
+- **Tempoh anggaran: ~68.0 s** (23 segmen), dalam had 75 s.
+
+### Lain-lain
+- **Peta rujukan:** digunakan sebagai data geometri sahaja. Peta dilukis semula secara vektor daripada koordinat yang disahkan (GCP V1 dan `VF_copy_4B3E`). Imej asal tidak dimasukkan ke dalam garis masa atau sebagai overlay.
+- **Harga:** RM388,000 tidak dipaparkan.
+- **Seterusnya:** menunggu pilihan hook akhir sebelum pratonton gerakan.

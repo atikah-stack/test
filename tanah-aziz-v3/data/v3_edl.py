@@ -15,14 +15,14 @@ KEEP = [  # (mula, tamat, teks, pilihan?)
  (44.62, 45.92, 'Dah akses jalan tar,', 0),
  (46.60, 47.75, 'tuan puan boleh tengok.', 0),
  (48.62, 52.20, 'Dan kalau tuan puan nak pergi ke Pantai Bisikan Bayu tu, dekat sangat tuan puan.', 0),
- (52.62, 53.80, '[600/900?] meter sahaja tuan puan.', 0),
- (59.80, 60.95, 'Nanti kita tunjuk kat drone.', 1),
+ (52.62, 53.80, '600 meter je tuan puan.', 0),   # akustik: tiada /s/ awal ('enam', bukan 'sembilan') -> dikekalkan
+ (59.80, 60.95, 'Nanti kita tunjuk kat drone.', 0),   # klien: kekal sebagai peralihan ke dron
  (61.50, 65.10, 'Dan kalau ke jalan besar tuan puan, hanya 500 meter sahaja tuan puan.', 0),
  (66.62, 70.45, 'Dan kalau tuan puan ke kanan, akan jumpa Masjid Kuala Semerak tuan puan.', 0),
  (71.38, 75.45, 'Kalau ke kiri pulak, [arah ke Besut] tu, akan jumpalah PETRON Semerak tuan puan.', 0),
  (76.12, 78.00, 'Tanah ni memang comel tuan puan.', 0),
  (78.40, 79.30, 'Dah dikelilingi kejiranan.', 0),
- (85.50, 87.30, 'Depan ni pun dah ada rumah-rumah.', 1),
+ (85.50, 87.30, 'Depan ni pun dah ada rumah-rumah.', 0),   # rakaman menunjukkan rumah di seberang padang -> kekal
  (88.10, 89.55, 'Banyak kemudahan yang ada kat sini tuan puan.', 0),
  (89.75, 94.30, 'So, tuan puan tunggu apa lagi? Cepat-cepat PM Abe sekarang!', 0)]
 DB = np.load('work/db10.npy')
