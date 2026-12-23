@@ -1,0 +1,82 @@
+[
+ {
+  "start": 0.0,
+  "sync": 0.0,
+  "dur": 0.22,
+  "fx": "thump",
+  "peak_dbfs": -24.0,
+  "note": "Hook pop-in (baris 1)",
+  "voice_rms_dbfs": -42.3,
+  "sfx_rms_dbfs": -35.2
+ },
+ {
+  "start": 4.8,
+  "sync": 5.1,
+  "dur": 0.55,
+  "fx": "whoosh_br",
+  "peak_dbfs": -27.0,
+  "note": "Masuk B-roll English Style (puncak pada cut 5.10)",
+  "voice_rms_dbfs": -15.8,
+  "sfx_rms_dbfs": -39.0
+ },
+ {
+  "start": 5.95,
+  "sync": 5.95,
+  "dur": 0.12,
+  "fx": "click",
+  "peak_dbfs": -27.0,
+  "note": "Cut ke detail tingkap arch",
+  "voice_rms_dbfs": -17.6,
+  "sfx_rms_dbfs": -52.7
+ },
+ {
+  "start": 6.97,
+  "sync": 6.97,
+  "dur": 0.13,
+  "fx": "nope1",
+  "peak_dbfs": -23.0,
+  "note": "❌ pertama — “Tak duk,”",
+  "voice_rms_dbfs": -21.0,
+  "sfx_rms_dbfs": -34.6
+ },
+ {
+  "start": 7.35,
+  "sync": 7.35,
+  "dur": 0.2,
+  "fx": "nope2",
+  "peak_dbfs": -22.0,
+  "note": "❌ kedua — “tak duk.”",
+  "voice_rms_dbfs": -19.5,
+  "sfx_rms_dbfs": -31.9
+ },
+ {
+  "start": 17.4,
+  "sync": 18.1,
+  "dur": 1.0,
+  "fx": "whoosh_drone",
+  "peak_dbfs": -28.0,
+  "note": "Masuk drone + blueprint (puncak pada dissolve 18.10)",
+  "voice_rms_dbfs": -25.9,
+  "sfx_rms_dbfs": -39.6
+ },
+ {
+  "start": 20.4,
+  "sync": 20.4,
+  "dur": 0.16,
+  "fx": "pop",
+  "peak_dbfs": -29.0,
+  "note": "Angka “1,794 FT²” muncul",
+  "voice_rms_dbfs": -15.0,
+  "sfx_rms_dbfs": -44.1
+ },
+ {
+  "start": 28.45,
+  "sync": 28.9,
+  "dur": 0.7,
+  "fx": "whoosh_tour",
+  "peak_dbfs": -29.0,
+  "note": "“Jom ikut abang.” → pecutan masuk house tour (28.90)",
+  "voice_rms_dbfs": -55.6,
+  "sfx_rms_dbfs": -42.2
+ }
+]

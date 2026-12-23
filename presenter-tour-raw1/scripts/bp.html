@@ -8,7 +8,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 #planwrap{position:absolute;transform-origin:50% 50%}
 svg text{font-family:Poppins;font-weight:600}
 #spec{position:absolute;left:0;width:1080px;text-align:center;color:#fff;font-family:Poppins}
-#area{font-family:Montserrat;font-weight:800;color:#F2DB6F;font-size:84px;line-height:1;letter-spacing:.01em;text-shadow:0 3px 8px rgba(0,0,0,.45),0 6px 26px rgba(0,0,0,.35);white-space:nowrap}
+#area{font-family:Montserrat;font-weight:800;color:#FFC83D;font-size:84px;line-height:1;letter-spacing:.01em;text-shadow:0 3px 8px rgba(0,0,0,.45),0 6px 26px rgba(0,0,0,.35);white-space:nowrap}
 #area sup{font-size:.5em;vertical-align:.75em;margin-left:6px;letter-spacing:.04em}
 #rooms{margin-top:16px;display:flex;justify-content:center;align-items:center;gap:22px;font-weight:600;font-size:40px;text-shadow:0 2px 6px rgba(0,0,0,.5),0 4px 18px rgba(0,0,0,.35);white-space:nowrap}
 #rooms .it{display:flex;align-items:center;gap:12px}
@@ -47,8 +47,8 @@ P.porch.cols.forEach(c=>det.push(el('rect',{x:c[0]-13,y:c[1]-13,width:26,height:
 // highlights
 const HL={};
 for(const k in P.rooms){const pts=P.rooms[k].map(p=>p.join(',')).join(' ');const bed=k!='bath1'&&k!='bath2'&&k!='bath3';
- const f=el('polygon',{points:pts,fill:bed?'#F2DB6F':'#EAF3FA',opacity:0},G.hl);
- const s=el('polygon',{points:pts,fill:'none',stroke:bed?'#F2DB6F':'#ffffff','stroke-width':7,'stroke-linejoin':'round',opacity:0},G.hl);
+ const f=el('polygon',{points:pts,fill:bed?'#FFC83D':'#EAF3FA',opacity:0},G.hl);
+ const s=el('polygon',{points:pts,fill:'none',stroke:bed?'#FFC83D':'#ffffff','stroke-width':7,'stroke-linejoin':'round',opacity:0},G.hl);
  let L=0;const q=P.rooms[k];for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length];L+=Math.hypot(b[0]-a[0],b[1]-a[1])}
  s.setAttribute('stroke-dasharray',`${L} ${L}`);HL[k]={f,s,L,bed}}
 // labels

@@ -1,14 +1,14 @@
 # Post-render QC on the exported MP4: stream checks, full decode, black/frozen frame scan, loudness, contact sheets.
 import subprocess,json,sys,numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont
-S=sys.argv[1]; V=sys.argv[2]; Q=S+'/full/qc/'; import os; os.makedirs(Q,exist_ok=True)
+S=sys.argv[1]; V=sys.argv[2]; Q=S+'/'+(sys.argv[4] if len(sys.argv)>4 else 'full/qc')+'/'; import os; os.makedirs(Q,exist_ok=True)
 pr=json.loads(subprocess.run(['ffprobe','-v','error','-show_streams','-show_format','-of','json',V],capture_output=True,text=True).stdout)
 vs=[s for s in pr['streams'] if s['codec_type']=='video'][0]; au=[s for s in pr['streams'] if s['codec_type']=='audio'][0]
 info=dict(w=vs['width'],h=vs['height'],codec=vs['codec_name'],profile=vs.get('profile'),pix=vs['pix_fmt'],r=vs['r_frame_rate'],avg=vs['avg_frame_rate'],nb=int(vs['nb_frames']),vdur=float(vs['duration']),
           acodec=au['codec_name'],ar=au['sample_rate'],ach=au['channels'],adur=float(au['duration']),size_mb=round(int(pr['format']['size'])/1e6,1),br_mbps=round(int(pr['format']['bit_rate'])/1e6,2))
 # full decode scan
 cap=cv2.VideoCapture(V); prev=None; lum=[]; diff=[]; n=0; thumbs={}
-lg=json.load(open(S+'/full/w/render_log.json')); want=set()
+lg=json.load(open(S+'/'+(sys.argv[3] if len(sys.argv)>3 else 'full/w')+'/render_log.json')); want=set()
 for t in np.arange(0,info['vdur'],1.0): want.add(int(round(t*30)))
 while True:
     ok,f=cap.read()

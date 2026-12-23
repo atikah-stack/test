@@ -1,0 +1,26 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "codec": "h264",
+ "profile": "High",
+ "pix": "yuv420p",
+ "r": "30/1",
+ "avg": "30/1",
+ "nb": 3819,
+ "vdur": 127.3,
+ "acodec": "aac",
+ "ar": "48000",
+ "ach": 2,
+ "adur": 127.3,
+ "size_mb": 303.3,
+ "br_mbps": 19.06,
+ "decoded_frames": 3819,
+ "black_frames": [
+  3818
+ ],
+ "frozen_frames": 0,
+ "frozen_list": [],
+ "loud_I": "I:         -15.2 LUFS",
+ "true_peak": "Peak:       -0.5 dBFS",
+ "silences_presenter": []
+}
