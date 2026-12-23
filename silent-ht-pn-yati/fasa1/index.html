@@ -128,7 +128,8 @@ svg text{font-family:Poppins,sans-serif}
  </div>
  <div>
   <h3>Jadual rujukan kelajuan</h3>
-  <div class="scroll"><table><thead><tr><th>Master</th><th>Asal</th><th>Bingkai sebenar sesaat</th><th>Digunakan untuk</th></tr></thead><tbody id="ref"></tbody></table></div>
+  <p style="font-size:14.5px;color:var(--mut)">Dibetulkan selepas Fasa 1: bingkai asli yang tersedia = 120 × kelajuan master sesaat output (master 120 fps, semua bingkai unik). Nilai sebelum ini tersilap dikira songsang. Semua kelajuan dalam pelan memberi ≥ 2 bingkai asli bagi setiap bingkai output, jadi tiada bingkai perlu dijana.</p>
+  <div class="scroll"><table><thead><tr><th>Master</th><th>Asal</th><th>Bingkai asli per saat output</th><th>Per bingkai output (30 fps)</th><th>Digunakan untuk</th></tr></thead><tbody id="ref"></tbody></table></div>
  </div>
 </div></section>
 
@@ -292,8 +293,8 @@ $("#meta").innerHTML = [
  ["Kestabilan", "Gerak menegak median < 0.2 px/bingkai", "Rakaman gimbal yang stabil; tiada stabilisasi diperlukan"]
 ].map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("");
 
-$("#ref").innerHTML = [[0.5,1.0,60,"Showcase utama (ruang tamu, penutup)"],[0.6,1.2,50,"Showcase ruang biasa"],[0.75,1.5,40,"Hook, detail, putaran laju"],[1.0,2.0,30,"Jalan dengan maklumat, putaran"],[1.5,3.0,20,"Pintu dan laluan"],[2.0,4.0,15,"Koridor lurus, ruang dilalui semula"],[2.5,5.0,12,"Tidak digunakan"]]
- .map(r => `<tr><td class="n">${r[0]}×</td><td class="n">${r[1]}×</td><td class="n">${r[2]} (30 fps output: ${r[2] >= 30 ? "semua sebenar" : "langkau bingkai"})</td><td>${r[3]}</td></tr>`).join("");
+$("#ref").innerHTML = [[0.5,1.0,60,"Showcase utama (penutup)"],[0.6,1.2,72,"Showcase ruang biasa"],[0.75,1.5,90,"Hook, detail, putaran laju"],[1.0,2.0,120,"Jalan dengan maklumat, putaran"],[1.5,3.0,180,"Pintu dan laluan"],[2.0,4.0,240,"Koridor lurus, ruang dilalui semula"],[2.5,5.0,300,"Tidak digunakan"]]
+ .map(r => `<tr><td class="n">${r[0]}×</td><td class="n">${r[1]}×</td><td class="n">${r[2]}</td><td class="n">${(r[2] / 30).toFixed(1)}</td><td>${r[3]}</td></tr>`).join("");
 
 const rows = P.rows, M0 = 0, M1 = 87.915;
 let tl = `<div class="cut" style="width:${(3.0 / M1 * 100).toFixed(2)}%" title="Dipotong 0–3.0 s"></div>`;
