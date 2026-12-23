@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Silent house tour Pn. Yati — Fasa 1</title>
+<meta name="claude:search" content="Laporan analisis footage dan perancangan speed ramp untuk video silent house tour rumah English Style. Mengandungi metadata teknikal, pemetaan ruang, jadual kelajuan per segmen, graf lengkung kelajuan, cadangan hook dan overlay, isu kualiti gerakan serta storyboard daripada bingkai sebenar.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f1f1ee);--mut:light-dark(#5d5d5a,#a9a9a3);--line:light-dark(#e4e2dc,#2c2c2a);--y:#FFC83D;--yd:light-dark(#8a6200,#FFC83D);--band:light-dark(#f6f4ee,#1b1b1a);--card:light-dark(#ffffff,#1a1a19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(30px,5vw,50px);font-weight:800}
+h2{font-size:clamp(24px,3.4vw,34px);font-weight:800}
+h3{font-size:19px;font-weight:700;margin-top:1.2em}
+p{max-width:72ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.band:nth-of-type(even){background:var(--band)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere;font-size:.92em}
+html{scroll-padding-top:64px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;font:600 14px Montserrat,sans-serif;padding:8px 12px;border-radius:999px;border:1px solid var(--line)}
+nav a:hover,nav a:focus-visible{background:var(--y);color:#141414;outline:none}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 13px Montserrat,sans-serif;color:var(--mut);background:var(--band);position:sticky;top:0}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.k{display:inline-block;padding:2px 9px;border-radius:999px;font:700 12px Montserrat,sans-serif;white-space:nowrap}
+.k.room,.k.end,.k.hook{background:var(--y);color:#141414}
+.k.walk{background:light-dark(#dfe7ef,#24313d);color:var(--ink)}
+.k.door{background:light-dark(#ece6f3,#30283b);color:var(--ink)}
+.k.turn{background:light-dark(#f6dfd7,#3d2922);color:var(--ink)}
+.k.detail{background:light-dark(#e9efe2,#28311f);color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lead{font-size:18px;color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.fig{border-top:3px solid var(--ink);padding-top:8px}
+.fig b{display:block;font:800 clamp(26px,3.2vw,36px)/1.05 Montserrat,sans-serif}
+.fig.hi b{background:var(--y);color:#141414;display:inline-block;padding:0 8px}
+.fig span{font-size:14px;color:var(--mut)}
+/* 9:16 frame with overlay mock-ups, sized in container units: 1080 px = 100cqw */
+.fr{position:relative;aspect-ratio:9/16;container-type:inline-size;overflow:hidden;border-radius:10px;background:#222}
+.fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fr .tc{position:absolute;left:1cqw;top:1cqw;background:rgba(0,0,0,.66);color:#fff;font:600 max(11px,4cqw)/1.3 Montserrat,sans-serif;padding:.4cqw 2cqw;border-radius:2cqw}
+.ov{position:absolute;left:0;right:0;text-align:center;color:#fff;font-family:Montserrat,sans-serif;text-shadow:0 .4cqw 1.6cqw rgba(0,0,0,.45),0 .1cqw .3cqw rgba(0,0,0,.4)}
+.ov::before{content:"";position:absolute;inset:-6cqw 8cqw;z-index:-1;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.26),rgba(0,0,0,.12) 50%,rgba(0,0,0,0) 72%)}
+.hook .l1{font-weight:800;font-size:5.8cqw;letter-spacing:.02em;line-height:1}
+.hook .l2{font-weight:900;font-size:12.4cqw;color:var(--y);line-height:1;margin-top:.6cqw}
+.info .nm{font:600 5.4cqw/1.2 Poppins,sans-serif}
+.info .loc{font:500 4.0cqw/1.3 Poppins,sans-serif;display:flex;justify-content:center;gap:1.2cqw;align-items:center;margin-top:.6cqw}
+.info .row{display:flex;justify-content:center;gap:3cqw;margin-top:2.2cqw;font:600 3.6cqw/1.2 Poppins,sans-serif}
+.info .row span{display:flex;align-items:center;gap:1cqw}
+.ic{width:1.15em;height:1.15em;stroke:var(--y);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.lab .n{font-weight:700;font-size:5.2cqw;letter-spacing:.05em;line-height:1.05}
+.lab .d{font-weight:800;font-size:5.6cqw;color:var(--y);display:flex;justify-content:center;align-items:center;gap:1.2cqw;margin-top:1cqw}
+.end .l1{font-weight:700;font-size:4.4cqw;letter-spacing:.05em}
+.end .l2{font-weight:800;font-size:5.4cqw;color:var(--y);margin-top:1cqw}
+.safe .sz{position:absolute;left:11.1%;right:11.1%;top:15%;bottom:20%;border:2px dashed #ff4d4d;pointer-events:none}
+.sz{display:none}
+.toggle{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:600 15px Montserrat,sans-serif;cursor:pointer}
+.toggle input{width:20px;height:20px;accent-color:#d8a200}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.sb figure{margin:0}
+.sb figcaption{font-size:13.5px;line-height:1.35;margin-top:6px}
+.sb figcaption b{font:700 14px Montserrat,sans-serif;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(18px,3vw,40px);align-items:start}
+.tl{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:10px 0 4px}
+.tl div{height:100%;border-right:1px solid var(--bg)}
+.tl .room,.tl .hook,.tl .end{background:var(--y)}.tl .walk{background:#8fa7bd}.tl .door{background:#a99bc0}.tl .turn{background:#d99a85}.tl .detail{background:#9fb48a}.tl .cut{background:repeating-linear-gradient(45deg,#777 0 4px,#bbb 4px 8px)}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+svg text{font-family:Poppins,sans-serif}
+.note{border-left:4px solid var(--y);padding:6px 14px;background:var(--card)}
+.iss{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.iss .fr{width:120px;border-radius:8px}
+.iss b{font-family:Montserrat,sans-serif}
+.opt{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.opt.rec{border:2px solid #d8a200}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mut);font-weight:600}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:no-preference){nav a{transition:background .15s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <h1>Master 2× ini masih ada setiap bingkai asal, jadi kelajuan boleh diturunkan tanpa optical flow</h1>
+   <p class="lead">Silent House Tour Pn. Yati, Pasir Puteh: rumah English Style, 1,794 KPS, 4 bilik tidur, 3 bilik air. Fasa 1 menganalisis master 87.9 s dan merancang speed ramp sebelum suntingan dimulakan.</p>
+   <div class="figs">
+    <div class="fig hi"><b>~1:49</b><span>anggaran tempoh akhir (106.6 s + ~2 s penutup)</span></div>
+    <div class="fig"><b>120 fps</b><span>10,535 bingkai unik dalam master</span></div>
+    <div class="fig"><b>13 ruang</b><span>semua dipetakan mengikut urutan anda</span></div>
+    <div class="fig"><b>1.2×</b><span>kelajuan showcase biasa (asal)</span></div>
+   </div>
+   <p>Keputusan yang perlu anda buat ada di bahagian <a href="#keputusan">Keputusan untuk Fasa 2</a>. Tiada suntingan atau render dibuat; master asal tidak diubah.</p>
+  </div>
+  <div class="pics">
+   <div class="fr" id="heroHook"></div>
+   <div class="fr" id="heroInfo"></div>
+  </div>
+ </div>
+</header>
+<nav aria-label="Bahagian"><div class="scroll">
+ <a href="#metadata">Metadata</a><a href="#kelajuan">Kelajuan master</a><a href="#peta">Peta ruang</a><a href="#ramp">Speed ramp</a><a href="#lengkung">Lengkung &amp; easing</a><a href="#hook">Hook</a><a href="#info">Info hartanah</a><a href="#label">Label ruang</a><a href="#isu">Isu gerakan</a><a href="#penutup">Penutup</a><a href="#storyboard">Storyboard</a><a href="#keputusan">Keputusan</a>
+</div></nav>
+
+<section class="band" id="metadata"><div class="wrap">
+ <h2>Metadata teknikal master</h2>
+ <p>Fail diterima utuh dan disimpan baca-sahaja. Audio senyap sepenuhnya, jadi tiada bunyi asal perlu dikekalkan.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Nilai</th><th>Implikasi</th></tr></thead><tbody id="meta"></tbody></table></div>
+</div></section>
+
+<section class="band" id="kelajuan"><div class="wrap two">
+ <div>
+  <h2>Master 2× sebenarnya rakaman 60 fps yang dimainkan pada 120 fps</h2>
+  <p>Dalam 10,535 bingkai, hanya 15 bingkai pendua ditemui, semuanya daripada jurang masa VFR yang kecil. Tiada bingkai dibuang semasa master dipercepatkan 2×. Ini bermakna rakaman asal ialah 60 fps, dan setiap bingkainya masih ada.</p>
+  <p>Kesannya, kelajuan boleh diturunkan sehingga 0.25× master (0.5× asal) pada output 30 fps dengan bingkai sebenar sahaja. Optical flow tidak diperlukan di mana-mana segmen dalam pelan ini.</p>
+  <p class="note">Masalah utama master sekarang: kelajuan seragam 2×. Ruang showcase berlalu dalam 2–4 s sahaja, manakala laluan pintu dan koridor yang tiada nilai seni bina mengambil masa yang sama.</p>
+ </div>
+ <div>
+  <h3>Jadual rujukan kelajuan</h3>
+  <div class="scroll"><table><thead><tr><th>Master</th><th>Asal</th><th>Bingkai sebenar sesaat</th><th>Digunakan untuk</th></tr></thead><tbody id="ref"></tbody></table></div>
+ </div>
+</div></section>
+
+<section class="band" id="peta"><div class="wrap">
+ <h2>13 ruang dipetakan mengikut urutan yang disahkan</h2>
+ <p>Garis masa master 0–87.9 s. Bahagian berjalur (0–3.0 s dan 86.5–87.9 s) dicadang dipotong: pintu pagar dengan plat nombor rumah di awal, dan close-up langsir di akhir.</p>
+ <div class="tl" id="tl" role="img" aria-label="Garis masa master mengikut jenis segmen"></div>
+ <div class="axis"><span>0 s</span><span>22</span><span>44</span><span>66</span><span>87.9 s</span></div>
+ <div class="legend"><span class="k room">Showcase ruang</span><span class="k walk">Jalan</span><span class="k door">Pintu</span><span class="k turn">Putaran kamera</span><span class="k detail">Detail</span></div>
+ <h3>Pemetaan bilik demi bilik (masa master)</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>No.</th><th>Ruang</th><th>Dimensi</th><th>Masuk / keluar ruang</th><th>Ruang didedahkan (label)</th><th>Pengesahan footage</th></tr></thead><tbody id="map"></tbody></table></div>
+ <p class="note"><b>Ruang Makan:</b> rumah ini berkonsep terbuka. Ruang bertingkap panjang dengan langsir emas dan kipas (43.0–45.4 s) dilabel sebagai Ruang Makan kerana ia betul-betul selepas Bilik Air 1 dalam urutan anda dan bersambung ke lampu loket berhampiran dapur. Ruang yang sama dilalui semula pada 67–68 s dan 81–84 s tanpa label. Sila sahkan.</p>
+</div></section>
+
+<section class="band" id="ramp"><div class="wrap">
+ <h2>Pelan speed ramp: 33 segmen, showcase 1.0–1.5× asal, laluan sehingga 4× asal</h2>
+ <p>Kelajuan dipilih daripada analisis optical flow setiap bingkai (pan, gerak ke depan) dan semakan visual. Semasa putaran kamera, kelajuan kekal malar supaya pan dalam output tidak melebihi ~0.9 lebar bingkai sesaat.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Masa sumber (master)</th><th>Babak</th><th>Isu sedia ada</th><th>Kelajuan master</th><th>Kelajuan efektif</th><th>Output</th><th>Sebab</th></tr></thead><tbody id="rampT"></tbody></table></div>
+</div></section>
+
+<section class="band" id="lengkung"><div class="wrap">
+ <h2>Lengkung kelajuan: perlahan di setiap ruang, laju hanya di antara</h2>
+ <p>Graf menunjukkan kelajuan efektif (berbanding rakaman asal) sepanjang video akhir. Jalur kuning ialah tempoh label ruang dipaparkan. Garis putus-putus kuning ialah master sekarang (2× seragam).</p>
+ <div id="chartBox"><svg id="chart" width="100%" height="300" role="img" aria-label="Lengkung kelajuan efektif melawan masa output"></svg></div>
+ <div class="two" style="margin-top:18px">
+  <div>
+   <h3>Easing yang dicadangkan</h3>
+   <ul>
+    <li><b>Peralihan kelajuan:</b> smoothstep (ease-in-out) selama ~0.35 s masa master pada setiap sempadan segmen. Tiada lompatan kelajuan mendadak.</li>
+    <li><b>Masuk ke showcase:</b> ease-out (perlahan beransur) bermula sebelum ruang didedahkan, supaya ruang sudah stabil apabila label muncul.</li>
+    <li><b>Keluar dari showcase:</b> ease-in selepas label hilang.</li>
+    <li><b>Putaran kamera:</b> tiada ramp di dalam putaran. Ramp hanya sebelum atau selepas putaran.</li>
+    <li><b>Had pecutan:</b> perubahan maksimum 1.5× master dalam satu ramp (contoh 2.0× → 0.5× masuk ke penutup), dan ramp besar hanya berlaku pada laluan lurus.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Pengiraan tempoh</h3>
+   <div class="scroll"><table><tbody id="durT"></tbody></table></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="hook"><div class="wrap two">
+ <div class="fr" id="hookFr" style="max-width:360px;width:100%;justify-self:center"></div>
+ <div>
+  <h2>Hook: fasad penuh dari laman, 3.0–6.0 s master pada 0.75×</h2>
+  <p>Visual terkuat ialah fasad English Style yang simetri di tengah bingkai, dengan gable bermotif kayu silang dan langit luas di atasnya. Tiga saat master pada 0.75× (1.5× asal) menjadi tepat 4.0 s, dengan gerak ke depan yang perlahan dan stabil.</p>
+  <ul>
+   <li><b>Baris 1:</b> RUMAH ENGLISH STYLE, Montserrat ExtraBold, putih, ~62 px.</li>
+   <li><b>Baris 2:</b> JOM TOUR!, Montserrat Black, #FFC83D, ~134 px, lebih besar.</li>
+   <li><b>Kedudukan:</b> di tengah ruang langit, y ≈ 330–560 px, di atas bumbung. Tidak menutup fasad.</li>
+   <li><b>Kontras:</b> awan putih terang di belakang teks. Teks memerlukan bayang lembut dan bayang jejari (radial shade) yang telus di tepi, tanpa kotak.</li>
+   <li><b>Animasi:</b> baris 1 naik dari mask, baris 2 menyusul 0.2 s kemudian; keluar dengan fade + angkat pada 3.6–4.0 s.</li>
+   <li><b>Cover/thumbnail:</b> bingkai 4.5 s master dengan hook, selamat untuk crop 9:16, 4:5, 3:4 dan 1:1.</li>
+  </ul>
+  <p><b>Alternatif:</b> fasad lebih dekat (9.0–11.0 s) memperlihatkan detail gable tetapi ruang langit untuk teks sempit; candelier ruang tamu (19.0 s) menarik tetapi tidak menunjukkan konsep English Style.</p>
+  <label class="toggle"><input type="checkbox" id="safeT"> Tunjuk zon selamat (x 120–960, y 288–1536)</label>
+ </div>
+</div></section>
+
+<section class="band" id="info"><div class="wrap two">
+ <div>
+  <h2>Overlay info hartanah: atas laman batu kerikil, 4.3–9.0 s output</h2>
+  <p>Selepas hook keluar, kamera terus berjalan ke porch pada 1.0× master (2× asal). Overlay dipaparkan ~4.7 s di kawasan laman yang kosong, di bawah fasad, supaya seni bina tidak tertutup.</p>
+  <ul>
+   <li><b>Nama klien:</b> Pn. Yati, Poppins SemiBold.</li>
+   <li><b>Lokasi:</b> ikon Lucide <code>map-pin</code> + Pasir Puteh, Kelantan.</li>
+   <li><b>Spesifikasi:</b> ikon <code>scan</code> 1,794 KPS, <code>bed-double</code> 4 Bilik Tidur, <code>bath</code> 3 Bilik Air; ikon garis luar kuning, teks putih.</li>
+   <li><b>Kedudukan:</b> y ≈ 1230–1500 px, tengah, dalam zon selamat.</li>
+   <li><b>Animasi:</b> baris muncul berturutan 0.15 s, keluar sebelum label PORCH (9.9 s).</li>
+  </ul>
+ </div>
+ <div class="fr" id="infoFr" style="max-width:360px;width:100%;justify-self:center"></div>
+</div></section>
+
+<section class="band" id="label"><div class="wrap">
+ <h2>Label ruang: nama + dimensi sahaja, muncul hanya selepas ruang didedahkan</h2>
+ <p>Nama ruang dalam Montserrat Bold putih, dimensi dalam Montserrat ExtraBold kuning dengan ikon <code>ruler</code>. Tiada KPS per ruang. Kedudukan lalai di bahagian bawah (lantai marmar kosong); bilik air diletak di atas kerana sinki dan tandas berada di bawah; Bilik Tidur 3 dan 2 di tengah kerana katil memenuhi bahagian bawah.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Ruang</th><th>Dimensi</th><th>Master</th><th>Output</th><th>Tempoh</th><th>Kedudukan</th></tr></thead><tbody id="labT"></tbody></table></div>
+ <h3>Contoh kedudukan pada bingkai sebenar</h3>
+ <div class="grid sb" id="labG"></div>
+ <p class="note">Ruang Makan (3.2 s), Bilik Tidur 4 (3.0 s) dan Ruang Dobi (2.5 s) paling singkat kerana footage asalnya pendek. Masa label diambil dari saat ruang stabil hingga sebelum kamera berpusing keluar.</p>
+</div></section>
+
+<section class="band" id="isu"><div class="wrap">
+ <h2>Isu kualiti gerakan yang dikesan</h2>
+ <div id="issL"></div>
+</div></section>
+
+<section class="band" id="penutup"><div class="wrap two">
+ <div>
+  <h2>Penutup: berakhir di bawah candelier ruang tamu</h2>
+  <p>Footage berakhir dengan kamera kembali ke ruang tamu (84.4–86.5 s), kemudian bergerak terlalu dekat ke langsir. Cadangan: akhiri pada candelier dan langsir emas pada 0.5× master (1.0× asal), dengan push-in sangat halus 1.00 → 1.03 dan fade 1.0 s.</p>
+  <div class="opt rec"><b>Pilihan A (disyorkan):</b> candelier ruang tamu, tanpa teks tambahan, fade ke hitam. Paling bersih dan selaras dengan konsep silent tour.</div>
+  <div class="opt" style="margin-top:10px"><b>Pilihan B:</b> sama seperti A, ditambah ringkasan 1,794 KPS · 4 Bilik Tidur · 3 Bilik Air selama ~2 s sebelum fade.</div>
+  <div class="opt" style="margin-top:10px"><b>Pilihan C (tidak disyorkan):</b> kembali ke fasad luar (bookend). Memerlukan potongan, bertentangan dengan prinsip tanpa potong.</div>
+ </div>
+ <div class="fr" id="endFr" style="max-width:360px;width:100%;justify-self:center"></div>
+</div></section>
+
+<section class="band" id="storyboard"><div class="wrap">
+ <h2>Storyboard daripada bingkai sebenar</h2>
+ <p>Mengikut urutan video akhir. Masa ialah masa output yang dianggarkan; masa master dalam kurungan.</p>
+ <div class="grid sb" id="sbG"></div>
+</div></section>
+
+<section class="band" id="keputusan"><div class="wrap">
+ <h2>Keputusan untuk Fasa 2</h2>
+ <ol>
+  <li><b>Pelan speed ramp:</b> luluskan jadual 33 segmen ini (anggaran 1:49).</li>
+  <li><b>Ruang Makan:</b> sahkan ruang bertingkap langsir emas pada 43.0–45.4 s.</li>
+  <li><b>Potongan awal:</b> mula pada 3.0 s (buang pintu pagar dan plat nombor rumah).</li>
+  <li><b>Penutup:</b> pilih A, B atau C.</li>
+  <li><b>Pantulan jurukamera (57.4–58.2 s):</b> diterima pada kelajuan 4× (~0.4 s), atau mahu ditutup dengan crop halus 1.08× di bahagian itu.</li>
+  <li><b>Kadar bingkai output:</b> 30 fps (disyorkan) atau 60 fps.</li>
+ </ol>
+ <p style="color:var(--mut);font-size:14px">Analisis: ffprobe, Farneback optical flow pada 180×320 untuk setiap 10,535 bingkai, dan semakan visual bingkai setiap 0.25–0.5 s. Tiada muzik, SFX atau render dibuat.</p>
+</div></section>
+
+<script src="plan_data.js"></script>
+<script>
+{
+const P = window.PLAN, $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const I = {
+ "map-pin":'<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+ scan:'<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>',
+ "bed-double":'<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/>',
+ bath:'<path d="M10 4 8 6"/><path d="M17 19v2"/><path d="M2 12h20"/><path d="M7 19v2"/><path d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>',
+ ruler:'<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/>'
+};
+const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const img = t => `img/t${t}.jpg`;
+const Y = px => (px / 1920 * 100).toFixed(2) + "%";
+const OV = {
+ hook: () => `<div class="ov hook" style="top:${Y(318)}"><div class="l1">RUMAH ENGLISH STYLE</div><div class="l2">JOM TOUR!</div></div>`,
+ info: () => `<div class="ov info" style="top:${Y(1240)}"><div class="nm">Pn. Yati</div><div class="loc">${ic("map-pin")}Pasir Puteh, Kelantan</div><div class="row"><span>${ic("scan")}1,794 KPS</span><span>${ic("bed-double")}4 Bilik Tidur</span><span>${ic("bath")}3 Bilik Air</span></div></div>`,
+ lab: (n, d, y) => `<div class="ov lab" style="top:${Y(y)}"><div class="n">${esc(n)}</div><div class="d">${ic("ruler")}${esc(d)}</div></div>`,
+ end: () => ``
+};
+const POSY = {low: 1290, up: 330, mid: 760};
+const frame = (t, tc, ov = "") => `<img src="${img(t)}" alt=""><div class="sz"></div>${ov}${tc ? `<span class="tc">${esc(tc)}</span>` : ""}`;
+const fmt = s => { s = Math.max(0, s); const m = Math.floor(s / 60); return m + ":" + (s - m * 60).toFixed(1).padStart(4, "0"); };
+
+$("#heroHook").innerHTML = frame("04.50", "Hook 0:00–0:04", OV.hook());
+$("#heroInfo").innerHTML = frame("08.50", "Info 0:04–0:09", OV.info());
+$("#hookFr").innerHTML = frame("04.50", "4.5 s master", OV.hook());
+$("#infoFr").innerHTML = frame("08.50", "8.5 s master", OV.info());
+$("#endFr").innerHTML = frame("85.50", "Penutup 85.5 s master");
+
+$("#meta").innerHTML = [
+ ["Fail", "raw silent ht.mov (QuickTime, 194.0 MB)", "Disimpan baca-sahaja; tidak diubah"],
+ ["Video", "HEVC Main, 1080 × 1920 (9:16), yuv420p 8-bit", "Resolusi sasaran sama; tiada skala"],
+ ["Warna", "BT.709, julat TV (limited)", "SDR; tiada penukaran HDR diperlukan"],
+ ["Kadar bingkai", "120 fps nominal; purata 119.83 fps", "Rakaman asal 60 fps dimainkan 2×"],
+ ["VFR", "10,375 bingkai pada 8.33 ms, 157 bingkai pada 9.17 ms", "Retime ikut cap masa (PTS), bukan nombor bingkai"],
+ ["Bingkai", "10,535; hanya 15 pendua (jurang VFR)", "Tiada bingkai hilang; slow-motion sebenar tersedia"],
+ ["Tempoh", "87.915 s", "Bahan berguna 3.0–86.5 s"],
+ ["Bitrate", "17.6 Mbps purata", "Kualiti mencukupi untuk crop ringan ≤ 1.08×"],
+ ["Audio", "AAC LC 44.1 kHz stereo, −91 dB (senyap)", "Tiada bunyi asal; tiada muzik/SFX ditambah"],
+ ["Kestabilan", "Gerak menegak median < 0.2 px/bingkai", "Rakaman gimbal yang stabil; tiada stabilisasi diperlukan"]
+].map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("");
+
+$("#ref").innerHTML = [[0.5,1.0,60,"Showcase utama (ruang tamu, penutup)"],[0.6,1.2,50,"Showcase ruang biasa"],[0.75,1.5,40,"Hook, detail, putaran laju"],[1.0,2.0,30,"Jalan dengan maklumat, putaran"],[1.5,3.0,20,"Pintu dan laluan"],[2.0,4.0,15,"Koridor lurus, ruang dilalui semula"],[2.5,5.0,12,"Tidak digunakan"]]
+ .map(r => `<tr><td class="n">${r[0]}×</td><td class="n">${r[1]}×</td><td class="n">${r[2]} (30 fps output: ${r[2] >= 30 ? "semua sebenar" : "langkau bingkai"})</td><td>${r[3]}</td></tr>`).join("");
+
+const rows = P.rows, M0 = 0, M1 = 87.915;
+let tl = `<div class="cut" style="width:${(3.0 / M1 * 100).toFixed(2)}%" title="Dipotong 0–3.0 s"></div>`;
+tl += rows.map(r => `<div class="${r.kind}" style="width:${((r.b - r.a) / M1 * 100).toFixed(2)}%" title="${esc(r.a + "–" + r.b + " s: " + r.scene)}"></div>`).join("");
+tl += `<div class="cut" style="flex:1" title="Dipotong 86.5–87.9 s"></div>`;
+$("#tl").innerHTML = tl;
+
+const MAP = [
+ ["1","PORCH","18’ × 14’","11.0–16.0","11.6–15.8","Siling porch, kipas, tiang, pintu utama berkaligrafi"],
+ ["2","RUANG TAMU","14’ × 14’","18.2–22.4","18.9–22.2","Siling cove berlampu, candelier, langsir emas, sofa berbalut"],
+ ["3","RUANG KELUARGA","16’ × 10’","22.4–25.4","22.8–25.4","Ruang memanjang, kipas siling, set sofa, tangga lipat"],
+ ["4","BILIK TIDUR UTAMA","14’ × 14’","27.0–41.0","27.6–32.8","Dinding merah jambu, langsir coklat/emas, almari putih (31–32 s)"],
+ ["5","BILIK AIR 1","8’ × 6’","35.0–38.0","35.3–37.8","Jalur jubin chevron, sinki, tandas, pancuran"],
+ ["6","RUANG MAKAN","17’ × 11’","43.0–45.4","43.3–45.2","Tingkap panjang berlangsir emas, kipas; perlu disahkan"],
+ ["7","BILIK TIDUR 4","11’ × 12’","48.4–50.5","48.6–50.4","Dinding biru, katil bujang, meja & kerusi"],
+ ["8","BILIK TIDUR 3","11’ × 12’","52.9–56.0","53.5–55.9","Dinding merah jambu, langsir zaitun/magenta, katil queen"],
+ ["9","BILIK AIR 2","5’ × 7’","58.4–61.0","58.6–60.9","Jubin segitiga kelabu, tandas, sinki"],
+ ["10","BILIK TIDUR 2","11’ × 12’","63.4–66.5","63.8–66.3","Dinding ungu, permaidani, pintu cermin"],
+ ["11","RUANG DAPUR","14’ × 12’","68.8–72.0","69.2–71.9","Kabinet L, peti sejuk hitam, tingkap bidai"],
+ ["12","RUANG DOBI","5’ × 5’","72.0–74.4","72.4–74.3","Pintu belakang hitam, peti beku, jubin herringbone"],
+ ["13","BILIK AIR 3","7’ × 5’","76.0–78.3","76.1–78.2","Jubin geometri hitam-putih, tandas, sinki"],
+ ["14","PENUTUP","—","84.4–86.5","—","Kembali ke ruang tamu: candelier dan langsir"]
+];
+$("#map").innerHTML = MAP.map(r => `<tr><td class="n">${r[0]}</td><td><b>${esc(r[1])}</b></td><td class="n">${esc(r[2])}</td><td class="n">${r[3]} s</td><td class="n">${r[4]}${r[4] !== "—" ? " s" : ""}</td><td>${esc(r[5])}</td></tr>`).join("");
+
+const KN = {room:"Showcase",hook:"Hook",end:"Penutup",walk:"Jalan",door:"Pintu",turn:"Putaran",detail:"Detail"};
+$("#rampT").innerHTML = `<tr><td class="n">0.0–3.0 s</td><td><span class="k cut" style="background:#bbb;color:#141414">Potong</span> Pintu pagar, plat nombor rumah</td><td>Plat nombor & alamat jelas kelihatan; pintu pagar melintas</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td>Privasi dan pembukaan lemah</td></tr>` +
+ rows.map(r => `<tr><td class="n">${r.a.toFixed(1)}–${r.b.toFixed(1)} s</td><td><span class="k ${r.kind}">${KN[r.kind]}</span> ${esc(r.scene)}</td><td>${esc(r.issue)}</td><td class="n"><b>${r.v}×</b></td><td class="n">${r.eff}×</td><td class="n">${fmt(r.o0)}–${fmt(r.o1)}</td><td>${esc(r.why)}</td></tr>`).join("") +
+ `<tr><td class="n">86.5–87.9 s</td><td><span class="k" style="background:#bbb;color:#141414">Potong</span> Close-up langsir</td><td>Kamera terlalu dekat langsir</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td>Penutup berakhir pada candelier</td></tr>`;
+
+const sum = k => rows.filter(r => k.includes(r.kind)).reduce((a, r) => a + r.dur, 0);
+$("#durT").innerHTML = [
+ ["Hook", sum(["hook"])], ["Showcase ruang (13 ruang + detail)", sum(["room","detail"])], ["Jalan, pintu dan putaran", sum(["walk","door","turn"])], ["Penutup (candelier)", sum(["end"])], ["Fade + kad penutup (anggaran)", 2.0]
+].map(r => `<tr><td>${esc(r[0])}</td><td class="n">${r[1].toFixed(1)} s</td></tr>`).join("") + `<tr><td><b>Jumlah anggaran</b></td><td class="n"><b>${(P.total + 2).toFixed(1)} s (~${Math.floor(Math.round(P.total + 2) / 60)}:${String(Math.round(P.total + 2) % 60).padStart(2, "0")})</b></td></tr><tr><td>Master asal</td><td class="n">87.9 s</td></tr>`;
+
+$("#labT").innerHTML = P.labels.map(l => `<tr><td><b>${esc(l.name)}</b></td><td class="n">${esc(l.dims)}</td><td class="n">${l.a}–${l.b} s</td><td class="n">${fmt(l.o0)}–${fmt(l.o1)}</td><td class="n">${l.dur.toFixed(1)} s</td><td>${{low:"Bawah (y ≈ 1290)",up:"Atas (y ≈ 330)",mid:"Tengah (y ≈ 760)"}[l.pos]}</td></tr>`).join("");
+const LF = {"PORCH":"13.50","RUANG TAMU":"19.50","RUANG KELUARGA":"23.50","BILIK TIDUR UTAMA":"28.50","BILIK AIR 1":"36.00","RUANG MAKAN":"44.00","BILIK TIDUR 4":"49.50","BILIK TIDUR 3":"54.50","BILIK AIR 2":"59.50","BILIK TIDUR 2":"65.00","RUANG DAPUR":"70.50","RUANG DOBI":"73.00","BILIK AIR 3":"77.00"};
+$("#labG").innerHTML = P.labels.map(l => `<figure><div class="fr">${frame(LF[l.name], fmt(l.o0), OV.lab(l.name, l.dims, POSY[l.pos]))}</div><figcaption><b>${esc(l.name)}</b>${l.dur.toFixed(1)} s · ${{low:"bawah",up:"atas",mid:"tengah"}[l.pos]}</figcaption></figure>`).join("");
+
+const ISS = [
+ ["00.80","Plat nombor rumah & alamat (0–2.5 s)","Plat pada tiang pagar jelas terbaca (dikaburkan dalam laporan ini). Cadangan: mula video pada 3.0 s."],
+ ["17.75","Kamera terlalu dekat pintu (17.2–18.2, 25.7–27.2, 33.0–35.1, 74.4–76.0 s)","Close-up kabur pada daun pintu dan tangan. Cadangan: 1.25–1.5× master supaya lalu dalam ~1 s."],
+ ["52.75","Tangan dalam bingkai (17.5–18.0, 52.5–53.1, 58.0 s)","Tangan membuka pintu. Berlaku dalam segmen pintu 1.5–2.0×, jadi hanya kelihatan ~0.3 s."],
+ ["57.75","Pantulan jurukamera pada pintu kaca hitam (57.4–58.2 s)","Badan jurukamera jelas pada pintu Bilik Air 2. Cadangan: 2.0× master (~0.4 s), atau crop halus 1.08× jika mahu disembunyikan sepenuhnya."],
+ ["30.00","Putaran kamera laju (38.0–39.0, 50.5–51.3, 56.0–56.8, 66.4–68.0, 78.3–79.9 s)","Pan sehingga 1.23 lebar bingkai/s pada master. Cadangan: kelajuan malar 0.75–1.0× semasa putaran, tiada ramp di tengah putaran."],
+ ["44.25","Imbangan putih berubah kekuningan (43.5–45.5 s, 84.5–87 s)","Auto white balance kamera beralih semasa menghadap tingkap. Cadangan: grade per segmen untuk padankan dengan ruang sebelumnya."],
+ ["67.50","Kipas siling kabur","Kabur gerakan semula jadi pada bilah kipas. Pada 0.5–0.6× ia kelihatan lebih perlahan tetapi masih semula jadi; tiada pembetulan."],
+ ["87.50","Close-up langsir di hujung (86.6–87.9 s)","Kamera bergerak terlalu dekat ke langsir. Cadangan: buang; akhiri pada candelier."]
+];
+$("#issL").innerHTML = ISS.map(i => `<div class="iss"><div class="fr">${frame(i[0], i[0].replace(/^0/, "") + " s")}</div><div><b>${esc(i[1])}</b><p>${esc(i[2])}</p></div></div>`).join("") +
+ `<div class="iss"><div></div><div><b>Optical flow dan kehilangan bingkai</b><p>Tiada keperluan. Setiap kelajuan dalam pelan ≥ 0.5× master memberi ≥ 60 bingkai sebenar sesaat; output 30 fps hanya memilih bingkai sebenar. Tiada stutter dijangka selagi retime mengikut PTS (VFR 1.5%).</p></div></div>`;
+
+const SB = [
+ ["04.50","Hook","3.0–6.0",0,"hook"],["08.50","Info hartanah","6.0–11.2",4.3,"info"],["13.50","Porch","11.2–16.0",9.9],["16.50","Pintu utama","16.0–17.2",16.3],
+ ["19.50","Ruang tamu","18.2–22.4",20.8],["23.50","Ruang keluarga","22.4–25.7",28.4],["28.50","Bilik tidur utama","27.2–33.0",34.9],["31.50","Almari bilik utama","",40.0],
+ ["36.00","Bilik air 1","35.1–38.0",45.8],["44.00","Ruang makan","43.0–45.4",54.8],["49.50","Bilik tidur 4","48.4–50.5",60.0],["54.50","Bilik tidur 3","53.3–56.0",65.5],
+ ["59.50","Bilik air 2","58.2–61.0",71.8],["65.00","Bilik tidur 2","63.5–66.4",77.9],["70.50","Ruang dapur","68.9–72.0",85.2],["73.00","Ruang dobi","72.0–74.4",90.4],
+ ["77.00","Bilik air 3","76.0–78.3",94.2],["80.50","Kembali melalui dapur","79.9–81.5",100.4],["85.50","Penutup: candelier","84.4–86.5",102.5]
+];
+$("#sbG").innerHTML = SB.map(s => `<figure><div class="fr">${frame(s[0], fmt(s[3]), s[4] ? OV[s[4]]() : "")}</div><figcaption><b>${esc(s[1])}</b>${fmt(s[3])}${s[2] ? " (" + s[2] + " s)" : ""}</figcaption></figure>`).join("");
+
+$("#safeT").addEventListener("change", e => document.body.classList.toggle("safe", e.target.checked));
+
+const svg = $("#chart");
+const draw = () => {
+ const W = svg.clientWidth || 700, H = 300, L = 40, R = 10, T = 14, B = 34, T1 = P.total;
+ const x = t => L + t / T1 * (W - L - R), y = v => T + (1 - v / 4.2) * (H - T - B);
+ const css = getComputedStyle(document.body), ink = css.color;
+ let s = P.labels.map(l => `<rect x="${x(l.o0).toFixed(1)}" y="${T}" width="${(x(l.o1) - x(l.o0)).toFixed(1)}" height="${H - T - B}" fill="#FFC83D" opacity=".28"/>`).join("");
+ [1, 2, 3, 4].forEach(v => { s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".15"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="currentColor">${v}×</text>`; });
+ for (let t = 0; t <= T1; t += 15) s += `<text x="${x(t)}" y="${H - 12}" text-anchor="middle" font-size="12" fill="currentColor">${fmt(t).split(".")[0]}</text>`;
+ const pts = P.curve.map(c => `${x(c[0]).toFixed(1)},${y(c[1] * 2).toFixed(1)}`).join(" ");
+ s += `<polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>`;
+ s += `<line x1="${L}" x2="${W - R}" y1="${y(2)}" y2="${y(2)}" stroke="#d8a200" stroke-dasharray="5 4" stroke-width="1.5"/>`;
+ svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.color = ink; svg.innerHTML = s;
+};
+const ro = new ResizeObserver(draw); ro.observe(svg);
+}
+</script>
+</body>
+</html>
