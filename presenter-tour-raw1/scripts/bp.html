@@ -1,0 +1,105 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Montserrat;font-weight:100 900;src:url(assets/fonts/Montserrat-VF.ttf)}
+@font-face{font-family:Poppins;font-weight:600;src:url(assets/fonts/Poppins-SemiBold.ttf)}
+@font-face{font-family:Poppins;font-weight:700;src:url(assets/fonts/Poppins-Bold.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+#haze{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;perspective:1500px}
+#planwrap{position:absolute;transform-origin:50% 50%}
+svg text{font-family:Poppins;font-weight:600}
+#spec{position:absolute;left:0;width:1080px;text-align:center;color:#fff;font-family:Poppins}
+#area{font-family:Montserrat;font-weight:800;color:#F2DB6F;font-size:84px;line-height:1;letter-spacing:.01em;text-shadow:0 3px 8px rgba(0,0,0,.45),0 6px 26px rgba(0,0,0,.35);white-space:nowrap}
+#area sup{font-size:.5em;vertical-align:.75em;margin-left:6px;letter-spacing:.04em}
+#rooms{margin-top:16px;display:flex;justify-content:center;align-items:center;gap:22px;font-weight:600;font-size:40px;text-shadow:0 2px 6px rgba(0,0,0,.5),0 4px 18px rgba(0,0,0,.35);white-space:nowrap}
+#rooms .it{display:flex;align-items:center;gap:12px}
+#rooms svg{width:42px;height:42px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+#div{width:2px;height:40px;background:rgba(255,255,255,.85)}
+#cap{font-size:20px;letter-spacing:.42em;font-weight:600;margin-bottom:12px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+</style></head><body>
+<div id="haze"></div><div id="stage"><div id="planwrap"><svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg></div></div>
+<div id="spec"><div id="cap">KELUASAN BINAAN</div><div id="area"><span id="num">1,794</span><sup>FT²</sup></div>
+<div id="rooms"><div class="it" id="r1">ICON_BED<span>4 Bilik Tidur</span></div><div id="div"></div><div class="it" id="r2">ICON_BATH<span>3 Bilik Air</span></div></div></div>
+<script>
+const P=PLAN, TR=TRACK.M, NS='http://www.w3.org/2000/svg';
+const [vx0,vy0,vx1,vy1]=P.viewBox, VW=vx1-vx0, VH=vy1-vy0;
+const svg=document.getElementById('plan'); svg.setAttribute('viewBox',`${vx0} ${vy0} ${VW} ${VH}`);
+const el=(t,a,p=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const G={}; ['hl','ext','int','det','lab'].forEach(k=>G[k]=el('g',{id:k}));
+const len=(s)=>Math.hypot(s.x2-s.x1,s.y2-s.y1);
+const ext=[],inn=[];
+P.walls.forEach(s=>{const L=len(s);const e=el('line',{x1:s.x1,y1:s.y1,x2:s.x2,y2:s.y2,stroke:'#fff','stroke-width':s.g=='rail'?4:s.w,'stroke-dasharray':`${L} ${L+5}`},s.g=='int'?G.int:G.ext);(s.g=='int'?inn:ext).push({e,L})});
+const det=[];
+P.windows.forEach(w=>{[-w.t/2+1.5,0,w.t/2-1.5].forEach(d=>{const a=w.h?{x1:w.a,y1:w.c+d,x2:w.b,y2:w.c+d}:{x1:w.c+d,y1:w.a,x2:w.c+d,y2:w.b};det.push(el('line',Object.assign(a,{stroke:'#fff','stroke-width':1.3,'vector-effect':'non-scaling-stroke'}),G.det))})});
+P.doors.forEach(d=>{const [hx,hy]=d.h,[lx,ly]=d.l,[ex,ey]=d.e,r=Math.hypot(lx-hx,ly-hy),sw=((lx-hx)*(ey-hy)-(ly-hy)*(ex-hx))>0?1:0;
+ det.push(el('line',{x1:hx,y1:hy,x2:lx,y2:ly,stroke:'#fff','stroke-width':4},G.det));
+ det.push(el('path',{d:`M${lx},${ly} A${r},${r} 0 0 ${sw} ${ex},${ey}`,stroke:'#fff',fill:'none','stroke-width':1.1,'stroke-dasharray':'3 3','vector-effect':'non-scaling-stroke'},G.det))});
+P.sliding.forEach(a=>det.push(el('line',{x1:a[0],y1:a[1],x2:a[2],y2:a[3],stroke:'#fff','stroke-width':4},G.det)));
+const F=P.fixtures, thin={stroke:'#fff',fill:'none','stroke-width':1.1,'vector-effect':'non-scaling-stroke'};
+det.push(el('polyline',Object.assign({points:F.counter.map(p=>p.join(',')).join(' ')},thin),G.det));
+det.push(el('rect',Object.assign({x:F.sink[0],y:F.sink[1],width:F.sink[2]-F.sink[0],height:F.sink[3]-F.sink[1],rx:4},thin),G.det));
+det.push(el('rect',Object.assign({x:F.hob[0],y:F.hob[1],width:F.hob[2]-F.hob[0],height:F.hob[3]-F.hob[1]},thin),G.det));
+[[290,610],[326,610],[290,627],[326,627]].forEach(c=>det.push(el('circle',Object.assign({cx:c[0],cy:c[1],r:8},thin),G.det)));
+F.wc.forEach(w=>det.push(el('ellipse',Object.assign({cx:w[0],cy:w[1],rx:w[2],ry:w[3]},thin),G.det)));
+F.basin.forEach(b=>det.push(el('rect',Object.assign({x:b[0]-b[2]/2,y:b[1]-b[3]/2,width:b[2],height:b[3],rx:5},thin),G.det)));
+P.steps.forEach(a=>det.push(el('line',Object.assign({x1:a[0],y1:a[1],x2:a[2],y2:a[3]},thin),G.det)));
+const pr=P.porch.rect; det.push(el('path',Object.assign({d:`M${pr[0]},${pr[1]} V${pr[3]} H${pr[2]}`,'stroke-dasharray':'6 5'},thin),G.det));
+P.porch.cols.forEach(c=>det.push(el('rect',{x:c[0]-13,y:c[1]-13,width:26,height:26,stroke:'#fff',fill:'none','stroke-width':6},G.det)));
+// highlights
+const HL={};
+for(const k in P.rooms){const pts=P.rooms[k].map(p=>p.join(',')).join(' ');const bed=k!='bath1'&&k!='bath2'&&k!='bath3';
+ const f=el('polygon',{points:pts,fill:bed?'#F2DB6F':'#EAF3FA',opacity:0},G.hl);
+ const s=el('polygon',{points:pts,fill:'none',stroke:bed?'#F2DB6F':'#ffffff','stroke-width':7,'stroke-linejoin':'round',opacity:0},G.hl);
+ let L=0;const q=P.rooms[k];for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length];L+=Math.hypot(b[0]-a[0],b[1]-a[1])}
+ s.setAttribute('stroke-dasharray',`${L} ${L}`);HL[k]={f,s,L,bed}}
+// labels
+const LB={};
+P.labels.forEach(([t,x,y,k])=>{let e;
+ if(k=='v'){e=el('text',{x,y,'font-size':30,'text-anchor':'middle','dominant-baseline':'middle',fill:'#fff','letter-spacing':2,transform:`rotate(90 ${x} ${y})`},G.lab);e.textContent=t}
+ else if(t.includes('|')){const [a,b]=t.split('|');e=el('text',{x,y:y-12,'font-size':LABFS,'text-anchor':'middle',fill:'#fff','letter-spacing':2},G.lab);
+   el('tspan',{x,dy:0},e).textContent=a;el('tspan',{x,dy:LABFS*1.18},e).textContent=b}
+ else{e=el('text',{x,y,'font-size':t.startsWith('BATH')||t=='WASH'?LABFS*.74:LABFS,'text-anchor':'middle',fill:'#fff','letter-spacing':2},G.lab);e.textContent=t}
+ LB[t]={e,k}});
+const clamp=x=>Math.max(0,Math.min(1,x)), ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}, eo=x=>1-Math.pow(1-clamp(x),3);
+const R=(u,a,b)=>clamp((u-a)/(b-a));
+function draw(list,p){const T=list.reduce((s,o)=>s+o.L,0);let acc=0;list.forEach(o=>{const lp=clamp((p*T-acc)/o.L);o.e.setAttribute('stroke-dashoffset',o.L*(1-lp));o.e.style.opacity=lp>0?1:0;acc+=o.L})}
+window.renderFrame=function(k,opt){
+ const u=k/30, O=OPTS[opt], out=1-eo(R(u,5.72,6.02));
+ // haze
+ const h=eo(R(u,0.05,0.6))*out;
+ document.getElementById('haze').style.background=`linear-gradient(180deg,rgba(${O.hz},${O.ha*h}) 0px,rgba(${O.hz},${O.ha*0.75*h}) 520px,rgba(${O.hz},0) ${O.hEnd}px),linear-gradient(0deg,rgba(0,0,0,${0.38*h}) 0px,rgba(0,0,0,${0.30*h}) 300px,rgba(0,0,0,0) 640px)`;
+ // plan placement + parallax (similarity from tracker, damped)
+ const m=TR[Math.min(k,TR.length-1)], th=m[1]*Math.PI/180;
+ const X=m[0]*(Math.cos(th)*O.hx-Math.sin(th)*O.hy)+m[2]-O.hx, Y=m[0]*(Math.sin(th)*O.hx+Math.cos(th)*O.hy)+m[3]-O.hy;
+ const s=1+(m[0]-1)*O.parS, ang=m[1]*O.parS;
+ const pw=document.getElementById('planwrap'); const ph=O.w*VH/VW; pw.style.width=O.w+'px'; pw.style.height=ph+'px';
+ pw.style.left=(O.cx-O.w/2)+'px'; pw.style.top=(O.cy-ph/2)+'px';
+ const lift=(1-eo(R(u,0.9,2.4)))*O.lift;
+ pw.style.transform=`translate(${X*O.parX}px,${Y*O.parY+lift}px) ${O.tf} scale(${s}) rotate(${ang}deg)`;
+ pw.style.opacity=out;
+ // reveal phases
+ draw(ext,ease(R(u,O.t.ext[0],O.t.ext[1]))); draw(inn,ease(R(u,O.t.inn[0],O.t.inn[1])));
+ const pd=eo(R(u,O.t.det[0],O.t.det[1])); det.forEach((e,i)=>e.style.opacity=clamp(pd*1.6-i/det.length*0.6)*O.detOp);
+ // labels
+ const beds=['master','bed2','bed3','bed4'], baths=['bath1','bath2','bath3'];
+ beds.forEach((r,i)=>HL[r].t0=3.79+i*O.stag); baths.forEach((r,i)=>HL[r].t0=4.69+i*O.stag);
+ for(const t in LB){const {e,k:rk}=LB[t];let a;
+   if(O.labMode=='all') a=eo(R(u,O.t.lab[0],O.t.lab[1]))*0.92;
+   else{const base=eo(R(u,O.t.lab[0],O.t.lab[1]))*0.55; let hk=0; if(rk&&HL[rk]){hk=eo(R(u,HL[rk].t0,HL[rk].t0+0.35))} a=Math.max(base,hk*0.98)}
+   e.style.opacity=a}
+ // highlights
+ for(const r in HL){const H=HL[r],p=R(u,H.t0,H.t0+0.45),q=eo(p);
+   if(O.hl=='fill'){const pulse=Math.sin(Math.PI*clamp((u-H.t0)/0.7))*0.12;H.f.setAttribute('opacity',(q*(H.bed?0.26:0.30)+Math.max(0,pulse))*out);H.s.setAttribute('opacity',q*0.95*out);H.s.setAttribute('stroke-dashoffset',H.L*(1-ease(R(u,H.t0,H.t0+0.6))))}
+   else if(O.hl=='trace'){H.f.setAttribute('opacity',q*0.14*out);H.s.setAttribute('opacity',q*out);H.s.setAttribute('stroke-dashoffset',H.L*(1-ease(R(u,H.t0,H.t0+0.7))))}
+   else{H.f.setAttribute('opacity',0);H.s.setAttribute('opacity',0)}}
+ // spec typography
+ const sp=document.getElementById('spec'); sp.style.top=O.specY+'px';
+ const ca=document.getElementById('cap'); ca.style.display=O.cap?'block':'none'; ca.style.opacity=eo(R(u,O.t.area[0]-0.2,O.t.area[0]+0.2))*out;
+ const ar=document.getElementById('area'), n=document.getElementById('num');
+ if(O.count){const c=ease(R(u,0.99,2.77)); n.textContent=Math.round(1000+794*c).toLocaleString('en-US'); const a=eo(R(u,0.95,1.25)); ar.style.opacity=a*out; ar.style.transform=`translateY(${(1-a)*24}px)`}
+ else{const a=eo(R(u,O.t.area[0],O.t.area[1])); ar.style.opacity=a*out; ar.style.transform=`translateY(${(1-a)*24}px) scale(${0.92+0.08*a})`; n.textContent='1,794'}
+ const b1=eo(R(u,3.79,4.12)),b2=eo(R(u,4.69,5.02));
+ const r1=document.getElementById('r1'),r2=document.getElementById('r2'),dv=document.getElementById('div');
+ r1.style.opacity=b1*out; r1.style.transform=`translateY(${(1-b1)*18}px) scale(${0.9+0.1*b1})`;
+ r2.style.opacity=b2*out; r2.style.transform=`translateY(${(1-b2)*18}px) scale(${0.9+0.1*b2})`; dv.style.opacity=b2*out;
+}
+</script></body></html>
