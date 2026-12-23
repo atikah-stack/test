@@ -1,0 +1,686 @@
+{
+ "segments": [
+  {
+   "src": [
+    0.0,
+    29.6
+   ],
+   "speed": 1.0,
+   "peak": 1.0,
+   "ramp_in": 0.0,
+   "hold": 29.6,
+   "ramp_out": 0.0,
+   "out": [
+    0.0,
+    29.6
+   ],
+   "dur": 29.6,
+   "area": "Presenter — dialog penuh",
+   "cam": "Statik, presenter di tengah, rumah di belakang",
+   "kind": "talk",
+   "why": "Dialog 1.0x, tiada ramp"
+  },
+  {
+   "src": [
+    29.6,
+    35.0
+   ],
+   "speed": 3.0,
+   "peak": 3.0,
+   "ramp_in": 0.9,
+   "hold": 0.6,
+   "ramp_out": 0.9,
+   "out": [
+    29.6,
+    32.0
+   ],
+   "dur": 2.4,
+   "area": "Berjalan ke rumah",
+   "cam": "Ikut presenter ke hadapan (forward), stabil",
+   "kind": "walk",
+   "why": "Laluan lurus berulang, tiada maklumat baru"
+  },
+  {
+   "src": [
+    35.0,
+    39.0
+   ],
+   "speed": 1.0,
+   "peak": 1.0,
+   "ramp_in": 0.0,
+   "hold": 4.0,
+   "ramp_out": 0.0,
+   "out": [
+    32.0,
+    36.0
+   ],
+   "dur": 4.0,
+   "area": "Anjung + gable English Style",
+   "cam": "Masuk bawah porch, tilt naik ke gable & tingkap arch",
+   "kind": "highlight",
+   "why": "Highlight seni bina luar: gable + tingkap arch"
+  },
+  {
+   "src": [
+    39.0,
+    43.5
+   ],
+   "speed": 2.3,
+   "peak": 2.3,
+   "ramp_in": 0.9,
+   "hold": 0.59,
+   "ramp_out": 0.9,
+   "out": [
+    36.0,
+    38.39
+   ],
+   "dur": 2.39,
+   "area": "Merentas anjung ke pintu utama",
+   "cam": "Forward, pan kecil ke kanan",
+   "kind": "walk",
+   "why": "Laluan anjung"
+  },
+  {
+   "src": [
+    43.5,
+    47.5
+   ],
+   "speed": 1.4,
+   "peak": 1.4,
+   "ramp_in": 0.0,
+   "hold": 2.09,
+   "ramp_out": 0.9,
+   "out": [
+    38.39,
+    41.37
+   ],
+   "dur": 2.99,
+   "area": "Pintu utama dibuka",
+   "cam": "Forward melalui pintu, eksposur berubah luar→dalam",
+   "kind": "doorway",
+   "why": "Lalu pintu — perlahankan, beri masa mata menyesuaikan cahaya"
+  },
+  {
+   "src": [
+    47.5,
+    53.0
+   ],
+   "speed": 1.0,
+   "peak": 1.0,
+   "ramp_in": 0.0,
+   "hold": 5.5,
+   "ramp_out": 0.0,
+   "out": [
+    41.37,
+    46.87
+   ],
+   "dur": 5.5,
+   "area": "Ruang Tamu",
+   "cam": "Presenter beraksi, pan perlahan kiri",
+   "kind": "highlight",
+   "why": "Highlight: chandelier + siling bertingkat dengan lampu cove"
+  },
+  {
+   "src": [
+    53.0,
+    55.0
+   ],
+   "speed": 2.5,
+   "peak": 1.4,
+   "ramp_in": 0.77,
+   "hold": 0.0,
+   "ramp_out": 0.77,
+   "out": [
+    46.87,
+    48.41
+   ],
+   "dur": 1.54,
+   "area": "Pan ke ruang keluarga",
+   "cam": "Pan laju ke kanan (motion blur 54s)",
+   "kind": "walk",
+   "why": "Pan laju — dipercepat untuk elak blur lama"
+  },
+  {
+   "src": [
+    55.0,
+    58.5
+   ],
+   "speed": 1.4,
+   "peak": 1.4,
+   "ramp_in": 0.0,
+   "hold": 2.5,
+   "ramp_out": 0.0,
+   "out": [
+    48.41,
+    50.91
+   ],
+   "dur": 2.5,
+   "area": "Ruang Keluarga",
+   "cam": "Forward perlahan, kipas + langsir emas",
+   "kind": "room",
+   "why": "Reveal ruang terbuka"
+  },
+  {
+   "src": [
+    58.5,
+    61.5
+   ],
+   "speed": 2.3,
+   "peak": 1.93,
+   "ramp_in": 0.9,
+   "hold": 0.0,
+   "ramp_out": 0.9,
+   "out": [
+    50.91,
+    52.71
+   ],
+   "dur": 1.8,
+   "area": "Ke pintu bilik tidur",
+   "cam": "Forward ke pintu kanan",
+   "kind": "walk",
+   "why": "Laluan"
+  },
+  {
+   "src": [
+    61.5,
+    64.5
+   ],
+   "speed": 1.4,
+   "peak": 1.4,
+   "ramp_in": 0.0,
+   "hold": 2.14,
+   "ramp_out": 0.0,
+   "out": [
+    52.71,
+    54.85
+   ],
+   "dur": 2.14,
+   "area": "Masuk Bilik Tidur (pink, besar)",
+   "cam": "Lalu pintu, reveal bilik",
+   "kind": "doorway",
+   "why": "Room reveal"
+  },
+  {
+   "src": [
+    64.5,
+    71.0
+   ],
+   "speed": 1.5,
+   "peak": 1.5,
+   "ramp_in": 0.9,
+   "hold": 3.46,
+   "ramp_out": 0.0,
+   "out": [
+    54.85,
+    59.22
+   ],
+   "dur": 4.36,
+   "area": "Bilik Tidur (pink, besar)",
+   "cam": "Pan kanan ke almari & tingkap (blur 66-67s)",
+   "kind": "room",
+   "why": "Showcase"
+  },
+  {
+   "src": [
+    71.0,
+    72.5
+   ],
+   "speed": 1.7,
+   "peak": 1.5,
+   "ramp_in": 0.51,
+   "hold": 0.0,
+   "ramp_out": 0.51,
+   "out": [
+    59.22,
+    60.23
+   ],
+   "dur": 1.02,
+   "area": "Ke pintu bilik air",
+   "cam": "Forward ke pintu",
+   "kind": "walk",
+   "why": "Pendek"
+  },
+  {
+   "src": [
+    72.5,
+    78.5
+   ],
+   "speed": 1.4,
+   "peak": 1.4,
+   "ramp_in": 0.0,
+   "hold": 4.29,
+   "ramp_out": 0.0,
+   "out": [
+    60.23,
+    64.52
+   ],
+   "dur": 4.29,
+   "area": "Bilik Air 1",
+   "cam": "Statik/pan perlahan, jubin chevron",
+   "kind": "room",
+   "why": "Showcase jubin"
+  },
+  {
+   "src": [
+    78.5,
+    81.0
+   ],
+   "speed": 3.0,
+   "peak": 2.3,
+   "ramp_in": 0.6,
+   "hold": 0.0,
+   "ramp_out": 0.6,
+   "out": [
+    64.52,
+    65.72
+   ],
+   "dur": 1.2,
+   "area": "Keluar bilik air",
+   "cam": "Pan laju kiri (blur 79s)",
+   "kind": "walk",
+   "why": "Whip pan"
+  },
+  {
+   "src": [
+    81.0,
+    84.5
+   ],
+   "speed": 2.3,
+   "peak": 2.3,
+   "ramp_in": 0.0,
+   "hold": 0.78,
+   "ramp_out": 0.9,
+   "out": [
+    65.72,
+    67.4
+   ],
+   "dur": 1.68,
+   "area": "Merentas bilik ke pintu keluar",
+   "cam": "Forward",
+   "kind": "walk",
+   "why": "Laluan berulang"
+  },
+  {
+   "src": [
+    84.5,
+    91.0
+   ],
+   "speed": 1.5,
+   "peak": 1.5,
+   "ramp_in": 0.0,
+   "hold": 4.33,
+   "ramp_out": 0.0,
+   "out": [
+    67.4,
+    71.74
+   ],
+   "dur": 4.33,
+   "area": "Ruang Keluarga / dewan",
+   "cam": "Forward, presenter beraksi",
+   "kind": "room",
+   "why": "Ruang terbuka panjang"
+  },
+  {
+   "src": [
+    91.0,
+    96.0
+   ],
+   "speed": 3.0,
+   "peak": 3.0,
+   "ramp_in": 0.9,
+   "hold": 0.33,
+   "ramp_out": 0.9,
+   "out": [
+    71.74,
+    73.87
+   ],
+   "dur": 2.13,
+   "area": "Koridor ke bilik",
+   "cam": "Pan laju (blur 91-92s) + koridor",
+   "kind": "walk",
+   "why": "Laluan"
+  },
+  {
+   "src": [
+    96.0,
+    102.0
+   ],
+   "speed": 1.4,
+   "peak": 1.4,
+   "ramp_in": 0.0,
+   "hold": 4.29,
+   "ramp_out": 0.0,
+   "out": [
+    73.87,
+    78.15
+   ],
+   "dur": 4.29,
+   "area": "Bilik Tidur (biru)",
+   "cam": "Lalu pintu, pan kanan",
+   "kind": "room",
+   "why": "Showcase"
+  },
+  {
+   "src": [
+    102.0,
+    105.0
+   ],
+   "speed": 2.5,
+   "peak": 1.93,
+   "ramp_in": 0.9,
+   "hold": 0.0,
+   "ramp_out": 0.9,
+   "out": [
+    78.15,
+    79.95
+   ],
+   "dur": 1.8,
+   "area": "Keluar → pintu bilik seterusnya",
+   "cam": "Pan laju (blur 102-103s)",
+   "kind": "walk",
+   "why": "Laluan"
+  },
+  {
+   "src": [
+    105.0,
+    111.0
+   ],
+   "speed": 1.4,
+   "peak": 1.4,
+   "ramp_in": 0.0,
+   "hold": 4.29,
+   "ramp_out": 0.0,
+   "out": [
+    79.95,
+    84.24
+   ],
+   "dur": 4.29,
+   "area": "Bilik Tidur (pink muda)",
+   "cam": "Reveal + pan kanan",
+   "kind": "room",
+   "why": "Showcase"
+  },
+  {
+   "src": [
+    111.0,
+    117.0
+   ],
+   "speed": 2.3,
+   "peak": 2.3,
+   "ramp_in": 0.9,
+   "hold": 1.16,
+   "ramp_out": 0.9,
+   "out": [
+    84.24,
+    87.2
+   ],
+   "dur": 2.96,
+   "area": "Pan ke meja solek → keluar ke bilik seterusnya",
+   "cam": "Pan laju (blur 112-113s), lalu pintu",
+   "kind": "walk",
+   "why": "Laluan"
+  },
+  {
+   "src": [
+    117.0,
+    122.5
+   ],
+   "speed": 1.4,
+   "peak": 1.4,
+   "ramp_in": 0.0,
+   "hold": 3.93,
+   "ramp_out": 0.0,
+   "out": [
+    87.2,
+    91.13
+   ],
+   "dur": 3.93,
+   "area": "Bilik Tidur (lilac)",
+   "cam": "Reveal, almari cermin, permaidani",
+   "kind": "room",
+   "why": "Showcase"
+  },
+  {
+   "src": [
+    122.5,
+    126.0
+   ],
+   "speed": 2.3,
+   "peak": 2.3,
+   "ramp_in": 0.9,
+   "hold": 0.07,
+   "ramp_out": 0.9,
+   "out": [
+    91.13,
+    93.0
+   ],
+   "dur": 1.87,
+   "area": "Keluar → pintu bilik air",
+   "cam": "Pan laju (blur 123s)",
+   "kind": "walk",
+   "why": "Laluan"
+  },
+  {
+   "src": [
+    126.0,
+    131.0
+   ],
+   "speed": 1.4,
+   "peak": 1.4,
+   "ramp_in": 0.0,
+   "hold": 3.57,
+   "ramp_out": 0.0,
+   "out": [
+    93.0,
+    96.57
+   ],
+   "dur": 3.57,
+   "area": "Bilik Air 2",
+   "cam": "Masuk, jubin kelabu + corak",
+   "kind": "room",
+   "why": "Showcase"
+  },
+  {
+   "src": [
+    131.0,
+    135.5
+   ],
+   "speed": 1.8,
+   "peak": 1.8,
+   "ramp_in": 0.9,
+   "hold": 1.7,
+   "ramp_out": 0.0,
+   "out": [
+    96.57,
+    99.17
+   ],
+   "dur": 2.6,
+   "area": "Bilik Air 2 (sambungan)",
+   "cam": "Tilt/pan dalam bilik air",
+   "kind": "room",
+   "why": "Bahagian berulang"
+  },
+  {
+   "src": [
+    135.5,
+    140.0
+   ],
+   "speed": 3.0,
+   "peak": 3.0,
+   "ramp_in": 0.9,
+   "hold": 0.12,
+   "ramp_out": 0.9,
+   "out": [
+    99.17,
+    101.09
+   ],
+   "dur": 1.92,
+   "area": "Koridor → ruang makan → dapur",
+   "cam": "Whip pan (blur 136-137s) + forward",
+   "kind": "walk",
+   "why": "Laluan"
+  },
+  {
+   "src": [
+    140.0,
+    146.0
+   ],
+   "speed": 1.4,
+   "peak": 1.4,
+   "ramp_in": 0.0,
+   "hold": 4.29,
+   "ramp_out": 0.0,
+   "out": [
+    101.09,
+    105.38
+   ],
+   "dur": 4.29,
+   "area": "Dapur",
+   "cam": "Presenter tunjuk kabinet, pan kiri",
+   "kind": "room",
+   "why": "Showcase"
+  },
+  {
+   "src": [
+    146.0,
+    149.0
+   ],
+   "speed": 1.8,
+   "peak": 1.8,
+   "ramp_in": 0.9,
+   "hold": 0.07,
+   "ramp_out": 0.9,
+   "out": [
+    105.38,
+    107.25
+   ],
+   "dur": 1.87,
+   "area": "Ke ruang servis / pintu belakang",
+   "cam": "Forward + pan",
+   "kind": "walk",
+   "why": "Laluan pendek"
+  },
+  {
+   "src": [
+    149.0,
+    151.5
+   ],
+   "speed": 1.4,
+   "peak": 1.4,
+   "ramp_in": 0.0,
+   "hold": 1.79,
+   "ramp_out": 0.0,
+   "out": [
+    107.25,
+    109.03
+   ],
+   "dur": 1.79,
+   "area": "Ruang servis (mesin basuh, pintu belakang)",
+   "cam": "Statik pendek",
+   "kind": "room",
+   "why": "Ruang tambahan — perlu disahkan"
+  },
+  {
+   "src": [
+    151.5,
+    156.0
+   ],
+   "speed": 1.4,
+   "peak": 1.4,
+   "ramp_in": 0.0,
+   "hold": 3.21,
+   "ramp_out": 0.0,
+   "out": [
+    109.03,
+    112.25
+   ],
+   "dur": 3.21,
+   "area": "Bilik Air 3",
+   "cam": "Masuk, jubin segi tiga hitam-putih",
+   "kind": "room",
+   "why": "Showcase jubin"
+  },
+  {
+   "src": [
+    156.0,
+    160.0
+   ],
+   "speed": 1.8,
+   "peak": 1.8,
+   "ramp_in": 0.9,
+   "hold": 1.42,
+   "ramp_out": 0.0,
+   "out": [
+    112.25,
+    114.57
+   ],
+   "dur": 2.32,
+   "area": "Bilik Air 3 (sambungan)",
+   "cam": "Pan dalam bilik air",
+   "kind": "room",
+   "why": "Bahagian berulang"
+  },
+  {
+   "src": [
+    160.0,
+    162.0
+   ],
+   "speed": 3.0,
+   "peak": 2.3,
+   "ramp_in": 0.46,
+   "hold": 0.0,
+   "ramp_out": 0.46,
+   "out": [
+    114.57,
+    115.49
+   ],
+   "dur": 0.92,
+   "area": "Keluar bilik air",
+   "cam": "Whip pan (blur 161s)",
+   "kind": "walk",
+   "why": "Whip pan"
+  },
+  {
+   "src": [
+    162.0,
+    167.0
+   ],
+   "speed": 2.3,
+   "peak": 2.3,
+   "ramp_in": 0.0,
+   "hold": 1.53,
+   "ramp_out": 0.9,
+   "out": [
+    115.49,
+    117.92
+   ],
+   "dur": 2.43,
+   "area": "Dapur → ruang makan",
+   "cam": "Forward",
+   "kind": "walk",
+   "why": "Laluan kembali"
+  },
+  {
+   "src": [
+    167.0,
+    169.4
+   ],
+   "speed": 1.0,
+   "peak": 1.0,
+   "ramp_in": 0.0,
+   "hold": 2.4,
+   "ramp_out": 0.0,
+   "out": [
+    117.92,
+    120.32
+   ],
+   "dur": 2.4,
+   "area": "Penutup — presenter bersorak",
+   "cam": "Statik, presenter lompat/bersorak",
+   "kind": "outro",
+   "why": "Penutup — tamat sebelum whip pan ke siling (169.5s+)"
+  }
+ ],
+ "total": 120.32,
+ "src_total": 169.4
+}
