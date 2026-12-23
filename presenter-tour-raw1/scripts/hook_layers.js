@@ -7,7 +7,7 @@ const page=(fs1,which)=>`<!doctype html><html><head><meta charset="utf-8"><style
 html,body{margin:0;width:1080px;height:1920px;background:transparent}
 div{position:absolute;left:0;width:1080px;text-align:center;font-family:M;font-weight:900;white-space:nowrap;line-height:1;letter-spacing:-0.005em;text-shadow:${sh}}
 #a{top:${TOP}px;font-size:${fs1}px;color:#fff;${which=='b'?'visibility:hidden':''}}
-#b{top:${TOP+Math.round(fs1*LH)}px;font-size:${Math.round(fs1*1.15)}px;color:#FFC83D;${which=='a'?'visibility:hidden':''}}
+#b{top:${TOP+Math.round(fs1*LH)}px;font-size:${Math.round(fs1*1.15)}px;color:#FFC83D;text-shadow:0 0 3px rgba(0,0,0,.45),${sh};${which=='a'?'visibility:hidden':''}}
 span{display:inline-block}</style></head><body><div id="a"><span>RUMAH ENGLISH STYLE</span></div><div id="b"><span>DI PASIR PUTEH?!</span></div></body></html>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});fs.mkdirSync(out,{recursive:true});
  let fs1=40,best=null;
