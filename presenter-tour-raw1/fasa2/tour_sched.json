@@ -1,0 +1,121 @@
+{
+ "sched": [
+  {
+   "no": 1,
+   "name": "Porch",
+   "dim": "18’ × 14’",
+   "src_in": 36.5,
+   "src_out": 41.0,
+   "t_in": 3.53,
+   "t_out": 7.28
+  },
+  {
+   "no": 2,
+   "name": "Ruang Tamu",
+   "dim": "14’ × 14’",
+   "src_in": 47.6,
+   "src_out": 52.5,
+   "t_in": 12.6,
+   "t_out": 17.15
+  },
+  {
+   "no": 3,
+   "name": "Ruang Keluarga",
+   "dim": "16’ × 10’",
+   "src_in": 55.3,
+   "src_out": 58.5,
+   "t_in": 19.53,
+   "t_out": 21.85
+  },
+  {
+   "no": 4,
+   "name": "Bilik Tidur Utama",
+   "dim": "14’ × 14’",
+   "src_in": 62.5,
+   "src_out": 65.9,
+   "t_in": 25.0,
+   "t_out": 27.58
+  },
+  {
+   "no": 5,
+   "name": "Bilik Air 1",
+   "dim": "8’ × 6’",
+   "src_in": 73.2,
+   "src_out": 78.5,
+   "t_in": 33.27,
+   "t_out": 37.32
+  },
+  {
+   "no": 6,
+   "name": "Ruang Makan",
+   "dim": "17’ × 11’",
+   "src_in": 88.2,
+   "src_out": 91.5,
+   "t_in": 42.53,
+   "t_out": 44.95
+  },
+  {
+   "no": 7,
+   "name": "Bilik Tidur 4",
+   "dim": "11’ × 12’",
+   "src_in": 97.8,
+   "src_out": 102.5,
+   "t_in": 49.13,
+   "t_out": 52.68
+  },
+  {
+   "no": 8,
+   "name": "Bilik Tidur 3",
+   "dim": "11’ × 12’",
+   "src_in": 107.0,
+   "src_out": 113.5,
+   "t_in": 55.77,
+   "t_out": 60.52
+  },
+  {
+   "no": 9,
+   "name": "Bilik Tidur 2",
+   "dim": "11’ × 12’",
+   "src_in": 117.8,
+   "src_out": 122.5,
+   "t_in": 63.33,
+   "t_out": 66.88
+  },
+  {
+   "no": 10,
+   "name": "Bilik Air 2",
+   "dim": "5’ × 7’",
+   "src_in": 128.0,
+   "src_out": 132.0,
+   "t_in": 70.03,
+   "t_out": 72.75
+  },
+  {
+   "no": 11,
+   "name": "Ruang Dapur",
+   "dim": "14’ × 12’",
+   "src_in": 140.8,
+   "src_out": 146.0,
+   "t_in": 77.53,
+   "t_out": 81.52
+  },
+  {
+   "no": 12,
+   "name": "Ruang Dobi",
+   "dim": "5’ × 5’",
+   "src_in": 147.8,
+   "src_out": 151.0,
+   "t_in": 83.37,
+   "t_out": 85.68
+  },
+  {
+   "no": 13,
+   "name": "Bilik Air 3",
+   "dim": "7’ × 5’",
+   "src_in": 152.8,
+   "src_out": 156.5,
+   "t_in": 87.53,
+   "t_out": 90.25
+  }
+ ]
+}
