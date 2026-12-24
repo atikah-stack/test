@@ -9,3 +9,4 @@ standard-ht-aziz-demam/preview3_hook_revisi/*.mp4 filter=lfs diff=lfs merge=lfs 
 standard-ht-aziz-demam/final/*.mp4 filter=lfs diff=lfs merge=lfs -text
 silent-ht-pn-yati/fasa2/*.mp4 filter=lfs diff=lfs merge=lfs -text
 silent-ht-pn-yati/fasa2/report/media/*.mp4 filter=lfs diff=lfs merge=lfs -text
+silent-ht-pn-yati/fasa2b/*.mp4 filter=lfs diff=lfs merge=lfs -text
