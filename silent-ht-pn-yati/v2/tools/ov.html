@@ -1,0 +1,105 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+/* Pn. Yati type system: Montserrat (hook, labels, values) + Poppins (client name details). White text, yellow #FFC83D. No boxes:
+   readability from a light text shadow plus a feathered radial shade that is fully transparent at its edges. */
+@font-face{font-family:"Mont";src:url("fonts/Montserrat-VF.ttf");font-weight:100 900}
+@font-face{font-family:"Pop";src:url("fonts/Poppins-Medium.ttf");font-weight:500}
+@font-face{font-family:"Pop";src:url("fonts/Poppins-SemiBold.ttf");font-weight:600}
+:root{--w:#FFFFFF;--y:#FFC83D}
+html,body{margin:0;padding:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:Mont}
+.el{position:absolute;left:120px;width:840px;text-align:center;color:var(--w);opacity:0}
+.shade{isolation:isolate}
+.shade::before{content:"";position:absolute;left:var(--sx,2%);right:var(--sx,2%);top:var(--sy,-30px);bottom:var(--sy,-30px);z-index:-1;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,var(--sa)) 0%,rgba(0,0,0,calc(var(--sa)*.55)) 46%,rgba(0,0,0,0) 72%)}
+.ico{fill:none;stroke:var(--y);stroke-linecap:round;stroke-linejoin:round;stroke-width:2}
+/* hook V2 (Raya): two lines only, centred. Line 1 Montserrat ExtraBold 800 white 66 px; line 2 Montserrat Black 900 yellow #FFC83D
+   74 px (+12%). Natural proportions (no scaleX, normal tracking). No box: soft text shadow + feathered radial shade only. */
+.hook{left:60px;width:960px;--sa:.26;--sy:-30px;--sx:-2%;text-shadow:0 3px 12px rgba(0,0,0,.46),0 1px 3px rgba(0,0,0,.38)}
+.hook .l{display:block;line-height:1.02;white-space:nowrap}
+.hook .l>span{display:inline-block;transform-origin:50% 60%}
+.hook .l1>span{font-weight:800;font-size:66px;letter-spacing:0}
+.hook .l2{margin-top:14px}
+.hook .l2>span{font-weight:900;font-size:74px;color:var(--y);letter-spacing:0}
+/* property info: +20-25% vs Fasa 1 mock-up, clearer hierarchy (name > location > three spec columns) */
+.info{--sa:.34;--sy:-46px;--sx:-4%;text-shadow:0 2px 10px rgba(0,0,0,.50),0 1px 2px rgba(0,0,0,.42)}
+.info .nm{font-family:Mont;font-weight:800;font-size:70px;line-height:1.08;letter-spacing:.01em}
+.info .loc{display:flex;justify-content:center;align-items:center;gap:12px;font-family:Pop;font-weight:500;font-size:46px;line-height:1.2;margin-top:6px}
+.info .loc svg{width:46px;height:46px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+.info .row{display:flex;justify-content:center;gap:0;margin-top:30px}
+.info .it{width:280px;display:flex;flex-direction:column;align-items:center}
+.info .it svg{width:60px;height:60px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+.info .v{font-weight:800;font-size:60px;line-height:1.04;margin-top:8px;white-space:nowrap}
+.info .lb{font-family:Pop;font-weight:600;font-size:36px;line-height:1.15;white-space:nowrap;margin-top:2px}
+.info .sep{width:2px;align-self:center;height:120px;background:linear-gradient(transparent,rgba(255,255,255,.55),transparent)}
+/* room labels: +18% vs Fasa 1 mock-up (56/60 -> 66/71 px). Name Bold white, dimensions ExtraBold yellow with Lucide ruler. */
+.room{--sa:.26;--sy:-34px;text-shadow:0 2px 10px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.40)}
+.room .mk{display:block;overflow:hidden;padding:8px 40px 14px;margin:-8px -40px -14px}
+.room .mk>span{display:inline-block}
+.room .n{font-weight:700;font-size:66px;letter-spacing:.05em;line-height:1.05;white-space:nowrap;margin-right:-.05em}
+.room .dm{display:inline-flex;align-items:center;gap:14px;margin-top:10px;color:var(--y);font-weight:800;font-size:71px;line-height:1.05;white-space:nowrap}
+.room .dm svg{width:50px;height:50px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+.safe{left:0;top:0;width:1080px;height:1920px;opacity:1}
+</style>
+<script src="icons.js"></script>
+</head><body>
+<script>
+ICONS["scan"]='<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>';
+const E=JSON.parse(decodeURIComponent(location.hash.slice(1)||"%5B%5D"));
+const cl=x=>Math.max(0,Math.min(1,x)), eo=x=>1-Math.pow(1-cl(x),3), eq=x=>1-Math.pow(1-cl(x),4);
+const eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const svg=n=>`<svg class="ico" viewBox="0 0 24 24">${ICONS[n]||""}</svg>`;
+function mk(cls,html,y){const d=document.createElement("div");d.className="el "+cls;d.innerHTML=html;d.style.top=y+"px";document.body.appendChild(d);return d}
+const items=E.map(e=>{
+  if(e.type=="hook") e.d=mk("hook shade",`<span class="l l1"><span>${e.l1}</span></span><span class="l l2"><span>${e.l2}</span></span>`,e.y);
+  if(e.type=="info") e.d=mk("info shade",`<div class="nm">${e.name}</div><div class="loc">${svg("map-pin")}<span>${e.loc}</span></div><div class="row">`+
+    e.items.map((it,i)=>(i?'<div class="sep"></div>':'')+`<div class="it">${svg(it.icon)}<div class="v">${it.v}</div><div class="lb">${it.l}</div></div>`).join("")+`</div>`,e.y);
+  if(e.type=="room") e.d=mk("room shade",`<span class="mk"><span class="n">${e.name}</span></span><div><span class="dm">${svg("ruler")}<span>${e.dims}</span></span></div>`,e.y);
+  if(e.type=="safe") e.d=mk("safe",`<svg width="1080" height="1920" xmlns="http://www.w3.org/2000/svg" font-family="Mont" font-weight="600">
+    <rect x="0" y="0" width="1080" height="288" fill="rgba(255,0,0,.16)"/><rect x="0" y="1536" width="1080" height="384" fill="rgba(255,0,0,.16)"/>
+    <rect x="900" y="1000" width="180" height="536" fill="rgba(255,140,0,.26)"/>
+    <rect x="120" y="288" width="840" height="1248" fill="none" stroke="#00E5FF" stroke-width="4" stroke-dasharray="18 10"/>
+    <text x="130" y="1566" font-size="24" fill="#00E5FF">Zon selamat teks x 120–960, y 288–1536</text><rect x="60" y="288" width="960" height="300" fill="none" stroke="#7CFF6B" stroke-width="3" stroke-dasharray="8 8"/><text x="70" y="612" font-size="22" fill="#7CFF6B">Zon hook atas x 60–1020 (tiada butang platform)</text>
+    <text x="905" y="1040" font-size="20" fill="#fff">Butang</text><text x="905" y="1066" font-size="20" fill="#fff">TikTok/IG</text>
+    <text x="20" y="1580" font-size="22" fill="#fff">Kapsyen / nama akaun platform</text><text x="20" y="270" font-size="22" fill="#fff">Bar atas platform</text></svg>`,0);
+  return e});
+function on(e,t){return t>=e.t0-0.001&&t<=e.t1+0.001}
+window.render=function(t){
+  let vis=false;
+  for(const e of items){
+    if(e.type=="safe"){e.d.style.opacity=1;vis=true;continue}
+    if(!on(e,t)){e.d.style.opacity=0;continue}
+    vis=true; const lt=t-e.t0, out=cl((e.t1-t)/(e.fo||0.4));
+    e.d.style.opacity=eo(out); e.d.style.transform=`translateY(${-(1-eo(out))*10}px)`;
+    if(e.type=="hook") e.d.querySelectorAll(".l>span").forEach((sp,i)=>{   // pop-up with a subtle bounce (back-out, ~4% overshoot)
+        const p=cl((lt-0.10-i*0.18)/0.55), c1=1.7, c3=c1+1, bo=p<=0?0:1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2);
+        sp.style.opacity=eo(p*2.2); sp.style.transform=`translateY(${(1-eo(p))*26}px) scale(${0.62+0.38*bo})`});
+    if(e.type=="info"){
+      const parts=[e.d.querySelector(".nm"),e.d.querySelector(".loc"),...e.d.querySelectorAll(".it")];
+      parts.forEach((x,i)=>{const p=cl((lt-i*0.15)/0.5); x.style.opacity=eo(p); x.style.transform=`translateY(${(1-eo(p))*18}px)`});
+      e.d.querySelectorAll(".sep").forEach(x=>{x.style.opacity=eo((lt-0.45)/0.5)})}
+    if(e.type=="room"){const m=e.d.querySelector(".mk>span"),dm=e.d.querySelector(".dm");
+      const p=cl(lt/0.55),k=1-eq(p); m.style.transform=`translateY(calc(${k*110}% + ${k*20}px))`;
+      const q=cl((lt-0.25)/0.5); dm.style.opacity=eo(q); dm.style.transform=`translateY(${(1-eo(q))*16}px)`}
+  }
+  if(!vis) return null;
+  let x0=1080,y0=1920,x1=0,y1=0;
+  for(const e of items){ if(e.type!="safe"&&!on(e,t)) continue; const r=e.d.getBoundingClientRect();
+    x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom)}
+  const pad=90; x0=Math.max(0,Math.floor(x0-pad)); y0=Math.max(0,Math.floor(y0-pad)); x1=Math.min(1080,Math.ceil(x1+pad)); y1=Math.min(1920,Math.ceil(y1+pad));
+  return [x0,y0,x1-x0,y1-y0];
+}
+window.fit=function(){
+  items.filter(e=>e.type=="room").forEach(e=>{const n=e.d.querySelector(".n");let s=66;while(n.getBoundingClientRect().width>820&&s>40){s-=1;n.style.fontSize=s+"px"};e.fit=s});
+}
+/* QA at final pose: every text element inside x 120-960 / y 288-1536 */
+window.lint=function(){const out=[];
+  for(const e of items){ if(e.type=="safe")continue;
+    const X0=e.type=="hook"?60:120,X1=e.type=="hook"?1020:960;
+    e.d.querySelectorAll(".l>span,.n,.dm,.nm,.loc,.it").forEach(x=>{const r=x.getBoundingClientRect();
+      if(r.left<X0||r.right>X1||r.top<288||r.bottom>1536)out.push(`OUT ${e.type} ${e.name||""}: x ${Math.round(r.left)}-${Math.round(r.right)} y ${Math.round(r.top)}-${Math.round(r.bottom)}`)});
+    const r=e.d.getBoundingClientRect(); out.push(`INFO ${e.type} ${e.name||e.l1||""} ${e.fit?("name "+e.fit+"px "):""}block x ${Math.round(r.left)}-${Math.round(r.right)} y ${Math.round(r.top)}-${Math.round(r.bottom)}`);
+    if(e.type=="hook")e.d.querySelectorAll(".l>span").forEach((x,i)=>{const q=x.getBoundingClientRect();out.push(`INFO hook line ${i+1} x ${Math.round(q.left)}-${Math.round(q.right)} y ${Math.round(q.top)}-${Math.round(q.bottom)}`)})}
+  return out}
+</script>
+</body></html>

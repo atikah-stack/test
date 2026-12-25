@@ -1,5 +1,7 @@
 # Fasa 2B — Ujian Pembuangan Objek (3 ruang) · Pn Yati
 
+> **DIBATALKAN oleh pelanggan (25 Dis 2026).** Fasa 2B tidak digunakan. Preview semasa: `silent-ht-pn-yati/v2/` — tanpa sebarang pembuangan objek.
+
 Status: **UJIAN UNTUK KELULUSAN** — bukan render akhir. Tiada muzik, tiada SFX. Master asal tidak diubah.
 
 Kaedah: pembaikan setempat sahaja (bukan AI, bukan penjanaan semula bingkai penuh).
