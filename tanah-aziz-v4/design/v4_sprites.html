@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><title>Sprite V4</title>
+<!-- Tanah Aziz V4 — "Lifestyle Cinematic Real Estate + Architectural Motion Graphics". Setiap ?id= dirender sendirian (latar lutsinar, DPR 2).
+     Fon: Montserrat (OFL) 600/700/800/900. Warna: #FFFFFF, #FFC83D. Ikon: Lucide (ISC). Angka kaunter: tabular-nums (lebar tetap). -->
+<style>
+@font-face{font-family:M;font-weight:600;src:url(../assets/fonts/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:M;font-weight:700;src:url(../assets/fonts/montserrat-latin-700-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(../assets/fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:M;font-weight:900;src:url(../assets/fonts/montserrat-latin-900-normal.woff2)}
+html,body{margin:0;background:transparent;font-family:M;color:#fff}
+#s{position:absolute;left:40px;top:40px;display:inline-block;white-space:nowrap;line-height:1}
+.y{color:#FFC83D}
+.tn{font-variant-numeric:tabular-nums}
+.sh{text-shadow:0 3px 4px rgba(0,0,0,.45),0 8px 26px rgba(0,0,0,.35)}
+.sh2{text-shadow:0 2px 2px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.4)}
+.b9{font-weight:900}.b8{font-weight:800}.b7{font-weight:700}.b6{font-weight:600}
+.sub{font-weight:700;font-size:55px;text-align:center;line-height:1.18;white-space:normal;width:880px;letter-spacing:-.005em;
+     text-shadow:0 2px 3px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.45),0 5px 16px rgba(0,0,0,.35)}
+.lbl{font-weight:800;font-size:34px;letter-spacing:.16em;display:flex;align-items:center;gap:16px}
+.lbl i{display:block;width:46px;height:5px;background:#FFC83D;border-radius:3px}
+.mood{font-weight:600;font-size:58px;letter-spacing:.42em}
+.pin{width:92px;height:92px;border-radius:50%;background:#FFC83D;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.pin svg{width:54px;height:54px;fill:none;stroke:#14171c;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pill{display:inline-block;padding:10px 24px 12px;border-radius:999px;background:#FFC83D;color:#14171c;font-weight:900;font-size:40px;letter-spacing:.04em;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.disc{font-weight:800;font-size:21px;letter-spacing:.1em;text-align:center;line-height:1.35;padding:9px 20px 11px;border:2px solid rgba(255,200,61,.9);border-radius:12px;background:rgba(12,14,18,.62)}
+.disc b{color:#FFC83D;font-weight:900}
+.fc{display:flex;align-items:center;gap:20px;padding:18px 28px 20px 18px;background:rgba(14,18,24,.58);border:2px solid rgba(255,255,255,.22);
+    border-radius:30px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+.fc .ic{flex:none;width:96px;height:96px;border-radius:24px;background:#FFC83D;display:flex;align-items:center;justify-content:center}
+.fc .ic svg{width:58px;height:58px;fill:none;stroke:#14171c;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.fc .nm{font-weight:800;font-size:36px;letter-spacing:.03em;line-height:1.12}
+.fc .ds{font-weight:900;font-size:80px;color:#FFC83D;line-height:1;margin-top:6px}
+.ft{display:flex;align-items:center;gap:18px}
+.ft .ic{flex:none;width:84px;height:84px;border-radius:50%;background:#FFC83D;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.ft .ic svg{width:50px;height:50px;fill:none;stroke:#14171c;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.ft .tx{font-weight:900;font-size:58px;line-height:1.02;letter-spacing:-.005em}
+</style></head><body><div id="s"></div>
+<script>
+const ic={
+ pin:'<svg viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>',
+ waves:'<svg viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>',
+ ball:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m12 7 4.2 3-1.6 5h-5.2l-1.6-5z"/><path d="M12 2v5M21.5 9.5l-5.3.5M18 20l-3.4-5M6 20l3.4-5M2.5 9.5l5.3.5"/></svg>',
+ road:'<svg viewBox="0 0 24 24"><path d="M4 21 9 3M20 21 15 3M12 4v3M12 10v3M12 16v4"/></svg>',
+ mosque:'<svg viewBox="0 0 24 24"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>',
+ fuel:'<svg viewBox="0 0 24 24"><line x1="3" x2="15" y1="22" y2="22"/><line x1="4" x2="14" y1="9" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>'};
+const fc=(i,a,b,d)=>`<div class="fc sh2"><div class="ic">${ic[i]}</div><div><div class="nm">${a}<br>${b}</div><div class="ds">${d}</div></div></div>`;
+const ft=(i,a,b)=>`<div class="ft sh2"><div class="ic">${ic[i]}</div><div class="tx">${a}<br><span class="y">${b}</span></div></div>`;
+const big=(n,u,fs)=>`<span class="b9 sh y tn" style="font-size:${fs}px;letter-spacing:-.02em">${n}</span><span class="b9 sh" style="font-size:${Math.round(fs*.5)}px;margin-left:${Math.round(fs*.08)}px">${u}</span>`;
+const fmt=v=>v.toLocaleString('en-US');
+const S={
+ // HOOK: baris 1 putih, baris 2 kuning ~18% lebih besar (85/72). "JEM?" sprite berasingan untuk animasi penegasan.
+ hkA:'<span class="b9 sh" style="font-size:72px;letter-spacing:-.01em">TAK PENAT KE</span>',
+ hk1a:'<span class="b9 sh" style="font-size:72px;letter-spacing:-.01em">HADAP</span>',
+ hkC:'<span class="b9 sh y" style="font-size:85px;letter-spacing:-.01em">JOM DUDUK</span>',
+ hkD:'<span class="b9 sh y" style="font-size:85px;letter-spacing:-.01em">DEKAT PANTAI!</span>',
+ caA:'<span class="b9 sh" style="font-size:72px;letter-spacing:-.01em">BERMINAT DENGAN</span>',
+ caB:'<span class="b9 sh" style="font-size:72px;letter-spacing:-.01em">LOT NI?</span>',
+ hk1b:'<span class="b9 sh" style="font-size:72px;letter-spacing:-.01em">JEM?</span>',
+ hk2:'<span class="b9 sh y" style="font-size:85px;letter-spacing:-.01em">JOM DUDUK DEKAT PANTAI!</span>',
+ // LIFESTYLE
+ md1:'<span class="mood sh2">KETENANGAN</span>', md2:'<span class="mood sh2">HEALING</span>',
+ im1:'<span class="b9 sh" style="font-size:72px;letter-spacing:-.01em">IMPIAN</span>',
+ im2:'<span class="b9 sh y" style="font-size:85px;letter-spacing:-.01em">JADI REALITI</span>',
+ // LOKASI
+ pin:'<div class="pin">'+ic.pin+'</div>',
+ lc1:'<span class="b9 sh" style="font-size:104px;letter-spacing:-.01em">KUALA SEMERAK</span>',
+ lc2:'<span class="b8 sh2 y" style="font-size:52px;letter-spacing:.34em">TOK BALI</span>',
+ // JARAK
+ lb_pb:'<div class="lbl sh2"><i></i>PANTAI BISIKAN BAYU</div>',
+ lb_jl:'<div class="lbl sh2"><i></i>JALAN UTAMA TOK BALI</div>',
+ // TANAH
+ lot:'<span class="pill">PT 9324</span>',
+ lb_kl:'<div class="lbl sh2"><i></i>KELUASAN TANAH</div>',
+ m565:'<span class="b8 sh2" style="font-size:40px;letter-spacing:.04em">565 m²</span>',
+ rb1:'<span class="b9 sh" style="font-size:64px;letter-spacing:-.01em">RUMAH BERMULA</span>',
+ rb2:big('1,400','KPS',150),
+ rb3:'<span class="b8 sh2" style="font-size:44px;letter-spacing:.14em">&amp; KE ATAS</span>',
+ disc:'<div class="disc sh2"><b>ILUSTRASI KONSEP SAHAJA</b><br>BUKAN PELAN BINAAN YANG DILULUSKAN</div>',
+ dc1:'<span class="b9 sh" style="font-size:78px;letter-spacing:-.01em">DESIGN BOLEH</span>',
+ dc2:'<span class="b9 sh y" style="font-size:132px;letter-spacing:-.02em">CUSTOM</span>',
+ // HARGA
+ pr1:'<span class="b9 sh" style="font-size:76px;letter-spacing:-.01em">PAKEJ BINA RUMAH</span>',
+ pr2:'<span class="b9 sh y" style="font-size:76px;letter-spacing:-.01em">BERSERTA TANAH</span>',
+ pr3:'<span class="b8 sh2" style="font-size:40px;letter-spacing:.3em">HARGA BERMULA</span>',
+ // KEMUDAHAN
+ f_pb:ft('ball','SEBELAH','PADANG BOLA'), f_jt:ft('road','AKSES','JALAN TAR'),
+ g_mq:fc('mosque','MASJID','KUALA SEMERAK','1 KM'), g_pt:fc('fuel','PETRON','SEMERAK','1.5 KM'),
+ // IMBAS SEMULA
+ tg_kj:'<div class="lbl sh2"><i></i>KEJIRANAN SEDIA ADA</div>', tg_pt:'<div class="lbl sh2"><i></i>PANTAI BISIKAN BAYU</div>',
+ // CTA
+ ct1:'<span class="b9 sh" style="font-size:72px;letter-spacing:-.01em">BERMINAT DENGAN LOT NI?</span>',
+ ct2:'<span class="b9 sh y" style="font-size:85px;letter-spacing:-.01em">PM ABE SEKARANG!</span>',
+};
+const q=new URLSearchParams(location.search), id=q.get('id'), sub=q.get('sub');
+let h;
+if (sub!==null) h='<div class="sub">'+sub+'</div>';
+else if (id.startsWith('n600_')) h=big(fmt(+id.slice(5)),'M',230);
+else if (id.startsWith('n500_')) h=big(fmt(+id.slice(5)),'M',230);
+else if (id.startsWith('n6081_')) h=big(fmt(+id.slice(6)),'KPS',150);
+else if (id.startsWith('rm_')) h='<span class="b9 sh y tn" style="font-size:150px;letter-spacing:-.02em"><span style="font-size:.52em;vertical-align:.62em;margin-right:8px">RM</span>'+fmt(+id.slice(3))+'</span>';
+else h=S[id];
+document.getElementById('s').innerHTML=h;
+</script></body></html>
