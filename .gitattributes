@@ -11,3 +11,5 @@ silent-ht-pn-yati/fasa2/*.mp4 filter=lfs diff=lfs merge=lfs -text
 silent-ht-pn-yati/fasa2/report/media/*.mp4 filter=lfs diff=lfs merge=lfs -text
 silent-ht-pn-yati/fasa2b/*.mp4 filter=lfs diff=lfs merge=lfs -text
 silent-ht-pn-yati/v2/*.mp4 filter=lfs diff=lfs merge=lfs -text
+multiple-shots-pn-sharifah/rev02_creative/*.mp4 filter=lfs diff=lfs merge=lfs -text
+multiple-shots-pn-sharifah/rev02_creative/klip/*.mp4 filter=lfs diff=lfs merge=lfs -text
