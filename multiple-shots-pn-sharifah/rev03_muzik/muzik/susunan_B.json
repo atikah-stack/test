@@ -1,0 +1,21 @@
+{
+ "sections": [
+  [
+   0.19,
+   20.3
+  ],
+  [
+   38.306,
+   60.196
+  ]
+ ],
+ "align_ms": 6.0,
+ "env_corr": 0.078,
+ "crossfade_ms": 25.0,
+ "splice_tl": 20.11,
+ "duration": 42.0,
+ "spec_jump_at_splice": 13.45,
+ "spec_jump_orig_at_b1": 9.08,
+ "spec_jump_orig_at_a2": 10.93,
+ "sample_jump": 0.0106
+}

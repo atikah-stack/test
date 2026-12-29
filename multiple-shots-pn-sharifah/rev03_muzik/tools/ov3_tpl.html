@@ -1,0 +1,58 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;src:url('file://__E__/Poppins-SemiBold.ttf');font-weight:600}
+@font-face{font-family:Pop;src:url('file://__E__/Poppins-Bold.ttf');font-weight:700}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Pop;color:#fff}
+:root{--y:#FFC83D}
+.ev{position:absolute;opacity:0;text-shadow:0 3px 12px rgba(0,0,0,.50),0 1px 3px rgba(0,0,0,.42)}
+.sh{position:absolute;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.34) 0%,rgba(0,0,0,.18) 45%,rgba(0,0,0,0) 72%)}
+.row{display:flex;align-items:center;gap:22px}
+.ic{filter:drop-shadow(0 2px 6px rgba(0,0,0,.45));flex:none}
+.lbl{font-weight:600;font-size:34px;letter-spacing:2px} .big{font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.bar{height:5px;background:var(--y);border-radius:3px;margin:16px 0;width:0}
+</style></head><body>
+<div class="ev" id="loc" style="left:0;top:0;width:520px;text-align:center"><div class="sh" style="left:-120px;top:20px;width:760px;height:240px"></div>
+  <div style="width:2px;height:64px;background:linear-gradient(#FFC83D,rgba(255,200,61,.5))" id="ln"></div>
+  <div class="row" style="justify-content:center;gap:14px;margin-top:6px;position:relative"><svg class="ic" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#FFC83D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">__map-pin__</svg><div class="big lt" style="font-size:56px">SELISING</div></div>
+  <div class="lbl lt" style="margin-top:8px;position:relative">PASIR PUTEH, KELANTAN</div></div>
+<div class="ev" id="dot" style="width:16px;height:16px;border-radius:50%;background:#FFC83D;box-shadow:0 0 0 6px rgba(255,200,61,.28),0 2px 8px rgba(0,0,0,.5)"></div>
+<div class="ev" id="price" style="left:84px;top:1110px"><div class="sh" style="left:-90px;top:-60px;width:900px;height:340px"></div>
+  <div class="row" style="gap:16px;position:relative"><svg class="ic" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">__tag__</svg><div class="lbl lt">HARGA ASAS BERMULA</div></div>
+  <div class="bar" id="pbar" style="position:relative"></div><div class="big lt" style="font-size:118px;color:var(--y);position:relative" id="pnum">RM384,000</div></div>
+<div class="ev" id="kps" style="left:84px;top:1130px"><div class="sh" style="left:-90px;top:-70px;width:760px;height:340px"></div>
+  <div class="row" style="position:relative"><svg class="ic" width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="#FFC83D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">__scaling__</svg>
+  <div><span class="big lt" style="font-size:112px" id="knum">2,324</span><span class="big" style="font-size:52px;color:var(--y);margin-left:12px">KPS</span></div></div>
+  <div class="lbl lt" style="margin-top:26px;position:relative">KELUASAN BINAAN</div></div>
+<div class="ev" id="bed" style="left:84px;top:1180px"><div class="sh" style="left:-90px;top:-80px;width:820px;height:300px"></div>
+  <div class="row" style="position:relative"><svg class="ic" width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#FFC83D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">__bed-double__</svg>
+  <div><span class="big lt" style="font-size:112px;color:var(--y);display:inline-block;width:72px;text-align:center" id="bnum">4</span><span class="big lt" style="font-size:54px;margin-left:14px">BILIK TIDUR</span></div></div></div>
+<div class="ev" id="bath" style="left:84px;top:1180px"><div class="sh" style="left:-90px;top:-80px;width:760px;height:300px"></div>
+  <div class="row" style="position:relative"><svg class="ic" width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#FFC83D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">__bath__</svg>
+  <div><span class="big lt" style="font-size:112px;color:var(--y);display:inline-block;width:72px;text-align:center" id="anum">4</span><span class="big lt" style="font-size:54px;margin-left:14px">BILIK AIR</span></div></div></div>
+<div class="ev" id="sum" style="left:84px;top:1010px"><div class="sh" style="left:-110px;top:-90px;width:860px;height:520px"></div>
+  <div class="row r" style="margin:0 0 30px;position:relative"><div style="width:76px;display:flex;justify-content:center"><svg class="ic" width="66" height="66" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">__bed-double__</svg></div><span class="big lt" style="font-size:84px;color:var(--y);width:62px;text-align:center">4</span><span class="big" style="font-size:52px">BILIK TIDUR</span></div>
+  <div class="row r" style="margin:0 0 30px;position:relative"><div style="width:76px;display:flex;justify-content:center"><svg class="ic" width="66" height="66" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">__bath__</svg></div><span class="big lt" style="font-size:84px;color:var(--y);width:62px;text-align:center">4</span><span class="big" style="font-size:52px">BILIK AIR</span></div>
+  <div class="row r" style="margin:0;position:relative"><div style="width:76px;display:flex;justify-content:center"><svg class="ic" width="66" height="66" viewBox="0 0 24 24" fill="none" stroke="#FFC83D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">__moon-star__</svg></div><span class="big lt" style="font-size:84px;color:var(--y);width:62px;text-align:center">1</span><span class="big lt" style="font-size:52px;color:var(--y)" id="sol">BILIK SOLAT</span></div></div>
+<script>
+const TR=__TRK__;
+const cl=x=>Math.max(0,Math.min(1,x)), eo=p=>1-Math.pow(1-cl(p),3), bo=p=>{p=cl(p);const c1=1.7,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)};
+// Revision 03: event windows locked to the verified beat map (see REV03 report)
+const EV={loc:[4.60,6.85],price:[7.30,9.95],kps:[12.60,15.40],bed:[28.00,30.40],bath:[30.60,33.45],sum:[33.85,36.05]};
+const DIG={bed:[28.133,28.633,29.133,29.633],bath:[30.60,31.367,31.633,32.133]};
+const fmt=n=>n.toLocaleString('en-US');
+function env(k,t){const [a,b]=EV[k];if(t<a||t>b)return 0;return Math.min(eo((t-a)/0.40),cl((b-t)/0.30))}
+function trk(t){let i=TR.t.findIndex(v=>v>=t);if(i<0)i=TR.t.length-1;return [TR.x[i],TR.y[i]]}
+window.render=function(t){let vis=false;
+ for(const k in EV){const e=document.getElementById(k),v=env(k,t);e.style.opacity=v;if(v>0)vis=true;const lt=t-EV[k][0];
+  if(k=='loc'){const [x,y]=trk(t);const d=document.getElementById('dot');d.style.opacity=v*cl((t-5.12)/0.08);d.style.transform='scale('+(0.4+0.6*bo((t-5.12)/0.30))+')';d.style.left=(x-8)+'px';d.style.top=(y+150-8)+'px';
+    const bx=Math.max(80,Math.min(900-520,x-260));e.style.left=bx+'px';e.style.top=(y+150)+'px';
+    document.getElementById('ln').style.marginLeft=(x-bx-1)+'px';e.style.transform='translateY('+((1-eo(lt/0.45))*14)+'px)'}
+  else if(k=='price'){document.getElementById('pbar').style.width=(64*eo((lt-0.1)/0.5))+'px';const p=eo(lt/0.83);document.getElementById('pnum').textContent='RM'+fmt(Math.round(384000*p/1000)*1000);e.style.transform='translateY('+((1-eo(lt/0.4))*16)+'px)'}
+  else if(k=='kps'){document.getElementById('knum').textContent=fmt(Math.round(2324*eo(lt/0.85)));e.style.transform='translateY('+((1-eo(lt/0.4))*16)+'px)'}
+  else if(k=='bed'||k=='bath'){const n=document.getElementById(k=='bed'?'bnum':'anum');const D=DIG[k];let st=0;for(let i=0;i<4;i++)if(t>=D[i])st=i;n.textContent=String(1+st);
+    const q=(t-D[st])/0.32;n.style.transform='scale('+(0.7+0.3*bo(q))+')';e.style.transform='translateY('+((1-eo(lt/0.4))*16)+'px)'}
+  else if(k=='sum'){e.querySelectorAll('.r').forEach((r,i)=>{const q=(lt-i*0.22)/0.45;r.style.opacity=eo(q);r.style.transform='translateX('+((1-eo(q))*-40)+'px)'});
+    const s=document.getElementById('sol');const q=(lt-0.9)/0.5;s.style.textShadow='0 3px 12px rgba(0,0,0,.5), 0 0 '+(18*Math.sin(Math.PI*cl(q)))+'px rgba(255,200,61,.75)'}
+ } return vis}
+// final-pose lint: element boxes at given time
+window.boxes=function(t){render(t);return [...document.querySelectorAll('.ev')].filter(e=>+e.style.opacity>0.5).map(e=>{const r=e.getBoundingClientRect();return [e.id,Math.round(r.left),Math.round(r.right),Math.round(r.top),Math.round(r.bottom)]})}
+</script></body></html>

@@ -1,0 +1,104 @@
+{
+ "IMG_4163": {
+  "target": 179.0,
+  "new_raw": 144.4,
+  "gain": 1.75,
+  "old_gain": 1.18
+ },
+ "IMG_4164": {
+  "target": 63.4,
+  "new_raw": 53.6,
+  "gain": 1.5,
+  "old_gain": 1.0
+ },
+ "IMG_4165": {
+  "target": 181.9,
+  "new_raw": 157.7,
+  "gain": 1.449,
+  "old_gain": 1.05
+ },
+ "IMG_4167": {
+  "target": 175.8,
+  "new_raw": 126.9,
+  "gain": 2.337,
+  "old_gain": 1.5
+ },
+ "IMG_4169": {
+  "target": 180.0,
+  "new_raw": 138.9,
+  "gain": 1.961,
+  "old_gain": 1.3
+ },
+ "IMG_4173": {
+  "target": 184.4,
+  "new_raw": 151.3,
+  "gain": 1.669,
+  "old_gain": 1.18
+ },
+ "IMG_4187": {
+  "target": 176.4,
+  "new_raw": 153.8,
+  "gain": 1.426,
+  "old_gain": 1.0
+ },
+ "IMG_4189": {
+  "target": 192.0,
+  "new_raw": 171.6,
+  "gain": 1.354,
+  "old_gain": 1.0
+ },
+ "IMG_4190": {
+  "target": 197.9,
+  "new_raw": 178.6,
+  "gain": 1.342,
+  "old_gain": 1.0
+ },
+ "IMG_4193": {
+  "target": 200.1,
+  "new_raw": 181.2,
+  "gain": 1.34,
+  "old_gain": 1.0
+ },
+ "IMG_4194": {
+  "target": 176.9,
+  "new_raw": 152.9,
+  "gain": 1.458,
+  "old_gain": 1.0
+ },
+ "IMG_4195": {
+  "target": 183.6,
+  "new_raw": 136.3,
+  "gain": 2.182,
+  "old_gain": 1.4
+ },
+ "IMG_4198": {
+  "target": 178.4,
+  "new_raw": 156.9,
+  "gain": 1.394,
+  "old_gain": 1.0
+ },
+ "IMG_4202": {
+  "target": 197.8,
+  "new_raw": 180.9,
+  "gain": 1.3,
+  "old_gain": 1.0
+ },
+ "IMG_4206": {
+  "target": 182.6,
+  "new_raw": 159.0,
+  "gain": 1.433,
+  "old_gain": 1.0
+ },
+ "IMG_4221": {
+  "target": 191.3,
+  "new_raw": 172.5,
+  "gain": 1.324,
+  "old_gain": 1.0
+ },
+ "IMG_4223": {
+  "target": 193.1,
+  "new_raw": 175.0,
+  "gain": 1.316,
+  "old_gain": 1.0
+ }
+}

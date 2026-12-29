@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;src:url('file:///tmp/claude-0/s/472480194831/scratchpad/engS/Montserrat-VF.ttf');font-weight:100 900}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+:root{--y:#FFC83D;--sa:.13}
+.shade{position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(rgba(0,0,0,var(--sa)),rgba(0,0,0,0))}
+.hook{position:absolute;left:0;right:0;top:300px;text-align:center;font-family:Mont;line-height:1;white-space:nowrap;text-shadow:0 3px 12px rgba(0,0,0,.46),0 1px 3px rgba(0,0,0,.38)}
+.hook .l1{display:inline-block;font-weight:800;color:#fff} .hook .l2{display:inline-block;font-weight:900;color:var(--y);margin-top:16px}
+.l{display:inline-block;transform-origin:50% 60%}
+</style></head><body><div class="shade" id="sh"></div>
+<div class="hook" id="hk"><span class="l l1 lt" id="l1">4 BILIK TIDUR, 4 BILIK AIR</span><br><span class="l l2 lt" id="l2">SIAP ADA BILIK SOLAT!</span></div>
+<script>
+// identical to Fasa 1 mockup: largest size where both lines fit 940 px; line 2 = 1.20 x line 1
+function fit(){const a=document.getElementById('l1'),b=document.getElementById('l2');let s=90;
+ for(;s>30;s-=1){a.style.fontSize=s+'px';b.style.fontSize=(s*1.2)+'px';if(a.getBoundingClientRect().width<=940&&b.getBoundingClientRect().width<=940)break;}}
+const cl=x=>Math.max(0,Math.min(1,x)), eo=p=>1-Math.pow(1-cl(p),3);
+// Revision 03: same back-out pop 0.62->1.038->1; line 1 on the first band stab (0.02 s), line 2 on the snare accent (0.84 s), hold, fade + rise 12 px 3.55-4.00 s
+window.render=function(t){const out=cl((4.0-t)/0.45), inn=cl(t/0.35);
+ document.getElementById('sh').style.opacity=Math.min(eo(inn),eo(out));
+ const hk=document.getElementById('hk'); hk.style.opacity=eo(out); hk.style.transform='translateY('+(-(1-eo(out))*12)+'px)';
+ [document.getElementById('l1'),document.getElementById('l2')].forEach((sp,i)=>{const p=cl((t-[0.02,0.84][i])/0.55),c1=1.7,c3=c1+1,bo=p<=0?0:1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2);
+  sp.style.opacity=eo(p*2.2); sp.style.transform='translateY('+((1-eo(p))*26)+'px) scale('+(0.62+0.38*bo)+')'});}
+</script></body></html>
