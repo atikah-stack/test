@@ -1,0 +1,164 @@
+[
+ {
+  "id": "S01",
+  "label": "INTRO + SPEC (talent)",
+  "src_in": 3.7,
+  "src_out": 29.7,
+  "dur": 26.0,
+  "rec_in": 0.0,
+  "rec_out": 26.0
+ },
+ {
+  "id": "S02",
+  "label": "FASAD — gesture & walk",
+  "src_in": 34.0,
+  "src_out": 43.0,
+  "dur": 9.0,
+  "rec_in": 26.0,
+  "rec_out": 35.0
+ },
+ {
+  "id": "S03",
+  "label": "PORCH + PINTU SEKURITI",
+  "src_in": 47.0,
+  "src_out": 57.5,
+  "dur": 10.5,
+  "rec_in": 35.0,
+  "rec_out": 45.5
+ },
+ {
+  "id": "S04",
+  "label": "RUANG TAMU",
+  "src_in": 62.0,
+  "src_out": 70.0,
+  "dur": 8.0,
+  "rec_in": 45.5,
+  "rec_out": 53.5
+ },
+ {
+  "id": "S05",
+  "label": "RUANG MAKAN — chandelier",
+  "src_in": 74.5,
+  "src_out": 80.0,
+  "dur": 5.5,
+  "rec_in": 53.5,
+  "rec_out": 59.0
+ },
+ {
+  "id": "S06",
+  "label": "RUANG KELUARGA",
+  "src_in": 80.0,
+  "src_out": 87.0,
+  "dur": 7.0,
+  "rec_in": 59.0,
+  "rec_out": 66.0
+ },
+ {
+  "id": "S07",
+  "label": "DAPUR KERING",
+  "src_in": 88.5,
+  "src_out": 96.5,
+  "dur": 8.0,
+  "rec_in": 66.0,
+  "rec_out": 74.0
+ },
+ {
+  "id": "S08",
+  "label": "DAPUR BASAH / DOBI",
+  "src_in": 98.5,
+  "src_out": 104.5,
+  "dur": 6.0,
+  "rec_in": 74.0,
+  "rec_out": 80.0
+ },
+ {
+  "id": "S09",
+  "label": "BILIK STOR / UTILITI",
+  "src_in": 106.5,
+  "src_out": 111.0,
+  "dur": 4.5,
+  "rec_in": 80.0,
+  "rec_out": 84.5
+ },
+ {
+  "id": "S10",
+  "label": "KORIDOR KE BILIK",
+  "src_in": 114.0,
+  "src_out": 123.0,
+  "dur": 9.0,
+  "rec_in": 84.5,
+  "rec_out": 93.5
+ },
+ {
+  "id": "S11",
+  "label": "BILIK TIDUR UTAMA",
+  "src_in": 123.0,
+  "src_out": 135.0,
+  "dur": 12.0,
+  "rec_in": 93.5,
+  "rec_out": 105.5
+ },
+ {
+  "id": "S12",
+  "label": "BILIK AIR UTAMA",
+  "src_in": 135.0,
+  "src_out": 145.0,
+  "dur": 10.0,
+  "rec_in": 105.5,
+  "rec_out": 115.5
+ },
+ {
+  "id": "S13",
+  "label": "BILIK TIDUR 2",
+  "src_in": 151.0,
+  "src_out": 158.0,
+  "dur": 7.0,
+  "rec_in": 115.5,
+  "rec_out": 122.5
+ },
+ {
+  "id": "S14",
+  "label": "BILIK AIR 2 (en-suite)",
+  "src_in": 160.5,
+  "src_out": 172.0,
+  "dur": 11.5,
+  "rec_in": 122.5,
+  "rec_out": 134.0
+ },
+ {
+  "id": "S15",
+  "label": "BILIK TIDUR 3",
+  "src_in": 177.5,
+  "src_out": 188.5,
+  "dur": 11.0,
+  "rec_in": 134.0,
+  "rec_out": 145.0
+ },
+ {
+  "id": "S16",
+  "label": "BILIK TIDUR 4",
+  "src_in": 190.5,
+  "src_out": 201.0,
+  "dur": 10.5,
+  "rec_in": 145.0,
+  "rec_out": 155.5
+ },
+ {
+  "id": "S17",
+  "label": "BILIK AIR 3 (umum)",
+  "src_in": 202.5,
+  "src_out": 213.0,
+  "dur": 10.5,
+  "rec_in": 155.5,
+  "rec_out": 166.0
+ },
+ {
+  "id": "S18",
+  "label": "PENUTUP — ruang tamu wide",
+  "src_in": 214.0,
+  "src_out": 229.0,
+  "dur": 15.0,
+  "rec_in": 166.0,
+  "rec_out": 181.0
+ }
+]
