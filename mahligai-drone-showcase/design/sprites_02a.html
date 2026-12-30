@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><title>Sprite Revisi 02A — Raya</title>
+<!-- Setiap ?g= ialah satu kumpulan; setiap elemen [data-k] ditangkap sebagai sprite berasingan dengan kedudukan susun atur asal.
+     Fon: Poppins 600, Montserrat 700/800/900 (OFL). Emoji: Noto Color Emoji (OFL). Tiada logo direka — jenama teks sahaja. -->
+<style>
+@font-face{font-family:M;font-weight:700;src:url(../assets/fonts/montserrat-latin-700-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(../assets/fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:M;font-weight:900;src:url(../assets/fonts/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:P;font-weight:600;src:url(../assets/fonts/poppins-latin-600-normal.woff2)}
+html,body{margin:0;background:transparent;color:#fff}
+#s{position:absolute;left:60px;top:60px;white-space:nowrap;line-height:1}
+.sh{text-shadow:0 2px 4px rgba(0,0,0,.45),0 6px 18px rgba(0,0,0,.30)}
+.y{color:#FFC83D}
+/* pembukaan: satu emoji, dua baris sebagai satu dialog (baris 2 sejajar dengan teks baris 1) */
+.op{display:grid;grid-template-columns:auto auto;column-gap:40px;row-gap:12px;font-family:P,'Noto Color Emoji';font-weight:600;font-size:52px;line-height:1.2}
+.op .em{font-family:'Noto Color Emoji',P}
+.op .q{position:absolute;transform:translateX(-100%)}
+.op span[data-k]{position:relative;display:inline-block}
+.ada{font-family:M;font-weight:700;font-size:118px;letter-spacing:-.005em}
+.pl{display:flex;flex-direction:column;align-items:center;gap:14px}
+.pl .l1{font-family:M;font-weight:800;font-size:72px;letter-spacing:.005em;display:flex;gap:.26em}
+.pl .l2{font-family:M;font-weight:900;font-size:86.4px;letter-spacing:.005em;display:flex;gap:.24em}
+.en{display:flex;flex-direction:column;align-items:center;gap:12px}
+.en .l1{font-family:M;font-weight:800;font-size:76px}
+.en .l2{font-family:M;font-weight:900;font-size:76px}
+.br{font-family:P;font-weight:600;font-size:40px;letter-spacing:.32em;display:flex;align-items:center;gap:20px}
+.br i{display:block;width:50px;height:4px;border-radius:2px;background:#FFC83D}
+</style></head><body><div id="s"></div>
+<script>
+const G={
+ op:`<div class="op sh"><span data-k="o1em"><span class="em">🗣️</span>:</span><span data-k="o1"><span class="q">“</span>Senyap je tahun ni…</span>
+     <span></span><span data-k="o2">Tak buat persiapan raya ke?”</span></div>`,
+ ada:'<div class="ada sh"><span data-k="ada">Ada je…</span></div>',
+ pl:`<div class="pl sh"><div class="l1"><span data-k="w1">CUMA</span><span data-k="w2">PERSIAPAN</span><span data-k="w3">RAYA</span></div>
+     <div class="l2 y"><span data-k="w4">KALI NI</span><span data-k="w5">BESAR</span><span data-k="w6">SIKIT.</span></div></div>`,
+ en:`<div class="en sh"><div class="l1"><span data-k="e1">RAYA PERTAMA</span></div><div class="l2 y"><span data-k="e2">DI RUMAH SENDIRI.</span></div></div>`,
+ br:'<div class="br sh"><span data-k="br" style="display:flex;align-items:center;gap:20px"><i></i>Mahligai Idaman<i></i></span></div>'};
+document.getElementById('s').innerHTML=G[new URLSearchParams(location.search).get('g')];
+</script></body></html>
