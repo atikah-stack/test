@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><title>Sprite — Mahligai Idaman Drone Showcase</title>
+<!-- Setiap ?id= dirender sendirian (latar lutsinar, DPR 2). Fon: Montserrat 800/900 (utama), Poppins 600 (sekunder) — OFL.
+     Warna: #FFFFFF, #FFC83D. Ikon komen: Lucide message-circle (ISC). Tiada logo direka — jenama dalam bentuk teks sahaja. -->
+<style>
+@font-face{font-family:M;font-weight:800;src:url(../assets/fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:M;font-weight:900;src:url(../assets/fonts/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:P;font-weight:600;src:url(../assets/fonts/poppins-latin-600-normal.woff2)}
+html,body{margin:0;background:transparent;color:#fff}
+#s{position:absolute;left:40px;top:40px;display:inline-block;white-space:nowrap;line-height:1}
+.y{color:#FFC83D}
+.sh{text-shadow:0 3px 5px rgba(0,0,0,.40),0 10px 28px rgba(0,0,0,.30)}
+.cm{display:flex;align-items:flex-start;gap:24px;padding:30px 40px 34px 30px;border-radius:38px;background:rgba(16,18,22,.50);
+    box-shadow:0 14px 40px rgba(0,0,0,.22)}
+.cm svg{flex:none;width:58px;height:58px;margin-top:4px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cm .t{font-family:P;font-weight:600;font-size:60px;line-height:1.22;letter-spacing:-.005em}
+.kj{font-family:M;font-weight:900;font-size:150px;letter-spacing:-.01em}
+.d1{font-family:M;font-weight:800;font-size:96px;letter-spacing:.01em}
+.d2{font-family:M;font-weight:900;font-size:116px;letter-spacing:.005em}
+.e1{font-family:M;font-weight:800;font-size:68px;letter-spacing:-.005em}
+.e2{font-family:P;font-weight:600;font-size:44px;letter-spacing:.32em;display:flex;align-items:center;gap:22px}
+.e2 i{display:block;width:54px;height:4px;border-radius:2px;background:#FFC83D}
+</style></head><body><div id="s"></div>
+<script>
+const msg='<svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>';
+const S={
+ cm:`<div class="cm">${msg}<div class="t">Ingatkan besar sangat<br>rumah dia…</div></div>`,
+ kj:'<div class="kj sh">Kejap.</div>',
+ d1:'<div class="d1 sh">DRONE BELUM</div>',
+ d2:'<div class="d2 sh y">NAIK LAGI.</div>',
+ e1a:'<div class="e1 sh">Jangan nilai rumah</div>',
+ e1b:'<div class="e1 sh">dari <span class="y">depan.</span></div>',
+ e2:'<div class="e2 sh"><i></i>Mahligai Idaman<i></i></div>'};
+document.getElementById('s').innerHTML=S[new URLSearchParams(location.search).get('id')];
+</script></body></html>
