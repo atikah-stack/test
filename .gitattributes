@@ -16,3 +16,4 @@ multiple-shots-pn-sharifah/rev02_creative/klip/*.mp4 filter=lfs diff=lfs merge=l
 multiple-shots-pn-sharifah/rev03_muzik/*.mp4 filter=lfs diff=lfs merge=lfs -text
 multiple-shots-pn-sharifah/rev03_muzik/klip/*.mp4 filter=lfs diff=lfs merge=lfs -text
 multiple-shots-pn-sharifah/rev03_muzik/muzik/*.m4a filter=lfs diff=lfs merge=lfs -text
+multiple-shots-pn-sharifah/storytelling_vo/*.mp4 filter=lfs diff=lfs merge=lfs -text
