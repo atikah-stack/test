@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><title>Sprite REVISI 04 — Cikgu Sharifah</title>
+<!-- HANYA teks yang diluluskan. Setiap [data-k] ditangkap sebagai sprite; setiap baris dipusatkan bebas dalam pemapar.
+     Fon: Poppins 400/500/600, Montserrat 800/900 (OFL). Emoji: Noto Color Emoji (OFL) — satu 🗣️ sahaja. -->
+<style>
+@font-face{font-family:M;font-weight:800;src:url(../assets/fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:M;font-weight:900;src:url(../assets/fonts/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:P;font-weight:400;src:url(../assets/fonts/poppins-latin-400-normal.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(../assets/fonts/poppins-latin-500-normal.woff2)}
+@font-face{font-family:P;font-weight:600;src:url(../assets/fonts/poppins-latin-600-normal.woff2)}
+html,body{margin:0;background:transparent;color:#fff}
+#s{position:absolute;left:60px;top:60px;white-space:nowrap;line-height:1}
+.col{display:flex;flex-direction:column;align-items:center}
+.y{color:#FFC83D}
+.shs{text-shadow:0 1px 2px rgba(0,0,0,.55),0 3px 10px rgba(0,0,0,.35)}
+.shm{text-shadow:0 2px 4px rgba(0,0,0,.50),0 6px 18px rgba(0,0,0,.32)}
+.s1{row-gap:10px;font-family:P,'Noto Color Emoji';font-weight:400;font-size:54px;line-height:1.2}
+.s1 .em{font-family:'Noto Color Emoji',P}
+.s2{font-family:M;font-weight:900;font-size:96px;letter-spacing:-.005em}
+.s3{font-family:P;font-weight:600;font-size:68px}
+.s4{row-gap:12px;font-family:M;font-weight:800;font-size:68px;letter-spacing:.005em}
+.s6{row-gap:8px}
+.s6 .h{font-family:M;font-weight:900;font-size:92px;margin-bottom:18px}
+.s6 .p{font-family:P;font-weight:500;font-size:52px;line-height:1.22}
+</style></head><body><div id="s"></div>
+<script>
+const G={
+ s1:`<div class="col s1 shs"><span data-k="o1"><span class="em">🗣️</span>: “Buat rumah kat Kelate?</span><span data-k="o2">Bukan boleh tukar mengajar pun.”</span></div>`,
+ s2:`<div class="s2 y shm"><span data-k="eh">EH, SIAPA CAKAP?!</span></div>`,
+ s3:`<div class="s3 shm"><span data-k="ni">Ni, <span class="y">Cikgu Sharifah</span>…</span></div>`,
+ s4:`<div class="col s4 shm"><span data-k="r1">RUMAH DAH SIAP,</span><span data-k="r2" class="y">DAPAT PULA BALIK</span><span data-k="r3" class="y">MENGAJAR KAT KAMPUNG!</span></div>`,
+ s6:`<div class="col s6 shm"><span data-k="h" class="h y">REZEKI BERGANDA.</span><span data-k="p1" class="p">Rumah impian siap,</span><span data-k="p2" class="p">dapat pula berbakti</span><span data-k="p3" class="p">di kampung sendiri.</span></div>`};
+document.getElementById('s').innerHTML=G[new URLSearchParams(location.search).get('g')];
+</script></body></html>
