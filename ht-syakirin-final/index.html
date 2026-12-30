@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; }
+#base { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; z-index:1; }
+.lay { position:absolute; z-index:5; pointer-events:none; }
+#hook { left:0; top:0; width:1080px; height:1920px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+        background:radial-gradient(ellipse 620px 260px at 540px 960px, rgba(0,0,0,.30), rgba(0,0,0,0) 70%); }
+#hook .l1 { font:800 52px/1.12 Montserrat, sans-serif; color:#FFFFFF; white-space:nowrap; text-shadow:0 2px 6px rgba(0,0,0,.55); }
+#hook .l2 { font:900 59.80px/1.12 Montserrat, sans-serif; color:#FFC83D; white-space:nowrap; text-shadow:0 2px 6px rgba(0,0,0,.55); }
+.sub { left:90px; width:900px; top:1350px; height:150px; display:flex; align-items:center; justify-content:center; text-align:center;
+       font:600 46px/1.25 Poppins, sans-serif; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.85), 0 0 10px rgba(0,0,0,.35); }
+#subgrad { left:0; top:1180px; width:1080px; height:740px; background:linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,.28)); }
+.sky { left:0; width:1080px; text-align:center; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.45); }
+#name { top:250px; }
+#name .n { font:700 64px/1.1 Poppins, sans-serif; }
+#name .loc { margin-top:10px; display:flex; justify-content:center; align-items:center; gap:10px; font:600 44px/1.1 Poppins, sans-serif; }
+#area { top:230px; font:700 92px/1 Poppins, sans-serif; }
+#area .u { font:600 52px Poppins, sans-serif; color:#FFC83D; margin-left:14px; }
+.spec { font:600 50px/1 Poppins, sans-serif; display:flex; justify-content:center; align-items:center; gap:18px; }
+#bed { top:370px; } #bath { top:448px; }
+#price { top:300px; }
+#price .k { font:600 50px/1.2 Poppins, sans-serif; }
+#price .v { font:800 112px/1.05 Montserrat, sans-serif; color:#FFC83D; }
+#lgrad { left:0; top:120px; width:820px; height:440px; background:radial-gradient(ellipse 520px 220px at 230px 390px, rgba(0,0,0,.30), rgba(0,0,0,0) 75%); }
+.lab { left:100px; top:330px; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.4); }
+.lab .r { font:700 58px/1.15 Poppins, sans-serif; white-space:nowrap; }
+.lab .d { font:600 48px/1.2 Poppins, sans-serif; color:#FFC83D; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="169.6" data-width="1080" data-height="1920">
+<div id="vw" style="position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:1;overflow:hidden;transform-origin:540px 0px"><video id="base" class="clip" src="assets/video/base.mp4" data-start="0" data-duration="169.6" data-media-start="0" data-track-index="1" muted playsinline></video></div>
+<audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="169.6" data-media-start="0" data-track-index="2" data-volume="1"></audio>
+<div id="hook" class="lay clip" data-start="0" data-duration="4" data-track-index="3"><div class="l1">TERSERGAM INDAH BANGLO</div><div class="l2">MODEN TRADISIONAL!</div></div>
+<div id="subgrad" class="lay clip" data-start="0" data-duration="25.940" data-track-index="4"></div>
+<div id="s0" class="lay sub clip" data-start="0.0" data-duration="1.94" data-track-index="5">Kayu cengal ukiran lama,</div>
+<div id="s1" class="lay sub clip" data-start="1.94" data-duration="2.58" data-track-index="5">dipadan kaca, nampak bergaya.</div>
+<div id="s2" class="lay sub clip" data-start="4.52" data-duration="2.27" data-track-index="5">Usahlah segan, marilah bersama,</div>
+<div id="s3" class="lay sub clip" data-start="6.84" data-duration="2.85" data-track-index="5">kita meninjau segenap ruangnya.</div>
+<div id="s4" class="lay sub clip" data-start="9.84" data-duration="2.1" data-track-index="5">Tuan-tuan, di belakang Aisyah ketika ini,</div>
+<div id="s5" class="lay sub clip" data-start="11.98" data-duration="2.71" data-track-index="5">tersergam indah banglo yang berkonsepkan</div>
+<div id="s6" class="lay sub clip" data-start="14.74" data-duration="1.25" data-track-index="5">moden tradisional,</div>
+<div id="s7" class="lay sub clip" data-start="16.05" data-duration="3.79" data-track-index="5">yang berkeluasan 2,187 kaki persegi,</div>
+<div id="s8" class="lay sub clip" data-start="19.91" data-duration="2.78" data-track-index="5">ada empat bilik tidur dan juga tiga bilik air.</div>
+<div id="s9" class="lay sub clip" data-start="22.74" data-duration="1.35" data-track-index="5">Apa tunggu lagi?</div>
+<div id="s10" class="lay sub clip" data-start="24.19" data-duration="1.45" data-track-index="5">Jom kita house tour!</div>
+<div id="name" class="lay sky clip" data-start="9.9" data-duration="6.04" data-track-index="6"><div class="n">En. Syakirin</div><div class="loc"><svg viewBox="0 0 24 24" width="44" height="44"><path fill="#FFC83D" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span>Wakaf Tapai, Terengganu</span></div></div>
+<div id="area" class="lay sky clip" data-start="17.41" data-duration="8.323" data-track-index="6"><span id="num">0</span><span class="u">kps</span></div>
+<div id="bed" class="lay sky spec clip" data-start="20.17" data-duration="5.563" data-track-index="7"><svg viewBox="0 0 48 32" width="66" height="44"><g fill="none" stroke="#FFC83D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v25M3 22h42v7M45 22v-6a5 5 0 0 0-5-5H21v11"/><circle cx="12" cy="15" r="4"/></g></svg><span>4 Bilik Tidur</span></div>
+<div id="bath" class="lay sky spec clip" data-start="21.7" data-duration="4.033" data-track-index="8"><svg viewBox="0 0 48 36" width="62" height="44"><g fill="none" stroke="#FFC83D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h42M6 17v6a8 8 0 0 0 8 8h20a8 8 0 0 0 8-8v-6M12 31l-2 4M36 31l2 4M10 17V7a4 4 0 0 1 8 0"/><path d="M15 10h6"/></g></svg><span>3 Bilik Air</span></div>
+<div id="price" class="lay sky clip" data-start="25.733333333333334" data-duration="3.0" data-track-index="6"><div class="k">Harga asas bermula</div><div class="v">RM361,000</div></div>
+<div id="lg1" class="lay clip" data-start="30.1" data-duration="2.3" data-track-index="9" style="left:0;top:0;width:1080px;height:1100px;background:radial-gradient(ellipse 560px 260px at 300px 420px, rgba(0,0,0,.28) 0%, rgba(0,0,0,.12) 55%, rgba(0,0,0,0) 100%)"></div>
+<div id="lb1" class="lay lab clip" data-start="30.1" data-duration="2.3" data-track-index="10"><div class="r">Veranda</div><div class="d">15′ × 5′</div></div>
+<div id="lg2" class="lay clip" data-start="38.5" data-duration="2.6" data-track-index="9" style="left:0;top:0;width:1080px;height:1100px;background:radial-gradient(ellipse 560px 260px at 300px 420px, rgba(0,0,0,.28) 0%, rgba(0,0,0,.12) 55%, rgba(0,0,0,0) 100%)"></div>
+<div id="lb2" class="lay lab clip" data-start="38.5" data-duration="2.6" data-track-index="10"><div class="r">Entrance</div><div class="d">11′ × 5′</div></div>
+<div id="lg3" class="lay clip" data-start="45.9" data-duration="2.8" data-track-index="9" style="left:0;top:0;width:1080px;height:1100px;background:radial-gradient(ellipse 560px 260px at 300px 420px, rgba(0,0,0,.28) 0%, rgba(0,0,0,.12) 55%, rgba(0,0,0,0) 100%)"></div>
+<div id="lb3" class="lay lab clip" data-start="45.9" data-duration="2.8" data-track-index="10"><div class="r">Ruang Tamu</div><div class="d">16′ × 15′</div></div>
+<div id="lg4" class="lay clip" data-start="59.1" data-duration="2.8" data-track-index="9" style="left:0;top:0;width:1080px;height:1100px;background:radial-gradient(ellipse 560px 260px at 300px 420px, rgba(0,0,0,.28) 0%, rgba(0,0,0,.12) 55%, rgba(0,0,0,0) 100%)"></div>
+<div id="lb4" class="lay lab clip" data-start="59.1" data-duration="2.8" data-track-index="10"><div class="r">Ruang Makan</div><div class="d">12′ × 15′</div></div>
+<div id="lg5" class="lay clip" data-start="63.467" data-duration="2.8" data-track-index="9" style="left:0;top:0;width:1080px;height:1100px;background:radial-gradient(ellipse 560px 260px at 300px 420px, rgba(0,0,0,.28) 0%, rgba(0,0,0,.12) 55%, rgba(0,0,0,0) 100%)"></div>
+<div id="lb5" class="lay lab clip" data-start="63.467" data-duration="2.8" data-track-index="10"><div class="r">Ruang Keluarga</div><div class="d">18′ × 11′</div></div>
+<div id="lg6" class="lay clip" data-start="69.667" data-duration="2.8" data-track-index="9" style="left:0;top:0;width:1080px;height:1100px;background:radial-gradient(ellipse 560px 260px at 300px 420px, rgba(0,0,0,.28) 0%, rgba(0,0,0,.12) 55%, rgba(0,0,0,0) 100%)"></div>
+<div id="lb6" class="lay lab clip" data-start="69.667" data-duration="2.8" data-track-index="10"><div class="r">Dapur</div><div class="d">15′ × 14′</div></div>
+<div id="lg7" class="lay clip" data-start="78.667" data-duration="2.6" data-track-index="9" style="left:0;top:0;width:1080px;height:1100px;background:radial-gradient(ellipse 560px 260px at 300px 420px, rgba(0,0,0,.28) 0%, rgba(0,0,0,.12) 55%, rgba(0,0,0,0) 100%)"></div>
+<div id="lb7" class="lay lab clip" data-start="78.667" data-duration="2.6" data-track-index="10"><div class="r">Ruang Dobi</div><div class="d">5′ × 6′</div></div>
+<div id="lg8" class="lay clip" data-start="85.433" data-duration="2.6" data-track-index="9" style="left:0;top:0;width:1080px;height:1100px;background:radial-gradient(ellipse 560px 260px at 300px 420px, rgba(0,0,0,.28) 0%, rgba(0,0,0,.12) 55%, rgba(0,0,0,0) 100%)"></div>
+<div id="lb8" class="lay lab clip" data-start="85.433" data-duration="2.6" data-track-index="10"><div class="r">Stor</div><div class="d">10′ × 6′</div></div>
+<div id="lg9" class="lay clip" data-start="96.1" data-duration="3.5" data-track-index="9" style="left:0;top:0;width:1080px;height:1100px;background:radial-gradient(ellipse 560px 260px at 300px 420px, rgba(0,0,0,.28) 0%, rgba(0,0,0,.12) 55%, rgba(0,0,0,0) 100%)"></div>
+<div id="lb9" class="lay lab clip" data-start="96.1" data-duration="3.5" data-track-index="10"><div class="r">Bilik Tidur Utama</div><div class="d">20′ × 17′</div></div>
+<div id="lg10" class="lay clip" data-start="107.133" data-duration="2.8" data-track-index="9" style="left:0;top:0;width:1080px;height:1100px;background:radial-gradient(ellipse 560px 260px at 300px 420px, rgba(0,0,0,.28) 0%, rgba(0,0,0,.12) 55%, rgba(0,0,0,0) 100%)"></div>
+<div id="lb10" class="lay lab clip" data-start="107.133" data-duration="2.8" data-track-index="10"><div class="r">Bilik Air 1</div><div class="d">8′ × 6′</div></div>
+<div id="lg11" class="lay clip" data-start="118.667" data-duration="2.8" data-track-index="9" style="left:0;top:0;width:1080px;height:1100px;background:radial-gradient(ellipse 560px 260px at 300px 420px, rgba(0,0,0,.28) 0%, rgba(0,0,0,.12) 55%, rgba(0,0,0,0) 100%)"></div>
+<div id="lb11" class="lay lab clip" data-start="118.667" data-duration="2.8" data-track-index="10"><div class="r">Bilik Tidur 2</div><div class="d">12′ × 11′</div></div>
+<div id="lg12" class="lay clip" data-start="129.433" data-duration="2.8" data-track-index="9" style="left:0;top:0;width:1080px;height:1100px;background:radial-gradient(ellipse 560px 260px at 300px 420px, rgba(0,0,0,.28) 0%, rgba(0,0,0,.12) 55%, rgba(0,0,0,0) 100%)"></div>
+<div id="lb12" class="lay lab clip" data-start="129.433" data-duration="2.8" data-track-index="10"><div class="r">Bilik Air 2</div><div class="d">6′ × 5′</div></div>
+<div id="lg13" class="lay clip" data-start="137.8" data-duration="2.8" data-track-index="9" style="left:0;top:0;width:1080px;height:1100px;background:radial-gradient(ellipse 560px 260px at 300px 420px, rgba(0,0,0,.28) 0%, rgba(0,0,0,.12) 55%, rgba(0,0,0,0) 100%)"></div>
+<div id="lb13" class="lay lab clip" data-start="137.8" data-duration="2.8" data-track-index="10"><div class="r">Bilik Tidur 3</div><div class="d">12′ × 12′</div></div>
+<div id="lg14" class="lay clip" data-start="145.8" data-duration="2.8" data-track-index="9" style="left:0;top:0;width:1080px;height:1100px;background:radial-gradient(ellipse 560px 260px at 300px 420px, rgba(0,0,0,.28) 0%, rgba(0,0,0,.12) 55%, rgba(0,0,0,0) 100%)"></div>
+<div id="lb14" class="lay lab clip" data-start="145.8" data-duration="2.8" data-track-index="10"><div class="r">Bilik Air 3</div><div class="d">8′ × 5′</div></div>
+<div id="lg15" class="lay clip" data-start="156.9" data-duration="2.8" data-track-index="9" style="left:0;top:0;width:1080px;height:1100px;background:radial-gradient(ellipse 560px 260px at 300px 420px, rgba(0,0,0,.28) 0%, rgba(0,0,0,.12) 55%, rgba(0,0,0,0) 100%)"></div>
+<div id="lb15" class="lay lab clip" data-start="156.9" data-duration="2.8" data-track-index="10"><div class="r">Bilik Tidur 4</div><div class="d">11′ × 14′</div></div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.set({}, {}, 169.6);
+tl.set("#vw", {scale:1.12}, 0); tl.set("#vw", {scale:1}, 4.0);
+tl.fromTo("#s0", {opacity:0}, {opacity:1, duration:0.12, ease:"none", immediateRender:false}, 0.0);
+tl.fromTo("#s1", {opacity:0}, {opacity:1, duration:0.12, ease:"none", immediateRender:false}, 1.94);
+tl.fromTo("#s2", {opacity:0}, {opacity:1, duration:0.12, ease:"none", immediateRender:false}, 4.52);
+tl.fromTo("#s3", {opacity:0}, {opacity:1, duration:0.12, ease:"none", immediateRender:false}, 6.84);
+tl.fromTo("#s4", {opacity:0}, {opacity:1, duration:0.12, ease:"none", immediateRender:false}, 9.84);
+tl.fromTo("#s5", {opacity:0}, {opacity:1, duration:0.12, ease:"none", immediateRender:false}, 11.98);
+tl.fromTo("#s6", {opacity:0}, {opacity:1, duration:0.12, ease:"none", immediateRender:false}, 14.74);
+tl.fromTo("#s7", {opacity:0}, {opacity:1, duration:0.12, ease:"none", immediateRender:false}, 16.05);
+tl.fromTo("#s8", {opacity:0}, {opacity:1, duration:0.12, ease:"none", immediateRender:false}, 19.91);
+tl.fromTo("#s9", {opacity:0}, {opacity:1, duration:0.12, ease:"none", immediateRender:false}, 22.74);
+tl.fromTo("#s10", {opacity:0}, {opacity:1, duration:0.12, ease:"none", immediateRender:false}, 24.19);
+tl.fromTo("#name", {opacity:0, y:8}, {opacity:1, y:0, duration:0.3, ease:"power2.out", immediateRender:false}, 9.9);
+tl.to("#name", {opacity:0, duration:0.25, ease:"power1.in"}, 15.69);
+tl.fromTo("#area", {opacity:0, y:8}, {opacity:1, y:0, duration:0.3, ease:"power2.out", immediateRender:false}, 17.41);
+tl.to("#area", {opacity:0, duration:0.25, ease:"power1.in"}, 25.483);
+tl.fromTo("#bed", {opacity:0, y:8}, {opacity:1, y:0, duration:0.3, ease:"power2.out", immediateRender:false}, 20.17);
+tl.to("#bed", {opacity:0, duration:0.25, ease:"power1.in"}, 25.483);
+tl.fromTo("#bath", {opacity:0, y:8}, {opacity:1, y:0, duration:0.3, ease:"power2.out", immediateRender:false}, 21.7);
+tl.to("#bath", {opacity:0, duration:0.25, ease:"power1.in"}, 25.483);
+tl.fromTo("#price", {opacity:0, y:8}, {opacity:1, y:0, duration:0.3, ease:"power2.out", immediateRender:false}, 25.733333333333334);
+tl.to("#price", {opacity:0, duration:0.25, ease:"power1.in"}, 28.483);
+const cnt = {v:0}; tl.to(cnt, {v:2187, duration:0.5, ease:"power2.out", onUpdate:()=>{document.getElementById("num").textContent=Math.round(cnt.v).toLocaleString("en-US");}}, 17.41);
+tl.fromTo("#lb1", {opacity:0, y:8}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 30.1);
+tl.to("#lb1", {opacity:0, duration:0.3, ease:"power1.in"}, 32.1);
+tl.fromTo("#lg1", {opacity:0, y:0}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 30.1);
+tl.to("#lg1", {opacity:0, duration:0.3, ease:"power1.in"}, 32.1);
+tl.fromTo("#lb2", {opacity:0, y:8}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 38.5);
+tl.to("#lb2", {opacity:0, duration:0.3, ease:"power1.in"}, 40.8);
+tl.fromTo("#lg2", {opacity:0, y:0}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 38.5);
+tl.to("#lg2", {opacity:0, duration:0.3, ease:"power1.in"}, 40.8);
+tl.fromTo("#lb3", {opacity:0, y:8}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 45.9);
+tl.to("#lb3", {opacity:0, duration:0.3, ease:"power1.in"}, 48.4);
+tl.fromTo("#lg3", {opacity:0, y:0}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 45.9);
+tl.to("#lg3", {opacity:0, duration:0.3, ease:"power1.in"}, 48.4);
+tl.fromTo("#lb4", {opacity:0, y:8}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 59.1);
+tl.to("#lb4", {opacity:0, duration:0.3, ease:"power1.in"}, 61.6);
+tl.fromTo("#lg4", {opacity:0, y:0}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 59.1);
+tl.to("#lg4", {opacity:0, duration:0.3, ease:"power1.in"}, 61.6);
+tl.fromTo("#lb5", {opacity:0, y:8}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 63.467);
+tl.to("#lb5", {opacity:0, duration:0.3, ease:"power1.in"}, 65.967);
+tl.fromTo("#lg5", {opacity:0, y:0}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 63.467);
+tl.to("#lg5", {opacity:0, duration:0.3, ease:"power1.in"}, 65.967);
+tl.fromTo("#lb6", {opacity:0, y:8}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 69.667);
+tl.to("#lb6", {opacity:0, duration:0.3, ease:"power1.in"}, 72.167);
+tl.fromTo("#lg6", {opacity:0, y:0}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 69.667);
+tl.to("#lg6", {opacity:0, duration:0.3, ease:"power1.in"}, 72.167);
+tl.fromTo("#lb7", {opacity:0, y:8}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 78.667);
+tl.to("#lb7", {opacity:0, duration:0.3, ease:"power1.in"}, 80.967);
+tl.fromTo("#lg7", {opacity:0, y:0}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 78.667);
+tl.to("#lg7", {opacity:0, duration:0.3, ease:"power1.in"}, 80.967);
+tl.fromTo("#lb8", {opacity:0, y:8}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 85.433);
+tl.to("#lb8", {opacity:0, duration:0.3, ease:"power1.in"}, 87.733);
+tl.fromTo("#lg8", {opacity:0, y:0}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 85.433);
+tl.to("#lg8", {opacity:0, duration:0.3, ease:"power1.in"}, 87.733);
+tl.fromTo("#lb9", {opacity:0, y:8}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 96.1);
+tl.to("#lb9", {opacity:0, duration:0.3, ease:"power1.in"}, 99.3);
+tl.fromTo("#lg9", {opacity:0, y:0}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 96.1);
+tl.to("#lg9", {opacity:0, duration:0.3, ease:"power1.in"}, 99.3);
+tl.fromTo("#lb10", {opacity:0, y:8}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 107.133);
+tl.to("#lb10", {opacity:0, duration:0.3, ease:"power1.in"}, 109.633);
+tl.fromTo("#lg10", {opacity:0, y:0}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 107.133);
+tl.to("#lg10", {opacity:0, duration:0.3, ease:"power1.in"}, 109.633);
+tl.fromTo("#lb11", {opacity:0, y:8}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 118.667);
+tl.to("#lb11", {opacity:0, duration:0.3, ease:"power1.in"}, 121.167);
+tl.fromTo("#lg11", {opacity:0, y:0}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 118.667);
+tl.to("#lg11", {opacity:0, duration:0.3, ease:"power1.in"}, 121.167);
+tl.fromTo("#lb12", {opacity:0, y:8}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 129.433);
+tl.to("#lb12", {opacity:0, duration:0.3, ease:"power1.in"}, 131.933);
+tl.fromTo("#lg12", {opacity:0, y:0}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 129.433);
+tl.to("#lg12", {opacity:0, duration:0.3, ease:"power1.in"}, 131.933);
+tl.fromTo("#lb13", {opacity:0, y:8}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 137.8);
+tl.to("#lb13", {opacity:0, duration:0.3, ease:"power1.in"}, 140.3);
+tl.fromTo("#lg13", {opacity:0, y:0}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 137.8);
+tl.to("#lg13", {opacity:0, duration:0.3, ease:"power1.in"}, 140.3);
+tl.fromTo("#lb14", {opacity:0, y:8}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 145.8);
+tl.to("#lb14", {opacity:0, duration:0.3, ease:"power1.in"}, 148.3);
+tl.fromTo("#lg14", {opacity:0, y:0}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 145.8);
+tl.to("#lg14", {opacity:0, duration:0.3, ease:"power1.in"}, 148.3);
+tl.fromTo("#lb15", {opacity:0, y:8}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 156.9);
+tl.to("#lb15", {opacity:0, duration:0.3, ease:"power1.in"}, 159.4);
+tl.fromTo("#lg15", {opacity:0, y:0}, {opacity:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 156.9);
+tl.to("#lg15", {opacity:0, duration:0.3, ease:"power1.in"}, 159.4);
+window.__timelines["main"] = tl;
+</script>
+</div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+QC — HT_Syakirin_Final.mp4  (Mahligai Idaman · House Tour En. Syakirin)
+========================================================================
+SUMBER
+  Fail     : standard1.mov (Drive 15X6o6sXukBfGpQHzvRTb773_0VW_XHP-), 496,818,893 bait, SHA-256 47c2b85c…a42b9
+  Spesifik : 3:45.14, 1080×1920 potret (tiada putaran), HEVC SDR BT.709 (bukan HDR → tiada tonemap), 59.94p VFR, AAC 44.1 kHz
+  Audio    : trek standard1 senyap selepas 0:32. Audio diambil daripada fail asal iPhone (IMG_original.mov) yang
+             disahkan identik (korelasi 0.9999 pada ofset +3.880 s). Tiada muzik, tiada VO, tiada suara dipercepat.
+
+FAIL AKHIR (dibuka semula & diukur)
+  Video         : h264 High 1080x1920 30/1 (avg 30/1) yuv420p bt709
+  Bitrate video : 16.9 Mbps
+  Audio         : aac 48000 Hz 2 ch 234 kbps
+  Tempoh        : 169.600 s (2:49.60), 5088 frame
+  Kenyaringan   : -14.8 LUFS bersepadu, true peak -3.8 dBTP
+  Saiz          : 363.9 MB
+
+TRANSKRIP (dialog, 1×, masa = video akhir)
+  00:00.04–00:01.94  Kayu cengal ukiran lama,
+  00:01.94–00:04.52  dipadan kaca, nampak bergaya.
+  00:04.52–00:06.79  Usahlah segan, marilah bersama,
+  00:06.84–00:09.69  kita meninjau segenap ruangnya.
+  00:09.84–00:11.94  Tuan-tuan, di belakang Aisyah ketika ini,
+  00:11.98–00:14.69  tersergam indah banglo yang berkonsepkan
+  00:14.74–00:15.99  moden tradisional,
+  00:16.05–00:19.84  yang berkeluasan 2,187 kaki persegi,
+  00:19.91–00:22.69  ada empat bilik tidur dan juga tiga bilik air.
+  00:22.74–00:24.09  Apa tunggu lagi?
+  00:24.19–00:25.64  Jom kita house tour!
+  Nota: Whisper mendengar "asyiketik"; disahkan sebagai "Aisyah ketika" mengikut brief. Tour tiada dialog jelas.
+
+GRAFIK INTRO
+  Hook        : 00:00.00–00:04.00 (frame 0–119; tiada pada frame 120). Montserrat 800 #FFFFFF / 900 #FFC83D (+15%).
+  Nama/lokasi : 00:09.90–00:15.94  En. Syakirin • 📍 Wakaf Tapai, Terengganu
+  Keluasan    : 00:17.41 kira naik 0.5 s → "2,187 kps", tahan hingga 00:25.73
+  4 Bilik Tidur 00:20.17 · 3 Bilik Air 00:21.70 (selari dengan sebutan)
+  Harga       : 00:25.73–00:28.73 (3.0 s) "Harga asas bermula / RM361,000" — sebelum label Veranda
+
+MASA AKHIR 15 RUANG (label masuk → keluar; kelajuan di bawah label)
+  01 Veranda            15′ × 5′   00:30.10–00:32.40  (2.3 s, 0.99–1.01×)
+  02 Entrance           11′ × 5′   00:38.50–00:41.10  (2.6 s, 0.99–1.01×)
+  03 Ruang Tamu         16′ × 15′  00:45.90–00:48.70  (2.8 s, 0.99–1.01×)
+  04 Ruang Makan        12′ × 15′  00:59.10–01:01.90  (2.8 s, 0.99–1.02×)
+  05 Ruang Keluarga     18′ × 11′  01:03.47–01:06.27  (2.8 s, 0.99–1.01×)
+  06 Dapur              15′ × 14′  01:09.67–01:12.47  (2.8 s, 0.99–1.01×)
+  07 Ruang Dobi         5′ × 6′    01:18.67–01:21.27  (2.6 s, 0.99–1.01×)
+  08 Stor               10′ × 6′   01:25.43–01:28.03  (2.6 s, 1.14–1.17×)
+  09 Bilik Tidur Utama  20′ × 17′  01:36.10–01:39.60  (3.5 s, 0.99–1.01×)
+  10 Bilik Air 1        8′ × 6′    01:47.13–01:49.93  (2.8 s, 0.99–1.01×)
+  11 Bilik Tidur 2      12′ × 11′  01:58.67–02:01.47  (2.8 s, 0.99–1.01×)
+  12 Bilik Air 2        6′ × 5′    02:09.43–02:12.23  (2.8 s, 0.99–1.01×)
+  13 Bilik Tidur 3      12′ × 12′  02:17.80–02:20.60  (2.8 s, 0.99–1.01×)
+  14 Bilik Air 3        8′ × 5′    02:25.80–02:28.60  (2.8 s, 0.99–1.01×)
+  15 Bilik Tidur 4      11′ × 14′  02:36.90–02:39.70  (2.8 s, 0.99–1.01×)
+  Susunan 13–15 diikut: Bilik Tidur 3 → Bilik Air 3 → Bilik Tidur 4 (shot sebenar disusun semula,
+  potongan di bingkai pintu/laluan). Bilik 3 = pintu kanan hujung laluan; Bilik 4 = pintu hitam kiri; BA3 = pintu putih hujung.
+
+SUSUNAN KLIP (sumber standard1 → video akhir)
+  intro_a   00:00.00–00:07.20  src 00:00.05–00:07.26  Aisyah: pantun (hook 0-4 s di atas wide fasad)
+  ins_door  00:07.20–00:08.10  src 00:52.40–00:53.30  Sisipan "meninjau": pintu kerawang D1 dibuka
+  ins_tamu  00:08.10–00:08.90  src 01:00.30–01:01.10  Sisipan: pandangan luas ruang tamu
+  intro_b   00:08.90–00:25.73  src 00:08.96–00:25.80  Aisyah: nama, konsep, spesifikasi, ajakan
+  price     00:25.73–00:28.73  src 00:28.00–00:31.00  Shot harga: Aisyah depangkan tangan di fasad
+  veranda   00:28.73–00:33.50  src 00:33.90–00:39.60  Veranda hadapan
+  main      00:33.50–01:29.30  src 00:42.80–01:47.10  Entrance → ruang tamu → makan → keluarga → dapur → dobi → stor
+  hall      01:29.30–02:04.03  src 01:49.60–02:34.40  Ruang keluarga → bilik utama → bilik air 1 → bilik 2
+  ba2       02:04.03–02:15.03  src 02:36.60–02:47.60  Bilik air 2 (en-suite bilik 2)
+  b3        02:15.03–02:23.57  src 02:53.10–03:05.00  Laluan → bilik tidur 3
+  ba3       02:23.57–02:33.00  src 03:19.10–03:29.10  Bilik air 3 (disusun semula: baris 14)
+  b4        02:33.00–02:42.43  src 03:05.40–03:16.40  Bilik tidur 4 (disusun semula: baris 15)
+  end       02:42.43–02:49.60  src 03:31.60–03:40.60  Kembali ke ruang tamu, lambaian Aisyah
+
+SEMAKAN
+  [LULUS] Hook frame 0/60/119 kelihatan, frame 120 hilang: piksel kuning baris 2: f0=17199 f60=17040 f119=16920 f120=0
+  [LULUS] Hook di tengah (540, 960): blok glif x 142–935 (tengah 538), y 906–1009 (tengah 958); lebar 794 px ≤ 864
+  [LULUS] Spesifikasi eksport: H.264 1080×1920 CFR 30, 16.9 Mbps, AAC 48 kHz
+  [LULUS] Kenyaringan: -14.8 LUFS, TP -3.8 dBTP (sasaran ~-15 / ≤ -1)
+  [LULUS] Ujian crop 4:5 & 3:4: blok hook kekal penuh dalam crop tengah 4:5 (y 285–1635) dan 3:4 (y 240–1680)
+  [LULUS] Muka tidak ditutup hook: frame 0–119 dibingkai semula 112% (asal 540,0) supaya kepala Aisyah di bawah blok teks; disemak pada 0, 2.0, 3.97 s
+  [LULUS] Ejaan & simbol: TERSERGAM INDAH BANGLO / MODEN TRADISIONAL!, En. Syakirin, Wakaf Tapai, Terengganu, 2,187 kps, RM361,000, simbol ′ dan × disemak dalam snapshot
+  [LULUS] Pertuturan: dialog 0:00–0:25.7 berterusan 1× tanpa ubah pic; sisipan pintu/ruang tamu hanya gambar; 'Jom kita house tour!' tidak terpotong (tamat 25.60 src, klip 25.80)
+  [LULUS] Titik potong: scdet: potongan hanya di 4.0 (bingkai semula hook), 7.2/8.1/8.9 (sisipan), 25.7, 28.7, 33.5, 89.3, 124.0, 135.0, 143.6, 153.0, 162.4 — semuanya terancang; tiada freeze ≥0.6 s
+  [LULUS] Label 15 ruang: semua di bawah 1.00–1.17× selepas kamera stabil, kiri atas (luar zon ikon kanan & bawah), keluar sebelum ramp seterusnya
+  [LULUS] Ramp kelajuan: jalan 1.5–3×, laluan panjang 3.5×, bilik 1–1.15×, perubahan berlicin ~0.35 s; dialog 1×
+  [LULUS] Warna & stabil: sumber SDR BT.709 (tiada tonemap berganda); penstabilan ringan zum 4% tetap, tiada tepi hitam; lonjakan cahaya pintu masuk diturunkan (gain luma)
+  [LULUS] Audio tour: tiada dialog jelas (Whisper hanya halusinasi); ambien rumah asal dibersihkan (HPF 150 Hz, declick, denoise) pada segmen 1× termasuk bunyi pintu D1; whoosh halus pada 8 peralihan utama, 1 pop pada harga; tiada muzik/VO
+  [LULUS] Penutup: lambaian Aisyah 2:43–2:49.6, tamat sebelum kamera mendongak; tiada CTA/logo
+  [LULUS] Fail dibuka semula: ffprobe + ebur128 + nyahkod frame 0/60/119/120 pada HT_Syakirin_Final.mp4
+
+STATUS: AKHIR — semua semakan lulus.
