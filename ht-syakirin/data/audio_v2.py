@@ -15,5 +15,5 @@ for n,t,s,db in S:
     i=int(round(t*sr)); w=m[max(0,i-int(.5*sr)):i+int(.5*sr)]; fr=w[:len(w)//480*480].reshape(-1,480); r=np.sqrt((fr**2).mean(1)); v=np.sqrt((r[r>r.max()*.1]**2).mean())
     e=np.abs(s)>np.abs(s).max()*.1; s=s*v*10**(-db/20)/np.sqrt((s[e]**2).mean()); fx[i:i+len(s)]+=s
     loc=np.sqrt((m[i:i+len(s)]**2).mean()); print(f'{n}: {t:.3f} s, {len(s)/sr:.2f} s, suara setempat {20*np.log10(v):.1f} dB, SFX -{db} dB, puncak {20*np.log10(abs(s).max()):.1f}, suara tepat pada masa itu {20*np.log10(loc+1e-9):.1f} dB')
-y=x+fx[:,None]; y[int(25.62*sr):]=0
+y=x+fx[:,None]; y[int(25.595*sr):]=0  # awal 25 ms supaya sisa bingkai AAC tidak melepasi 25.62
 sf.write('work/a_v2.wav',y,sr,subtype='PCM_24'); print('puncak',20*np.log10(abs(y).max()),'baki',abs(y[int(25.62*sr):]).max())
