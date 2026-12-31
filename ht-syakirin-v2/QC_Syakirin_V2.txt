@@ -1,0 +1,136 @@
+QC — HT_Syakirin_V2.mp4  (Mahligai Idaman · House Tour En. Syakirin · High Retention V2)
+==============================================================================
+SUMBER
+  Video utama : copy_2A7CF6A0-33DE-4DAA-B106-0A28826C5686.mov (Drive 1Ux4i8JiGR4yziGq8lOJ5hD-5F1mnjRES), 351,054,402 bait — padan dengan brief
+                2:38.68, 1080×1920 potret, HEVC SDR BT.709 (bukan HDR/D-Log → tiada penukaran), audio AAC 44.1 kHz
+  Suntingan sedia ada (dikesan dengan padanan frame): 0:00–0:25.6 = rakaman asal 1×; selepas itu seluruh tour
+                dimainkan 1.5× seragam pada 90 fps (semua frame asal disimpan), tiada potongan, tiada sari kata/grafik.
+                Salinan kerja dipetakan semula ke masa asal (raw = 1.5·t − 12.8) supaya kelajuan tidak berganda.
+  Audio utama : suara 0:00–0:26 sahaja; trek senyap selepas itu.
+  Klip tambahan (semua dibuka, audio kamera dimatikan):
+    A  A_IMG_3747.mov     telefon 60 fps H.264 BT.709
+    B  B_IMG_3733.mov     telefon 60 fps H.264 BT.709
+    C  C_DJI_0375.mov     drone 1214×2160 25 fps H.264 BT.709 (bukan D-Log)
+    D  D_DJI_0378.mov     drone 1214×2160 25 fps H.264 BT.709 (bukan D-Log)
+
+TRANSKRIP (dialog Aisyah, 1×, masa = video akhir)
+  00:00.05–00:01.89  Kayu cengal ukiran lama,   [semasa hook — tiada sari kata, mengikut brief]
+  00:01.89–00:04.53  dipadan kaca, nampak bergaya.   [semasa hook — tiada sari kata, mengikut brief]
+  00:04.53–00:06.80  Usahlah segan, marilah bersama,
+  00:06.85–00:09.70  kita meninjau segenap ruangnya.
+  00:09.93–00:11.70  Tuan-tuan, di belakang Aisyah ketika ini,
+  00:12.10–00:14.10  tersergam indah banglo yang berkonsepkan
+  00:14.20–00:15.68  moden tradisional,
+  00:15.98–00:19.88  yang berkeluasan 2,187 kaki persegi,
+  00:19.90–00:22.68  ada empat bilik tidur dan juga tiga bilik air.
+  00:22.73–00:24.08  Apa tunggu lagi?
+  00:24.18–00:25.63  Jom kita house tour!
+  Frasa hook disahkan dalam dialog: "tersergam indah banglo yang berkonsepkan moden tradisional" (00:12.1–00:15.7).
+  Whisper mendengar "asyiketik" → disahkan "Aisyah ketika". Tiada dialog jelas semasa tour.
+
+HOOK
+  00:00.00–00:04.00, frame 0–119; hilang pada frame 120. Montserrat 800 #FFFFFF 51 px / 900 #FFC83D 58.65 px (+15%), bayang nipis, tiada kotak.
+  Huruf+bayang: x 148–929, y 468–572 (pusat 538, 520); puncak bumbung y 692–750; jarak min 120 px.
+  Satu shot luas tanpa potongan; Aisyah berjalan 1×. Cover menggunakan bingkai hook yang sama (kedudukan sama).
+
+GRAFIK & SISIPAN INTRO
+  Nama/lokasi   : 00:09.93–00:12.53  En. Syakirin • pin • Wakaf Tapai, Terengganu (ruang langit)
+  Klip A        : 00:14.23–00:15.43  IMG_3747 00:02.00–00:03.20 (puncak bumbung penuh) pada "moden tradisional"
+  Drone C       : 00:15.43–00:16.73  DJI 0375 00:01.40–00:02.96 (1.2×, satu frame drone setiap frame output)
+  Keluasan      : 00:17.07 kira naik 0.5 s → "2,187 kps", tahan hingga 00:25.77
+  4 Bilik Tidur : 00:20.16 · 3 Bilik Air 00:21.69 (ikon garis katil & tab mandi, ikut sebutan)
+  Punch-in      : 100→104% pada hujung "marilah bersama"; 100→104.5% pada "Apa tunggu lagi?" (jumlah dengan zum stabil 3% ≤ 107.6%)
+  Harga (D)     : 00:25.77–00:28.57 (2.8 s) DJI 0378 00:15.50–00:18.86 (1.2×) "Harga asas bermula / RM361,000"
+  Kembali       : 00:28.57 pada gerak tangan Aisyah (00:29 video utama)
+  Klip B        : 00:33.17–00:34.57  IMG_3733 00:00.90–00:02.30 selepas gerak tangan, sebelum pandangan luas veranda
+
+MASA AKHIR 15 RUANG (label masuk → keluar; kelajuan di bawah label)
+  01 Veranda            15′ × 5′   00:35.17–00:37.77  (2.6 s, 0.99–1.01×)
+  02 Entrance           11′ × 5′   00:43.90–00:46.50  (2.6 s, 0.99–1.01×)
+  03 Ruang Tamu         16′ × 15′  00:51.70–00:54.50  (2.8 s, 0.99–1.01×)
+  04 Ruang Makan        12′ × 15′  01:04.90–01:07.50  (2.6 s, 0.99–1.01×)
+  05 Ruang Keluarga     18′ × 11′  01:09.17–01:11.97  (2.8 s, 0.99–1.01×)
+  06 Dapur              15′ × 14′  01:15.67–01:18.47  (2.8 s, 0.99–1.01×)
+  07 Ruang Dobi         5′ × 6′    01:24.67–01:27.27  (2.6 s, 0.99–1.01×)
+  08 Stor               10′ × 6′   01:31.80–01:34.40  (2.6 s, 0.99–1.01×)
+  09 Bilik Tidur Utama  20′ × 17′  01:43.70–01:47.20  (3.5 s, 0.99–1.01×)
+  10 Bilik Air 1        8′ × 6′    01:54.73–01:57.53  (2.8 s, 0.99–1.01×)
+  11 Bilik Tidur 2      12′ × 11′  02:06.07–02:08.87  (2.8 s, 0.99–1.01×)
+  12 Bilik Air 2        6′ × 5′    02:16.87–02:19.67  (2.8 s, 0.99–1.01×)
+  13 Bilik Tidur 3      12′ × 12′  02:25.20–02:28.00  (2.8 s, 0.99–1.01×)
+  14 Bilik Air 3        8′ × 5′    02:32.90–02:35.70  (2.8 s, 0.99–1.01×)
+  15 Bilik Tidur 4      11′ × 14′  02:44.27–02:47.07  (2.8 s, 0.99–1.01×)
+  Urutan 13–15 ikut senarai klien: Bilik Tidur 3 → Bilik Air 3 → Bilik Tidur 4 (shot sebenar disusun semula; potongan
+  di bingkai pintu/laluan bersama; tiada dialog terputus). Bilik 3 = pintu kanan hujung laluan; Bilik 4 = pintu hitam kiri;
+  Bilik Air 3 = pintu putih dari laluan bersama.
+
+SUSUNAN KLIP (masa asal → video akhir)
+  intro_a  00:00.00–00:14.23  Hook + pantun + sapaan: satu shot luas, Aisyah berjalan 1x
+           0.1–14.3@1×
+  ins_A    00:14.23–00:15.43  [A] Klip A: puncak bumbung (pada "moden tradisional")
+           2.0–3.2@1×
+  ins_C    00:15.43–00:16.73  [C] Drone C: penjuru rumah, bumbung & tiang
+           1.4–3.0@1.2×
+  intro_b  00:16.73–00:25.77  Aisyah: keluasan, bilik, ajakan
+           16.8–25.9@1×
+  price    00:25.77–00:28.57  [D] Drone D: fasad & pintu utama (harga)
+           15.5–18.9@1.2×
+  gesture  00:28.57–00:33.17  Aisyah buka tangan, tunjuk tangga & pintu kaca
+           29.0–33.6@1×
+  ins_B    00:33.17–00:34.57  [B] Klip B: pintu kaca berbingkai gelap (veranda)
+           0.9–2.3@1×
+  veranda  00:34.57–00:38.90  Veranda hadapan (pandangan luas pintu kaca)
+           35.0–38.8@1×, 38.8–39.6@1.5×
+  main     00:38.90–01:36.27  Entrance -> ruang tamu -> makan -> keluarga -> dapur -> dobi -> stor
+           42.8–46.6@2×, 46.6–53.3@1×, 53.3–54.3@1.2×, 54.3–57.6@2×, 57.6–59.6@1.5×, 59.6–70.6@1×, 70.6–76.1@1×, 76.1–77.6@1.5×, 77.6–82.6@1×, 82.6–85.1@2×, 85.1–94.4@1×, 94.4–100.4@1×, 100.4–102.4@1.5×, 102.4–107.1@1×
+  hall     01:36.27–02:11.47  Ruang keluarga -> bilik utama -> bilik air 1 -> bilik 2
+           109.6–112.6@2×, 112.6–115.6@3×, 115.6–119.1@1×, 119.1–120.9@1.5×, 120.9–126.6@1×, 126.6–130.1@1.5×, 130.1–140.6@1×, 140.6–144.1@2×, 144.1–146.9@3×, 146.9–148.6@1.5×, 148.6–154.4@1×
+  ba2      02:11.47–02:22.47  Bilik air 2 (pintu dalam bilik 2)
+           156.6–167.6@1×
+  b3       02:22.47–02:30.93  Laluan -> bilik tidur 3
+           173.1–176.1@3×, 176.1–178.1@1.5×, 178.1–183.6@1×, 183.6–185.0@2×
+  ba3      02:30.93–02:40.10  Bilik air 3 dari laluan bersama (disusun semula: baris 14)
+           199.1–201.6@1.5×, 201.6–209.1@1×
+  b4       02:40.10–02:49.83  Bilik tidur 4 (disusun semula: baris 15)
+           185.4–187.6@1×, 187.6–190.1@1.5×, 190.1–195.6@1×, 195.6–196.4@2×
+  end      02:49.83–02:59.10  Kembali ke ruang utama, lambaian, akhir menghadap pintu kaca
+           211.6–215.2@2×, 215.2–220.4@1×, 220.4–222.8@1.5×, 222.8–223.5@1×
+
+AUDIO
+  Suara: trek video utama 0:00–0:25.8, 1×, tanpa ubah pic (HPF 80 Hz, denoise ringan, kompresor lembut).
+  Bunyi ruang: video utama senyap selepas 0:27 → bunyi ruang bersih daripada rakaman asal iPhone yang sama (korelasi
+  0.9999), hanya pada 18 segmen 1× (tiada langkah dipercepat) + room tone berterusan. Whoosh halus semasa masuk
+  rumah (00:48.00), satu pop lembut pada harga (00:26.07). Tiada muzik, tiada VO.
+
+SEMAKAN (fail akhir dibuka semula)
+  Video         : h264 High 1080x1920 30/1 (avg 30/1) yuv420p bt709
+  Bitrate video : 16.9 Mbps
+  Audio         : aac 48000 Hz 2 ch 231 kbps
+  Tempoh        : 179.100 s (2:59.10), 5373 frame
+  Kenyaringan   : -14.9 LUFS bersepadu, true peak -3.5 dBTP
+  Saiz          : 384.8 MB
+  [LULUS] Hook frame 0–119 kelihatan, hilang pada 120: 120/120 frame ada tajuk; frame 120: tiada
+  [LULUS] Hook kedudukan tetap: kotak teks+bayang tetap pada semua frame 0–119 (diukur pada master tanpa mampatan, variasi 1 px)
+  [LULUS] Hook pusat x=540, y=520: pusat (538, 520); huruf+bayang x 148–929, y 468–572
+  [LULUS] Hook dalam zon x 135–945, y 425–615: x 148–929, y 468–572
+  [LULUS] Jarak ≥60 px ke puncak bumbung (120 frame): jarak minimum 120 px; puncak (termasuk hiasan) y 692–750
+  [LULUS] Spesifikasi eksport: H.264 1080×1920 CFR 30, 16.9 Mbps, AAC 48 kHz
+  [LULUS] Kenyaringan: -14.9 LUFS, TP -3.5 dBTP (sasaran ~-15 / ≤ -1)
+  [LULUS] Crop tengah 4:5 & 3:4: blok hook kekal penuh dalam crop 4:5 (y 285–1635) dan 3:4 (y 240–1680)
+  [LULUS] Tiada frame beku (freezedetect): 0 segmen beku ≥0.6 s
+  [LULUS] Potongan hanya di sempadan klip yang dirancang: 13 potongan dikesan, semua padan sempadan klip
+  [LULUS] Kelajuan maks ≤3× (rakaman utama): purata setiap 0.5 s maks 3.00× (beza frame tunggal sehingga 3.02× hanyalah pembundaran frame sumber 60 fps)
+  [LULUS] Zum seragam ≤108%: stabil 3% × punch-in maks 4.5% = 107.6%
+  [LULUS] Harga ≥2.5 s: 2.80 s
+  [LULUS] 15 label, semua di bahagian 1×: 15/15 label; kelajuan di bawah label 0.99–1.01×
+  [LULUS] Tiada sari kata semasa hook: sari kata pertama 4.53 s
+  [LULUS] Wajah Aisyah: tiada AI/filter/interpolasi: semua shot Aisyah terus dari video utama; drone 1.2× = 1 frame drone/frame output
+
+KEKURANGAN / NOTA
+  • Dua frasa pantun pertama (00:00–00:04.5) tiada sari kata kerana brief menangguhkan sari kata hingga hook tamat.
+  • Langit drone C/D mendung (rakaman asal); warna dipadankan ringan sahaja — langit tidak dijana atau diubah.
+  • Bunyi ruang tour diambil daripada fail asal iPhone yang sama kerana video utama tiada audio tour.
+  • Kelajuan tour seragam 1.5× pada video utama diganti dengan ramp berasaskan masa asal: ruang/pintu/gerak tangan 1×,
+    jalan 1.5–2×, koridor stabil maksimum 3× — tiada kelajuan berganda.
+
+STATUS: AKHIR — semua semakan lulus.

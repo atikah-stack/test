@@ -1,0 +1,10 @@
+assets/src
+assets/video
+assets/audio
+renders
+work
+.hyperframes
+HT_Syakirin_V2.mp4
+__pycache__
+*.log
+*.mbtree
