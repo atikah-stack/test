@@ -13,7 +13,7 @@ FD = '/tmp/claude-0/s/406360602281/scratchpad/fonts'
 MONT = FD + '/package/files/montserrat-latin-{}-normal.woff2'
 PF = FD + '/pf/package/files/playfair-display-latin-{}-{}.woff2'
 W, H, FPS = 1080, 1920, 30
-TOTAL = 64.0
+TOTAL = 71.0
 OUT = sys.argv[1] if len(sys.argv) > 1 else f'{S}/video.mp4'
 PREVIEW = os.environ.get('PREVIEW')  # comma list of times -> png stills
 
@@ -49,47 +49,52 @@ def shot(name, kind, src, start, end, mode='strip', vin=0.0, label=None,
                    vin=vin, label=label, focus=focus, aspect=aspect, zoom_at=zoom_at,
                    ang=ang, s=s, amb=amb, kb=kb))
 
-shot('A1', 'v', 'Sesi_Penyerahan_Kunci.mov', 1.0, 4.6, vin=1.7, ang=0.0)
-shot('B1', 'p', 'Live Cabutan Bertuah.JPG', 7.4, 10.0, label='JAN 2026  ·  LIVE CABUTAN BERTUAH', ang=-1.6)
-shot('B2', 'v', 'Iftar_Perdana.mov', 10.0, 12.6, mode='full', vin=1.6, zoom_at=10.9,
-     label='MAC 2026  ·  IFTAR PERDANA')
-shot('B3', 'p', 'Iftar Perdana.HEIC', 12.6, 14.2, label='MAC 2026  ·  IFTAR PERDANA', focus=(0.5, 0.55), ang=1.4)
-shot('B4', 'v', 'Eskpo_Bina_Rumah_Mydin_Tunjong.mov', 14.2, 17.2, vin=2.6,
-     label='MEI 2026  ·  EKSPO BINA RUMAH · MYDIN TUNJONG', ang=-1.2)
-shot('C1', 'v', 'Mesyuarat.mov', 17.2, 20.2, mode='full', vin=5.6, zoom_at=17.8,
-     label='OGOS 2026  ·  MESYUARAT')
-shot('C2', 'v', 'IMG_1734.mov', 20.2, 22.4, vin=0.4, label='OGOS 2026', ang=1.5)
-shot('C3', 'v', 'Sesi_Konsultasi.mov', 22.4, 25.0, vin=3.6, label='NOV 2026  ·  SESI KONSULTASI', ang=-1.3)
-shot('D1', 'p', 'Tapak Pembinaan.jpg', 25.0, 27.0, label='TAPAK PEMBINAAN', ang=1.2)
-shot('D2', 'v', 'Tukang.mov', 27.0, 29.8, mode='full', vin=0.3, zoom_at=27.6, label='OKT 2026  ·  TUKANG')
-shot('D3', 'p', 'Tukang.jpg', 29.8, 31.4, ang=-1.4, focus=(0.55, 0.5))
-shot('D4', 'p', 'Tapak Pembinaan.JPG', 31.4, 34.0, label='NOV 2026  ·  TAPAK PEMBINAAN', ang=1.0, kb=(1.0, 1.12))
-shot('E1', 'v', 'Team_Building.mov', 34.0, 37.6, vin=0.0, label='JUL 2026  ·  TEAM BUILDING', ang=-1.0, amb=0.9)
-shot('E2', 'p', 'Team Building.JPG', 37.6, 39.0, label='JUL 2026  ·  TEAM BUILDING', ang=1.3)
-shot('E3', 'p', 'Kerjasama Bersama Ren.JPG', 39.0, 40.4, label='KERJASAMA', ang=-1.3)
-shot('E4', 'p', '0fba6ec7-90f8-4f73-8bb5-c21925f2b5f1.jpg', 40.4, 41.8, ang=1.2)
-shot('E5', 'p', 'IMG_1762.HEIC', 41.8, 43.2, label='OGOS 2026', ang=-1.2, focus=(0.5, 0.55))
-shot('E6', 'v', 'IMG_3412.mov', 43.2, 45.0, vin=3.2, label='OKT 2026', ang=1.2)
-shot('F1', 'v', 'Open_Day.mov', 45.0, 47.8, mode='full', vin=0.2, zoom_at=45.55,
-     label='SEP 2026  ·  OPEN DAY')
-shot('F2', 'p', 'Program Open Day.JPG', 47.8, 49.4, label='SEP 2026  ·  OPEN DAY', ang=-1.3)
-shot('F3', 'p', 'Projek Siap.jpg', 49.4, 51.0, label='PROJEK SIAP', ang=1.3)
-shot('F4', 'v', 'Sesi_Penyerahan_Kunci.mov', 51.0, 53.0, vin=0.0, label='OGOS 2026  ·  PENYERAHAN KUNCI', ang=-1.2)
-shot('F5', 'p', 'Penyerahan Kunci Terakhir 2026.jpg', 53.0, 54.6, label='PENYERAHAN KUNCI TERAKHIR 2026', ang=1.2,
+shot('A0', 'p', 'Photo 03-01-2026, 11 37 12 AM.jpg', 1.0, 3.6, label='JAN 2026  ·  PENYERAHAN KUNCI PERTAMA', ang=-1.2,
+     focus=(0.62, 0.55))
+shot('A1', 'p', 'Penyerahan Kunci Terakhir 2026.jpg', 3.6, 6.2, label='PENYERAHAN KUNCI TERAKHIR 2026', ang=0.0,
      focus=(0.5, 0.52))
-shot('F6', 'v', 'IMG_6495.mov', 54.6, 56.0, vin=6.2, label='DIS 2026', ang=-1.0)
-# fast montage (recap of meaningful moments) 56.0 - 57.5
-MONT_SRC = [('Iftar Perdana.HEIC', 'p'), ('Live Cabutan Bertuah.JPG', 'p'), ('Team Building.JPG', 'p'),
-            ('Program Open Day.JPG', 'p'), ('Penyerahan Kunci Terakhir 2026.jpg', 'p'), ('Projek Siap.jpg', 'p')]
-mt = [56.0, 56.38, 56.7, 56.96, 57.16, 57.32]
+shot('B1', 'p', 'Live Cabutan Bertuah.JPG', 9.0, 11.6, label='JAN 2026  ·  LIVE CABUTAN BERTUAH', ang=-1.6)
+shot('B2', 'v', 'Iftar_Perdana.mov', 11.6, 14.2, mode='full', vin=1.6, zoom_at=12.5,
+     label='MAC 2026  ·  IFTAR PERDANA')
+shot('B3', 'p', 'Iftar Perdana.HEIC', 14.2, 15.8, label='MAC 2026  ·  IFTAR PERDANA', focus=(0.5, 0.55), ang=1.4)
+shot('B5', 'v', 'IMG_8458.mov', 15.8, 17.4, vin=0.4, label='SAMBUTAN AIDILFITRI', ang=-1.3)
+shot('B6', 'p', 'IMG_7194.HEIC', 17.4, 19.4, label='SAMBUTAN AIDILFITRI', ang=1.2, kb=(1.0, 1.06))
+shot('B4', 'v', 'Eskpo_Bina_Rumah_Mydin_Tunjong.mov', 19.4, 22.4, vin=2.6,
+     label='MEI 2026  ·  EKSPO BINA RUMAH · MYDIN TUNJONG', ang=-1.2)
+shot('C1', 'v', 'Mesyuarat.mov', 22.4, 25.4, mode='full', vin=5.6, zoom_at=23.0,
+     label='OGOS 2026  ·  MESYUARAT')
+shot('C2', 'v', 'IMG_1734.mov', 25.4, 27.6, vin=0.4, label='OGOS 2026', ang=1.5)
+shot('C3', 'v', 'Sesi_Konsultasi.mov', 27.6, 30.2, vin=3.6, label='NOV 2026  ·  SESI KONSULTASI', ang=-1.3)
+shot('D1', 'p', 'Tapak Pembinaan.jpg', 30.2, 32.0, label='TAPAK PEMBINAAN', ang=1.2)
+shot('D1b', 'p', 'IMG_7193.JPG', 32.0, 33.6, ang=-1.1, kb=(1.0, 1.1))
+shot('D2', 'v', 'Tukang.mov', 33.6, 36.4, mode='full', vin=0.3, zoom_at=34.2, label='OKT 2026  ·  TUKANG')
+shot('D3', 'p', 'Tukang.jpg', 36.4, 38.0, ang=-1.4, focus=(0.55, 0.5))
+shot('D4', 'p', 'Tapak Pembinaan.JPG', 38.0, 40.6, label='NOV 2026  ·  TAPAK PEMBINAAN', ang=1.0, kb=(1.0, 1.12))
+shot('E1', 'v', 'Team_Building.mov', 40.6, 44.2, vin=0.0, label='JUL 2026  ·  TEAM BUILDING', ang=-1.0, amb=0.9)
+shot('E2', 'p', 'Team Building.JPG', 44.2, 45.6, label='JUL 2026  ·  TEAM BUILDING', ang=1.3)
+shot('E3', 'p', 'Kerjasama Bersama Ren.JPG', 45.6, 47.0, label='KERJASAMA', ang=-1.3)
+shot('E4', 'p', '0fba6ec7-90f8-4f73-8bb5-c21925f2b5f1.jpg', 47.0, 48.4, ang=1.2)
+shot('E5', 'p', 'IMG_1762.HEIC', 48.4, 49.8, label='OGOS 2026', ang=-1.2, focus=(0.5, 0.55))
+shot('E6', 'v', 'IMG_3412.mov', 49.8, 51.6, vin=3.2, label='OKT 2026', ang=1.2)
+shot('F1', 'v', 'Open_Day.mov', 51.6, 54.4, mode='full', vin=0.2, zoom_at=52.15,
+     label='SEP 2026  ·  OPEN DAY')
+shot('F2', 'p', 'Program Open Day.JPG', 54.4, 56.0, label='SEP 2026  ·  OPEN DAY', ang=-1.3)
+shot('F3', 'p', 'Projek Siap.jpg', 56.0, 57.4, label='PROJEK SIAP', ang=1.3)
+shot('F3b', 'p', 'IMG_2729.HEIC', 57.4, 58.8, label='SEP 2026', ang=-1.2, focus=(0.5, 0.6))
+shot('F4', 'v', 'Sesi_Penyerahan_Kunci.mov', 58.8, 60.8, vin=1.7, label='OGOS 2026  ·  PENYERAHAN KUNCI', ang=1.2)
+shot('F6', 'v', 'IMG_6495.mov', 60.8, 62.2, vin=6.2, label='DIS 2026', ang=-1.0)
+# fast montage (recap of meaningful moments)
+MONT_SRC = [('IMG_7194.HEIC', 'p'), ('Photo 03-01-2026, 11 37 12 AM.jpg', 'p'), ('Iftar Perdana.HEIC', 'p'),
+            ('Team Building.JPG', 'p'), ('Program Open Day.JPG', 'p'), ('Penyerahan Kunci Terakhir 2026.jpg', 'p')]
+mt = [62.2, 62.58, 62.9, 63.16, 63.36, 63.52]
 for i, (src, k) in enumerate(MONT_SRC):
-    shot(f'M{i}', k, src, mt[i], mt[i + 1] if i + 1 < len(mt) else 57.45, ang=(1 if i % 2 else -1) * 1.5)
-shot('G2', 'v', 'IMG_6810.mov', 57.45, 60.4, vin=0.0, label='DIS 2026', ang=0.0, s=1.18)
+    shot(f'M{i}', k, src, mt[i], mt[i + 1] if i + 1 < len(mt) else 63.65, ang=(1 if i % 2 else -1) * 1.5)
+shot('G2', 'v', 'IMG_6810.mov', 63.65, 66.6, vin=0.0, label='DIS 2026', ang=0.0, s=1.18)
+END_T = 66.2
 
-SECTIONS = [(7.6, 12.2, 'PERMULAAN'), (17.4, 21.6, 'PERANCANGAN'), (25.2, 29.6, 'PROSES'),
-            (34.2, 38.6, 'MANUSIA DI SEBALIK PROJEK'), (45.2, 49.4, 'HASIL & KENANGAN')]
-SUBS = [(34.0 - 0.35 + 0.9, 34.0 - 0.35 + 2.3, 'Okay, okay, laju laju laju!'),
-        (34.0 - 0.35 + 2.3, 34.0 - 0.35 + 3.45, 'Okay, mantap mantap!')]
+SECTIONS = [(9.2, 13.8, 'PERMULAAN'), (22.6, 26.8, 'PERANCANGAN'), (30.4, 34.2, 'PROSES'),
+            (40.8, 45.0, 'MANUSIA DI SEBALIK PROJEK'), (51.8, 56.0, 'HASIL & KENANGAN')]
+SUBS = []
 
 # ---------------------------------------------------------------- media
 class VidReader:
@@ -208,7 +213,7 @@ def build_keys():
             continue
         if sh['name'] == 'G2':
             ks.append((sh['start'] + 0.45, sh['yc'], sh['s'], 0.0))
-            ks.append((60.2, sh['yc'], sh['s'] * 1.06, 0.0))
+            ks.append((END_T + 0.2, sh['yc'], sh['s'] * 1.06, 0.0))
             continue
         ks.append((a, sh['yc'], sh['s'], sh['ang']))
         if sh['mode'] == 'full':
@@ -220,10 +225,10 @@ def build_keys():
             nxt_start = SH[i + 1]['start'] if i + 1 < len(SH) else sh['end']
             ks.append((nxt_start - 0.35, sh['yc'], sh['s'] * 1.025, sh['ang']))
     # title card pull back 4.6-7.4 after A1
-    A1 = SH[0]
-    ks = [k for k in ks if not (4.6 <= k[0] < 7.05)]
-    ks.append((4.95, A1['yc'], 0.52, 0.0))
-    ks.append((6.9, A1['yc'], 0.50, 0.0))
+    A1 = SH[1]
+    ks = [k for k in ks if not (6.2 <= k[0] < 8.65)]
+    ks.append((6.55, A1['yc'], 0.52, 0.0))
+    ks.append((8.5, A1['yc'], 0.50, 0.0))
     ks.sort(key=lambda k: k[0])
     return ks
 KEYS = build_keys()
@@ -336,7 +341,7 @@ def add_flare(frame, x, y, k):
     frame[ya:yb, xa:xb] = 255 - (255 - frame[ya:yb, xa:xb]) * (1 - np.clip(f, 0, 1))
 
 # transitions where a light leak sweeps
-LEAK_T = [1.25, 4.9, 7.4, 10.95, 12.6, 17.85, 20.2, 25.0, 27.65, 34.0, 45.6, 51.0, 57.5, 60.3]
+LEAK_T = [1.25, 3.6, 6.5, 9.0, 12.55, 15.8, 19.4, 23.05, 30.2, 34.25, 40.6, 52.2, 58.8, 63.7, 66.5]
 
 # ---------------------------------------------------------------- text
 def font(path, size):
@@ -388,22 +393,30 @@ def title_card():
     d.text(((W - sw) / 2, 455), s2, font=F_T2, fill=(168, 118, 52, 255))
     return np.asarray(im).astype(np.float32) / 255.0
 
+F_TAG = font(CZ.format(600), 30)
 def end_card():
     logo = Image.open(f'{AS}/logo_color.png').convert('RGBA')
     lw = 560
     logo = logo.resize((lw, int(logo.height * lw / logo.width)), Image.LANCZOS)
-    im = Image.new('RGBA', (W, 1000), (0, 0, 0, 0))
-    im.alpha_composite(logo, ((W - lw) // 2, 40))
-    d = ImageDraw.Draw(im)
-    y0 = 40 + logo.height + 70
-    d.line((W / 2 - 110, y0, W / 2 + 110, y0), fill=GOLD + (255,), width=3)
+    a = Image.new('RGBA', (W, 600), (0, 0, 0, 0))
+    a.alpha_composite(logo, ((W - lw) // 2, 20))
+    d = ImageDraw.Draw(a)
+    tag = 'MEMBINA KEDIAMAN, MEREALISASIKAN IMPIAN'
+    f = F_TAG; sz = 30
+    while spaced_len(d, tag, f, 3) > 940 and sz > 20:
+        sz -= 1; f = font(CZ.format(600), sz)
+    tw = spaced_len(d, tag, f, 3)
+    spaced(d, ((W - tw) / 2, 20 + logo.height + 45), tag, f, MAROON + (255,), 3)
+    b = Image.new('RGBA', (W, 300), (0, 0, 0, 0))
+    d = ImageDraw.Draw(b)
+    d.line((W / 2 - 110, 20, W / 2 + 110, 20), fill=GOLD + (255,), width=3)
     for i, line in enumerate(['Terima kasih kerana menjadi', 'sebahagian daripada perjalanan kami.']):
         lw2 = d.textlength(line, font=F_END)
-        d.text(((W - lw2) / 2, y0 + 40 + i * 76), line, font=F_END, fill=MAROON + (255,))
-    return np.asarray(im).astype(np.float32) / 255.0
+        d.text(((W - lw2) / 2, 55 + i * 76), line, font=F_END, fill=MAROON + (255,))
+    return np.asarray(a).astype(np.float32) / 255.0, np.asarray(b).astype(np.float32) / 255.0
 
 TITLE = title_card()
-ENDC = end_card()
+ENDC, ENDW = end_card()
 SEC_IMG = {s[2]: pill(s[2], F_SEC, (250, 238, 220), (112, 30, 42), spacing=6, padx=40, pady=16, alpha=240) for s in SECTIONS}
 LAB_IMG = {}
 for sh in SH:
@@ -564,8 +577,8 @@ def render(t):
     a = strip[..., 3:4] / 255.0
     # title card: blur the strip behind
     tc = 0.0
-    if 4.55 <= t <= 7.45:
-        tc = min(ease((t - 4.6) / 0.6), 1 - ease((t - 6.95) / 0.45))
+    if 6.15 <= t <= 9.05:
+        tc = min(ease((t - 6.2) / 0.6), 1 - ease((t - 8.55) / 0.45))
     if tc > 0.01:
         k = 1 + 2 * int(12 * tc)
         strip = cv2.GaussianBlur(strip, (k, k), 0)
@@ -586,12 +599,15 @@ def render(t):
         frame = frame * (1 - 0.72 * tc) + IVORY * 0.72 * tc
         blit(frame, TITLE, W / 2, 900 + 30 * (1 - tc), tc)
     # end: fade to ivory and logo
-    if t >= 60.0:
-        e = ease((t - 60.0) / 0.9)
+    if t >= END_T:
+        e = ease((t - END_T) / 0.9)
         frame = frame * (1 - e) + BG * e
-        ea = ease((t - 60.35) / 0.8)
+        ea = ease((t - END_T - 0.35) / 0.8)
         if ea > 0:
-            blit(frame, ENDC, W / 2, 930 + 25 * (1 - ea), ea)
+            blit(frame, ENDC, W / 2, 800 + 25 * (1 - ea), ea)
+        eb = ease((t - END_T - 1.9) / 0.8)
+        if eb > 0:
+            blit(frame, ENDW, W / 2, 1230 + 20 * (1 - eb), eb)
     # glow bloom around arriving window
     for sh in SH:
         g = glow_amt(sh, t)
@@ -608,13 +624,13 @@ def render(t):
     for i, lt in enumerate(LEAK_T):
         d = t - lt
         if -0.45 < d < 0.6:
-            env = math.exp(-((d - 0.05) / 0.25) ** 2) * (0.55 if lt not in (57.5, 1.25) else 0.75)
+            env = math.exp(-((d - 0.05) / 0.25) ** 2) * (0.55 if lt not in (63.7, 1.25) else 0.75)
             L = LEAKS[i % 3]
             shift = int((d + 0.45) * 500) * (1 if i % 2 else -1)
             L = np.roll(L, shift, axis=1)
             frame = 255 - (255 - frame) * (1 - L * env)
     # golden glints on strip edges near the current window
-    if t < 60.2 and tc < 0.5:
+    if t < END_T + 0.2 and tc < 0.5:
         for sh in SH:
             if sh['start'] <= t < sh['end'] and not sh['name'].startswith('M') and full_alpha(sh, t) < 0.5:
                 u = t - sh['start']
